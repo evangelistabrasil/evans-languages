@@ -1029,7 +1029,7 @@ a.bt3d{text-decoration:none}
 /* =====================================================================
    LOGO 3D: triângulos com espessura real (camadas em translateZ)
    ===================================================================== */
-.play3d{position:relative;flex:none;width:48px;height:46px;perspective:130px;perspective-origin:50% 40%}
+.play3d{position:relative;flex:none;width:48px;height:46px;perspective:130px;perspective-origin:50% 40%;transform:translateZ(0)}
 .giro3d{position:absolute;inset:0;transform-style:preserve-3d}
 .cena3d{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-30deg) rotateX(8deg)}
 .pr{position:absolute;top:1px;width:32px;height:44px;transform-style:preserve-3d}
@@ -1248,7 +1248,7 @@ a.bt3d{text-decoration:none}
 .marca .nome{filter:none}
 .marca .nome .l1{filter:none}
 .marca .nome .l2{filter:drop-shadow(0 2px 0 rgba(10,42,94,.7))}
-.nome3d{display:block;perspective:420px;perspective-origin:50% 40%}
+.nome3d{display:block;perspective:420px;perspective-origin:50% 40%;transform:translateZ(0)}
 .nome3d .giro3d{position:relative;inset:auto;display:inline-block;transform-style:preserve-3d}
 .cena-nome{display:inline-flex;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(6deg);transform-origin:50% 55%}
 .lt3{position:relative;display:inline-block;transform-style:preserve-3d}
