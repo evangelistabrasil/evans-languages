@@ -8,7 +8,15 @@ const TODOS = {
     cod: "fr", bandeira: "🇫🇷", nome: { pt: "Francês", es: "Francés", fr: "Français", de: "Französisch", en: "French" }, min: { pt: "francês", es: "francés", fr: "français", de: "Französisch", en: "French" },
     ola: "Bonjour !", bravo: "Félicitations !", souRaquel: "Je suis Raquel", exemplo: "être", exames: { A2: "DELF A2", B1: "DELF B1", B2: "DELF B2", C1: "DALF C1", C2: "DALF C2" },
     voz: "fr-FR", vozRe: /^fr/i, vozPref: /fr[-_]FR/i, chave: "francais-hps-v1",
-    teste: "Bonjour ! Je m'appelle Raquel. J'adore le français."
+    teste: "Bonjour ! Je m'appelle Raquel. J'adore le français.",
+    // trilha extra de preparação para as provas oficiais de francês (lições 121 em diante), liberada depois do B1
+    extras: [{ cod: "EX", cor: "#14C3B8", nome: "DELF · DALF · TCF · TEF", rotulo: "DELF · DALF · TCF · TEF", de: 121, ate: 140, libera: "B1" }],
+    extraTextos: {
+      pt: { sub: "Curso completo de francês, do A1 ao C2 — 120 lições com áudio, mais a preparação para o DELF, o DALF, o TCF e o TEF.", nivel_EX: "Preparação para o DELF, o DALF, o TCF e o TEF — formato, estratégias e prática", parabensEX: "🎯 Você concluiu a trilha DELF · DALF · TCF · TEF! Agora é escolher a prova e marcar a data. Bonne chance !" },
+      es: { sub: "Curso completo de francés, del A1 al C2 — 120 lecciones con audio, más la preparación para el DELF, el DALF, el TCF y el TEF.", nivel_EX: "Preparación para el DELF, el DALF, el TCF y el TEF — formato, estrategias y práctica", parabensEX: "🎯 ¡Has terminado la ruta DELF · DALF · TCF · TEF! Ahora elige el examen y reserva la fecha. Bonne chance !" },
+      en: { sub: "A complete French course, from A1 to C2 — 120 lessons with audio, plus preparation for the DELF, DALF, TCF and TEF.", nivel_EX: "Preparing for the DELF, DALF, TCF and TEF — format, strategies and practice", parabensEX: "🎯 You've finished the DELF · DALF · TCF · TEF track! Now choose your exam and book a date. Bonne chance !" },
+      de: { sub: "Kompletter Französischkurs von A1 bis C2 — 120 Lektionen mit Audio, dazu die Vorbereitung auf DELF, DALF, TCF und TEF.", nivel_EX: "Vorbereitung auf DELF, DALF, TCF und TEF — Format, Strategien und Übung", parabensEX: "🎯 Du hast den Kurs DELF · DALF · TCF · TEF abgeschlossen! Jetzt nur noch die Prüfung wählen und anmelden. Bonne chance !" }
+    }
   },
   en: {
     cod: "en", bandeira: "🇬🇧", nome: { pt: "Inglês", es: "Inglés", fr: "Anglais", de: "Englisch", en: "English" }, min: { pt: "inglês", es: "inglés", fr: "anglais", de: "Englisch", en: "English" },
