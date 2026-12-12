@@ -3,7 +3,7 @@ name: Publicar site
 on:
   push:
     branches: [main]
-    paths: ["www/**", ".github/workflows/site.yml"]
+    paths: ["www/**", "material/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v6
+      # livros em PDF (Livro do Aluno e Caderno): gerados aqui, a partir das lições do app,
+      # e publicados em evanslanguages.com/livros/ — ficam fora do app Android para não pesar
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Gerar livros em PDF
+        run: |
+          pip install -r material/requirements.txt
+          python -m playwright install --with-deps chromium
+          python material/gerar.py --saida www/livros
       - uses: actions/upload-pages-artifact@v5
         with: { path: www }
       - id: pub

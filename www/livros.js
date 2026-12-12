@@ -1,0 +1,75 @@
+// Evans Languages — livros em PDF (Livro do Aluno e Caderno de Exercícios) para baixar.
+// CATÁLOGO: curso → nível → línguas do aluno com PDF pronto. O gerador (material/gerar.py) lê esta lista.
+// Made by Evangelista PS
+window.EVANS_LIVROS = /*CATALOGO*/{
+  "en": { "A1": ["pt", "es"], "A2": ["pt"], "B1": ["pt"], "B2": ["pt"], "C1": ["pt"], "C2": ["pt"] }
+}/*FIM*/;
+
+(function () {
+  const NOMES = { pt: "Português", es: "Español", fr: "Français", de: "Deutsch", en: "English" };
+  const TX = {
+    pt: { bt: "Livro e caderno (PDF)", tit: "Baixar o material do {n}", lingua: "Explicações em:", livro: "Livro do Aluno", caderno: "Caderno de Exercícios", fechar: "Fechar", dica: "Imprima ou estude no celular. Os QR codes do livro abrem cada lição no app, com o áudio." },
+    es: { bt: "Libro y cuaderno (PDF)", tit: "Descargar el material del {n}", lingua: "Explicaciones en:", livro: "Libro del Alumno", caderno: "Cuaderno de Ejercicios", fechar: "Cerrar", dica: "Imprímelo o estudia en el móvil. Los códigos QR del libro abren cada lección en la app, con el audio." },
+    en: { bt: "Book and workbook (PDF)", tit: "Download the {n} material", lingua: "Explanations in:", livro: "Student's Book", caderno: "Workbook", fechar: "Close", dica: "Print it or study on your phone. The QR codes in the book open each lesson in the app, with the audio." },
+    fr: { bt: "Livre et cahier (PDF)", tit: "Télécharger le matériel du {n}", lingua: "Explications en :", livro: "Livre de l'élève", caderno: "Cahier d'exercices", fechar: "Fermer", dica: "Imprime-le ou étudie sur ton téléphone. Les QR codes du livre ouvrent chaque leçon dans l'app, avec l'audio." },
+    de: { bt: "Buch und Arbeitsheft (PDF)", tit: "Material für {n} herunterladen", lingua: "Erklärungen auf:", livro: "Kursbuch", caderno: "Arbeitsheft", fechar: "Schließen", dica: "Drucke es aus oder lerne am Handy. Die QR-Codes im Buch öffnen jede Lektion in der App, mit Audio." }
+  };
+  const tx = lang => TX[lang] || TX.pt;
+  // no app (Android) os PDFs abrem no navegador; no site, baixam direto
+  const BASE = window.Capacitor ? "https://evanslanguages.com/livros/" : "livros/";
+  const url = (curso, nivel, tipo, lg) => `${BASE}${curso}/${nivel}/${curso}-${nivel}-${tipo}-${lg}.pdf`;
+  const tem = (curso, nivel) => ((window.EVANS_LIVROS[curso] || {})[nivel] || []);
+
+  if (!document.getElementById("livros-css")) {
+    const st = document.createElement("style"); st.id = "livros-css";
+    st.textContent = `
+.bt-livros{display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--cor,#FFC23D) 60%,transparent);background:color-mix(in srgb,var(--cor,#FFC23D) 14%,transparent);color:inherit;font:600 .9rem var(--texto,inherit);cursor:pointer}
+.bt-livros:hover{background:color-mix(in srgb,var(--cor,#FFC23D) 26%,transparent)}
+.bt-livros svg{width:18px;height:18px;flex:none}
+.livros-fundo{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(6,12,34,.72)}
+.livros-caixa{width:min(440px,100%);background:#0E2A57;border:1px solid rgba(160,200,255,.25);border-radius:20px;padding:22px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.livros-caixa h3{margin:0 0 14px;font-size:1.2rem}
+.livros-caixa .lgs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.livros-caixa .lgs button{padding:7px 12px;border-radius:999px;border:1px solid rgba(160,200,255,.35);background:transparent;color:#fff;cursor:pointer;font:inherit}
+.livros-caixa .lgs button.ativa{background:var(--cor,#FFC23D);color:#0A2452;border-color:transparent;font-weight:700}
+.livros-caixa a.baixar{display:flex;align-items:center;gap:10px;margin:8px 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:600}
+.livros-caixa a.baixar svg{width:22px;height:22px;flex:none}
+.livros-caixa a.baixar:hover{background:rgba(255,255,255,.16)}
+.livros-caixa a.baixar span{margin-left:auto;font-size:.8rem;opacity:.7}
+.livros-caixa p{font-size:.85rem;opacity:.8;margin:12px 0}
+.livros-caixa .fechar{margin-top:6px;width:100%;padding:10px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font:inherit;cursor:pointer}`;
+    document.head.appendChild(st);
+  }
+  const ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M12 7v6m-3-3 3 3 3-3"/></svg>';
+
+  function abrir(curso, nivel, lang, cor) {
+    const lgs = tem(curso, nivel); if (!lgs.length) return;
+    let lg = lgs.includes(lang) ? lang : lgs[0];
+    const d = document.createElement("div"); d.className = "livros-fundo";
+    const desenhar = () => {
+      const T = tx(lang);
+      d.innerHTML = `<div class="livros-caixa" style="--cor:${cor || "#FFC23D"}" role="dialog" aria-modal="true">
+        <h3>${T.tit.replace("{n}", nivel)}</h3>
+        ${lgs.length > 1 ? `<div>${T.lingua}</div><div class="lgs">${lgs.map(x => `<button data-l="${x}" class="${x === lg ? "ativa" : ""}">${NOMES[x] || x}</button>`).join("")}</div>` : ""}
+        <a class="baixar" href="${url(curso, nivel, "livro", lg)}" target="_blank" rel="noopener" download>${ICO} ${T.livro}<span>PDF</span></a>
+        <a class="baixar" href="${url(curso, nivel, "caderno", lg)}" target="_blank" rel="noopener" download>${ICO} ${T.caderno}<span>PDF</span></a>
+        <p>${T.dica}</p><button class="fechar">${T.fechar}</button></div>`;
+      d.querySelectorAll(".lgs button").forEach(b => b.onclick = () => { lg = b.dataset.l; desenhar(); });
+      d.querySelector(".fechar").onclick = () => d.remove();
+    };
+    desenhar();
+    d.onclick = e => { if (e.target === d) d.remove(); };
+    document.body.appendChild(d);
+  }
+
+  window.EvansLivros = {
+    // botão para a seção do nível na tela inicial (vazio se ainda não há PDF desse curso/nível)
+    botao: (curso, nivel, lang) => tem(curso, nivel).length ? `<button class="bt-livros" data-livros="${nivel}">${ICO}${tx(lang).bt}</button>` : "",
+    ligar: (alvo, curso, lang) => alvo.querySelectorAll("[data-livros]").forEach(b => b.onclick = ev => {
+      ev.stopPropagation();
+      const sec = b.closest("[style*='--cor']"); const cor = sec ? getComputedStyle(sec).getPropertyValue("--cor").trim() : "";
+      abrir(curso, b.dataset.livros, lang, cor);
+    }),
+    abrir
+  };
+})();

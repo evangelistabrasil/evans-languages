@@ -385,10 +385,11 @@ function inicio() {
     return `<section class="nivel ${nivelLiberado(n) ? "" : "trancado"}" id="nivel-${n.cod}" style="--cor:${n.cor}"><div class="nivel-topo"><span class="selo">${nivelLiberado(n) ? n.cod : ico("cadeado")}</span>
         <div><h3>${n.nome}${Conta && Conta.paga(doNivel(n)[0]) && !Conta.premium() ? ` <span class="tag-premium">${Conta.tag()}</span>` : ""}</h3><p>${esc(t("nivel_" + n.cod))}</p></div><b>${f}/${ls.length}</b></div>
         <div class="barra fina"><i style="width:${ls.length ? f / ls.length * 100 : 0}%"></i></div>
-        ${aviso}${fim}<div class="lista">${ls.map(item).join("")}</div></section>`;
+        ${window.EvansLivros ? window.EvansLivros.botao(window.EVANS_CURSO, n.cod, S.lang) : ""}${aviso}${fim}<div class="lista">${ls.map(item).join("")}</div></section>`;
   };
   tela.innerHTML = `<div class="casa"><div class="lado">${heroi}${MODO_TESTE ? `<div class="aviso teste">${esc(t("modoTeste"))}</div>` : ""}</div><div class="linhas">${NIVEIS.map(secao).join("")}</div></div>${rodape()}`;
   tela.querySelectorAll(".licao").forEach(b => b.onclick = () => irLicao(L.find(x => x.id === +b.dataset.id)));
+  if (window.EvansLivros) window.EvansLivros.ligar(tela, window.EVANS_CURSO, S.lang);
   const bm = $("#btMeta"); if (bm) bm.onclick = () => irLicao(L.find(x => x.id === +bm.dataset.id));
 }
 
@@ -1293,7 +1294,8 @@ Conta = window.criarConta({
   // atualização em segundo plano (progresso da nuvem, Premium): sem animação e sem interromper uma lição em andamento
   atualizar: () => { if (!iniciado) return; const r = location.hash.slice(1).split("/")[0]; if (r !== "licao") rotear(false); },
   resetar: () => { const { lang, rate, sfx } = S; S = Object.assign({}, padrao, { lang, rate, sfx, dias: [hoje], pts: { cartoes: 0, dia: "", hoje: 0 } }); salvar(); },
-  aoEntrar: () => { if ((location.hash.slice(1) || "inicio") !== "inicio") location.hash = "inicio"; else rotear(); },
+  // ao entrar, vai para o início — menos quando veio do QR code do livro (#licao/N): abre a lição
+  aoEntrar: () => { const h = location.hash.slice(1) || "inicio"; if (h !== "inicio" && !h.startsWith("licao/")) location.hash = "inicio"; else rotear(); },
   aoSair: () => { if (location.hash && location.hash !== "#inicio") location.hash = "inicio"; else rotear(); }
 });
 const comecar = () => { if (iniciado) return; iniciado = true; clearTimeout(esperaCarregar); rotear(); };
