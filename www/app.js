@@ -1251,12 +1251,19 @@ if (S.plano && Array.isArray(S.plano.ordem)) {
 }
 
 // ---------- roteador ----------
-function rotear() {
+// animar = false redesenha a tela no lugar, sem a animação de entrada (evita o "piscar"
+// quando os dados chegam da nuvem em segundo plano)
+function rotear(animar = true) {
   pararVoz();
   document.body.classList.remove("em-quiz"); document.onkeydown = null;
-  tela.classList.remove("entra"); void tela.offsetWidth; tela.classList.add("entra");
+  if (animar) { tela.classList.remove("entra"); void tela.offsetWidth; tela.classList.add("entra"); }
   const [r, a, b] = (location.hash.slice(1) || "inicio").split("/");
   const pw = document.querySelector(".paywall"); if (pw && r === "licao") pw.remove();
+  if (!iniciado) {   // conta ainda carregando: só o peixinho, sem mexer no menu lateral
+    Peixe.desligar(); cabecalho();
+    if (!tela.querySelector(".carregando")) tela.innerHTML = `<div class="carregando">${MASCOTE("feliz pula")}</div>`;
+    return;
+  }
   if (!Conta || !Conta.logado()) {
     Peixe.desligar(); document.body.classList.add("sem-conta"); cabecalho();
     if (Conta) Conta.telaEntrar(tela); else tela.innerHTML = `<div class="carregando">${MASCOTE("feliz pula")}</div>`;
@@ -1271,21 +1278,26 @@ function rotear() {
   else if (r === "plano") plano();
   else inicio();
 }
-window.addEventListener("hashchange", rotear);
+let iniciado = false;
+window.addEventListener("hashchange", () => rotear());
 montarOceano();
 aplicarIdioma();
-rotear();
+// a tela de "carregando" só aparece se a conta demorar; normalmente a página entra direto, uma vez só
+const esperaCarregar = setTimeout(() => { if (!iniciado) rotear(); }, 400);
 Conta = window.criarConta({
   getS: () => S,
   setS: o => { S = Object.assign({}, padrao, o); salvar(); },
   salvar, avisar, esc, modoTeste: MODO_TESTE,
   MASCOTE: (...a) => MASCOTE(...a),
   rerender: () => rotear(),
+  // atualização em segundo plano (progresso da nuvem, Premium): sem animação e sem interromper uma lição em andamento
+  atualizar: () => { if (!iniciado) return; const r = location.hash.slice(1).split("/")[0]; if (r !== "licao") rotear(false); },
   resetar: () => { const { lang, rate, sfx } = S; S = Object.assign({}, padrao, { lang, rate, sfx, dias: [hoje], pts: { cartoes: 0, dia: "", hoje: 0 } }); salvar(); },
   aoEntrar: () => { if ((location.hash.slice(1) || "inicio") !== "inicio") location.hash = "inicio"; else rotear(); },
   aoSair: () => { if (location.hash && location.hash !== "#inicio") location.hash = "inicio"; else rotear(); }
 });
-Conta.pronto.then(rotear, rotear);
+const comecar = () => { if (iniciado) return; iniciado = true; clearTimeout(esperaCarregar); rotear(); };
+Conta.pronto.then(comecar, comecar);
 
 // botão "voltar" do Android (Capacitor)
 const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;

@@ -328,7 +328,7 @@ window.criarConta = function (ctx) {
   function gravarPlano(plano, ate, redesenhar) {
     const s = S(), antes = JSON.stringify([!!s.premium, s.premiumTipo || null, s.premiumAte || null]);
     s.premium = !!plano; s.premiumTipo = plano || null; s.premiumAte = plano === "anual" ? ate : null;
-    if (antes !== JSON.stringify([s.premium, s.premiumTipo, s.premiumAte])) { ctx.salvar(); if (redesenhar) ctx.rerender(); }
+    if (antes !== JSON.stringify([s.premium, s.premiumTipo, s.premiumAte])) { ctx.salvar(); if (redesenhar) (ctx.atualizar || ctx.rerender)(); }
   }
   // ---------- Premium no servidor (vale também no site) ----------
   // O app manda o comprovante da compra para a função verificarCompra, que confere no Google Play
@@ -638,6 +638,9 @@ window.criarConta = function (ctx) {
     };
   }
 
+  // JSON com as chaves em ordem, para comparar estados sem falso "mudou"
+  const estavel = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.keys(v).sort().reduce((r, c) => (r[c] = v[c], r), {}) : v);
+
   // ---------- início ----------
   const pronto = (async () => {
     if (!temFirebase) {
@@ -650,7 +653,15 @@ window.criarConta = function (ctx) {
         let primeira = true;
         fb.A.onAuthStateChanged(fb.auth, async u => {
           if (u && precisaConfirmar(u)) { pendente = u; usuario = null; if (!primeira) ctx.rerender(); }
-          else if (u) { pendente = null; usuario = { uid: u.uid, nome: (usuario && usuario.uid === u.uid && usuario.nome) || nomeDe(u), email: u.email || "" }; await puxarNuvem(); await lerDireito(); if (!primeira) ctx.aoEntrar && ctx.aoEntrar(); }
+          else if (u) {
+            pendente = null; usuario = { uid: u.uid, nome: (usuario && usuario.uid === u.uid && usuario.nome) || nomeDe(u), email: u.email || "" };
+            if (primeira) {
+              // abre a página já com o progresso do aparelho; a nuvem chega em segundo plano
+              // e a tela só é redesenhada (sem animação) se algo realmente mudou
+              const antes = estavel([S(), direitoServidor]);
+              Promise.resolve().then(async () => { await puxarNuvem(); await lerDireito(); if (estavel([S(), direitoServidor]) !== antes) ctx.atualizar && ctx.atualizar(); });
+            } else { await puxarNuvem(); await lerDireito(); ctx.aoEntrar && ctx.aoEntrar(); }
+          }
           else { usuario = null; if (!pendente || !pendente.local) pendente = null; }
           if (primeira) { primeira = false; res(); }
         });
