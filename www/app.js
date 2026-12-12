@@ -764,7 +764,7 @@ function exercicios(l, c) {
     if (comNaoSei) $("#qNaoSei").onclick = () => { resposta = ""; naoSei = true; verificar(p); };
     podeVerificarRef = on => { bt.disabled = !on; };
     const tit = t("q_" + p.tipo) + (p.tipo === "sentido" ? ` « ${esc(p.texto)} » ?` : "");
-    const rev = p.revisao ? `<span class="q-rev">${ico("refazer")}${t("revisao")}</span>` : "";
+    const rev = p.revisao ? `<span class="q-rev">${ico("refazer")}${t("revisao")} · ${fila.length}</span>` : "";
     let html = `<div class="q-cab">${rev}<h2 class="q-tit">${tit}</h2></div>`;
     const btSom = (lento) => `<button class="q-som ${lento ? "lento" : ""}" data-lento="${lento ? 1 : 0}" aria-label="${lento ? t("lentamente") : t("ouvir")}">${ico("som")}</button>`;
     if (p.tipo === "lacuna") html += `<div class="q-frase">${esc(p.texto).replace("___", '<span class="q-lacuna">___</span>')}</div>`;
@@ -828,7 +828,8 @@ function exercicios(l, c) {
     else ok = resposta === p.certa;
     fila.shift();
     if (!p.revisao) { feitas++; if (ok) acertos++; }
-    if (!ok && !p.revisao) fila.push(Object.assign({}, p, { revisao: true }));
+    // errou: a questão volta no fim da fila até o aluno acertar (opções embaralhadas de novo); só passa de lição com tudo certo
+    if (!ok) fila.push(Object.assign({}, p, { revisao: true }, p.ops ? { ops: embaralhar(p.ops) } : {}, p.blocos ? { blocos: embaralhar(p.blocos) } : {}));
     if (ok) { combo++; melhorCombo = Math.max(melhorCombo, combo); } else combo = 0;
     // marca opções
     corpo.querySelectorAll(".q-op").forEach(b => { if (b.dataset.v === p.certa) b.classList.add("certa"); else if (b.classList.contains("sel")) b.classList.add("errada"); });
@@ -859,9 +860,10 @@ function exercicios(l, c) {
     const antes = pontos(), estavaLib = NIVEIS.map(nivelLiberado);
     const p = S.prog[l.id] || { melhor: 0, feita: false };
     p.melhor = Math.max(p.melhor, nota); p.ultima = nota;
-    if (nota >= 50 && !p.feita) { p.feita = true; p.data = hoje; const dp = dataPlanejada(l.id); if (dp && hoje <= dp) p.noPrazo = true; }
+    // só se chega aqui depois de acertar todas as questões (as erradas voltam até o aluno acertar): a lição está concluída
+    if (!p.feita) { p.feita = true; p.data = hoje; const dp = dataPlanejada(l.id); if (dp && hoje <= dp) p.noPrazo = true; }
     S.prog[l.id] = p; salvar();
-    const ganho = pontos() - antes, passou = nota >= 50;
+    const ganho = pontos() - antes, passou = true;
     const desbloq = NIVEIS.find((n, i) => !estavaLib[i] && nivelLiberado(n));
     let prox = L.find(x => x.id === l.id + 1); if (prox && !liberada(prox)) prox = null;
     som(passou ? "fim" : "errado");
