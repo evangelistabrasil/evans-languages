@@ -3,7 +3,7 @@ name: Publicar site
 on:
   push:
     branches: [main]
-    paths: ["www/**", "material/**", ".github/workflows/site.yml"]
+    paths: ["www/**", "material/**", "wrangler.jsonc", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,8 @@ concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   site:
     runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     environment: { name: github-pages, url: "${{ steps.pub.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v5
@@ -29,6 +31,15 @@ jobs:
           pip install -r material/requirements.txt
           python -m playwright install --with-deps chromium
           python material/gerar.py --saida www/livros
+      # Cloudflare: publica a mesma pasta www (com os livros) — só roda depois que os segredos forem criados
+      - name: Publicar na Cloudflare
+        if: env.CF_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy
       - uses: actions/upload-pages-artifact@v5
         with: { path: www }
       - id: pub
