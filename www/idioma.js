@@ -83,6 +83,14 @@ const TODOS = {
     teste: "¡Hola! Me llamo Raquel. Me encanta el español.",
     niveis: ["Principiante", "Elemental", "Intermedio", "Intermedio alto", "Avanzado", "Maestría"],
     ranks: ["Principiante", "Bronce", "Plata", "Oro", "Diamante", "Maestro"],
+    // trilha extra de preparação para o DELE, o SIELE e o CELU (lições 121 em diante), liberada depois do B1
+    extras: [{ cod: "EX", cor: "#14C3B8", nome: "DELE · SIELE · CELU", rotulo: "DELE · SIELE · CELU", de: 121, ate: 140, libera: "B1" }],
+    extraTextos: {
+      pt: { sub: "Curso completo de espanhol, do A1 ao C2 — 120 lições com áudio, mais a preparação para o DELE, o SIELE e o CELU.", nivel_EX: "Preparação para o DELE, o SIELE e o CELU — formato, estratégias e prática", parabensEX: "🎯 Você concluiu a trilha DELE · SIELE · CELU! Agora é escolher a prova e marcar a data. ¡Mucha suerte!" },
+      en: { sub: "A complete Spanish course, from A1 to C2 — 120 lessons with audio, plus preparation for the DELE, SIELE and CELU.", nivel_EX: "Preparing for the DELE, SIELE and CELU — format, strategies and practice", parabensEX: "🎯 You've finished the DELE · SIELE · CELU track! Now choose your exam and book a date. ¡Mucha suerte!" },
+      fr: { sub: "Cours complet d'espagnol, du A1 au C2 — 120 leçons avec audio, plus la préparation au DELE, au SIELE et au CELU.", nivel_EX: "Préparation au DELE, au SIELE et au CELU — format, stratégies et entraînement", parabensEX: "🎯 Vous avez terminé le parcours DELE · SIELE · CELU ! Il ne reste plus qu'à choisir l'examen et à vous inscrire. ¡Mucha suerte!" },
+      de: { sub: "Kompletter Spanischkurs von A1 bis C2 — 120 Lektionen mit Audio, dazu die Vorbereitung auf DELE, SIELE und CELU.", nivel_EX: "Vorbereitung auf DELE, SIELE und CELU — Format, Strategien und Übung", parabensEX: "🎯 Du hast den Kurs DELE · SIELE · CELU abgeschlossen! Jetzt nur noch die Prüfung wählen und anmelden. ¡Mucha suerte!" }
+    },
     textos: {
       pt: {
         ola: "¡Hola!", sub: "Curso completo de espanhol, do A1 ao C2 — 120 lições com áudio.",
