@@ -680,12 +680,12 @@ body.em-quiz .quiz{visibility:visible;background:transparent}
 html{background:#061430}
 body{background:transparent}
 #fundo{background:linear-gradient(180deg,#0F4C86 0%,#0C3468 28%,#0A2452 55%,#081A3C 80%,#061430 100%)}
-#fundo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;transform:translateZ(0);will-change:transform;backface-visibility:hidden}
+#fundo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
 #fundo::before{content:"";position:absolute;inset:-20% -10% auto;height:55%;background:radial-gradient(60% 70% at 50% 0%,rgba(120,200,255,.28),transparent 70%)}
 #fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 110% -10%,color-mix(in srgb,var(--c) 14%,transparent),transparent 60%)}
 .raios i{position:absolute;top:-15%;width:var(--w);height:110%;background:linear-gradient(180deg,rgba(170,220,255,.20),rgba(170,220,255,.06) 45%,transparent 75%);transform:skewX(-14deg);transform-origin:top;opacity:.55}
 .bolhas-fundo i{position:absolute;bottom:-30px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(190,230,255,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,.05) 45%,transparent 60%)}
-.cardume{position:absolute;width:200px;opacity:.5;will-change:transform}
+.cardume{position:absolute;width:200px;opacity:.5}
 .cardume svg{width:100%;fill:rgba(150,200,255,.35)}
 .cardume.c1{top:18%;left:-220px}
 .cardume.c2{top:42%;left:-220px;width:140px}
@@ -693,7 +693,7 @@ body{background:transparent}
 .agua-viva{position:absolute;right:6%;top:30%;width:54px;opacity:.55}
 .agua-viva .sino{fill:rgba(176,139,255,.55);stroke:rgba(220,200,255,.7);stroke-width:1.2}
 .agua-viva .tent{fill:none;stroke:rgba(200,180,255,.55);stroke-width:1.6;stroke-linecap:round}
-.leito{position:absolute;left:0;right:0;bottom:0;height:210px;will-change:transform}
+.leito{position:absolute;left:0;right:0;bottom:0;height:210px}
 .leito svg{width:100%;height:100%;display:block}
 .leito .alga{fill:none;stroke-width:9;stroke-linecap:round;opacity:.85;transform-box:fill-box;transform-origin:50% 100%}
 .leito .coral path{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
@@ -776,7 +776,7 @@ body{background:transparent}
 
 /* fauna marinha passando ao fundo */
 .fauna{position:absolute;inset:0}
-.bicho{position:absolute;left:0;top:var(--t);width:var(--w);transform:translateX(-110%);will-change:transform}
+.bicho{position:absolute;left:0;top:var(--t);width:var(--w);transform:translateX(-110%)}
 .bicho svg{width:100%;height:auto;display:block;overflow:visible}
 .bicho.esq .flip{transform:scaleX(-1)}
 .bicho.longe{opacity:.28}
@@ -1006,15 +1006,15 @@ a.bt3d{text-decoration:none}
   /* depois: o triângulo da frente “dá play” para a frente e volta, como um pulso */
   @keyframes tri-avanca{0%,70%,100%{transform:translateX(0)}78%{transform:translateX(4px) scale(1.06)}86%{transform:translateX(-1px)}}
   .tri-tras,.tri-frente{transform-box:fill-box;transform-origin:left center}
-  .tri-brilho{animation:tri-reflexo 4s ease-in-out 1.6s infinite}
+  .tri-brilho{animation:tri-reflexo 4s ease-in-out 1.6s 3}
   @keyframes tri-reflexo{0%,70%,100%{opacity:0}80%{opacity:.9}}
   .marca .nome .lt{animation:lt-sobe .45s cubic-bezier(.3,1.5,.5,1) calc(.35s + var(--i)*.035s) both}
   .marca .nome .l2 .lt{animation-delay:calc(.6s + var(--i)*.04s)}
   @keyframes lt-sobe{from{opacity:0;transform:translateY(9px)}}
   /* brilho coral que atravessa o nome de tempos em tempos */
   .marca .nome .lt{background:linear-gradient(100deg,#fff 0 40%,#FFB3A6 50%,#fff 60% 100%);background-size:400% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
-  .marca .nome .lt{animation:lt-sobe .45s cubic-bezier(.3,1.5,.5,1) calc(.35s + var(--i)*.035s) both,lt-brilho 4s ease-in-out calc(1.6s + var(--i)*.03s) infinite}
-  .marca .nome .l2 .lt{animation:lt-sobe .45s cubic-bezier(.3,1.5,.5,1) calc(.6s + var(--i)*.04s) both,lt-brilho 4s ease-in-out calc(1.75s + var(--i)*.03s) infinite}
+  .marca .nome .lt{animation:lt-sobe .45s cubic-bezier(.3,1.5,.5,1) calc(.35s + var(--i)*.035s) both,lt-brilho 4s ease-in-out calc(1.6s + var(--i)*.03s) 3 forwards}
+  .marca .nome .l2 .lt{animation:lt-sobe .45s cubic-bezier(.3,1.5,.5,1) calc(.6s + var(--i)*.04s) both,lt-brilho 4s ease-in-out calc(1.75s + var(--i)*.03s) 3 forwards}
   @keyframes lt-brilho{0%,68%{background-position:100% 0}88%,100%{background-position:0 0}}
   .marca:hover .tri-frente{animation:tri-avanca .9s cubic-bezier(.5,0,.3,1)}
 }
@@ -1050,24 +1050,24 @@ a.bt3d{text-decoration:none}
 
 @media (prefers-reduced-motion:no-preference){
   /* abertura: os triângulos vêm do fundo girando */
-  .cena3d{animation:cena-entra 1.1s cubic-bezier(.3,1.3,.5,1) both,cena-gira 6s ease-in-out 1.1s infinite alternate}
+  .cena3d{animation:cena-entra 1.1s cubic-bezier(.3,1.3,.5,1) both,cena-gira 6s ease-in-out 1.1s 2 alternate forwards}
   @keyframes cena-entra{0%{transform:translateZ(-120px) rotateY(-220deg) rotateX(20deg) scale(.2)}100%{transform:rotateY(-40deg) rotateX(10deg)}}
   /* depois: balança em 3D mostrando a espessura */
   @keyframes cena-gira{0%{transform:rotateY(-40deg) rotateX(10deg)}50%{transform:rotateY(0deg) rotateX(-6deg)}100%{transform:rotateY(40deg) rotateX(8deg)}}
   /* o triângulo da frente "dá play": avança em profundidade e para a direita */
-  .pr.frente{animation:frente-play 3.2s cubic-bezier(.5,0,.3,1) 1.4s infinite}
+  .pr.frente{animation:frente-play 3.2s cubic-bezier(.5,0,.3,1) 1.4s 3 forwards}
   @keyframes frente-play{0%,62%,100%{transform:translateZ(6px)}72%{transform:translateZ(14px) translateX(4px) scale(1.06)}82%{transform:translateZ(5px) translateX(-1px)}}
-  .pr.tras{animation:tras-play 3.2s cubic-bezier(.5,0,.3,1) 1.5s infinite}
+  .pr.tras{animation:tras-play 3.2s cubic-bezier(.5,0,.3,1) 1.5s 3 forwards}
   @keyframes tras-play{0%,62%,100%{transform:translateZ(-6px)}74%{transform:translateZ(-1px) translateX(2px)}}
   /* luz que acompanha o giro */
-  .pr.frente i[style*="--z:0"]{animation:face-luz 6s ease-in-out 1.1s infinite alternate}
+  .pr.frente i[style*="--z:0"]{animation:face-luz 6s ease-in-out 1.1s 2 alternate forwards}
   @keyframes face-luz{from{background-position:0 0}to{background-position:100% 100%}}
-  .pr.frente i[style*="--z:0"]::after{animation:face-reflexo 3.2s ease-in-out 1.4s infinite}
+  .pr.frente i[style*="--z:0"]::after{animation:face-reflexo 3.2s ease-in-out 1.4s 3 forwards}
   @keyframes face-reflexo{0%,60%{background-position:120% 0}85%,100%{background-position:-30% 0}}
-  .sombra3d{animation:sombra-move 6s ease-in-out 1.1s infinite alternate}
+  .sombra3d{animation:sombra-move 6s ease-in-out 1.1s 2 alternate forwards}
   @keyframes sombra-move{from{transform:translateX(-2px) scaleX(.9)}to{transform:translateX(3px) scaleX(1.05)}}
   /* EVANS: letras sobem e depois flutuam em onda */
-  .marca .nome .l1 .lt{animation:lt-sobe .5s cubic-bezier(.3,1.6,.5,1) calc(.4s + var(--i)*.07s) both,lt-brilho 4s ease-in-out calc(1.6s + var(--i)*.05s) infinite,l1-onda 3.2s ease-in-out calc(1.5s + var(--i)*.12s) infinite}
+  .marca .nome .l1 .lt{animation:lt-sobe .5s cubic-bezier(.3,1.6,.5,1) calc(.4s + var(--i)*.07s) both,lt-brilho 4s ease-in-out calc(1.6s + var(--i)*.05s) 3 forwards,l1-onda 3.2s ease-in-out calc(1.5s + var(--i)*.12s) 3}
   @keyframes l1-onda{0%,100%{transform:translateY(0)}40%{transform:translateY(-2px)}}
   .giro3d.girando{animation:giro-volta 1.2s cubic-bezier(.3,1.2,.5,1)}
   @keyframes giro-volta{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
@@ -1257,11 +1257,11 @@ a.bt3d{text-decoration:none}
 .lt3 i{position:absolute;inset:0;color:hsl(4 78% calc(66% - var(--z) * 4.6%));transform:translateZ(calc(var(--z) * -1.05px))}
 .lt3 i:last-child{text-shadow:0 6px 8px rgba(0,15,45,.55)}
 @media (prefers-reduced-motion:no-preference){
-  .cena-nome{animation:cena-entra 1.1s cubic-bezier(.3,1.3,.5,1) both,nome-gira 6s ease-in-out 1.1s infinite alternate}
+  .cena-nome{animation:cena-entra 1.1s cubic-bezier(.3,1.3,.5,1) both,nome-gira 6s ease-in-out 1.1s 2 alternate forwards}
   /* mesmo balanço das setas, só um pouco mais suave porque a palavra é larga */
   @keyframes nome-gira{0%{transform:rotateY(-32deg) rotateX(10deg)}50%{transform:rotateY(0deg) rotateX(-6deg)}100%{transform:rotateY(32deg) rotateX(8deg)}}
-  .lt3{animation:l1-onda 3.2s ease-in-out calc(1.5s + var(--i)*.12s) infinite}
-  .lt3 b{background-size:300% 100%;background-image:linear-gradient(100deg,#FFF3EE 0 42%,#fff 48%,#FFD0C4 52%,#FFF3EE 58% 100%);background-position:100% 0;animation:nome-luz 4s ease-in-out calc(1.6s + var(--i)*.08s) infinite}
+  .lt3{animation:l1-onda 3.2s ease-in-out calc(1.5s + var(--i)*.12s) 3}
+  .lt3 b{background-size:300% 100%;background-image:linear-gradient(100deg,#FFF3EE 0 42%,#fff 48%,#FFD0C4 52%,#FFF3EE 58% 100%);background-position:100% 0;animation:nome-luz 4s ease-in-out calc(1.6s + var(--i)*.08s) 3 forwards}
   @keyframes nome-luz{0%,55%{background-position:100% 0}100%{background-position:0 0}}
 }
 
