@@ -2,7 +2,7 @@
 // CATÁLOGO: curso → nível → línguas do aluno com PDF pronto. O gerador (material/gerar.py) lê esta lista.
 // Made by Evangelista PS
 window.EVANS_LIVROS = /*CATALOGO*/{
-  "en": { "A1": ["pt", "es"], "A2": ["pt"], "B1": ["pt"], "B2": ["pt"], "C1": ["pt"], "C2": ["pt"] }
+  "en": { "A1": ["pt", "es"], "A2": ["pt"], "B1": ["pt"], "B2": ["pt"], "C1": ["pt"], "C2": ["pt"], "EX": ["pt"] }
 }/*FIM*/;
 
 (function () {

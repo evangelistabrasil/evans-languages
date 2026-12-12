@@ -23,8 +23,10 @@ CURSOS = {  # arquivos de dados e campos de cada curso
            "tema": {"pt": "pt", "es": "es"}, "dlg": {"pt": 2, "es": 3}, "voc": {"pt": 1, "es": 2}},
 }
 NIVEIS = {"A1": (1, 20, "#FFC23D"), "A2": (21, 40, "#FF7A45"), "B1": (41, 60, "#2FD08A"),
-          "B2": (61, 80, "#38B6FF"), "C1": (81, 100, "#B08BFF"), "C2": (101, 120, "#FF5A8C")}
+          "B2": (61, 80, "#38B6FF"), "C1": (81, 100, "#B08BFF"), "C2": (101, 120, "#FF5A8C"), "EX": (121, 140, "#14C3B8")}
 SITE = "https://evanslanguages.com"
+ROTULO = {"EX": "TOEFL & IELTS"}   # nome que aparece no livro, quando não é o código do nível
+def nome_nivel(n): return ROTULO.get(n, n)
 
 
 def dados(curso, de, ate):
@@ -142,7 +144,7 @@ def capa(t, tipo, nivel, cor_nivel, curso_nome, lang, verso=False):
         meio = f"""<img class="c-logo" src="{img64(f'logo-{lang if lang in ("pt","es") else "pt"}.png')}">
           <div class="c-tit">
             <div class="c-curso">{curso_nome}</div>
-            <div class="c-nivel" style="background:{cor_nivel}">{nivel}</div>
+            <div class="c-nivel" style="background:{cor_nivel}">{e(nome_nivel(nivel))}</div>
             <div class="c-tipo">{e(t[tipo])}</div>
             <div class="c-tipo-en">{e(t[tipo + '_en'])}</div>
             <div class="c-desc">{e(t['nivel'][nivel])}</div>
@@ -186,7 +188,7 @@ class Livro:
     def cab(self, rot):
         t = self.t
         return f"""<header class="cab"><div class="logo-v">{SETAS}<div><b>EVANS</b><small>{e(t['slogan'])}</small></div></div>
-          <span><b>{self.c['nome']} {self.nivel}</b> · {e(t[self.tipo])}{(' · ' + rot) if rot else ''}</span></header>"""
+          <span><b>{self.c['nome']} {e(nome_nivel(self.nivel))}</b> · {e(t[self.tipo])}{(' · ' + rot) if rot else ''}</span></header>"""
 
     def render(self):
         t = self.t; out = []
@@ -393,7 +395,7 @@ def livro(curso, nivel, lang, div=None):
           <h3 class="sub">{e(t['rev_pratica'])}</h3><div class="caixa"><table class="exA">{ex}</table></div>
           <p class="resp-mini"><b>{e(t['rev_resp'])}:</b> {" · ".join(f"{k + 1}. {e(x[1])}" for k, x in enumerate(itens))}</p>""", rotr, f"rev2{a}")
     # verbos irregulares (inglês)
-    if curso == "en":
+    if curso == "en" and nivel != "EX":
         col = 3 if lang == "pt" else 4
         for j, fat in enumerate(dividir(X.VERBOS_EN, B.partes("verbos"))):
             vb = "".join(f'<tr><td class="en">{e(v[0])}</td><td>{e(v[1])}</td><td>{e(v[2])}</td><td class="tr">{e(v[col])}</td></tr>' for v in fat)
@@ -408,7 +410,7 @@ def livro(curso, nivel, lang, div=None):
     por = {1: 120, 2: 100, 3: 84}.get(B.partes("glos"), 70)
     for k in range(0, len(itens), por):
         gl = "".join(f'<div><b>{e(a)}</b> <span>{e(b)}</span> <em>{n}</em></div>' for a, b, n in itens[k:k + por])
-        topo = f'{h2(B, t["glossario"])}<p class="det2">{e(t["glossario_det"].format(n=nivel))}</p>' if k == 0 else ""
+        topo = f'{h2(B, t["glossario"])}<p class="det2">{e(t["glossario_det"].format(n=nome_nivel(nivel)))}</p>' if k == 0 else ""
         B.add(f'{topo}<div class="glos">{gl}</div>', t["glossario"], "glos")
     B.add(f"""<div style="text-align:center;margin-top:40mm"><img src="{img64('mascote.png')}" style="width:60mm">
        <h1 style="font-size:24pt;margin:6mm 0 3mm">{e(t['fim'])}</h1><p style="font-size:12pt;color:#3D5A8A;max-width:140mm;margin:0 auto">{e(t['parabens'][nivel])}</p></div>""")
@@ -560,7 +562,7 @@ async def construir(pedidos):
             for volta in range(5):
                 B = f(curso, nivel, lang, div)
                 h = tmp / f"{curso}-{nivel}-{tipo}-{lang}.html"
-                h.write_text(doc(B.render(), f"Evans {B.c['nome']} {nivel} — {T[lang][tipo]}"))
+                h.write_text(doc(B.render(), f"Evans {B.c['nome']} {nome_nivel(nivel)} — {T[lang][tipo]}"))
                 est = await estouros(pg, h)
                 chaves = {c for _, c in est if c}
                 if not chaves: break
