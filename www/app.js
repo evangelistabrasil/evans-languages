@@ -325,19 +325,24 @@ function escolherCurso(primeira) {
 document.querySelectorAll(".abas button").forEach(b => b.onclick = () => { location.hash = b.dataset.rota; });
 
 // giro da logo: uma volta por vez, sem reiniciar a abertura
-document.addEventListener("mouseover", e => {
-  const m = e.target.closest && e.target.closest(".marca"); if (!m || (e.relatedTarget && m.contains(e.relatedTarget))) return;
+const girarLogo = m => {
   m.querySelectorAll(".giro3d").forEach(g => {
     if (g.classList.contains("girando")) return;
     g.classList.add("girando");
     const fim = e => { if (e.target !== g) return; g.classList.remove("girando"); g.removeEventListener("animationend", fim); };
     g.addEventListener("animationend", fim);
   });
+};
+document.addEventListener("mouseover", e => {
+  const m = e.target.closest && e.target.closest(".marca"); if (!m || (e.relatedTarget && m.contains(e.relatedTarget))) return;
+  girarLogo(m);
 });
+document.addEventListener("click", e => { const m = e.target.closest && e.target.closest(".marca"); if (m) girarLogo(m); });
 const MARCA = () => {
-  // logo: as duas setas e o nome EVANS LANGUAGES (imagem) + a frase, como texto, traduzida na língua do aluno
+  // logo: as duas setas (em 3D: camadas empilhadas em profundidade, girando) + o nome EVANS LANGUAGES + a frase, em texto, traduzida
   const sub = t("slogan");
-  return `<span class="marca marca-img" aria-label="EVANS Languages — ${esc(sub)}"><img class="logo-img" src="logo-evans.png" alt="EVANS Languages" width="831" height="178"><span class="logo-frase${sub.length > 26 ? " longa" : ""}">${esc(sub)}</span></span>`;
+  const camadas = Array.from({ length: 7 }, (_, z) => `<img src="logo-setas.png" alt="" style="--z:${6 - z}"${z < 6 ? ' class="tras"' : ""}>`).join("");
+  return `<span class="marca marca-img" aria-label="EVANS Languages — ${esc(sub)}"><span class="setas3d" aria-hidden="true"><span class="giro3d"><span class="pilha3d">${camadas}</span></span></span><span class="nome-col"><img class="logo-nome" src="logo-nome.png" alt="EVANS Languages" width="599" height="109"><span class="logo-frase${sub.length > 26 ? " longa" : ""}">${esc(sub)}</span></span></span>`;
 };
 function moverIndicador() {
   const nav = $("#abas"), a = nav && nav.querySelector("button.ativa"), ind = $("#indicador");
