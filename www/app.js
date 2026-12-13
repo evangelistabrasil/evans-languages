@@ -401,8 +401,8 @@ function inicio() {
         <div class="barra fina"><i style="width:${ls.length ? f / ls.length * 100 : 0}%"></i></div>
         ${window.EvansLivros && !IDI.versao ? window.EvansLivros.botao(window.EVANS_CURSO, n.cod, S.lang) : ""}${aviso}${fim}${listaNivel(ls)}</section>`;
   };
-  // curso v2: as lições do nível vêm agrupadas em unidades; só a unidade atual vem aberta (as outras montam a lista ao abrir)
-  const UNI = IDI.unidades || null;
+  // todos os cursos (inclusive o inglês v2) mostram as lições do nível numa trilha só, igual
+  const UNI = null;
   const listaNivel = ls => {
     if (!UNI) return `<div class="lista">${ls.map(item).join("")}</div>`;
     const us = [...new Set(ls.map(l => l.u))];
