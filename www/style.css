@@ -1352,6 +1352,11 @@ a.bt3d{text-decoration:none}
 .e-pe{display:flex;justify-content:space-between;gap:10px;color:var(--brume);font-size:.9rem;margin:2px 4px 0}
 .e-pe b{color:var(--craie)}
 .modelo p{line-height:1.6;margin:8px 0 0}
+.e-modos{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.e-modos .bt{flex:1 1 160px;margin:0}
+.e-frase-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.bt.mini{padding:6px 12px;font-size:.85rem;margin:0}
+.e-frase .q-linha{margin-bottom:14px}.q-bloco.fixa{border-color:var(--ok,#3ddc97);color:var(--ok,#3ddc97)}
+.e-aviso{min-height:1.3em;margin:12px 2px 0;text-align:center}.e-aviso.ok{color:var(--ok,#3ddc97)}.e-aviso.erro{color:var(--erro,#ff7a7a)}
+.e-montado p{line-height:1.6;margin:8px 0 0}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;line-height:1.4;cursor:pointer}
 .chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--ok);flex:none}
 details.unidade{border:1px solid var(--trilho);border-radius:var(--r-m);margin:10px 0;background:color-mix(in srgb,var(--tunnel) 70%,transparent)}
