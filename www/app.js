@@ -10,7 +10,7 @@ const NIVEIS = [{ cod: "A1", cor: "#FFC23D", nome: "Débutant", de: 1, ate: 20 }
 (IDI.faixas || []).forEach(f => { const n = NIVEIS.find(x => x.cod === f.cod); if (n) { n.de = f.de; n.ate = f.ate; } });
 const doNivel = n => L.filter(l => l.id >= n.de && l.id <= n.ate);
 const nivelDe = l => NIVEIS.find(n => l.id >= n.de && l.id <= n.ate) || NIVEIS[0];
-const feita = l => !!(S.prog[l.id] && S.prog[l.id].feita);
+const feita = l => !!(l && S.prog[l.id] && S.prog[l.id].feita);
 const corLinha = c => document.documentElement.style.setProperty("--c", c);
 // MODO_TESTE = true libera todas as lições para testar. Para bloquear de novo, troque para false.
 const MODO_TESTE = false;
@@ -1375,6 +1375,9 @@ function configPlano() {
 
 // planos antigos ganham as lições novas no final (ex.: B1 adicionado depois)
 if (S.plano && Array.isArray(S.plano.ordem)) {
+  // tira do plano lições que não existem neste curso (ex.: plano feito no curso antigo e aberto no inglês novo)
+  const existe = new Set(L.map(l => l.id)), so = S.plano.ordem.filter(id => existe.has(id));
+  if (so.length !== S.plano.ordem.length) { S.plano.ordem = so; salvar(); }
   const novas = L.filter(l => !S.plano.ordem.includes(l.id) && !feita(l)).map(l => l.id);
   if (novas.length) { S.plano.ordem = S.plano.ordem.concat(novas); salvar(); }
 }
