@@ -207,6 +207,7 @@ try {
 } catch (e) {}
 if (EN2) {
   const I = window.EN2_INDICE;
+  C.extrasAntigos = C.extras;
   Object.assign(C, { versao: 2, chave: "evans-en2-v1", faixas: I.niveis, unidades: I.unidades, primeiraPaga: I.primeiraPaga, qtdLacunas: 12, extras: [] });
   C.textos = JSON.parse(JSON.stringify(C.textos || {}));
   Object.entries(I.sub || {}).forEach(([lg, v]) => { C.textos[lg] = Object.assign(C.textos[lg] || {}, { sub: v }); });
@@ -239,6 +240,22 @@ if (cod === "en" && !EN2) { lista = montar((window.LICOES_EN || []).slice(), [["
 // v2: cada lição traz [inglês, pt, es, definição em inglês] no vocabulário e [pessoa, inglês, pt, es] no diálogo; "en" = explicações em inglês
 const LG2 = [["pt", "pt", 2, 1], ["es", "es", 3, 2], ["en", "en", 9, 3]];
 if (EN2) { lista = montar(window.EN2_INDICE.licoes.map(x => Object.assign({ dlg: [], gram: {}, ex: [], parcial: true }, x)), LG2); lista.forEach(l => { l.fr = l.tit; }); }
+// v2 em construção: os níveis que ainda não têm lições novas usam as lições do curso atual (mesma tela dos outros cursos).
+// A2 antigo (21–40) → 201…, B1 (41–60) → 401…, B2 → 801…, C1 → 1201…, C2 → 1601…, TOEFL & IELTS (121–130) → 2401…
+if (EN2) {
+  const antigas = window.LICOES_EN || [], faixas = window.EN2_INDICE.niveis || [];
+  const copia = (l, id) => Object.assign({}, l, { id, antiga: l.id });
+  faixas.forEach((f, i) => {
+    if (lista.some(l => l.id >= f.de && l.id <= f.ate)) return;   // este nível já tem lições novas
+    antigas.filter(l => l.id >= 1 + 20 * i && l.id <= 20 + 20 * i).forEach(l => lista.push(copia(l, f.de + (l.id - (1 + 20 * i)))));
+  });
+  const ex = antigas.filter(l => l.id >= 121);
+  if (ex.length) {
+    ex.forEach(l => lista.push(copia(l, 2401 + (l.id - 121))));
+    C.extras = [Object.assign({}, (C.extrasAntigos || [])[0] || {}, { de: 2401, ate: 2500 })];
+  }
+  montar(lista.filter(l => l.antiga), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]).forEach(l => { l.fr = l.en; });
+}
 if (cod === "es") { lista = montar((window.LICOES_ES || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
 if (cod === "de") { lista = montar((window.LICOES_DE || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
 if (cod === "pt") { lista = montar((window.LICOES_PT || []).slice(), [["es", "es", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
