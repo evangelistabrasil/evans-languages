@@ -143,6 +143,8 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 24px}
 
 /* ---------- lição ---------- */
 .sub{display:flex;gap:8px;overflow-x:auto;margin:-2px -16px 16px;padding:4px 16px;scrollbar-width:none}
+/* computador: as abas da lição quebram linha em vez de ficarem cortadas (sem rolagem lateral com o mouse) */
+@media (min-width:700px){.sub{flex-wrap:wrap;overflow:visible;margin:-2px 0 16px;padding:4px 0}}
 .sub button{flex:none;padding:9px 16px;border-radius:999px;background:var(--tunnel);border:1px solid var(--trilho);color:var(--brume);font-size:.92rem}
 .sub button.ativa{background:var(--c);border-color:var(--c);color:var(--ink);font-weight:700}
 .selo-mini{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 7px;border-radius:13px;background:var(--c);color:var(--ink);font:800 .75rem/1 var(--display);vertical-align:2px;margin-right:4px}
@@ -1345,6 +1347,7 @@ a.bt3d{text-decoration:none}
 .perg .q-op{padding:11px 14px;font-size:1rem;animation:none}
 .perg .q-op.errada{border-color:var(--alerta);background:color-mix(in srgb,var(--alerta) 15%,var(--tunnel))}
 .perg.ok{border-color:var(--ok)}
+.e-lista{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:6px}.e-lista li{line-height:1.4}.e-lista li.ok{color:var(--ok,#3ddc97)}.e-lista li.erro{color:var(--erro,#ff7a7a)}.e-res.erro{border-color:color-mix(in srgb,#ff7a7a 55%,transparent)}.e-res.ok{border-color:color-mix(in srgb,#3ddc97 55%,transparent)}
 .escrita-txt{border-radius:var(--r-m);padding:14px 16px;min-height:170px;resize:vertical;line-height:1.55;font-size:1.05rem}
 .e-pe{display:flex;justify-content:space-between;gap:10px;color:var(--brume);font-size:.9rem;margin:2px 4px 0}
 .e-pe b{color:var(--craie)}
