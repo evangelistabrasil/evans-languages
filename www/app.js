@@ -491,7 +491,8 @@ function licao(id, aba) {
   if (aba === "exercicios") return exercicios(l, c);
   if (aba === "fala" && window.EvansFala) return window.EvansFala.painel(l, c, {
     lang: S.lang, IDI, S, salvar, esc, ico, falar, pararVoz, som,
-    frases: x => [...x.dlg.map((d, i) => [limparFala(d[1]), dlgTr(x, i)]), ...(x.falar || []).map(f => [f[0], trLinha(f)])],
+    // primeiro as frases do "Fale!" (as mesmas do livro, na mesma ordem), depois as falas do diálogo
+    frases: x => [...(x.falar || []).map(f => [f[0], trLinha(f)]), ...x.dlg.map((d, i) => [limparFala(d[1]), dlgTr(x, i)])],
     voltar: x => location.replace("#licao/" + x.id + "/dialogo"), irExercicios: x => location.replace("#licao/" + x.id + "/exercicios")
   });
   dialogo(l, c);
