@@ -436,7 +436,7 @@ window.criarConta = function (ctx) {
   }
 
   // ---------- regras de acesso ----------
-  const paga = l => l.id >= PRIMEIRA;
+  const paga = l => l.id >= ((window.EVANS && window.EVANS.primeiraPaga) || PRIMEIRA);   // o inglês v2 tem outra numeração
   const porAnuncio = l => (S().anuncio || []).includes(l.id);
   function acesso(l) {
     if (!paga(l)) return true;

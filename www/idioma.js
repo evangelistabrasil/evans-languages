@@ -196,6 +196,22 @@ else {
 }
 const C = CURSOS[cod];
 
+// curso novo de inglês (v2), em construção: abre com ?en2=1 (e fecha com ?en2=0); progresso separado do curso antigo
+// As lições vêm por unidade (en2/u01.js…), baixadas só quando o aluno abre a lição; o índice (en2/indice.js) tem títulos e vocabulário.
+let EN2 = false;
+try {
+  const q2 = new URLSearchParams(location.search).get("en2");
+  if (q2 === "1") localStorage.setItem("evans-en2", "1");
+  if (q2 === "0") localStorage.removeItem("evans-en2");
+  EN2 = cod === "en" && localStorage.getItem("evans-en2") === "1" && !!(window.EN2_INDICE && window.EN2_INDICE.licoes.length);
+} catch (e) {}
+if (EN2) {
+  const I = window.EN2_INDICE;
+  Object.assign(C, { versao: 2, chave: "evans-en2-v1", faixas: I.niveis, unidades: I.unidades, primeiraPaga: I.primeiraPaga, qtdLacunas: 10, extras: [] });
+  C.textos = JSON.parse(JSON.stringify(C.textos || {}));
+  Object.entries(I.sub || {}).forEach(([lg, v]) => { C.textos[lg] = Object.assign(C.textos[lg] || {}, { sub: v }); });
+}
+
 // troca "francês" pelo nome do idioma do curso nos textos-base (que falam do curso de francês), em todas as línguas
 const BASE = TODOS.fr;
 const ROTULOS = [];
@@ -219,7 +235,10 @@ function montar(lista, linguas) {
 }
 let lista;
 if (cod === "fr") lista = montar((window.LICOES || []).slice(), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]);
-if (cod === "en") { lista = montar((window.LICOES_EN || []).slice(), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]); lista.forEach(l => { l.fr = l.en; }); }
+if (cod === "en" && !EN2) { lista = montar((window.LICOES_EN || []).slice(), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]); lista.forEach(l => { l.fr = l.en; }); }
+// v2: cada lição traz [inglês, pt, es, definição em inglês] no vocabulário e [pessoa, inglês, pt, es] no diálogo; "en" = explicações em inglês
+const LG2 = [["pt", "pt", 2, 1], ["es", "es", 3, 2], ["en", "en", 9, 3]];
+if (EN2) { lista = montar(window.EN2_INDICE.licoes.map(x => Object.assign({ dlg: [], gram: {}, ex: [], parcial: true }, x)), LG2); lista.forEach(l => { l.fr = l.tit; }); }
 if (cod === "es") { lista = montar((window.LICOES_ES || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
 if (cod === "de") { lista = montar((window.LICOES_DE || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
 if (cod === "pt") { lista = montar((window.LICOES_PT || []).slice(), [["es", "es", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
@@ -230,6 +249,25 @@ lista.sort((x, y) => x.id - y.id);
   lista.forEach(l => { const x = p.licoes[l.id]; if (x) l.X[p.lingua] = Object.assign({ t: "", d: [], v: [], g: "" }, x); });
 });
 window.LICOES = lista;
+
+// v2: baixa a unidade da lição (uma vez) e completa as lições dela
+const pendentes = {};
+C.carregar = l => {
+  if (!l || !l.parcial) return Promise.resolve();
+  const u = l.u, arq = "en2/u" + String(u).padStart(3, "0") + ".js";
+  if (!pendentes[u]) pendentes[u] = new Promise((ok, falha) => {
+    const sc = document.createElement("script"); sc.src = arq; sc.async = true;
+    sc.onload = () => {
+      const novas = (window.EN2_LICOES || {})[u] || [];
+      novas.forEach(n => { const x = lista.find(y => y.id === n.id); if (x) { Object.assign(x, n, { parcial: false }); x.fr = x.tit; montar([x], LG2); } });
+      lista.filter(x => x.u === u && x.parcial).forEach(x => { x.parcial = false; });
+      ok();
+    };
+    sc.onerror = () => { delete pendentes[u]; sc.remove(); falha(new Error("offline")); };
+    document.head.appendChild(sc);
+  });
+  return pendentes[u];
+};
 
 // ordem de línguas para as explicações: a do aluno primeiro, depois as de reserva
 const ordem = lang => [lang, ...RESERVA.filter(x => x !== lang)];
