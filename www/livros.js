@@ -23,8 +23,6 @@ window.EVANS_LIVROS_VOL = /*VOLUMES*/{
   const BASE = window.Capacitor ? "https://evanslanguages.com/livros/" : "livros/";
   const url = (curso, nivel, tipo, lg, v) => `${BASE}${curso}/${nivel}/${curso}-${nivel}-${tipo}-${lg}${v ? "-v" + v : ""}.pdf`;
   const vols = (curso, nivel) => ((window.EVANS_LIVROS_VOL || {})[curso] || {})[nivel] || null;
-  // o curso antigo de inglês (?en2=0) continua com os livros antigos do A1
-  const antigo = () => { try { return localStorage.getItem("evans-en2") === "0"; } catch (e) { return false; } };
   const tem = (curso, nivel) => ((window.EVANS_LIVROS[curso] || {})[nivel] || []);
 
   if (!document.getElementById("livros-css")) {
@@ -64,7 +62,7 @@ window.EVANS_LIVROS_VOL = /*VOLUMES*/{
           <a class="baixar" href="${url(curso, nivel, "livro", lg, k + 1)}" target="_blank" rel="noopener" download>${ICO} ${T.livro}<span>PDF</span></a>
           <a class="baixar" href="${url(curso, nivel, "caderno", lg, k + 1)}" target="_blank" rel="noopener" download>${ICO} ${T.caderno}<span>PDF</span></a>`).join("")
         : `<a class="baixar" href="${url(curso, nivel, "livro", lg)}" target="_blank" rel="noopener" download>${ICO} ${T.livro}<span>PDF</span></a>
-        <a class="baixar" href="${url(curso, nivel, "caderno", lg)}" target="_blank" rel="noopener" download>${ICO} ${T.caderno}<span>PDF</span></a>`)(antigo() ? null : vols(curso, nivel))}
+        <a class="baixar" href="${url(curso, nivel, "caderno", lg)}" target="_blank" rel="noopener" download>${ICO} ${T.caderno}<span>PDF</span></a>`)(vols(curso, nivel))}
         <p>${T.dica}</p><button class="fechar">${T.fechar}</button></div>`;
       d.querySelectorAll(".lgs button").forEach(b => b.onclick = () => { lg = b.dataset.l; desenhar(); });
       d.querySelector(".fechar").onclick = () => d.remove();

@@ -651,14 +651,21 @@ def main():
     trab = []
     for curso, nivel, linguas in pedidos:
         saida = saida_base / curso / nivel; saida.mkdir(parents=True, exist_ok=True)
-        # níveis em volumes (inglês novo) + o livro antigo do mesmo nível (para quem usa o curso antigo, ?en2=0)
-        vols = ([0] + list(range(1, len(G2.VOLUMES[(curso, nivel)]) + 1))) if (curso, nivel) in G2.VOLUMES else [0]
+        # níveis em volumes (inglês novo): só os volumes novos — o livro antigo desse nível não é mais gerado
+        vols = list(range(1, len(G2.VOLUMES[(curso, nivel)]) + 1)) if (curso, nivel) in G2.VOLUMES else [0]
         if "--vol" in sys.argv: vols = [int(sys.argv[sys.argv.index("--vol") + 1])]
         for lang in linguas:
             for vol in vols:
                 for tipo in ("livro", "caderno"):
                     trab.append((curso, nivel, lang, tipo, saida / f"{curso}-{nivel}-{tipo}-{lang}{'-v' + str(vol) if vol else ''}.pdf", vol))
     asyncio.run(construir(trab))
+    # geração completa: apaga os PDFs que não fazem mais parte do catálogo (ex.: o livro antigo do A1),
+    # inclusive os que voltaram do cache do GitHub Actions
+    if not args or args == ["--tudo"]:
+        validos = {t[4].resolve() for t in trab}
+        for f in sorted(saida_base.rglob("*")):
+            if f.suffix in (".pdf", ".hash") and f.with_suffix(".pdf").resolve() not in validos:
+                f.unlink(); print("apagado:", f.relative_to(saida_base))
 
 
 if __name__ == "__main__":
