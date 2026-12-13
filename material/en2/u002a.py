@@ -65,7 +65,7 @@ L.append(dict(
  ),
  escrita=dict(
   tarefa=dict(pt="Escreva sobre três pessoas da sua família. Para cada uma, diga quem é, o nome (use his/her) e a idade ou profissão.", es="Escribe sobre tres personas de tu familia. Para cada una, di quién es, su nombre (usa his/her) y su edad o profesión.", en="Write about three people in your family. For each one, say who they are, their name (use his/her) and their age or job."),
-  min=35, usar=["This is my", "His name", "Her name"],
+  min=30, usar=["This is my", "His name", "Her name"],
   modelo="This is my mother. Her name is Ana and she's a teacher. This is my brother. His name is Pedro. He's seventeen. And this is my grandfather. His name is Antônio. He's seventy-two.",
   dicas=dict(pt="his = dele, her = dela: depende da pessoa, não da coisa.", es="his = de él, her = de ella: depende de la persona, no de la cosa.", en="his = of a man, her = of a woman: it depends on the person, not the thing."),
  ),
@@ -181,7 +181,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escreva 5 frases sobre a família de um amigo ou de um personagem famoso usando o possessivo 's (ex.: Tom's sister is…).", es="Escribe 5 frases sobre la familia de un amigo o de un personaje famoso usando el posesivo 's (ej.: Tom's sister is…).", en="Write 5 sentences about a friend's family or a famous character's family using possessive 's (e.g. Tom's sister is…)."),
   min=35, usar=["'s", "their", "his", "her"],
-  modelo="My friend Júlia has a big family. Júlia's mother is a doctor and her father is a cook. Júlia's brother is Caio. Caio's hobby is basketball. Their grandparents live in Manaus. Their dog's name is Pipoca.",
+  modelo="My friend Júlia has a big family. Júlia's mother is a doctor and her father is a cook. Júlia's brother is Caio. Caio's hobby is basketball, and his favourite team is Flamengo. Their grandparents live in Manaus. Their dog's name is Pipoca.",
   dicas=dict(pt="O dono vem primeiro: Júlia's mother (a mãe da Júlia).", es="El dueño va primero: Júlia's mother (la madre de Júlia).", en="The owner comes first: Júlia's mother."),
  ),
  ex=[

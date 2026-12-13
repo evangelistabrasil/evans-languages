@@ -431,7 +431,7 @@ L.append(dict(
  trans=[
   ["corrigir", "I want to apply to this job.", ["I want to apply for this job."]],
   ["corrigir", "I have five years of experiences.", ["I have five years' experience.", "I have five years of experience."]],
-  ["corrigir", "English (fluently)", ["English (fluent)"]],
+  ["corrigir", "I speak English fluent.", ["I speak English fluently."]],
   ["corrigir", "My personal datas are on page one.", ["My personal details are on page one."]],
   ["corrigir", "I check in the guests and I answer to the phone.", ["I check in the guests and I answer the phone.", "I check guests in and answer the phone."]],
   ["corrigir", "You have to put your age in a UK CV.", ["You don't have to put your age in a UK CV."]],

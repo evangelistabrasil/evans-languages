@@ -289,7 +289,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escreva sobre você e a música (7 frases ou mais): que tipo de música você gosta e não gosta, cantores ou bandas favoritos, quando você ouve música e se toca algum instrumento (ou qual gostaria de aprender).", es="Escribe sobre ti y la música (7 frases o más): qué tipo de música te gusta y no te gusta, cantantes o grupos favoritos, cuándo escuchas música y si tocas algún instrumento (o cuál te gustaría aprender).", en="Write about you and music (7 sentences or more): what kind of music you like and don't like, favourite singers or bands, when you listen to music and if you play an instrument (or which one you'd like to learn)."),
   min=50, usar=["kind of music", "listen to", "play the"],
-  modelo="Music is very important in my life. I love samba and MPB, and I also like some jazz. I don't like heavy metal — it's too loud for me! My favourite singer is Marisa Monte. I listen to music on the bus every morning and when I cook. I don't play an instrument, but I'd like to learn the piano. My brother plays the drums in a rock band, and they're quite good!",
+  modelo="Music is very important in my life. My favourite kind of music is Brazilian music. I love samba and MPB, and I also like some jazz. I don't like heavy metal — it's too loud for me! My favourite singer is Marisa Monte. I listen to music on the bus every morning and when I cook. I don't play an instrument, but I'd like to play the piano one day. My brother plays the drums in a rock band, and they're quite good!",
   dicas=dict(pt="play the + instrumento; listen to + música; What kind of…?", es="play the + instrumento; listen to + música; What kind of…?", en="play the + instrument; listen to + music; What kind of…?"),
  ),
  ex=[

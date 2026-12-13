@@ -168,7 +168,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escreva sobre em que você é bom e ruim (cerca de 80 palavras): use good at / bad at com substantivos e com -ing, e How well com very well / quite well / not at all.", es="Escribe sobre en qué eres bueno y malo (unas 80 palabras): usa good at / bad at con sustantivos y con -ing, y How well con very well / quite well / not at all.", en="Write about what you're good and bad at (about 80 words): use good at / bad at with nouns and -ing, and very well / quite well / not at all."),
   min=70, usar=["I'm good at", "quite well", "not at all"],
-  modelo="I'm good at languages — I can speak Portuguese, Spanish and a little English. I'm also quite good at cooking; my family loves my lasagne. I can use computers very well, because I study computer engineering. But I'm terrible at sport! I can swim quite well, but I can't play football at all. I'm not very good at singing either. My sister says I can't sing in tune. What am I bad at? Waking up early!",
+  modelo="I'm good at languages — I can speak Portuguese, Spanish and a little English. I'm also quite good at cooking; my family loves my lasagne. I can use computers very well, because I study computer engineering. But I'm terrible at sport! I can swim quite well, but football? Not at all! I'm not very good at singing either. My sister says I can't sing in tune. What am I bad at? Waking up early!",
   dicas=dict(pt="good at + -ing (good at cooking); very well / quite well / not very well; can't … at all.", es="good at + -ing (good at cooking); very well / quite well / not very well; can't … at all.", en="good at + -ing (good at cooking); very well / quite well / not very well; can't … at all."),
  ),
  ex=[
@@ -279,7 +279,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escreva sobre os esportes da sua família ou dos seus amigos (cerca de 80 palavras): quem pratica o quê (play / go / do), com que frequência, e se a pessoa é boa nisso.", es="Escribe sobre los deportes de tu familia o tus amigos (unas 80 palabras): quién practica qué (play / go / do), con qué frecuencia, y si se le da bien.", en="Write about the sports your family or friends do (about 80 words): who does what (play / go / do), how often, and whether they're good at it."),
   min=70, usar=["play", "go swimming", "do"],
-  modelo="My family is quite sporty. My dad plays football with his friends every Sunday morning. He isn't very good, but he loves it! My mum does yoga twice a week, and she goes running in the park on Saturdays. My little brother does karate — he's really good at it. My sister and I go swimming on Wednesday evenings, and sometimes we play volleyball on the beach. And my grandma? She prefers watching sport on TV, but she plays chess very well.",
+  modelo="My family is quite sporty. My dad plays football with his friends every Sunday morning. He isn't very good, but he loves it! My mum does yoga twice a week, and she goes running in the park on Saturdays. My little brother does karate — he's really good at it. My sister and I go swimming on Wednesday evenings, and sometimes we play volleyball on the beach. My cousins do gymnastics at school. And my grandma? She prefers watching sport on TV, but she plays chess very well.",
   dicas=dict(pt="play + jogo; go + -ing; do + yoga/karate/exercise; twice a week, every Sunday.", es="play + juego; go + -ing; do + yoga/karate/exercise; twice a week, every Sunday.", en="play + game; go + -ing; do + yoga/karate/exercise; twice a week, every Sunday."),
  ),
  ex=[

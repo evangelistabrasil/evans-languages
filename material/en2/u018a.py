@@ -521,7 +521,7 @@ L.append(dict(
   ["Did they ___ the bus?", "get", ["get", "got", "getted"]],
   ["He didn't ___ anything.", "say", ["say", "said", "sayed"]],
   ["I didn't go ___ your room.", "into", ["into", "in to", "inside of"]],
-  ["We didn't ___ out. We stayed ___.", "go / in", ["go / in", "went / in", "go / at"]],
+  ["We didn't go out. We stayed ___. (em casa)", "in", ["in", "on", "out"]],
   ["Did you ___ the light? (desligou)", "turn off", ["turn off", "turned off", "turning off"]],
  ],
  falar=[

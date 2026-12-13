@@ -53,7 +53,7 @@ L.append(dict(
  ),
  escrita=dict(
   tarefa=dict(pt="Complete uma ficha de inscrição com os seus dados, em frases completas: nome, sobrenome, idade, número da casa e telefone (pode inventar).", es="Completa una ficha de inscripción con tus datos, en frases completas: nombre, apellido, edad, número de casa y teléfono (puedes inventarlos).", en="Fill in a form about yourself in full sentences: first name, surname, age, house number and phone number (you can invent them)."),
-  min=25, usar=["My name's", "I'm", "years old", "My phone number is"],
+  min=20, usar=["My name's", "I'm", "years old", "My phone number is"],
   modelo="My name's Daniel. My surname is Costa. I'm eighteen years old. My address is 12 Rose Street. My phone number is 07700 900 318.",
   dicas=dict(pt="Idade com be: I'm eighteen. Não escreva I have eighteen years.", es="Edad con be: I'm eighteen. No escribas I have eighteen years.", en="Age with be: I'm eighteen. Don't write I have eighteen years."),
  ),
@@ -125,7 +125,7 @@ L.append(dict(
  ),
  escrita=dict(
   tarefa=dict(pt="Escreva 5 regras para a sua sala de aula ideal: 3 com o imperativo afirmativo e 2 com Don't.", es="Escribe 5 reglas para tu clase ideal: 3 con imperativo afirmativo y 2 con Don't.", en="Write 5 rules for your ideal classroom: 3 positive imperatives and 2 with Don't."),
-  min=25, usar=["Don't", "please"],
+  min=20, usar=["Don't", "please"],
   modelo="1. Listen to your classmates.\n2. Speak English, please.\n3. Ask questions.\n4. Don't arrive late.\n5. Don't use your phone in class.",
   dicas=dict(pt="Imperativo começa com o verbo: Listen…, Speak…, Ask…", es="El imperativo empieza con el verbo: Listen…, Speak…, Ask…", en="An imperative starts with the verb: Listen…, Speak…, Ask…"),
  ),
@@ -195,7 +195,7 @@ L.append(dict(
  ),
  escrita=dict(
   tarefa=dict(pt="Escreva duas despedidas curtas: (1) uma mensagem formal para um professor ou chefe no fim do dia; (2) uma mensagem informal para um amigo antes do fim de semana.", es="Escribe dos despedidas cortas: (1) un mensaje formal para un profesor o jefe al final del día; (2) un mensaje informal para un amigo antes del fin de semana.", en="Write two short goodbyes: (1) a formal message to a teacher or boss at the end of the day; (2) an informal message to a friend before the weekend."),
-  min=25, usar=["Goodbye", "See you", "Have a"],
+  min=20, usar=["Goodbye", "See you", "Have a"],
   modelo="1. Goodbye, Mr Lopes. Have a nice evening. See you tomorrow.\n2. Bye, Rafa! Have a good weekend! See you on Monday. Take care!",
   dicas=dict(pt="Dias da semana com on: See you on Monday.", es="Días de la semana con on: See you on Monday.", en="Days of the week with on: See you on Monday."),
  ),
@@ -336,7 +336,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escreva uma mensagem apresentando uma pessoa nova na sua turma ou trabalho (pode ser inventada): nome, idade, de onde é, profissão, idiomas e uma despedida.", es="Escribe un mensaje presentando a una persona nueva en tu clase o trabajo (puede ser inventada): nombre, edad, de dónde es, profesión, idiomas y una despedida.", en="Write a message introducing a new person in your class or at work (they can be invented): name, age, where they are from, job, languages and a goodbye."),
   min=50, usar=["This is", "He's", "She's", "from", "speaks", "Welcome"],
-  modelo="Hi, everyone!\nThis is Sofia Romero. She's our new teacher. She's thirty-one years old and she's from Argentina, from Buenos Aires. She speaks Spanish, English and a little Portuguese. She isn't new to teaching, but she's new to our school.\nWelcome, Sofia! See you on Monday.",
+  modelo="Hi, everyone!\nThis is Sofia Romero. She's our new teacher. She's thirty-one years old and she's from Argentina, from Buenos Aires. Her husband is from Chile. He's a musician. She speaks Spanish, English and a little Portuguese. She isn't new to teaching, but she's new to our school.\nWelcome, Sofia! See you on Monday.",
   dicas=dict(pt="Para ele/ela, o verbo speak ganha -s: she speaks. Vamos estudar isso na Unidade 7.", es="Con él/ella, el verbo speak lleva -s: she speaks. Lo estudiaremos en la Unidad 7.", en="With he/she, speak takes -s: she speaks. We'll study this in Unit 7."),
  ),
  ex=[

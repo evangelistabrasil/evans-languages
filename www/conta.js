@@ -126,7 +126,9 @@ window.criarConta = function (ctx) {
   const nomeDe = u => u.displayName || (u.email ? u.email.split("@")[0] : "Aluno");
 
   // cada curso guarda o progresso num campo próprio do documento do aluno
-  const CAMPO = () => (window.EVANS_CURSO && window.EVANS_CURSO !== "fr" ? "estado_" + window.EVANS_CURSO : "estado");
+  // o inglês v2 tem lições com outros números, então guarda num campo próprio (estado_en2) para não misturar com o curso antigo
+  const V2 = () => !!(window.EVANS && window.EVANS.versao === 2);
+  const CAMPO = () => (window.EVANS_CURSO && window.EVANS_CURSO !== "fr" ? "estado_" + window.EVANS_CURSO + (V2() ? "2" : "") : "estado");
   async function puxarNuvem() {
     if (!fb || !usuario) return;
     const { F, db } = fb, ref = F.doc(db, "alunos", usuario.uid);
@@ -134,6 +136,8 @@ window.criarConta = function (ctx) {
       const snap = await F.getDoc(ref);
       const d = snap.exists() ? snap.data() : null;
       if (d && d[CAMPO()]) ctx.setS(mesclar(S(), JSON.parse(d[CAMPO()])));
+      // primeira vez no inglês v2 com uma conta que já tinha progresso no curso antigo: traz o que continua valendo
+      else if (d && V2() && d.estado_en && window.EVANS.migrarAntigo) { try { ctx.setS(mesclar(S(), window.EVANS.migrarAntigo(JSON.parse(d.estado_en)))); } catch (e) {} }
       enviarNuvem();
     } catch (e) { console.warn("nuvem", e); }
   }
@@ -150,6 +154,7 @@ window.criarConta = function (ctx) {
     r.visto = Object.assign({}, b.visto || {}, a.visto || {});
     r.dias = Array.from(new Set([...(b.dias || []), ...(a.dias || [])])).sort().slice(-400);
     r.anuncio = Array.from(new Set([...(b.anuncio || []), ...(a.anuncio || [])]));
+    r.liberados = Array.from(new Set([...(b.liberados || []), ...(a.liberados || [])]));
     r.plano = a.plano || b.plano || null;
     const pa = a.pts || {}, pb = b.pts || {};
     r.pts = (pa.cartoes || 0) >= (pb.cartoes || 0) ? pa : pb;

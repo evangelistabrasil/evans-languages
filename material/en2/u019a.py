@@ -168,7 +168,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escreva uma troca de mensagens (12 falas ou mais) com um amigo sobre os planos para o fim de semana: perguntas com Are you going to…?, Is he / she going to…?, respostas curtas, e frases com isn't / aren't / 'm not going to.", es="Escribe un intercambio de mensajes (12 intervenciones o más) con un amigo sobre los planes del fin de semana: preguntas con Are you going to…?, Is he / she going to…?, respuestas cortas y frases con isn't / aren't / 'm not going to.", en="Write a text conversation (12 lines or more) with a friend about weekend plans: questions with Are you going to…?, Is he / she going to…?, short answers, and sentences with isn't / aren't / 'm not going to."),
   min=60, usar=["Are you going to", "No, I'm not", "isn't going to", "Yes, I am"],
-  modelo="Me: Hi! Are you going to go to the beach on Saturday? Bia: No, I'm not. I'm going to study for my exam. Me: Oh, that's a shame. Is Lucas going to go? Bia: Yes, he is. He's going to take his surfboard. Me: Great! Are you going to come on Sunday? Bia: Yes, I am! I'm not going to study all weekend! Me: Is your sister going to come too? Bia: No, she isn't. She's going to work. Me: OK. Are we going to take the bus? Bia: No, we aren't. My dad is going to drive us. Me: Perfect!",
+  modelo="Me: Hi! Are you going to go to the beach on Saturday? Bia: No, I'm not. I'm going to study for my exam. Me: Oh, that's a shame. Is Lucas going to go? Bia: Yes, he is. He's going to take his surfboard. Me: Great! Are you going to come on Sunday? Bia: Yes, I am! I'm not going to study all weekend! Me: Is your sister going to come too? Bia: No, she isn't. She isn't going to come because she's going to work. Me: OK. Are we going to take the bus? Bia: No, we aren't. My dad is going to drive us. Me: Perfect!",
   dicas=dict(pt="Are you / Is he going to…?; Yes, I am / No, I'm not / No, he isn't; 'm not / isn't / aren't going to.", es="Are you / Is he going to…?; Yes, I am / No, I'm not / No, he isn't; 'm not / isn't / aren't going to.", en="Are you / Is he going to…?; Yes, I am / No, I'm not / No, he isn't; 'm not / isn't / aren't going to."),
  ),
  ex=[
@@ -441,7 +441,7 @@ L.append(dict(
 ))
 
 L.append(dict(
- id=185, tit="Would you like to come?", pt="Convites: aceitar e recusar", es="Invitaciones: aceptar y rechazar", en="Invitations: accepting and refusing",
+ id=185, tit="Would you like to join us?", pt="Convites: aceitar e recusar", es="Invitaciones: aceptar y rechazar", en="Invitations: accepting and refusing",
  cenas=[dict(pt="Um convite para um show", es="Una invitación a un concierto", en="An invitation to a concert"), dict(pt="Recusando com educação", es="Rechazar con educación", en="Saying no politely")],
  dlg=[
   ["Ben", "I've got two tickets for a jazz concert on Saturday. Would you like to come?", "Tenho dois ingressos para um show de jazz no sábado. Você gostaria de ir?", "Tengo dos entradas para un concierto de jazz el sábado. ¿Te gustaría venir?"],
@@ -482,7 +482,7 @@ L.append(dict(
   en="<b>Invite</b>: <i>Would you like to come? · Do you want to…? · Let's… · How about…?</i><hr class=\"gram-sep\"><b>Accept</b>: <i>I'd love to! · Sounds great! · Why not?</i><hr class=\"gram-sep\"><b>Refuse politely</b>: <i>Thanks for inviting me, but… · I'm afraid I can't. · I'd love to, but…</i> + reason<hr class=\"gram-sep\"><i>Would you like…?</i> (invitation) × <i>Do you like…?</i> (general)<hr class=\"gram-sep\"><i>What time does it start? Shall we meet at…?</i>",
  ),
  leitura=dict(
-  tit="Invitations",
+  tit="Invitations and replies",
   texto="INVITATION 1\nYou're invited! Emma is turning 30! Join us for drinks and dancing at The Blue Bar, 15 High Street, on Saturday the 14th from 8 p.m. Please reply by Wednesday. Dress code: something blue!\nREPLY A\nHi Emma! Thanks for the invitation. I'd love to come! Can I bring my boyfriend? See you on Saturday. Love, Kate\nREPLY B\nDear Emma, Thank you so much for inviting me. I'm afraid I can't come — I'm flying to Spain for work that weekend. I'm really sorry! Have a fantastic party, and happy birthday! Best wishes, Tom\nINVITATION 2\nHi everyone! We're having a picnic in Green Park on Sunday at 1 p.m. Bring something to eat and something to sit on. If it rains, we're meeting at my flat instead. Would you like to come? Leo",
   perguntas=[
    ["Why is Emma having a party?", "She's turning 30.", ["She's turning 30.", "She got a new job.", "She's getting married."]],

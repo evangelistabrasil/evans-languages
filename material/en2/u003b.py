@@ -399,7 +399,7 @@ L.append(dict(
  ),
  escrita=dict(
   tarefa=dict(pt="Escreva um convite para uma festa ou evento (aniversário, churrasco, jogo, formatura…): o que é, dia, hora, lugar (com andar ou endereço), uma informação extra e até quando responder. Depois escreva uma resposta curta aceitando ou recusando.", es="Escribe una invitación para una fiesta o evento (cumpleaños, barbacoa, partido, graduación…): qué es, día, hora, lugar (con planta o dirección), una información extra y hasta cuándo responder. Luego escribe una respuesta corta aceptando o rechazando.", en="Write an invitation to a party or event (birthday, barbecue, match, graduation…): what it is, day, time, place (with floor or address), one extra piece of information and when to reply by. Then write a short reply accepting or refusing."),
-  min=60, usar=["You're invited", "on", "at", "Please reply"],
+  min=50, usar=["You're invited", "on", "at", "Please reply"],
   modelo="You're invited to my 20th birthday barbecue!\nWhen: Sunday 22nd, at 1 p.m.\nWhere: my house, 48 Palm Street, Recife\nThere's food, music and a swimming pool, so bring your swimsuit!\nPlease reply by Thursday 19th.\nLucas\n\nReply: Hi Lucas! Thanks for the invitation. I'd love to come! See you on Sunday. — Ana",
   dicas=dict(pt="on + dia, at + hora, at + lugar. Termine com Please reply by…", es="on + día, at + hora, at + lugar. Termina con Please reply by…", en="on + day, at + time, at + place. End with Please reply by…"),
  ),

@@ -278,7 +278,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Tarefa de prova: você não pode ir à festa de aniversário do seu amigo Tom no sábado. Escreva uma mensagem para ele (25–35 palavras). Diga: 1) que não pode ir; 2) por quê; 3) quando você gostaria de encontrá-lo.", es="Tarea de examen: no puedes ir a la fiesta de cumpleaños de tu amigo Tom el sábado. Escríbele un mensaje (25–35 palabras). Di: 1) que no puedes ir; 2) por qué; 3) cuándo te gustaría quedar con él.", en="Exam task: you can't go to your friend Tom's birthday party on Saturday. Write a message to him (25–35 words). Say: 1) that you can't go; 2) why; 3) when you'd like to meet him."),
   min=25, usar=["Hi", "I'm sorry", "because", "Can we"],
-  modelo="Hi Tom, I'm really sorry, but I can't come to your party on Saturday because I'm visiting my grandparents in another city. Can we meet for a pizza on Sunday evening? Happy birthday! Rafa",
+  modelo="Hi Tom, I'm sorry, but I can't come to your party on Saturday because I'm visiting my grandparents in another city. Can we meet for a pizza on Sunday evening? Happy birthday! Rafa",
   dicas=dict(pt="Responda aos 3 pontos; Hi / Bye; I'm sorry, but I can't…; because…; Can we… on…?; conte as palavras.", es="Responde a los 3 puntos; Hi / Bye; I'm sorry, but I can't…; because…; Can we… on…?; cuenta las palabras.", en="Answer all 3 points; Hi / Bye; I'm sorry, but I can't…; because…; Can we… on…?; count your words."),
  ),
  ex=[

@@ -262,7 +262,7 @@ L.append(dict(
  ),
  escrita=dict(
   tarefa=dict(pt="Apresente duas ou três pessoas da sua vida (amigos, família, colegas). Para cada uma, diga quem é e qual é a profissão.", es="Presenta a dos o tres personas de tu vida (amigos, familia, compañeros). Para cada una, di quién es y cuál es su profesión.", en="Introduce two or three people in your life (friends, family, colleagues). For each person, say who they are and what their job is."),
-  min=30, usar=["This is", "He's", "She's", "They're"],
+  min=25, usar=["This is", "He's", "She's", "They're"],
   modelo="This is my friend Lucas. He's a nurse. This is my sister Rita. She's an engineer. And these are my parents. They're teachers. We're a very happy family.",
   dicas=dict(pt="Não esqueça o a/an antes da profissão no singular: She's an engineer.", es="No olvides a/an antes de la profesión en singular: She's an engineer.", en="Remember a/an before a job in the singular: She's an engineer."),
  ),
@@ -334,7 +334,7 @@ L.append(dict(
  ),
  escrita=dict(
   tarefa=dict(pt="Escreva sobre você e duas outras pessoas: de que país e cidade vocês são e qual é a nacionalidade de cada um.", es="Escribe sobre ti y otras dos personas: de qué país y ciudad son y cuál es la nacionalidad de cada una.", en="Write about yourself and two other people: which country and city you are from and each person's nationality."),
-  min=30, usar=["I'm from", "She's", "He's", "Brazilian"],
+  min=25, usar=["I'm from", "She's", "He's", "Brazilian"],
   modelo="I'm from Brazil. I'm Brazilian, from Belo Horizonte. My friend Laura is from Argentina. She's Argentinian, from Córdoba. My teacher is Mr Clark. He's American. He's from Boston.",
   dicas=dict(pt="Lembre: países e nacionalidades com letra maiúscula.", es="Recuerda: países y nacionalidades con mayúscula.", en="Remember: countries and nationalities start with a capital letter."),
  ),

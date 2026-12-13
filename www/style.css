@@ -1385,3 +1385,12 @@ details.unidade .lista{padding:0 6px 8px}
 @keyframes setas-entram{0%{transform:translateZ(-80px) rotateY(-220deg) rotateX(18deg) scale(.2);opacity:0}30%{opacity:1}100%{transform:rotateY(-32deg) rotateX(8deg)}}
 @keyframes setas-balancam{0%{transform:rotateY(-32deg) rotateX(8deg)}50%{transform:rotateY(0deg) rotateX(-5deg)}100%{transform:rotateY(32deg) rotateX(7deg)}}
 @media (prefers-reduced-motion:reduce){.marca-img .pilha3d,.marca-img .logo-nome{animation:none}}
+/* celular: a frase da logo não pode passar por baixo dos botões EN/PT — quebra em até 2 linhas, na largura do nome */
+.marca-img{min-width:0}
+.marca-img .nome-col{min-width:0}
+@media (max-width:600px){
+  .marca-img{--lh:40px}
+  .marca-img .nome-col{width:min-content}
+  .marca-img .logo-frase,.marca-img .logo-frase.longa{white-space:normal;font-size:.56rem;letter-spacing:.1em;line-height:1.25}
+}
+@media (max-width:360px){.marca-img{--lh:33px}.marca-img .logo-frase,.marca-img .logo-frase.longa{font-size:.5rem;letter-spacing:.06em}}

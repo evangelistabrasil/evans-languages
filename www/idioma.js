@@ -196,15 +196,17 @@ else {
 }
 const C = CURSOS[cod];
 
-// curso novo de inglês (v2), em construção: abre com ?en2=1 (e fecha com ?en2=0); progresso separado do curso antigo
-// As lições vêm por unidade (en2/u01.js…), baixadas só quando o aluno abre a lição; o índice (en2/indice.js) tem títulos e vocabulário.
+// curso novo de inglês (v2): é o curso padrão de inglês. ?en2=0 volta ao curso antigo (e ?en2=1 volta ao novo).
+// O progresso fica separado (evans-en2-v1); na primeira vez, o app traz o que vale do curso antigo (app.js).
+// As lições vêm por unidade (en2/u001.js…), baixadas só quando o aluno abre a lição; o índice (en2/indice.js) tem títulos e vocabulário.
 let EN2 = false;
 try {
   const q2 = new URLSearchParams(location.search).get("en2");
-  if (q2 === "1") localStorage.setItem("evans-en2", "1");
-  if (q2 === "0") localStorage.removeItem("evans-en2");
-  EN2 = cod === "en" && localStorage.getItem("evans-en2") === "1" && !!(window.EN2_INDICE && window.EN2_INDICE.licoes.length);
+  if (q2 === "1") localStorage.removeItem("evans-en2");
+  if (q2 === "0") localStorage.setItem("evans-en2", "0");
 } catch (e) {}
+try { EN2 = cod === "en" && localStorage.getItem("evans-en2") !== "0"; } catch (e) { EN2 = cod === "en"; }
+EN2 = EN2 && !!(window.EN2_INDICE && window.EN2_INDICE.licoes.length);
 if (EN2) {
   const I = window.EN2_INDICE;
   C.extrasAntigos = C.extras;

@@ -57,7 +57,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Imagine que é sábado às 11 da manhã. Escreva o que você e 4 pessoas da sua família ou amigos estão fazendo agora (cerca de 70 palavras), com o presente contínuo.", es="Imagina que es sábado a las 11 de la mañana. Escribe qué estáis haciendo ahora tú y 4 personas de tu familia o amigos (unas 70 palabras), con el presente continuo.", en="Imagine it's 11 a.m. on Saturday. Write what you and 4 people in your family or friends are doing now (about 70 words), using the present continuous."),
   min=60, usar=["I'm", "is", "are", "-ing"],
-  modelo="It's eleven o'clock on Saturday morning. I'm sitting on the sofa and I'm practising English on my phone. My mum is in the kitchen. She's making a cake for my grandma's birthday. My dad is washing the car outside. My little sister is watching cartoons on TV and eating cereal. And my best friend, Bruno? He's sleeping, of course! He never gets up before twelve at the weekend. It's raining, so nobody is going out.",
+  modelo="It's eleven o'clock on Saturday morning. I'm sitting on the sofa and I'm practising English on my phone. My mum is in the kitchen. She's making a cake for my grandma's birthday. My dad is washing the car outside. My little sister is watching cartoons on TV and eating cereal. And my best friend, Bruno? He's sleeping, of course! He never gets up before twelve at the weekend. My grandparents are coming for lunch later. It's raining, so nobody is going out.",
   dicas=dict(pt="am/is/are + -ing; It's raining; nobody is…", es="am/is/are + -ing; It's raining; nobody is…", en="am/is/are + -ing; It's raining; nobody is…"),
  ),
  ex=[
@@ -277,7 +277,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escreva uma troca de mensagens (10 falas ou mais) com alguém da sua família perguntando o que cada pessoa está fazendo agora. Use perguntas com Are/Is e com What/Where, e respostas curtas.", es="Escribe un intercambio de mensajes (10 intervenciones o más) con alguien de tu familia preguntando qué está haciendo cada persona ahora. Usa preguntas con Are/Is y con What/Where, y respuestas cortas.", en="Write a text conversation (10 lines or more) with someone in your family asking what each person is doing now. Use questions with Are/Is and What/Where, and short answers."),
   min=60, usar=["Are you", "Is he", "Yes, I am", "No, she isn't"],
-  modelo="Me: Hi Mum! Are you at home? Mum: Yes, I am. Me: What are you doing? Mum: I'm watching a series. Me: Is Dad watching it too? Mum: No, he isn't. He's in the garage. He's fixing his bike. Me: And is Luiza studying? Mum: Yes, she is. She's got a test tomorrow. Where are you? Me: I'm still at university. I'm waiting for the bus. Mum: Are you coming home for dinner? Me: Yes, I am! What are you cooking? Mum: Nothing. We're ordering pizza!",
+  modelo="Me: Hi Mum! Are you at home? Mum: Yes, I am. Me: What are you doing? Mum: I'm watching a series. Me: Where's Dad? Is he watching it too? Mum: No, he isn't. He's in the garage. He's fixing his bike. Me: And is Luiza studying? Mum: No, she isn't! She's sleeping, but she's got a test tomorrow. Where are you? Me: I'm still at university. I'm waiting for the bus. Mum: Are you coming home for dinner? Me: Yes, I am! What are you cooking? Mum: Nothing. We're ordering pizza!",
   dicas=dict(pt="Are you…ing? Is he…ing?; Yes, I am / No, she isn't; What are you doing?", es="Are you…ing? Is he…ing?; Yes, I am / No, she isn't; What are you doing?", en="Are you…ing? Is he…ing?; Yes, I am / No, she isn't; What are you doing?"),
  ),
  ex=[

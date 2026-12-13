@@ -291,7 +291,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escolha um animal ou um lugar que você acha interessante. Escreva 7 fatos sobre ele (onde vive, o que come, quanto dorme, o que tem de especial). Use it/they e o presente simples.", es="Elige un animal o un lugar que te parezca interesante. Escribe 7 datos sobre él (dónde vive, qué come, cuánto duerme, qué tiene de especial). Usa it/they y el presente simple.", en="Choose an animal or a place you find interesting. Write 7 facts about it (where it lives, what it eats, how long it sleeps, what's special about it). Use it/they and the present simple."),
   min=50, usar=["It lives", "It eats", "doesn't"],
-  modelo="The capybara is the biggest rodent in the world. It lives in South America, near rivers and lakes. It eats grass and water plants. It weighs about fifty kilos. It swims very well and it can stay under water for five minutes. Capybaras live in groups of ten or twenty. They are very calm, and other animals often sit on them!",
+  modelo="The capybara is the biggest rodent in the world. It lives in South America, near rivers and lakes. It eats grass and water plants. It doesn't eat meat. It weighs about fifty kilos. It swims very well and it can stay under water for five minutes. Capybaras live in groups of ten or twenty. They are very calm, and other animals often sit on them!",
   dicas=dict(pt="Singular (it) com -s; plural (they) sem -s. Fatos = presente simples.", es="Singular (it) con -s; plural (they) sin -s. Hechos = presente simple.", en="Singular (it) with -s; plural (they) with no -s. Facts = present simple."),
  ),
  ex=[

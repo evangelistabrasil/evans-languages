@@ -531,7 +531,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Você vai viajar 3 dias para um lugar frio. Escreva o que leva na mala (6 frases), com cores e a pair of / pairs of. Ex.: I have two pairs of jeans and a black coat.", es="Vas a viajar 3 días a un lugar frío. Escribe qué llevas en la maleta (6 frases), con colores y a pair of / pairs of. Ej.: I have two pairs of jeans and a black coat.", en="You're going on a 3-day trip to a cold place. Write what's in your suitcase (6 sentences), with colours and a pair of / pairs of. E.g. I have two pairs of jeans and a black coat."),
   min=35, usar=["pairs of", "jacket", "boots"],
-  modelo="My suitcase is ready for my trip to Canada. I have three T-shirts and two warm jumpers. I have two pairs of jeans and a pair of grey trousers. My big black coat and a red hat are for the snow. I have my brown boots and five pairs of socks. My trainers are in the suitcase too.",
+  modelo="My suitcase is ready for my trip to Canada. I have three T-shirts and two warm jumpers. I have two pairs of jeans and a pair of grey trousers. My big black coat, a warm jacket and a red hat are for the snow. I have my brown boots and five pairs of socks. My trainers are in the suitcase too.",
   dicas=dict(pt="jeans/trousers/socks são plurais: a pair of jeans; cor antes: a red hat.", es="jeans/trousers/socks son plurales: a pair of jeans; color antes: a red hat.", en="jeans/trousers/socks are plural: a pair of jeans; colour first: a red hat."),
  ),
  ex=[

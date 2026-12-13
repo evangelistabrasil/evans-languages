@@ -16,7 +16,7 @@ const corLinha = c => document.documentElement.style.setProperty("--c", c);
 const MODO_TESTE = false;
 // o nível anterior libera o seguinte; um nível extra pode dizer qual nível o libera (ex.: a trilha TOEFL & IELTS abre depois do B1)
 const anteriorDe = n => n.libera ? NIVEIS.find(x => x.cod === n.libera) : NIVEIS[NIVEIS.indexOf(n) - 1];
-const nivelLiberado = n => { if (MODO_TESTE) return true; const a = anteriorDe(n); return !a || doNivel(a).every(feita); };
+const nivelLiberado = n => { if (MODO_TESTE) return true; if (S.liberados && S.liberados.includes(n.cod)) return true; const a = anteriorDe(n); return !a || doNivel(a).every(feita); };
 const liberada = l => nivelLiberado(nivelDe(l));
 const txtNivel = (k, n) => { const ant = anteriorDe(n) || NIVEIS[0]; return t(k).replace("{ant}", ant.cod).replace("{niv}", n.rotulo || n.cod); };
 const avisoBloq = l => avisar(txtNivel("bloqueada", nivelDe(l)));
@@ -113,6 +113,27 @@ let S;
 // curso novo: aproveita as preferências (idioma da interface, voz) do outro curso
 try { if (!localStorage.getItem(CHAVE)) Object.values(window.EVANS_CURSOS || {}).forEach(c => { const o = c.chave !== CHAVE && JSON.parse(localStorage.getItem(c.chave) || "null"); if (o) ["lang", "rate", "sfx", "url", "modelo"].forEach(k => { if (o[k] !== undefined) padrao[k] = o[k]; }); }); } catch (e) {}
 try { S = Object.assign({}, padrao, JSON.parse(localStorage.getItem(CHAVE) || "{}")); } catch (e) { S = Object.assign({}, padrao); }
+// inglês v2: quem já estudava no curso antigo leva o progresso das lições que continuam (A2 em diante e TOEFL & IELTS)
+// e mantém liberados os níveis que já tinha liberado. O A1 é todo novo, então começa do zero.
+const migrarAntigo = o => {
+  const f = IDI.faixas || [], n = {}, novoId = k => { k = +k; if (k >= 121) return 2401 + (k - 121); const i = Math.floor((k - 1) / 20); return i >= 1 && f[i] ? f[i].de + (k - (1 + 20 * i)) : null; };
+  const prog = {}; Object.entries(o.prog || {}).forEach(([k, p]) => { const id = novoId(k); if (id) prog[id] = p; });
+  const visto = {}; Object.keys(o.visto || {}).forEach(k => { const id = novoId(k); if (id) visto[id] = 1; });
+  const feitaO = k => !!(o.prog && o.prog[k] && o.prog[k].feita);
+  const liberados = [];
+  for (let i = 1; i <= 5; i++) { let tudo = true; for (let k = 1 + 20 * (i - 1); k <= 20 * i; k++) if (!feitaO(k)) { tudo = false; break; } if (!tudo) break; if (f[i]) liberados.push(f[i].cod); }
+  Object.keys(prog).forEach(id => { const nv = f.find(x => id >= x.de && id <= x.ate); if (nv && nv.cod !== "A1" && !liberados.includes(nv.cod)) liberados.push(nv.cod); });
+  if (Object.keys(prog).some(id => +id >= 2401) && !liberados.includes("B1")) liberados.push("B1");
+  return Object.assign(n, { prog, visto, liberados, leit: o.leit || {}, dias: o.dias || [], pts: o.pts || padrao.pts,
+    anuncio: (o.anuncio || []).map(novoId).filter(Boolean), migradoDe: "evans-en-v1" });
+};
+if (IDI.versao === 2) IDI.migrarAntigo = migrarAntigo;
+try {
+  if (IDI.versao === 2 && !localStorage.getItem(CHAVE) && localStorage.getItem("evans-en-v1")) {
+    const o = JSON.parse(localStorage.getItem("evans-en-v1") || "{}");
+    if (o && o.prog && Object.keys(o.prog).length) { Object.assign(S, migrarAntigo(o)); localStorage.setItem(CHAVE, JSON.stringify(S)); }
+  }
+} catch (e) {}
 // a língua do app vale para todos os cursos; a própria língua estudada não serve de língua do app
 try { const g = localStorage.getItem("evans-lingua"); if (LGS.LINGUAS[g]) S.lang = g; } catch (e) {}
 if (!LGS.LINGUAS[S.lang] || S.lang === IDI.cod) {
@@ -801,8 +822,10 @@ function montarQuiz(l, modo) {
   // curso v2, aba Praticar: reescrever frases (gramática) + as lacunas que sobraram dos exercícios
   if (modo === "pratica") {
     const qp = (l.trans || []).map(tr => {
-      const [cod, base, aceitas, extra] = tr, ti = t("ti") || {};
-      return { tipo: "transformar", instr: (ti[cod] || "") + (extra ? ": " + extra : ""), texto: base, certa: aceitas[0], aceitas, falar: aceitas[0] };
+      const [cod, base, aceitas0, extra, outras] = tr, ti = t("ti") || {}, aceitas = aceitas0.concat(outras || []);
+      // "sutil": a mudança pedida é só contração, maiúscula ou vírgula → a conferência fica exata (senão a frase original já valeria)
+      const sutil = aceitas.some(c => mesmaFrase(base, c));
+      return { tipo: "transformar", instr: (ti[cod] || "") + (extra ? ": " + extra : ""), texto: base, certa: aceitas[0], aceitas, mostrar: aceitas0, falar: aceitas[0], sutil };
     });
     (l.ex || []).slice(IDI.qtdLacunas || 6).forEach(e => qp.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: e[0].replace("___", e[1]) }));
     return embaralhar(qp);
@@ -912,7 +935,7 @@ function exercicios(l, c, modo) {
       });
     }
     // escrever
-    if (p.tipo === "escrever" || p.tipo === "transformar") { const inp = $("#qInput"); inp.focus(); inp.oninput = () => { resposta = inp.value; podeVerificarRef(inp.value.trim().length > 0); }; inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) verificar(p); }; }
+    if (p.tipo === "escrever" || p.tipo === "transformar") { const inp = $("#qInput"); inp.focus(); inp.oninput = () => { resposta = inp.value; podeVerificarRef(inp.value.trim().length > 0); }; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (inp.value.trim()) verificar(p); } }; }
     // pares
     if (p.tipo === "pares") {
       let sel = null, erros = 0, ok = 0;
@@ -935,7 +958,13 @@ function exercicios(l, c, modo) {
     else if (p.tipo === "pares") ok = resposta === "__ok__";
     else if (p.tipo === "escrever" || p.tipo === "transformar") {
       const lista = p.aceitas || [p.certa];
-      const certa = lista.find(c => semAcento(resposta) === semAcento(c)) || lista.find(c => mesmaFrase(resposta, c));
+      // exata: mantém maiúsculas, apóstrofos e vírgulas; ignora o resto da pontuação e dicas entre parênteses
+      const exata = x => String(x).replace(/[’`]/g, "'").replace(/\([^)]*\)/g, "").replace(/[.!?;:…"“”«»]/g, " ").replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ").trim();
+      // se a única mudança é a maiúscula, ela conta; senão, maiúsculas não importam
+      const soCaixa = p.sutil && lista.some(c => exata(c).toLowerCase() === exata(p.texto).toLowerCase());
+      const cmp = x => soCaixa ? exata(x) : exata(x).toLowerCase();
+      const certa = p.sutil ? lista.find(c => cmp(resposta) === cmp(c))
+        : lista.find(c => semAcento(resposta) === semAcento(c)) || lista.find(c => mesmaFrase(resposta, c));
       ok = !!certa;
       if (ok && semAcento(resposta) === semAcento(certa) && comAcento(resposta) !== comAcento(certa)) nota = `${t("acentos")} <b>${esc(certa)}</b>`;
       else if (ok && semAcento(resposta) !== semAcento(p.certa)) nota = `${t("tambem")} <b>${esc(p.certa)}</b>`;
@@ -958,7 +987,7 @@ function exercicios(l, c, modo) {
     const elogio = t("elogios")[Math.floor(Math.random() * t("elogios").length)];
     pe.className = "q-pe " + (ok ? "certo" : "errado");
     pe.innerHTML = `<div class="q-feed"><span class="q-selo">${ico(ok ? "ok" : "x")}</span><div><b>${ok ? elogio : t("respCerta")}</b>
-      ${ok ? (marco ? `<p class="q-marco">${ico("chama", "fogo")}${combo} ${t("seguidas")}</p>` : (nota ? `<p>${nota}</p>` : "")) : `<p>${esc(p.tipo === "pares" ? p.pares.map(x => x.join(" = ")).join(" · ") : (p.aceitas || [p.certa]).join(" / "))}</p>`}</div></div>
+      ${ok ? (marco ? `<p class="q-marco">${ico("chama", "fogo")}${combo} ${t("seguidas")}</p>` : (nota ? `<p>${nota}</p>` : "")) : `<p>${esc(p.tipo === "pares" ? p.pares.map(x => x.join(" = ")).join(" · ") : (p.mostrar || p.aceitas || [p.certa]).join(" / "))}</p>`}</div></div>
       <button class="bt3d" id="qCont">${t("continuar")}</button>`;
     feitas = Math.min(feitas, total); atualizarBarra();
     Peixe.reagir(ok);

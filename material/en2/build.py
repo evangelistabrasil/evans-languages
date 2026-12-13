@@ -43,6 +43,36 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)
         if x.get('cena2'): l['cena2'] = len(l['dlg']); l['dlg'] = l['dlg'] + x['cena2']; l['cenas'] = x.get('cenas')
         l['ex'] = l['ex'] + x.get('ex2', []); l['falar'] = x.get('falar', []); l['trans'] = x.get('trans', [])
 ids = sorted(lic)
+# reescritas: também valem o inglês americano e "have" no lugar de "have got" (5º campo; o app mostra a forma do curso como "também")
+import re
+US = [(r"\bcolour", "color"), (r"\bfavourite", "favorite"), (r"\bcentre\b", "center"), (r"\bgrey\b", "gray"), (r"\btheatre\b", "theater"),
+      (r"\bneighbour", "neighbor"), (r"\borganis", "organiz"), (r"\b(kilo)?metres?\b", lambda m: m.group(0).replace("metre", "meter")),
+      (r"\btravell(ing|ed|er)\b", r"travel\1"), (r"\bprogramme\b", "program"), (r"\b[Mm]um\b", lambda m: m.group(0)[0] + "om"),
+      (r"\bfilms?\b", lambda m: "movie" + m.group(0)[4:]), (r"\bflats?\b", lambda m: "apartment" + m.group(0)[4:]),
+      (r"\bon holiday\b", "on vacation"), (r"\b(summer|Christmas) holidays\b", r"\1 vacation"), (r"\bfootball\b", "soccer"),
+      (r"\bmobile( phone)?\b", "cell phone"), (r"\bthe lift\b", "the elevator"), (r"\bthe underground\b", "the subway"),
+      (r"\bautumn\b", "fall"), (r"\btrousers\b", "pants"), (r"\bjumpers?\b", lambda m: "sweater" + m.group(0)[6:]),
+      (r"\bbiscuits\b", "cookies"), (r"\bsweets\b", "candy"), (r"\bat the weekend\b", "on the weekend"), (r"\bat weekends\b", "on weekends")]
+HG = [(r"\b(I|you|we|they|You|We|They)'ve got\b", r"\1 have"), (r"\b(he|she|it|He|She|It)'s got\b", r"\1 has"),
+      (r"\bhave got\b", "have"), (r"\bhas got\b", "has"), (r"\bhaven't got\b", "don't have"), (r"\bhasn't got\b", "doesn't have"),
+      (r"\bHave (\w+) got\b", r"Do \1 have"), (r"\bHas (\w+) got\b", r"Does \1 have")]
+def troca(x, regras):
+    for r, n in regras: x = re.sub(r, n, x)
+    return x
+def variantes(resps):
+    out = list(resps)
+    for r in resps:
+        for v in (troca(r, US), troca(r, HG), troca(troca(r, US), HG)):
+            if v not in out: out.append(v)
+    return out
+for i in ids:
+    for t in lic[i].get('trans', []):
+        if t[0] in ('curta', 'completa'): continue
+        extra = [v for v in variantes(t[2]) if v not in t[2]]
+        if extra:
+            while len(t) < 4: t.append('')
+            t[4:] = [extra]   # 5º campo: respostas que também valem, mas não aparecem como "resposta correta"
+
 CODS = {'neg', 'perg', 'curta', 'completa', 'sim', 'nao', 'sujeito', 'corrigir', 'plural', 'completar'}
 for i in ids:
     for t in lic[i].get('trans', []): assert t[0] in CODS and isinstance(t[2], list) and t[2], (i, t)
@@ -63,7 +93,7 @@ indice = dict(
   niveis=[dict(cod="A1", de=1, ate=200), dict(cod="A2", de=201, ate=400), dict(cod="B1", de=401, ate=800), dict(cod="B2", de=801, ate=1200), dict(cod="C1", de=1201, ate=1600), dict(cod="C2", de=1601, ate=2400)],
   unidades=[dict(u=u, n=u, tit=t) for u, t in sorted(UNIDADES.items()) if any(lic[i]['u'] == u for i in ids)],
   primeiraPaga=401,
-  sub=dict(pt="Curso novo de inglês, do A1 ao C2 — em construção (versão de teste).", es="Nuevo curso de inglés, del A1 al C2 — en construcción (versión de prueba).", fr="Nouveau cours d'anglais, du A1 au C2 — en construction (version de test).", de="Neuer Englischkurs von A1 bis C2 — im Aufbau (Testversion)."),
+  sub=dict(pt="Curso novo de inglês, do A1 ao C2. O A1 é todo novo; os outros níveis estão sendo renovados.", es="Nuevo curso de inglés, del A1 al C2. El A1 es todo nuevo; los demás niveles se están renovando.", fr="Nouveau cours d'anglais, du A1 au C2. Le A1 est entièrement nouveau ; les autres niveaux sont en cours de rénovation.", de="Neuer Englischkurs von A1 bis C2. A1 ist komplett neu; die anderen Stufen werden gerade erneuert."),
   licoes=[dict(id=i, u=lic[i]['u'], tit=lic[i]['tit'], pt=lic[i]['pt'], es=lic[i]['es'], en=lic[i]['en'], voc=lic[i]['voc']) for i in ids])
 open(W + 'indice.js', 'w').write("// Evans Languages — inglês v2: índice (títulos e vocabulário). Gerado por build.py · Made by Evangelista PS\nwindow.EN2_INDICE = " + j(indice) + ";\n")
 for u in sorted(set(lic[i]['u'] for i in ids)):

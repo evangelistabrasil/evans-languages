@@ -62,7 +62,7 @@ L.append(dict(
  escrita=dict(
   tarefa=dict(pt="Escreva um diálogo (10 falas ou mais) comprando ingressos para um show, um jogo ou um museu: quantos ingressos, horário, lugar, preço, desconto e pagamento.", es="Escribe un diálogo (10 intervenciones o más) comprando entradas para un concierto, un partido o un museo: cuántas entradas, horario, sitio, precio, descuento y pago.", en="Write a dialogue (10 lines or more) buying tickets for a concert, a match or a museum: how many tickets, time, seats, price, discount and payment."),
   min=60, usar=["tickets for", "How much", "by card"],
-  modelo="A: Hello. Can I help you? B: Yes, three tickets for the football match on Sunday, please. A: Adults or children? B: Two adults and one child. A: Where would you like to sit? B: In the middle, near the front, please. A: OK. That's sixty-five pounds. B: Is there a discount for children? A: Yes, the child ticket is only fifteen pounds — it's in the price. B: Great. Can I pay by card? A: Of course. Here you are. Enjoy the match!",
+  modelo="A: Hello. Can I help you? B: Yes, three tickets for the football match on Sunday, please. A: Adults or children? B: Two adults and one child. A: Where would you like to sit? B: In the middle, near the front, please. A: OK. That's sixty-five pounds. B: How much is the child ticket? A: It's only fifteen pounds — it's in the price. B: Great. Can I pay by card? A: Of course. Here you are. Enjoy the match!",
   dicas=dict(pt="tickets for + evento; pay by card / in cash; at the front / in the middle / at the back.", es="tickets for + evento; pay by card / in cash; at the front / in the middle / at the back.", en="tickets for + event; pay by card / in cash; at the front / in the middle / at the back."),
  ),
  ex=[
