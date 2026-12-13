@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.evangelistapsilva.evans",
+      "sha256_cert_fingerprints": [
+        "8A:A3:73:28:A7:0A:85:DC:06:AE:2D:B8:65:09:79:C4:0D:8C:14:4E:23:6D:6D:3F:56:BE:C3:E3:B8:70:F7:78"
+      ]
+    }
+  }
+]

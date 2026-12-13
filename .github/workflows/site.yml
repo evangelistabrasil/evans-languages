@@ -55,6 +55,6 @@ jobs:
           wranglerVersion: "4"
           command: deploy
       - uses: actions/upload-pages-artifact@v5
-        with: { path: www }
+        with: { path: www, include-hidden-files: true }   # inclui /.well-known/assetlinks.json (App Links)
       - id: pub
         uses: actions/deploy-pages@v5

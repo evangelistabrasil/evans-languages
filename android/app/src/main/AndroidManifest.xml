@@ -23,6 +23,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- App Links: os links do site (QR codes do livro) abrem direto no app; verificado por /.well-known/assetlinks.json -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="evanslanguages.com" />
+                <data android:path="/" />
+                <data android:path="/index.html" />
+            </intent-filter>
+
         </activity>
 
         <provider

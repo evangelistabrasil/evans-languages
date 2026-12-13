@@ -1566,6 +1566,39 @@ Conta.pronto.then(comecar, comecar);
 const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
 if (App) App.addListener("backButton", () => { if ((location.hash.slice(1) || "inicio") === "inicio") App.exitApp(); else history.back(); });
 
+// links do site abertos no app (Android App Links): o QR code do livro, https://evanslanguages.com/?curso=en#licao/47/fala,
+// abre direto no app, no curso e na lição certos (aceita também ?r=licao/47/fala, usado pelo botão "Abrir no app" do site)
+const abrirLink = url => { try {
+  const u = new URL(url); if (!/(^|\.)evanslanguages\.com$/i.test(u.hostname)) return;
+  const curso = u.searchParams.get("curso"), rota = (u.hash || "").slice(1) || u.searchParams.get("r") || "";
+  let atual = null; try { atual = localStorage.getItem("evans-curso"); } catch (e) {}
+  if (curso && curso !== atual) { location.href = "index.html?curso=" + encodeURIComponent(curso) + (rota ? "#" + rota : ""); return; }
+  if (rota && location.hash.slice(1) !== rota) location.hash = rota;
+} catch (e) {} };
+if (App) {
+  App.addListener("appUrlOpen", e => abrirLink(e && e.url));
+  if (App.getLaunchUrl) App.getLaunchUrl().then(r => r && r.url && abrirLink(r.url)).catch(() => {});
+}
+
+// no site, em celular Android: faixa "Abrir no app" — abre o app instalado na mesma lição; sem o app, vai para a Play Store
+if (!window.Capacitor && /Android/i.test(navigator.userAgent)) {
+  let fechou = false; try { fechou = sessionStorage.getItem("evans-faixa-app") === "1"; } catch (e) {}
+  if (!fechou) {
+    const TXA = { pt: ["Estude no app Evans Languages", "Abrir no app"], es: ["Estudia en la app Evans Languages", "Abrir en la app"],
+      en: ["Study in the Evans Languages app", "Open in app"], fr: ["Étudiez dans l'app Evans Languages", "Ouvrir l'app"], de: ["Lerne in der Evans-Languages-App", "In der App öffnen"] };
+    const tx = TXA[S.lang] || TXA.pt;
+    const play = (window.EF_CONFIG && window.EF_CONFIG.linkPlayStore) || "https://play.google.com/store/apps/details?id=com.evangelistapsilva.evans";
+    const link = () => { let c = ""; try { c = localStorage.getItem("evans-curso") || ""; } catch (e) {}
+      const r = location.hash.slice(1);
+      return `intent://evanslanguages.com/?${c ? "curso=" + encodeURIComponent(c) + "&" : ""}r=${encodeURIComponent(r.startsWith("licao/") ? r : "inicio")}#Intent;scheme=https;package=com.evangelistapsilva.evans;S.browser_fallback_url=${encodeURIComponent(play)};end`; };
+    const f = document.createElement("div"); f.className = "faixa-app";
+    f.innerHTML = `<img src="icon-192.png" alt=""><span>${esc(tx[0])}</span><a class="bt" href="#">${esc(tx[1])}</a><button aria-label="x">✕</button>`;
+    f.querySelector("a").onclick = ev => { ev.preventDefault(); location.href = link(); };
+    f.querySelector("button").onclick = () => { f.remove(); try { sessionStorage.setItem("evans-faixa-app", "1"); } catch (e) {} };
+    document.body.appendChild(f);
+  }
+}
+
 // modo offline no site (service worker)
 if ("serviceWorker" in navigator && location.protocol === "https:" && !window.Capacitor) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
