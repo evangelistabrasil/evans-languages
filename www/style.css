@@ -1363,3 +1363,10 @@ details.unidade .lista{padding:0 6px 8px}
 .carregando p{color:var(--brume);margin-top:10px}
 .q-instr{color:var(--brume);font-weight:600;margin:0 0 8px}
 .cena-tit{margin:16px 0 8px;font-size:1rem;color:var(--brume)}
+/* ---------- logo em imagem (setas + EVANS LANGUAGES) com a frase em texto ---------- */
+.marca-img{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;--lh:44px}
+.marca-img .logo-img{height:var(--lh);width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:logo-entra .7s cubic-bezier(.2,1.2,.4,1) both}
+.marca-img .logo-frase{padding-left:calc(var(--lh) * 1.33);font:600 .58rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#D6E6FF;white-space:nowrap}
+.marca-img .logo-frase.longa{letter-spacing:.1em}
+@media (min-width:700px){.marca-img{--lh:62px}.marca-img .logo-frase{font-size:.78rem;letter-spacing:.16em}}
+@keyframes logo-entra{from{opacity:0;transform:translateX(-10px) scale(.96)}to{opacity:1;transform:none}}

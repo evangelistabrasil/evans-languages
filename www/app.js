@@ -335,18 +335,9 @@ document.addEventListener("mouseover", e => {
   });
 });
 const MARCA = () => {
-  // símbolo: dois triângulos de "play" em 3D (camadas empilhadas em profundidade) · EVANS Languages
-  const letras = (txt, cls) => [...txt].map((c, i) => `<span class="${cls}" style="--i:${i}">${c === " " ? "&nbsp;" : c}</span>`).join("");
-  // cada letra de EVANS: face da frente + 8 camadas para trás (espessura 3D, como as setas)
-  const letras3d = txt => [...txt].map((c, i) => `<span class="lt3" style="--i:${i}"><b>${c}</b>${Array.from({ length: 8 }, (_, z) => `<i style="--z:${z + 1}">${c}</i>`).join("")}</span>`).join("");
+  // logo: as duas setas e o nome EVANS LANGUAGES (imagem) + a frase, como texto, traduzida na língua do aluno
   const sub = t("slogan");
-  return `<span class="marca" aria-label="EVANS — ${sub}">
-  <span class="play3d" aria-hidden="true"><span class="giro3d"><span class="cena3d">
-    <span class="pr tras">${Array.from({ length: 11 }, (_, z) => `<i style="--z:${z}"></i>`).join("")}</span>
-    <span class="pr frente">${Array.from({ length: 11 }, (_, z) => `<i style="--z:${z}"></i>`).join("")}</span>
-  </span></span><span class="sombra3d"></span></span>
-  <span class="nome" aria-hidden="true"><span class="l1 nome3d"><span class="giro3d"><span class="cena-nome">${letras3d("EVANS")}</span></span></span><span class="l2${sub.length > 18 ? " longo" : ""}">${letras(sub, "lt")}</span></span>
-</span>`;
+  return `<span class="marca marca-img" aria-label="EVANS Languages — ${esc(sub)}"><img class="logo-img" src="logo-evans.png" alt="EVANS Languages" width="831" height="178"><span class="logo-frase${sub.length > 26 ? " longa" : ""}">${esc(sub)}</span></span>`;
 };
 function moverIndicador() {
   const nav = $("#abas"), a = nav && nav.querySelector("button.ativa"), ind = $("#indicador");
