@@ -5,12 +5,36 @@ W = os.path.join(AQUI, '..', '..', 'www', 'en2') + os.sep
 os.makedirs(W, exist_ok=True)
 UNIDADES = {
  1: dict(pt="Olá! Primeiros contatos", es="¡Hola! Primeros contactos", en="Hello! First contacts"),
+ 2: dict(pt="Família", es="Familia", en="Family"),
+ 3: dict(pt="Números, dias e horas", es="Números, días y horas", en="Numbers, days and time"),
+ 4: dict(pt="Coisas ao meu redor", es="Cosas a mi alrededor", en="Things around me"),
+ 5: dict(pt="Minha casa", es="Mi casa", en="My home"),
+ 6: dict(pt="Rotina diária", es="Rutina diaria", en="Daily routine"),
+ 7: dict(pt="A rotina dos outros", es="La rutina de los demás", en="Other people's routines"),
+ 8: dict(pt="Tempo livre", es="Tiempo libre", en="Free time"),
+ 9: dict(pt="Comida e bebida", es="Comida y bebida", en="Food and drink"),
+ 10: dict(pt="Compras", es="Compras", en="Shopping"),
+ 11: dict(pt="Na cidade", es="En la ciudad", en="In town"),
+ 12: dict(pt="Habilidades", es="Habilidades", en="Abilities"),
+ 13: dict(pt="Agora mesmo", es="Ahora mismo", en="Right now"),
+ 14: dict(pt="Tempo, meses e datas", es="El tiempo, meses y fechas", en="Weather, months and dates"),
+ 15: dict(pt="Trabalho e estudo", es="Trabajo y estudio", en="Work and study"),
+ 16: dict(pt="Ontem: was e were", es="Ayer: was y were", en="Yesterday: was and were"),
+ 17: dict(pt="O passado (verbos regulares)", es="El pasado (verbos regulares)", en="The past (regular verbs)"),
+ 18: dict(pt="O passado (verbos irregulares)", es="El pasado (verbos irregulares)", en="The past (irregular verbs)"),
+ 19: dict(pt="Planos", es="Planes", en="Plans"),
+ 20: dict(pt="Revisão e prova do A1", es="Repaso y examen del A1", en="Review and A1 test"),
 }
 lic = {}
 for f in sorted(glob.glob(os.path.join(AQUI, 'u[0-9][0-9][0-9][ab].py'))):
     sp = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
     u = int(os.path.basename(f)[1:4])
     for l in m.L: l['u'] = u; lic[l['id']] = l
+# extras escritos na própria lição (unidades 2 em diante): cena2 = lista de falas
+for l in lic.values():
+    if isinstance(l.get('cena2'), list):
+        c2 = l.pop('cena2'); l['cena2'] = len(l['dlg']); l['dlg'] = l['dlg'] + c2
+    l['ex'] = l['ex'] + l.pop('ex2', [])
 # conteúdo extra (uNNNx.py): 2ª cena do diálogo, mais lacunas, frases de fala e exercícios de reescrever
 for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'u[0-9][0-9][0-9]x.py'))):
     sp = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
