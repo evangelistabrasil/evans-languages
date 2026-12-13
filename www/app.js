@@ -19,7 +19,7 @@ const corLinha = c => document.documentElement.style.setProperty("--c", c);
 const MODO_TESTE = false;
 // o nível anterior libera o seguinte; um nível extra pode dizer qual nível o libera (ex.: a trilha TOEFL & IELTS abre depois do B1)
 const anteriorDe = n => n.libera ? NIVEIS.find(x => x.cod === n.libera) : NIVEIS[NIVEIS.indexOf(n) - 1];
-const nivelLiberado = n => { if (MODO_TESTE) return true; if (S.liberados && S.liberados.includes(n.cod)) return true; const a = anteriorDe(n); return !a || doNivel(a).every(feita); };
+const nivelLiberado = n => { if (MODO_TESTE || (Conta && Conta.testador && Conta.testador())) return true; if (S.liberados && S.liberados.includes(n.cod)) return true; const a = anteriorDe(n); return !a || doNivel(a).every(feita); };
 const liberada = l => nivelLiberado(nivelDe(l));
 const txtNivel = (k, n) => { const ant = anteriorDe(n) || NIVEIS[0]; return t(k).replace("{ant}", ant.cod).replace("{niv}", n.rotulo || n.cod); };
 const avisoBloq = l => avisar(txtNivel("bloqueada", nivelDe(l)));

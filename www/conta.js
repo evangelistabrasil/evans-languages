@@ -53,6 +53,7 @@ window.criarConta = function (ctx) {
       conta: "Minha conta", sair: "Sair da conta", excluir: "Excluir minha conta", excluirOk: "Toque de novo para confirmar: tudo será apagado.",
       excluido: "Sua conta foi excluída.", premiumAtivo: "Premium ativo: B1 a C2 liberados", gratis: "Plano grátis: A1 e A2", licoesAnuncio: "lições liberadas por anúncio",
       privAnuncios: "Privacidade dos anúncios", sincronizado: "Progresso salvo na nuvem", local: "Conta neste aparelho (demonstração)",
+      testador: "Conta de teste: todos os cursos e níveis liberados",
       tag: "Premium"
     },
     es: {
@@ -94,6 +95,7 @@ window.criarConta = function (ctx) {
       conta: "Mi cuenta", sair: "Cerrar sesión", excluir: "Eliminar mi cuenta", excluirOk: "Toca de nuevo para confirmar: se borrará todo.",
       excluido: "Tu cuenta ha sido eliminada.", premiumAtivo: "Premium activo: B1 a C2 desbloqueados", gratis: "Plan gratuito: A1 y A2", licoesAnuncio: "lecciones desbloqueadas con anuncios",
       privAnuncios: "Privacidad de los anuncios", sincronizado: "Progreso guardado en la nube", local: "Cuenta en este dispositivo (demostración)",
+      testador: "Cuenta de prueba: todos los cursos y niveles desbloqueados",
       tag: "Premium"
     }
   };
@@ -441,10 +443,13 @@ window.criarConta = function (ctx) {
   }
 
   // ---------- regras de acesso ----------
+  // contas de teste: com login real (Google/Firebase), tudo liberado em todos os cursos — níveis, Premium, sem anúncio
+  const TESTADORES = ["evangelistaps@gmail.com"];
+  const testador = () => !!usuario && !usuario.local && TESTADORES.includes(String(usuario.email || "").trim().toLowerCase());
   const paga = l => l.id >= ((window.EVANS && window.EVANS.primeiraPaga) || PRIMEIRA);   // o inglês v2 tem outra numeração
   const porAnuncio = l => (S().anuncio || []).includes(l.id);
   function acesso(l) {
-    if (!paga(l)) return true;
+    if (!paga(l) || testador()) return true;
     if (!nativo && !ctx.modoTeste) return direitoValido(direitoServidor);   // no site: só com compra conferida pelo servidor
     return premiumAtivo() || porAnuncio(l);
   }
@@ -615,7 +620,7 @@ window.criarConta = function (ctx) {
 
   // no app vale a compra conferida no Google Play; no site, o direito gravado pelo servidor
   const noApp = () => nativo || ctx.modoTeste;
-  const premiumGeral = () => noApp() ? premiumAtivo() : direitoValido(direitoServidor);
+  const premiumGeral = () => testador() || (noApp() ? premiumAtivo() : direitoValido(direitoServidor));
   function cartaoConta() {
     if (!usuario) return "";
     const n = (S().anuncio || []).length;
@@ -623,7 +628,7 @@ window.criarConta = function (ctx) {
     const ateP = noApp() ? S().premiumAte : direitoServidor && direitoServidor.ate;
     return `<div class="cartao conta-cartao"><div class="conta-topo"><span class="avatar">${ctx.esc((usuario.nome || "?").charAt(0).toUpperCase())}</span>
       <div><b>${ctx.esc(usuario.nome)}</b><div class="tr">${ctx.esc(usuario.email || "")}</div><div class="tr" style="font-size:.8rem">${x(usuario.local ? "local" : "sincronizado")}</div></div></div>
-      <div class="conta-plano ${premiumGeral() ? "premium" : ""}">${premiumGeral() ? "★ " + (tipoP === "anual" && ateP ? x("premiumAnual").replace("{data}", dataCurta(ateP)) : tipoP === "vitalicio" ? x("premiumVital") : x("premiumAtivo")) : x("gratis") + (n ? ` · ${n} ${x("licoesAnuncio")}` : "")}</div>
+      <div class="conta-plano ${premiumGeral() ? "premium" : ""}">${testador() ? "★ " + x("testador") : premiumGeral() ? "★ " + (tipoP === "anual" && ateP ? x("premiumAnual").replace("{data}", dataCurta(ateP)) : tipoP === "vitalicio" ? x("premiumVital") : x("premiumAtivo")) : x("gratis") + (n ? ` · ${n} ${x("licoesAnuncio")}` : "")}</div>
       <div class="botoes" style="margin:12px 0 0">
         ${(nativo || ctx.modoTeste) && premiumAtivo() && S().premiumTipo === "anual" ? `<button class="bt sec" id="cVital">${x("passarVital")}${preco ? ` · ${ctx.esc(preco)}` : ""}</button>` : ""}
         ${nativo && !premiumAtivo() ? `<button class="bt sec" id="cRestaurar">${x("restaurar")}</button>` : ""}
@@ -678,7 +683,7 @@ window.criarConta = function (ctx) {
   return {
     pronto, nativo, temFirebase,
     logado: () => !!usuario, usuario: () => usuario,
-    premium: premiumGeral, paga, acesso, porAnuncio,
+    premium: premiumGeral, paga, acesso, porAnuncio, testador,
     telaEntrar, abrirPaywall, cartaoConta, ligarCartaoConta,
     agendarSync, sair, tag: () => x("tag")
   };
