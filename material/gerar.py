@@ -95,7 +95,33 @@ CSS_FAUNA = """
 """
 
 
+FAUNA_N = 12          # variações da marca-d'água; viram PNG uma vez só (o Chrome guarda cada imagem uma vez no PDF)
+FAUNA_PNG = {}
+
+
 def fauna_pagina(i):
+    if FAUNA_PNG: return f'<div class="fauna"><img src="{FAUNA_PNG[i % FAUNA_N]}" style="position:absolute;inset:0;width:100%;height:100%"></div>'
+    return fauna_svg(i)
+
+
+async def preparar_fauna(pg):
+    """Desenha cada variação da marca-d'água numa imagem PNG transparente (deixa os PDFs bem mais leves)."""
+    pasta = AQUI / "tmp" / "fauna"; pasta.mkdir(parents=True, exist_ok=True)
+    for k in range(FAUNA_N):
+        png = pasta / f"fauna{k}.png"
+        if not png.exists():
+            await pg.set_viewport_size({"width": 794, "height": 1123})
+            await pg.set_content(f"""<html><head><style>html,body{{margin:0;background:transparent}}{CSS_FAUNA}
+              .fauna{{position:absolute;left:0;top:0;width:210mm;height:297mm}}.fauna svg{{width:100%;height:auto;display:block;overflow:visible}}
+              .f-cardume{{position:absolute;width:46mm}}.f-bicho{{position:absolute;width:52mm}}.f-agua{{position:absolute;width:12mm}}
+              .f-bolhas i{{position:absolute;border-radius:50%;border:.35mm solid #3C8FD6}}
+              .f-leito{{position:absolute;left:0;right:0;bottom:0;height:30mm}}.f-leito svg{{height:30mm;width:100%}}</style></head>
+              <body>{fauna_svg(k)}</body></html>""")
+            await pg.screenshot(path=str(png), omit_background=True, full_page=False)
+        FAUNA_PNG[k] = png.as_uri()
+
+
+def fauna_svg(i):
     """Marca-d'água bem clara: cardume no alto, um bicho na margem, bolhas e o fundo do mar no rodapé."""
     r = random.Random(1000 + i)
     b = ARTE[BICHOS[i % len(BICHOS)]]
@@ -556,21 +582,52 @@ async def construir(pedidos):
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--allow-file-access-from-files"])
         pg = await b.new_page()
-        for curso, nivel, lang, tipo, saida in pedidos:
-            f = livro if tipo == "livro" else caderno
+        await preparar_fauna(pg)
+        await pg.set_viewport_size({"width": 1280, "height": 720})
+        for curso, nivel, lang, tipo, saida, vol in pedidos:
+            if vol:   # inglês novo (v2), por volume
+                import gerar_en2 as G2
+                f = (lambda c, n, lg, dv, _v=vol: G2.livro2(c, n, lg, _v, dv)) if tipo == "livro" else (lambda c, n, lg, dv, _v=vol: G2.caderno2(c, n, lg, _v, dv))
+            else:
+                f = livro if tipo == "livro" else caderno
+            if pular(saida, curso, nivel, lang, tipo, vol): print(f"  = {saida.name} (sem mudanças)"); continue
             div = {}
             for volta in range(5):
                 B = f(curso, nivel, lang, div)
-                h = tmp / f"{curso}-{nivel}-{tipo}-{lang}.html"
-                h.write_text(doc(B.render(), f"Evans {B.c['nome']} {nome_nivel(nivel)} — {T[lang][tipo]}"))
+                h = tmp / f"{curso}-{nivel}-{tipo}-{lang}{'-v' + str(vol) if vol else ''}.html"
+                html_ = doc(B.render(), f"Evans {B.c['nome']} {nome_nivel(nivel)}{' · Vol. ' + str(vol) if vol else ''} — {T[lang][tipo]}")
+                if vol: html_ = html_.replace("</style>", G2.CSS2 + "</style>", 1)
+                h.write_text(html_)
                 est = await estouros(pg, h)
                 chaves = {c for _, c in est if c}
                 if not chaves: break
                 for c in chaves: div[c] = div.get(c, 1) + 1
             if est: print(f"  ⚠ {saida.name}: páginas com texto cortado: {[n for n, _ in est]}")
             await pg.pdf(path=str(saida), format="A4", print_background=True, prefer_css_page_size=True)
+            marcar(saida, curso, nivel, lang, tipo, vol)
             print(f"  ✔ {saida}  ({len(B.pags)} págs.{', divididas: ' + str(len(div)) if div else ''})")
         await b.close()
+
+
+# ---------------------------------------------------------------- não refazer o que não mudou
+# Cada PDF guarda ao lado (.hash) a impressão digital das lições e do código que o geraram;
+# se nada mudou, o PDF é reaproveitado (o site.yml guarda a pasta entre as publicações).
+def impressao(curso, nivel, lang, tipo, vol):
+    import hashlib
+    h = hashlib.sha256(f"{curso}|{nivel}|{lang}|{tipo}|{vol}".encode())
+    arqs = sorted(AQUI.glob("*.py")) + sorted((AQUI / "arte").glob("*")) + [WWW / "livros.js"]
+    arqs += sorted((WWW / "en2").glob("*.js")) if vol else [WWW / a for a in CURSOS[curso]["arqs"]]
+    for a in arqs: h.update(a.read_bytes())
+    return h.hexdigest()
+
+
+def pular(saida, *k):
+    hs = saida.with_suffix(".hash")
+    return saida.exists() and hs.exists() and hs.read_text().strip() == impressao(*k)
+
+
+def marcar(saida, *k):
+    saida.with_suffix(".hash").write_text(impressao(*k))
 
 
 def catalogo():
@@ -584,18 +641,26 @@ def main():
     saida_base = AQUI / "pdf"
     if "--saida" in args:
         i = args.index("--saida"); saida_base = pathlib.Path(args[i + 1]).resolve(); del args[i:i + 2]
+    if "--vol" in args:
+        i = args.index("--vol"); del args[i:i + 2]
     if not args or args == ["--tudo"]:
         pedidos = [(c, n, ls) for c, nv in catalogo().items() for n, ls in nv.items()]
     else:
         pedidos = [(args[0], args[1], args[2:] or ["pt"])]
+    import gerar_en2 as G2
     trab = []
     for curso, nivel, linguas in pedidos:
         saida = saida_base / curso / nivel; saida.mkdir(parents=True, exist_ok=True)
+        # níveis em volumes (inglês novo) + o livro antigo do mesmo nível (para quem usa o curso antigo, ?en2=0)
+        vols = ([0] + list(range(1, len(G2.VOLUMES[(curso, nivel)]) + 1))) if (curso, nivel) in G2.VOLUMES else [0]
+        if "--vol" in sys.argv: vols = [int(sys.argv[sys.argv.index("--vol") + 1])]
         for lang in linguas:
-            for tipo in ("livro", "caderno"):
-                trab.append((curso, nivel, lang, tipo, saida / f"{curso}-{nivel}-{tipo}-{lang}.pdf"))
+            for vol in vols:
+                for tipo in ("livro", "caderno"):
+                    trab.append((curso, nivel, lang, tipo, saida / f"{curso}-{nivel}-{tipo}-{lang}{'-v' + str(vol) if vol else ''}.pdf", vol))
     asyncio.run(construir(trab))
 
 
 if __name__ == "__main__":
+    sys.modules["gerar"] = sys.modules["__main__"]   # gerar_en2 usa este mesmo módulo (e as mesmas imagens da fauna)
     main()

@@ -26,6 +26,12 @@ jobs:
       # e publicados em evanslanguages.com/livros/ — ficam fora do app Android para não pesar
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      # guarda os PDFs entre as publicações: o gerador só refaz o livro cujas lições ou código mudaram
+      - uses: actions/cache@v4
+        with:
+          path: www/livros
+          key: livros-${{ hashFiles('material/**/*.py', 'material/arte/**', 'www/livros.js', 'www/en*.js', 'www/en2/*.js') }}
+          restore-keys: livros-
       - name: Gerar livros em PDF
         run: |
           pip install -r material/requirements.txt

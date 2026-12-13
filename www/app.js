@@ -423,7 +423,7 @@ function inicio() {
     return `<section class="nivel ${nivelLiberado(n) ? "" : "trancado"}" id="nivel-${n.cod}" style="--cor:${n.cor}"><div class="nivel-topo"><span class="selo">${nivelLiberado(n) ? n.cod : ico("cadeado")}</span>
         <div><h3>${n.nome}${Conta && doNivel(n)[0] && Conta.paga(doNivel(n)[0]) && !Conta.premium() ? ` <span class="tag-premium">${Conta.tag()}</span>` : ""}</h3><p>${esc(t("nivel_" + n.cod))}</p></div><b>${f}/${ls.length}</b></div>
         <div class="barra fina"><i style="width:${ls.length ? f / ls.length * 100 : 0}%"></i></div>
-        ${window.EvansLivros && !IDI.versao ? window.EvansLivros.botao(window.EVANS_CURSO, n.cod, S.lang) : ""}${aviso}${fim}${listaNivel(ls)}</section>`;
+        ${window.EvansLivros ? window.EvansLivros.botao(window.EVANS_CURSO, n.cod, S.lang) : ""}${aviso}${fim}${listaNivel(ls)}</section>`;
   };
   // todos os cursos (inclusive o inglês v2) mostram as lições do nível numa trilha só, igual
   const UNI = null;
