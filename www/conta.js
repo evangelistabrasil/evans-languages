@@ -147,7 +147,7 @@ window.criarConta = function (ctx) {
     r.prog = Object.assign({}, b.prog || {});
     Object.entries(a.prog || {}).forEach(([k, p]) => {
       const q = r.prog[k];
-      r.prog[k] = !q ? p : Object.assign({}, q, p, { melhor: Math.max(p.melhor || 0, q.melhor || 0), feita: !!(p.feita || q.feita), data: q.data || p.data, noPrazo: !!(p.noPrazo || q.noPrazo) });
+      r.prog[k] = !q ? p : !!q.v2 !== !!p.v2 ? (p.v2 ? p : q) : Object.assign({}, q, p, { melhor: Math.max(p.melhor || 0, q.melhor || 0), feita: !!(p.feita || q.feita), data: q.data || p.data, noPrazo: !!(p.noPrazo || q.noPrazo) });
     });
     r.leit = Object.assign({}, b.leit || {});
     Object.entries(a.leit || {}).forEach(([k, n]) => { r.leit[k] = Math.max(n || 1, r.leit[k] || 1); });

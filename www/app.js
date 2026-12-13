@@ -10,7 +10,10 @@ const NIVEIS = [{ cod: "A1", cor: "#FFC23D", nome: "Débutant", de: 1, ate: 20 }
 (IDI.faixas || []).forEach(f => { const n = NIVEIS.find(x => x.cod === f.cod); if (n) { n.de = f.de; n.ate = f.ate; } });
 const doNivel = n => L.filter(l => l.id >= n.de && l.id <= n.ate);
 const nivelDe = l => NIVEIS.find(n => l.id >= n.de && l.id <= n.ate) || NIVEIS[0];
-const feita = l => !!(l && S.prog[l.id] && S.prog[l.id].feita);
+// inglês v2: as lições novas do A2 em diante usam os números (201…) que hoje mostram lições antigas.
+// O progresso das lições novas leva v2: 1; assim o progresso de uma lição antiga não conta para a nova do mesmo número.
+const progDe = l => { const p = l && S.prog[l.id]; if (!p || IDI.versao !== 2) return p || null; if (l.antiga) return p.v2 ? null : p; return l.id < 201 || p.v2 ? p : null; };
+const feita = l => !!(progDe(l) && progDe(l).feita);
 const corLinha = c => document.documentElement.style.setProperty("--c", c);
 // MODO_TESTE = true libera todas as lições para testar. Para bloquear de novo, troque para false.
 const MODO_TESTE = false;
@@ -77,7 +80,7 @@ if (IDI.niveis) NIVEIS.forEach((n, i) => { n.nome = IDI.niveis[i]; });
 if (IDI.ranks) RANKS.forEach((r, i) => { r[2] = IDI.ranks[i]; });
 function pontos() {
   let t = 0;
-  L.forEach(l => { const p = S.prog[l.id]; if (!p) return; t += p.melhor || 0; if (p.feita) t += 50; if ((p.melhor || 0) >= 90) t += 30; if (p.noPrazo) t += 25; });
+  L.forEach(l => { const p = progDe(l); if (!p) return; t += p.melhor || 0; if (p.feita) t += 50; if ((p.melhor || 0) >= 90) t += 30; if (p.noPrazo) t += 25; });
   NIVEIS.forEach(n => { if (doNivel(n).every(feita)) t += 200; });
   return t + (S.pts.cartoes || 0) * 2 + S.dias.length * 10;
 }
@@ -406,7 +409,7 @@ function inicio() {
       <div class="percurso-txt"><span><b>${total}</b>/${L.length} ${esc(t("estacoes"))}</span><span>${rankIco(pts)}<b>${fmtPts(pts)}</b> ${t("pontos")}</span><span>${ico("chama", "fogo")}<b>${sequencia()}</b> ${t("seq")}</span></div>
     </section>`;
   const item = l => {
-    const p = S.prog[l.id], bloq = !liberada(l), atual = prox && prox.id === l.id, prem = !bloq && !temAcesso(l);
+    const p = progDe(l), bloq = !liberada(l), atual = prox && prox.id === l.id, prem = !bloq && !temAcesso(l);
     return `<button class="licao ${p && p.feita ? "feita" : ""} ${bloq ? "bloq" : ""} ${prem ? "premium" : ""} ${atual ? "atual" : ""}" data-id="${l.id}" ${atual ? 'aria-current="step"' : ""}>
         <span class="num" aria-hidden="true"></span>
         <span class="info"><span class="fr"><span class="n">${l.id}</span>${esc(l.fr)}${bloq ? ico("cadeado", "mini") : prem ? `<span class="tag-premium mini">★</span>` : ""}</span><span class="tr">${esc(tema(l))}</span></span>
@@ -1013,7 +1016,8 @@ function exercicios(l, c, modo) {
     }
     const nota = Math.round(acertos / total * 100), seg = Math.round((Date.now() - inicioT) / 1000);
     const antes = pontos(), estavaLib = NIVEIS.map(nivelLiberado);
-    const p = S.prog[l.id] || { melhor: 0, feita: false };
+    const p = progDe(l) || { melhor: 0, feita: false };
+    if (IDI.versao === 2 && !l.antiga && l.id >= 201) p.v2 = 1;
     p.melhor = Math.max(p.melhor, nota); p.ultima = nota;
     // só se chega aqui depois de acertar todas as questões (as erradas voltam até o aluno acertar): a lição está concluída
     if (!p.feita) { p.feita = true; p.data = hoje; const dp = dataPlanejada(l.id); if (dp && hoje <= dp) p.noPrazo = true; }

@@ -247,8 +247,18 @@ if (EN2) { lista = montar(window.EN2_INDICE.licoes.map(x => Object.assign({ dlg:
 if (EN2) {
   const antigas = window.LICOES_EN || [], faixas = window.EN2_INDICE.niveis || [];
   const copia = (l, id) => Object.assign({}, l, { id, antiga: l.id });
+  // um nível novo só aparece quando está completo (ex.: o A2 com as 200 lições); até lá, ficam as lições antigas.
+  // Para testar um nível novo ainda incompleto: ?en2teste=1 (e ?en2teste=0 para voltar).
+  let teste = false;
+  try {
+    const qt = new URLSearchParams(location.search).get("en2teste");
+    if (qt === "1") localStorage.setItem("evans-en2-teste", "1");
+    if (qt === "0") localStorage.removeItem("evans-en2-teste");
+    teste = localStorage.getItem("evans-en2-teste") === "1";
+  } catch (e) {}
   faixas.forEach((f, i) => {
-    if (lista.some(l => l.id >= f.de && l.id <= f.ate)) return;   // este nível já tem lições novas
+    const dentro = l => l.id >= f.de && l.id <= f.ate;
+    if (lista.some(dentro)) { if (f.completo || teste) return; lista = lista.filter(l => !dentro(l)); }   // nível novo pronto (ou modo teste)
     antigas.filter(l => l.id >= 1 + 20 * i && l.id <= 20 + 20 * i).forEach(l => lista.push(copia(l, f.de + (l.id - (1 + 20 * i)))));
   });
   const ex = antigas.filter(l => l.id >= 121);
@@ -257,6 +267,7 @@ if (EN2) {
     C.extras = [Object.assign({}, (C.extrasAntigos || [])[0] || {}, { de: 2401, ate: 2500 })];
   }
   montar(lista.filter(l => l.antiga), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]).forEach(l => { l.fr = l.en; });
+  C.unidades = (C.unidades || []).filter(u => lista.some(l => l.u === u.u));   // só as unidades que aparecem
 }
 if (cod === "es") { lista = montar((window.LICOES_ES || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
 if (cod === "de") { lista = montar((window.LICOES_DE || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }

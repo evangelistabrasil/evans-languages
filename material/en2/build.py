@@ -24,6 +24,27 @@ UNIDADES = {
  18: dict(pt="O passado (verbos irregulares)", es="El pasado (verbos irregulares)", en="The past (irregular verbs)"),
  19: dict(pt="Planos", es="Planes", en="Plans"),
  20: dict(pt="Revisão e prova do A1", es="Repaso y examen del A1", en="Review and A1 test"),
+ # A2
+ 21: dict(pt="Experiências", es="Experiencias", en="Experiences"),
+ 22: dict(pt="Novidades: just, already, yet", es="Novedades: just, already, yet", en="What's new? just, already, yet"),
+ 23: dict(pt="Há quanto tempo? for e since", es="¿Desde cuándo? for y since", en="How long? for and since"),
+ 24: dict(pt="Comparar: o maior, o melhor", es="Comparar: el mayor, el mejor", en="Comparing: the biggest, the best"),
+ 25: dict(pt="O futuro com will", es="El futuro con will", en="The future with will"),
+ 26: dict(pt="Saúde e conselhos", es="Salud y consejos", en="Health and advice"),
+ 27: dict(pt="Histórias: o passado contínuo", es="Historias: el pasado continuo", en="Stories: the past continuous"),
+ 28: dict(pt="Quantidades: too, enough, a few", es="Cantidades: too, enough, a few", en="Quantities: too, enough, a few"),
+ 29: dict(pt="Regras: must e mustn't", es="Normas: must y mustn't", en="Rules: must and mustn't"),
+ 30: dict(pt="Descrever: who, which, that", es="Describir: who, which, that", en="Describing: who, which, that"),
+ 31: dict(pt="Sentimentos e opiniões", es="Sentimientos y opiniones", en="Feelings and opinions"),
+ 32: dict(pt="Se… (primeiro condicional)", es="Si… (primer condicional)", en="If… (first conditional)"),
+ 33: dict(pt="Gostar de fazer: -ing e to", es="Gustar de hacer: -ing y to", en="Verb patterns: -ing and to"),
+ 34: dict(pt="Antigamente: used to", es="Antes: used to", en="In the past: used to"),
+ 35: dict(pt="Tecnologia: a voz passiva", es="Tecnología: la voz pasiva", en="Technology: the passive"),
+ 36: dict(pt="Phrasal verbs do dia a dia", es="Phrasal verbs del día a día", en="Everyday phrasal verbs"),
+ 37: dict(pt="Notícias: passado ou present perfect", es="Noticias: pasado o present perfect", en="News: past simple or present perfect"),
+ 38: dict(pt="Meio ambiente: might e will", es="Medio ambiente: might y will", en="The environment: might and will"),
+ 39: dict(pt="No trabalho: e-mails e telefonemas", es="En el trabajo: correos y llamadas", en="At work: emails and phone calls"),
+ 40: dict(pt="Revisão e prova do A2", es="Repaso y examen del A2", en="Review and A2 test"),
 }
 lic = {}
 for f in sorted(glob.glob(os.path.join(AQUI, 'u[0-9][0-9][0-9][ab].py'))):
@@ -89,8 +110,11 @@ for i in ids:
         for t in ('b', 'i'): assert g.count('<%s>' % t) == g.count('</%s>' % t), (i, k, t)
         assert l['escrita']['tarefa'][k]
 j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+NIVEIS = [dict(cod="A1", de=1, ate=200), dict(cod="A2", de=201, ate=400), dict(cod="B1", de=401, ate=800), dict(cod="B2", de=801, ate=1200), dict(cod="C1", de=1201, ate=1600), dict(cod="C2", de=1601, ate=2400)]
+# completo = todas as lições do nível prontas; só então o app troca as lições antigas desse nível pelas novas
+for n in NIVEIS: n['completo'] = all(i in lic for i in range(n['de'], n['ate'] + 1))
 indice = dict(
-  niveis=[dict(cod="A1", de=1, ate=200), dict(cod="A2", de=201, ate=400), dict(cod="B1", de=401, ate=800), dict(cod="B2", de=801, ate=1200), dict(cod="C1", de=1201, ate=1600), dict(cod="C2", de=1601, ate=2400)],
+  niveis=NIVEIS,
   unidades=[dict(u=u, n=u, tit=t) for u, t in sorted(UNIDADES.items()) if any(lic[i]['u'] == u for i in ids)],
   primeiraPaga=401,
   sub=dict(pt="Curso novo de inglês, do A1 ao C2. O A1 é todo novo; os outros níveis estão sendo renovados.", es="Nuevo curso de inglés, del A1 al C2. El A1 es todo nuevo; los demás niveles se están renovando.", fr="Nouveau cours d'anglais, du A1 au C2. Le A1 est entièrement nouveau ; les autres niveaux sont en cours de rénovation.", de="Neuer Englischkurs von A1 bis C2. A1 ist komplett neu; die anderen Stufen werden gerade erneuert."),
