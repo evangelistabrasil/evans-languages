@@ -37,12 +37,20 @@ jobs:
           pip install -r material/requirements.txt
           python -m playwright install --with-deps chromium
           python material/gerar.py --saida www/livros
-      # Cloudflare: publica a mesma pasta www (com os livros) — só roda depois que os segredos forem criados
+      # Cloudflare: publica a mesma pasta www (com os livros) — só roda depois que os segredos forem criados.
+      # O token é limpo antes (sem quebras de linha ou espaços colados junto), e uma falha aqui não impede o GitHub Pages.
+      - name: Preparar token da Cloudflare
+        if: env.CF_TOKEN != ''
+        run: |
+          T=$(printf '%s' "$CF_TOKEN" | tr -d '\r' | grep -oE '[A-Za-z0-9_-]{30,}' | head -n 1)
+          echo "::add-mask::$T"
+          echo "CF_TOKEN_OK=$T" >> "$GITHUB_ENV"
       - name: Publicar na Cloudflare
         if: env.CF_TOKEN != ''
+        continue-on-error: true
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ env.CF_TOKEN_OK }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
           command: deploy
