@@ -207,7 +207,7 @@ try {
 } catch (e) {}
 if (EN2) {
   const I = window.EN2_INDICE;
-  Object.assign(C, { versao: 2, chave: "evans-en2-v1", faixas: I.niveis, unidades: I.unidades, primeiraPaga: I.primeiraPaga, qtdLacunas: 10, extras: [] });
+  Object.assign(C, { versao: 2, chave: "evans-en2-v1", faixas: I.niveis, unidades: I.unidades, primeiraPaga: I.primeiraPaga, qtdLacunas: 12, extras: [] });
   C.textos = JSON.parse(JSON.stringify(C.textos || {}));
   Object.entries(I.sub || {}).forEach(([lg, v]) => { C.textos[lg] = Object.assign(C.textos[lg] || {}, { sub: v }); });
 }

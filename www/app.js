@@ -55,6 +55,7 @@ const ICONES = {
   medalha: '<path d="M8 3.5l2.5 6M16 3.5l-2.5 6"/><circle cx="12" cy="15" r="5.5" class="p"/>',
   diamante: '<path d="M7 4.5h10l3.5 5L12 20 3.5 9.5z" class="p"/><path d="M3.5 9.5h17M9.5 4.5L8 9.5l4 10.5 4-10.5-1.5-5"/>',
   coroa: '<path d="M4 8l4 4 4-7 4 7 4-4-1.5 11h-13z" class="p"/>',
+  pratica: '<path d="M4 6.5h16M4 12h10M4 17.5h7" /><path d="M15.5 16.5l2 2 4-4.5" class="p"/>',
   leitura: '<path d="M4 5.5c2.6-.9 5.3-.6 8 1v13c-2.7-1.6-5.4-1.9-8-1z" class="p"/><path d="M20 5.5c-2.6-.9-5.3-.6-8 1v13c2.7-1.6 5.4-1.9 8-1z"/>',
   escrita: '<path d="M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 2.9L8.5 18.2z" class="p"/><path d="M13.8 7l3 3M4.5 19.5h15"/>',
   dialogo: '<path d="M3.5 6A2.5 2.5 0 0 1 6 3.5h7A2.5 2.5 0 0 1 15.5 6v4a2.5 2.5 0 0 1-2.5 2.5H8l-3 2.6v-2.7A2.5 2.5 0 0 1 3.5 10z" class="p"/><path class="b2" d="M18 8.5h.4a2 2 0 0 1 2 2v4.2a2 2 0 0 1-2 2v2.6l-3.1-2.6H12a2 2 0 0 1-2-1.7"/>',
@@ -220,15 +221,15 @@ Object.assign(T.es, { cursoTit: "¿Qué idioma quieres aprender?", cursoSub: "Pu
 Object.assign(T, { en: LGS.T.en, fr: LGS.T.fr, de: LGS.T.de });
 const DADOS_CURSO = lg => Object.assign({ curso: IDI.min[lg], ola: IDI.ola, bravo: IDI.bravo, exemplo: IDI.exemplo, souRaquel: IDI.souRaquel }, IDI.exames || {});
 const TX2 = {
-  pt: { leitura: "Leitura", escrita: "Escrita", lerOuvir: "Ouvir o texto", perguntasTxt: "Responda sobre o texto", glossario: "Palavras do texto", irEscrita: "Ir para a escrita", tarefa: "Tarefa", palavrasN: "palavras", minimo: "mínimo", usarPal: "Use estas palavras:", verModelo: "Ver a resposta-modelo e conferir", modelo: "Resposta-modelo", confira: "Confira o seu texto:", escrevaAqui: "Escreva aqui…", salvo: "Salvo neste aparelho", carregando: "Carregando a lição…", semRede: "Não foi possível baixar esta lição. Confira a internet e tente de novo.", tentar: "Tentar de novo", unidade: "Unidade", todasCertas: "Todas certas! Agora, a escrita.",
+  pt: { pratica: "Praticar", q_transformar: "Reescreva a frase", praticaOk: "Prática de gramática concluída!", voltarLicao: "Voltar à lição", cena: "Cena", ti: {neg: "Escreva na negativa", perg: "Transforme em pergunta", curta: "Escreva com a forma curta (contração)", completa: "Escreva sem contração", sim: "Responda que sim (resposta curta)", nao: "Responda que não (resposta curta)", sujeito: "Troque o sujeito por", corrigir: "Corrija o erro", plural: "Passe para o plural", completar: "Complete a frase"}, leitura: "Leitura", escrita: "Escrita", lerOuvir: "Ouvir o texto", perguntasTxt: "Responda sobre o texto", glossario: "Palavras do texto", irEscrita: "Ir para a escrita", tarefa: "Tarefa", palavrasN: "palavras", minimo: "mínimo", usarPal: "Use estas palavras:", verModelo: "Ver a resposta-modelo e conferir", modelo: "Resposta-modelo", confira: "Confira o seu texto:", escrevaAqui: "Escreva aqui…", salvo: "Salvo neste aparelho", carregando: "Carregando a lição…", semRede: "Não foi possível baixar esta lição. Confira a internet e tente de novo.", tentar: "Tentar de novo", unidade: "Unidade", todasCertas: "Todas certas! Agora, a escrita.",
     chk: ["Respondi a todas as partes da tarefa", "Usei as palavras pedidas", "Comecei as frases com letra maiúscula e terminei com ponto", "Conferi os verbos e a ordem das palavras", "Comparei com a resposta-modelo e corrigi o que faltava"] },
-  es: { leitura: "Lectura", escrita: "Escritura", lerOuvir: "Escuchar el texto", perguntasTxt: "Responde sobre el texto", glossario: "Palabras del texto", irEscrita: "Ir a la escritura", tarefa: "Tarea", palavrasN: "palabras", minimo: "mínimo", usarPal: "Usa estas palabras:", verModelo: "Ver la respuesta modelo y revisar", modelo: "Respuesta modelo", confira: "Revisa tu texto:", escrevaAqui: "Escribe aquí…", salvo: "Guardado en este dispositivo", carregando: "Cargando la lección…", semRede: "No se pudo descargar esta lección. Revisa internet e inténtalo de nuevo.", tentar: "Intentar de nuevo", unidade: "Unidad", todasCertas: "¡Todas correctas! Ahora, la escritura.",
+  es: { pratica: "Practicar", q_transformar: "Reescribe la frase", praticaOk: "¡Práctica de gramática terminada!", voltarLicao: "Volver a la lección", cena: "Escena", ti: {neg: "Escribe en negativo", perg: "Conviértelo en pregunta", curta: "Escribe con la forma corta (contracción)", completa: "Escribe sin contracción", sim: "Responde que sí (respuesta corta)", nao: "Responde que no (respuesta corta)", sujeito: "Cambia el sujeto por", corrigir: "Corrige el error", plural: "Pásalo al plural", completar: "Completa la frase"}, leitura: "Lectura", escrita: "Escritura", lerOuvir: "Escuchar el texto", perguntasTxt: "Responde sobre el texto", glossario: "Palabras del texto", irEscrita: "Ir a la escritura", tarefa: "Tarea", palavrasN: "palabras", minimo: "mínimo", usarPal: "Usa estas palabras:", verModelo: "Ver la respuesta modelo y revisar", modelo: "Respuesta modelo", confira: "Revisa tu texto:", escrevaAqui: "Escribe aquí…", salvo: "Guardado en este dispositivo", carregando: "Cargando la lección…", semRede: "No se pudo descargar esta lección. Revisa internet e inténtalo de nuevo.", tentar: "Intentar de nuevo", unidade: "Unidad", todasCertas: "¡Todas correctas! Ahora, la escritura.",
     chk: ["Respondí a todas las partes de la tarea", "Usé las palabras pedidas", "Empecé las frases con mayúscula y terminé con punto", "Revisé los verbos y el orden de las palabras", "Comparé con la respuesta modelo y corregí lo que faltaba"] },
-  en: { leitura: "Reading", escrita: "Writing", lerOuvir: "Listen to the text", perguntasTxt: "Answer about the text", glossario: "Words from the text", irEscrita: "Go to writing", tarefa: "Task", palavrasN: "words", minimo: "minimum", usarPal: "Use these words:", verModelo: "See the model answer and check", modelo: "Model answer", confira: "Check your text:", escrevaAqui: "Write here…", salvo: "Saved on this device", carregando: "Loading the lesson…", semRede: "This lesson couldn't be downloaded. Check your internet connection and try again.", tentar: "Try again", unidade: "Unit", todasCertas: "All correct! Now, the writing.",
+  en: { pratica: "Practice", q_transformar: "Rewrite the sentence", praticaOk: "Grammar practice complete!", voltarLicao: "Back to the lesson", cena: "Scene", ti: {neg: "Make it negative", perg: "Make it a question", curta: "Use the short form (contraction)", completa: "Write it without a contraction", sim: "Answer yes (short answer)", nao: "Answer no (short answer)", sujeito: "Change the subject to", corrigir: "Correct the mistake", plural: "Make it plural", completar: "Complete the sentence"}, leitura: "Reading", escrita: "Writing", lerOuvir: "Listen to the text", perguntasTxt: "Answer about the text", glossario: "Words from the text", irEscrita: "Go to writing", tarefa: "Task", palavrasN: "words", minimo: "minimum", usarPal: "Use these words:", verModelo: "See the model answer and check", modelo: "Model answer", confira: "Check your text:", escrevaAqui: "Write here…", salvo: "Saved on this device", carregando: "Loading the lesson…", semRede: "This lesson couldn't be downloaded. Check your internet connection and try again.", tentar: "Try again", unidade: "Unit", todasCertas: "All correct! Now, the writing.",
     chk: ["I answered every part of the task", "I used the words asked for", "My sentences start with a capital letter and end with a full stop", "I checked the verbs and the word order", "I compared with the model answer and fixed what was missing"] },
-  fr: { leitura: "Lecture", escrita: "Écriture", lerOuvir: "Écouter le texte", perguntasTxt: "Répondez sur le texte", glossario: "Mots du texte", irEscrita: "Aller à l'écriture", tarefa: "Tâche", palavrasN: "mots", minimo: "minimum", usarPal: "Utilisez ces mots :", verModelo: "Voir la réponse modèle et vérifier", modelo: "Réponse modèle", confira: "Vérifiez votre texte :", escrevaAqui: "Écrivez ici…", salvo: "Enregistré sur cet appareil", carregando: "Chargement de la leçon…", semRede: "Impossible de télécharger cette leçon. Vérifiez votre connexion et réessayez.", tentar: "Réessayer", unidade: "Unité", todasCertas: "Tout est juste ! Maintenant, l'écriture.",
+  fr: { pratica: "Pratiquer", q_transformar: "Réécrivez la phrase", praticaOk: "Pratique de grammaire terminée !", voltarLicao: "Retour à la leçon", cena: "Scène", ti: {neg: "Mettez à la forme négative", perg: "Transformez en question", curta: "Utilisez la forme contractée", completa: "Écrivez sans contraction", sim: "Répondez oui (réponse courte)", nao: "Répondez non (réponse courte)", sujeito: "Remplacez le sujet par", corrigir: "Corrigez l'erreur", plural: "Mettez au pluriel", completar: "Complétez la phrase"}, leitura: "Lecture", escrita: "Écriture", lerOuvir: "Écouter le texte", perguntasTxt: "Répondez sur le texte", glossario: "Mots du texte", irEscrita: "Aller à l'écriture", tarefa: "Tâche", palavrasN: "mots", minimo: "minimum", usarPal: "Utilisez ces mots :", verModelo: "Voir la réponse modèle et vérifier", modelo: "Réponse modèle", confira: "Vérifiez votre texte :", escrevaAqui: "Écrivez ici…", salvo: "Enregistré sur cet appareil", carregando: "Chargement de la leçon…", semRede: "Impossible de télécharger cette leçon. Vérifiez votre connexion et réessayez.", tentar: "Réessayer", unidade: "Unité", todasCertas: "Tout est juste ! Maintenant, l'écriture.",
     chk: ["J'ai répondu à toutes les parties de la tâche", "J'ai utilisé les mots demandés", "Mes phrases commencent par une majuscule et finissent par un point", "J'ai vérifié les verbes et l'ordre des mots", "J'ai comparé avec la réponse modèle et corrigé ce qui manquait"] },
-  de: { leitura: "Lesen", escrita: "Schreiben", lerOuvir: "Text anhören", perguntasTxt: "Fragen zum Text", glossario: "Wörter aus dem Text", irEscrita: "Zum Schreiben", tarefa: "Aufgabe", palavrasN: "Wörter", minimo: "mindestens", usarPal: "Benutze diese Wörter:", verModelo: "Musterantwort ansehen und prüfen", modelo: "Musterantwort", confira: "Prüfe deinen Text:", escrevaAqui: "Schreib hier…", salvo: "Auf diesem Gerät gespeichert", carregando: "Lektion wird geladen…", semRede: "Diese Lektion konnte nicht geladen werden. Prüfe deine Internetverbindung und versuche es noch einmal.", tentar: "Nochmal versuchen", unidade: "Einheit", todasCertas: "Alles richtig! Jetzt das Schreiben.",
+  de: { pratica: "Üben", q_transformar: "Schreib den Satz um", praticaOk: "Grammatikübung geschafft!", voltarLicao: "Zurück zur Lektion", cena: "Szene", ti: {neg: "Verneine den Satz", perg: "Mach eine Frage daraus", curta: "Benutze die Kurzform", completa: "Schreib ohne Kurzform", sim: "Antworte mit Ja (Kurzantwort)", nao: "Antworte mit Nein (Kurzantwort)", sujeito: "Ersetze das Subjekt durch", corrigir: "Korrigiere den Fehler", plural: "Setze in den Plural", completar: "Ergänze den Satz"}, leitura: "Lesen", escrita: "Schreiben", lerOuvir: "Text anhören", perguntasTxt: "Fragen zum Text", glossario: "Wörter aus dem Text", irEscrita: "Zum Schreiben", tarefa: "Aufgabe", palavrasN: "Wörter", minimo: "mindestens", usarPal: "Benutze diese Wörter:", verModelo: "Musterantwort ansehen und prüfen", modelo: "Musterantwort", confira: "Prüfe deinen Text:", escrevaAqui: "Schreib hier…", salvo: "Auf diesem Gerät gespeichert", carregando: "Lektion wird geladen…", semRede: "Diese Lektion konnte nicht geladen werden. Prüfe deine Internetverbindung und versuche es noch einmal.", tentar: "Nochmal versuchen", unidade: "Einheit", todasCertas: "Alles richtig! Jetzt das Schreiben.",
     chk: ["Ich habe alle Teile der Aufgabe beantwortet", "Ich habe die verlangten Wörter benutzt", "Meine Sätze beginnen mit einem Großbuchstaben und enden mit einem Punkt", "Ich habe die Verben und die Wortstellung geprüft", "Ich habe mit der Musterantwort verglichen und verbessert"] }
 };
 const USA_MODELO = lg => !(IDI.textos && IDI.textos[lg]) && !(IDI.cod === "fr" && (lg === "pt" || lg === "es"));
@@ -456,20 +457,21 @@ function licao(id, aba) {
   corLinha(nivelDe(l).cor);
   if (!S.visto[l.id]) { S.visto[l.id] = 1; salvar(); }
   cabecalho(`<small class="selo-mini">${nivelDe(l).cod}</small> ${l.id}. ${esc(l.fr)}`, true);
-  const abas = ["dialogo", "vocab", "gramatica", ...(l.leitura ? ["leitura"] : []), ...(l.escrita ? ["escrita"] : []), "exercicios", ...(window.EvansFala && window.EvansFala.suportado() ? ["fala"] : []), ...(RQ_OK() && window.Raquel.serve(l) ? ["raquel"] : [])];
+  const abas = ["dialogo", "vocab", "gramatica", ...(l.trans && l.trans.length ? ["pratica"] : []), ...(l.leitura ? ["leitura"] : []), ...(l.escrita ? ["escrita"] : []), "exercicios", ...(window.EvansFala && window.EvansFala.suportado() ? ["fala"] : []), ...(RQ_OK() && window.Raquel.serve(l) ? ["raquel"] : [])];
   tela.innerHTML = `<div class="sub">${abas.map(a => `<button data-a="${a}" class="${a === aba ? "ativa" : ""}">${ico(a)}${a === "raquel" ? "RAQUEL" : a === "fala" ? esc(window.EvansFala.aba(S.lang)) : t(a)}</button>`).join("")}</div>${IDI.linguaDe(l, S.lang) !== S.lang && aba !== "raquel" ? `<p class="dica aviso-lingua" style="margin:0 0 10px">${esc(t("expOutra").replace("{lingua}", LGS.NOMES[S.lang][IDI.linguaDe(l, S.lang)]))}</p>` : ""}<div id="conteudo"></div>`;
   tela.querySelectorAll(".sub button").forEach(b => b.onclick = () => { pararVoz(); if (window.EvansFala) window.EvansFala.parar(); location.replace("#licao/" + l.id + "/" + b.dataset.a); });
   const c = $("#conteudo");
   if (aba === "vocab") return vocab(l, c);
   if (aba === "gramatica") { c.innerHTML = `<div class="cartao gram">${gramDe(l)}</div>
-      <div class="botoes"><button class="bt" onclick="location.replace('#licao/${l.id}/exercicios')">${t("comecar")}</button></div>`; return; }
+      <div class="botoes"><button class="bt" onclick="location.replace('#licao/${l.id}/${l.trans && l.trans.length ? "pratica" : "exercicios"}')">${t(l.trans && l.trans.length ? "pratica" : "comecar")}</button></div>`; return; }
   if (aba === "raquel") return raquelPainel(l, c);
   if (aba === "leitura" && l.leitura) return leitura(l, c);
   if (aba === "escrita" && l.escrita) return escrita(l, c);
+  if (aba === "pratica" && l.trans) return exercicios(l, c, "pratica");
   if (aba === "exercicios") return exercicios(l, c);
   if (aba === "fala" && window.EvansFala) return window.EvansFala.painel(l, c, {
     lang: S.lang, IDI, S, salvar, esc, ico, falar, pararVoz, som,
-    frases: x => x.dlg.map((d, i) => [limparFala(d[1]), dlgTr(x, i)]),
+    frases: x => [...x.dlg.map((d, i) => [limparFala(d[1]), dlgTr(x, i)]), ...(x.falar || []).map(f => [f[0], trLinha(f)])],
     voltar: x => location.replace("#licao/" + x.id + "/dialogo"), irExercicios: x => location.replace("#licao/" + x.id + "/exercicios")
   });
   dialogo(l, c);
@@ -480,7 +482,7 @@ function dialogo(l, c) {
   const rotTudo = on => on ? `${ico("parar")}${t("parar")}` : `${ico("play")}${t("ouvirTudo")}`;
   c.innerHTML = `<div class="botoes"><button class="bt" id="tudo">${rotTudo(false)}</button>
       <button class="bt sec" id="trad">${t(mostrarTrad ? "esconderTrad" : "mostrarTrad")}</button></div>
-    <div class="cartao conversa">${l.dlg.map((d, i) => `<div class="fala lado${pessoas.indexOf(d[0]) % 2}" style="--i:${i}"><span class="quem"><span class="av" style="--h:${(pessoas.indexOf(d[0]) * 137) % 360}">${esc(d[0].replace(/^(M\.|Mme|Mlle)\s*/, "").charAt(0))}</span>${esc(d[0])}</span>
+    ${l.cena2 ? `<h3 class="cena-tit">${esc(t("cena"))} 1${l.cenas ? " · " + esc(txtLingua(l.cenas[0])) : ""}</h3>` : ""}<div class="cartao conversa">${l.dlg.map((d, i) => `${l.cena2 && i === l.cena2 ? `</div><h3 class="cena-tit">${esc(t("cena"))} 2${l.cenas ? " · " + esc(txtLingua(l.cenas[1])) : ""}</h3><div class="cartao conversa">` : ""}<div class="fala lado${pessoas.indexOf(d[0]) % 2}" style="--i:${i}"><span class="quem"><span class="av" style="--h:${(pessoas.indexOf(d[0]) * 137) % 360}">${esc(d[0].replace(/^(M\.|Mme|Mlle)\s*/, "").charAt(0))}</span>${esc(d[0])}</span>
       <div class="txt"><div>${esc(d[1])}</div><div class="trad" ${mostrarTrad ? "" : "hidden"}>${esc(dlgTr(l, i))}</div></div>
       <button class="som" data-i="${i}" aria-label="ouvir">${ico("som")}</button></div>`).join("")}</div>`;
   const sons = [...c.querySelectorAll(".som")];
@@ -499,6 +501,8 @@ function dialogo(l, c) {
 
 // ---------- leitura (curso v2) ----------
 // l.leitura = { tit, texto: "parágrafos separados por \n", perguntas: [[pergunta, certa, [opções]]], glossario: [[inglês, pt, es, en]] }
+// frase extra [inglês, pt, es]: tradução na língua do aluno (ou a mais próxima)
+const trLinha = f => S.lang === "es" ? (f[2] || f[1]) : S.lang === "pt" ? (f[1] || f[2]) : (f[2] || f[1] || "");
 const trCampo = (arr, lg) => { const ix = { pt: 1, es: 2, en: 3 }; for (const g of [lg, "en", "es", "pt"]) if (ix[g] && arr[ix[g]]) return arr[ix[g]]; return ""; };
 const txtLingua = o => typeof o === "string" ? o : (o && [S.lang, "en", "es", "pt"].map(g => o[g]).find(Boolean)) || "";
 function leitura(l, c) {
@@ -797,19 +801,29 @@ const comAcento = s => String(s).toLowerCase().replace(/[’`]/g, "'").replace(/
 const blocosDe = s => String(s).replace(/[«»"“”„]/g, "").split(/\s+/).map(w => w.replace(/[.,!?;:…]+$/g, "")).filter(w => w && /[\p{L}\p{N}]/u.test(w));
 const unicos = a => [...new Set(a)];
 
-function montarQuiz(l) {
+function montarQuiz(l, modo) {
+  // curso v2, aba Praticar: reescrever frases (gramática) + as lacunas que sobraram dos exercícios
+  if (modo === "pratica") {
+    const qp = (l.trans || []).map(tr => {
+      const [cod, base, aceitas, extra] = tr, ti = t("ti") || {};
+      return { tipo: "transformar", instr: (ti[cod] || "") + (extra ? ": " + extra : ""), texto: base, certa: aceitas[0], aceitas, falar: aceitas[0] };
+    });
+    (l.ex || []).slice(IDI.qtdLacunas || 6).forEach(e => qp.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: e[0].replace("___", e[1]) }));
+    return embaralhar(qp);
+  }
   // lições com mais conteúdo (ex.: A1 ampliado) ganham mais questões, sorteadas a cada vez
   const idx = 1, trd = d => d[2], q = [];
   const VT = x => x.voc.map((v, i) => [v[0], vocTr(x, i)]), lv = VT(l), ld = l.dlg.map((d, i) => [d[0], d[1], dlgTr(l, i)]);
   const grande = lv.length >= 16;
-  embaralhar(l.ex).slice(0, IDI.qtdLacunas || 6).forEach(e => q.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: e[0].replace("___", e[1]) }));
+  const V2 = !!IDI.versao, n2 = (a, b) => V2 ? b : a;   // v2: mais questões de cada tipo
+  (V2 ? l.ex.slice(0, IDI.qtdLacunas) : embaralhar(l.ex).slice(0, IDI.qtdLacunas || 6)).forEach(e => q.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: e[0].replace("___", e[1]) }));
   const vs = embaralhar(lv); let p = 0;
   const tira = n => { const r = vs.slice(p, p + n); p += n; return r; };
-  tira(3).forEach(v => q.push({ tipo: "sentido", texto: v[0], certa: v[idx], ops: embaralhar(unicos([v[idx], ...embaralhar(lv.filter(x => x !== v)).map(x => x[idx])]).slice(0, 4)), falar: v[0] }));
-  tira(grande ? 2 : 1).forEach(vo => q.push({ tipo: "ouvir", certa: vo[0], ops: embaralhar(unicos([vo[0], ...embaralhar(lv.filter(x => x !== vo)).slice(0, 2).map(x => x[0])])), falar: vo[0] }));
+  tira(n2(3, 5)).forEach(v => q.push({ tipo: "sentido", texto: v[0], certa: v[idx], ops: embaralhar(unicos([v[idx], ...embaralhar(lv.filter(x => x !== v)).map(x => x[idx])]).slice(0, 4)), falar: v[0] }));
+  tira(n2(grande ? 2 : 1, 2)).forEach(vo => q.push({ tipo: "ouvir", certa: vo[0], ops: embaralhar(unicos([vo[0], ...embaralhar(lv.filter(x => x !== vo)).slice(0, 2).map(x => x[0])])), falar: vo[0] }));
   q.push({ tipo: "pares", pares: tira(4).map(v => [v[0], v[idx]]) });
   if (grande) q.push({ tipo: "pares", pares: tira(4).map(v => [v[0], v[idx]]) });
-  vs.slice(p).filter(v => !/[→/…(]/.test(v[0]) && v[0].split(" ").length <= 3).slice(0, grande ? 2 : 1)
+  vs.slice(p).filter(v => !/[→/…(]/.test(v[0]) && v[0].split(" ").length <= 3).slice(0, n2(grande ? 2 : 1, 3))
     .forEach(v => {
       // mais de uma palavra pode ter a mesma tradução (ex.: "nome" = name / first name): todas valem
       const alvo = semAcento(v[idx]);
@@ -817,12 +831,12 @@ function montarQuiz(l) {
       q.push({ tipo: "escrever", texto: v[idx], certa: v[0], aceitas, falar: v[0] });
     });
   const ds = embaralhar(ld);
-  ds.slice(0, 2).forEach(d => q.push({ tipo: "traduzir", texto: d[1], certa: trd(d), ops: embaralhar(unicos([trd(d), ...embaralhar(ld.filter(x => x !== d)).map(trd)]).slice(0, 3)), falar: d[1] }));
+  ds.slice(0, n2(2, 3)).forEach(d => q.push({ tipo: "traduzir", texto: d[1], certa: trd(d), ops: embaralhar(unicos([trd(d), ...embaralhar(ld.filter(x => x !== d)).map(trd)]).slice(0, 3)), falar: d[1] }));
   const todas = unicos(blocosDe(ld.map(d => d[1]).join(" ")));
-  ds.slice(2).filter(d => { const n = blocosDe(d[1]).length; return n >= 3 && n <= 10; }).slice(0, 3).forEach((d, k) => {
+  ds.slice(n2(2, 3)).filter(d => { const n = blocosDe(d[1]).length; return n >= 3 && n <= 10; }).slice(0, n2(3, 5)).forEach((d, k) => {
     const certas = blocosDe(d[1]);
     const distr = embaralhar(todas.filter(w => !certas.map(normTxt).includes(normTxt(w)))).slice(0, 3);
-    q.push({ tipo: k === 2 ? "ditado" : "montar", texto: trd(d), certa: d[1], blocos: embaralhar([...certas, ...distr]), falar: d[1] });
+    q.push({ tipo: k % 3 === 2 ? "ditado" : "montar", texto: trd(d), certa: d[1], blocos: embaralhar([...certas, ...distr]), falar: d[1] });
   });
   return embaralhar(q);
 }
@@ -843,8 +857,8 @@ function contar(el, ate, ms = 900) {
   requestAnimationFrame(passo);
 }
 
-function exercicios(l, c) {
-  const fila = montarQuiz(l), total = fila.length, inicioT = Date.now();
+function exercicios(l, c, modo) {
+  const fila = montarQuiz(l, modo), total = fila.length, inicioT = Date.now();
   let feitas = 0, acertos = 0, combo = 0, melhorCombo = 0, resposta = null, naoSei = false;
   c.innerHTML = `<div class="quiz" id="quiz" role="dialog" aria-label="${esc(t("exercicios"))}">
     <div class="q-topo"><button class="q-fechar" id="qFechar" aria-label="${esc(t("voltarMapa"))}">${ico("x")}</button>
@@ -862,7 +876,7 @@ function exercicios(l, c) {
     if (!fila.length) return fim();
     const p = fila[0];
     // "Não sei": nas questões de escrever ou montar, o aluno pode ver a resposta (conta como erro e volta na revisão)
-    const comNaoSei = ["escrever", "montar", "ditado"].includes(p.tipo);
+    const comNaoSei = ["escrever", "montar", "ditado", "transformar"].includes(p.tipo);
     pe.className = "q-pe"; pe.innerHTML = `${comNaoSei ? `<button class="q-naosei" id="qNaoSei">${t("naoSei")}</button>` : ""}<button class="bt3d" id="qVerificar" disabled>${t("verificar")}</button>`;
     const bt = $("#qVerificar");
     bt.onclick = () => verificar(p);
@@ -877,6 +891,7 @@ function exercicios(l, c) {
     if (p.tipo === "ouvir") html += `<div class="q-ouvir">${btSom(false)}${btSom(true)}</div>`;
     if (p.tipo === "montar") html += `<div class="q-balao">${MASCOTE()}<div class="q-fala"><span>${esc(p.texto)}</span></div></div>`;
     if (p.tipo === "ditado") html += `<div class="q-ouvir">${btSom(false)}${btSom(true)}</div>`;
+    if (p.tipo === "transformar") html += `<p class="q-instr">${esc(p.instr)}</p><div class="q-frase">${esc(p.texto)}</div><input class="q-input" id="qInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("digite"))}">`;
     if (p.tipo === "escrever") html += `<div class="q-balao">${MASCOTE()}<div class="q-fala"><span>${esc(p.texto)}</span></div></div><input class="q-input" id="qInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("digite"))}">`;
     if (["lacuna", "sentido", "ouvir", "traduzir"].includes(p.tipo)) html += `<div class="q-ops">${p.ops.map((o, k) => `<button class="q-op" data-v="${esc(o)}" style="--k:${k}"><span class="q-k">${k + 1}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
     if (p.tipo === "montar" || p.tipo === "ditado") html += `<div class="q-linha" id="qLinha"></div><div class="q-banco" id="qBanco">${p.blocos.map((w, k) => `<button class="q-bloco" data-k="${k}" style="--k:${k}">${esc(w)}</button>`).join("")}</div>`;
@@ -901,7 +916,7 @@ function exercicios(l, c) {
       });
     }
     // escrever
-    if (p.tipo === "escrever") { const inp = $("#qInput"); inp.focus(); inp.oninput = () => { resposta = inp.value; podeVerificarRef(inp.value.trim().length > 0); }; inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) verificar(p); }; }
+    if (p.tipo === "escrever" || p.tipo === "transformar") { const inp = $("#qInput"); inp.focus(); inp.oninput = () => { resposta = inp.value; podeVerificarRef(inp.value.trim().length > 0); }; inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) verificar(p); }; }
     // pares
     if (p.tipo === "pares") {
       let sel = null, erros = 0, ok = 0;
@@ -922,7 +937,7 @@ function exercicios(l, c) {
     let ok, nota = "";
     if (naoSei) ok = false;
     else if (p.tipo === "pares") ok = resposta === "__ok__";
-    else if (p.tipo === "escrever") {
+    else if (p.tipo === "escrever" || p.tipo === "transformar") {
       const lista = p.aceitas || [p.certa];
       const certa = lista.find(c => semAcento(resposta) === semAcento(c)) || lista.find(c => mesmaFrase(resposta, c));
       ok = !!certa;
@@ -943,7 +958,7 @@ function exercicios(l, c) {
     if (combo >= 2) { cb.hidden = false; cb.querySelector("b").textContent = combo; cb.classList.remove("pulsa"); void cb.offsetWidth; cb.classList.add("pulsa"); } else cb.hidden = true;
     const marco = ok && [3, 5, 10, 15].includes(combo);
     if (ok) { som(marco ? "combo" : "certo"); } else { som("errado"); vibrar([40, 60, 40]); corpo.classList.remove("treme"); void corpo.offsetWidth; corpo.classList.add("treme"); }
-    if (["lacuna", "sentido", "traduzir", "montar", "escrever"].includes(p.tipo) && p.falar) setTimeout(() => falar(p.falar), 150);
+    if (["lacuna", "sentido", "traduzir", "montar", "escrever", "transformar"].includes(p.tipo) && p.falar) setTimeout(() => falar(p.falar), 150);
     const elogio = t("elogios")[Math.floor(Math.random() * t("elogios").length)];
     pe.className = "q-pe " + (ok ? "certo" : "errado");
     pe.innerHTML = `<div class="q-feed"><span class="q-selo">${ico(ok ? "ok" : "x")}</span><div><b>${ok ? elogio : t("respCerta")}</b>
@@ -961,6 +976,16 @@ function exercicios(l, c) {
 
   const fim = () => {
     Peixe.retomar();
+    if (modo === "pratica") {   // a prática de gramática não conclui a lição: volta para ela
+      const nota = Math.round(acertos / total * 100); som("fim");
+      c.innerHTML = `<div class="quiz fim passou"><div class="r-topo">${MASCOTE("feliz pula")}<h2 class="r-tit">${esc(t("praticaOk"))}</h2><div class="estrelas grandes">${estrelas(nota)}</div></div>
+        <div class="r-cards"><div class="r-card pr"><span>${t("precisao")}</span><b>${ico("ok")}<em>${nota}%</em></b></div></div>
+        <div class="r-acoes"><button class="bt3d" id="rCont">${esc(t(l.leitura ? "leitura" : "exercicios"))}${ico("seta", "dir")}</button><button class="bt3d sec" id="rRef">${ico("refazer")}${t("refazer")}</button></div></div>`;
+      setTimeout(() => confete($("#conteudo")), 250);
+      $("#rRef").onclick = () => exercicios(l, c, modo);
+      $("#rCont").onclick = () => location.replace("#licao/" + l.id + "/" + (l.leitura ? "leitura" : "exercicios"));
+      return;
+    }
     const nota = Math.round(acertos / total * 100), seg = Math.round((Date.now() - inicioT) / 1000);
     const antes = pontos(), estavaLib = NIVEIS.map(nivelLiberado);
     const p = S.prog[l.id] || { melhor: 0, feita: false };
