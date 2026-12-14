@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Evans Languages — Livro do Aluno e Caderno de Exercícios do inglês novo (v2), por volume.
 
-O A1 novo tem 200 lições (20 unidades); cada volume reúne 5 unidades (50 lições).
-Usado por gerar.py (VOLUMES): python3 material/gerar.py en A1 pt es
+O A1 e o A2 novos têm 200 lições cada (20 unidades); cada volume reúne 5 unidades (50 lições).
+Usado por gerar.py (VOLUMES): python3 material/gerar.py en A1 pt es · python3 material/gerar.py en A2 pt es
 Made by Evangelista PS
 """
 import json, random, subprocess, re
@@ -208,7 +208,7 @@ def livro2(curso, nivel, lang, vol, div=None):
           <h3 class="sub">{e(t['rev_aprendeu'])}</h3><div class="caixa"><table class="sum">{tab}</table></div>
           <h3 class="sub">{e(t['rev_palavras'])}</h3><div class="chips grade">{''.join(f'<span><b>{e(v[0])}</b> {e(B.voc_tr(v))}</span>' for v in pal)}</div>""", rotr, f"rev{un}")
         itens = [x for l in ls for x in r.sample(l["ex"], 1)]
-        ex = "".join(f'<tr><td class="k">{k + 1}.</td><td>{e(dica2(x[0], lang)).replace("___", "<span class=linha></span>")}</td><td class="op">( {" · ".join(e(o) for o in sorted(x[2], key=lambda _: r.random()))} )</td></tr>' for k, x in enumerate(itens))
+        ex = esc_ex(itens, lang, r)
         cons = "".join(f'<tr><td>{e(t["obj1"].format(x=B.tema(l)).capitalize())}</td>{"".join(f"<td class=op><span class=cx></span>{e(o)}</td>" for o in t["rev_ops"])}</tr>' for l in ls)
         pc = f"""{h2(B, t['rev_consigo'])}<div class="caixa"><table class="consigo">{cons}</table></div>"""
         pp = f"""<h3 class="sub">{e(t['rev_pratica'])}</h3><div class="caixa"><table class="exA">{ex}</table></div>

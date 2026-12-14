@@ -305,7 +305,7 @@ h3.sub{{font-size:11.5pt;margin:5mm 0 2mm}}
 .glos{{columns:3;column-gap:6mm;font-size:8pt;line-height:1.35}}.glos div{{break-inside:avoid;padding:.5mm 0;border-bottom:.2mm solid #EEF3FA}}.glos b{{color:#0C2A57;font-weight:600}}.glos span{{color:#5F7396}}.glos em{{color:#B0BED6;font-style:normal;font-size:7pt}}
 .ex{{margin-bottom:4.5mm}}.ex h3{{font-size:11.5pt;font-weight:700;margin-bottom:2mm;display:flex;gap:2mm;align-items:center}}
 .ex h3 .l{{display:grid;place-items:center;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--cor);color:#0A2452;font:800 9pt Lexend}}
-.exA td{{padding:2.2mm 1.5mm;font-size:10.3pt;vertical-align:bottom}}.exA td.k{{width:6mm;color:#55698F}}.exA td.op{{color:#7A8BAA;font-size:8.3pt;white-space:nowrap;text-align:right}}
+.exA td{{padding:2.2mm 1.5mm;font-size:10.3pt;vertical-align:bottom}}.exA td.k{{width:6mm;color:#55698F}}.exA td.op{{color:#7A8BAA;font-size:8.3pt;white-space:nowrap;text-align:right}}.exA .op2{{color:#7A8BAA;font-size:8.3pt;margin-top:1.2mm;line-height:1.35}}
 .linha{{display:inline-block;border-bottom:.3mm solid #7E93B8;min-width:26mm}}
 .liga{{display:flex;gap:10mm}}.liga div{{flex:1}}.liga p{{margin:0 0 3.2mm;font-size:10.3pt}}.liga .en{{font-weight:600;color:#0C2A57}}
 .escr{{height:10.5mm;border-bottom:.3mm solid #9FB2D2;background:#fff}}
@@ -449,8 +449,14 @@ def livro(curso, nivel, lang, div=None):
 
 # ---------------------------------------------------------------- Caderno de Exercícios
 def ex_escolha(itens, lang, r, ini=0):
-    return "".join(f'<tr><td class="k">{ini + k + 1}.</td><td>{e(dica(x[0], lang)).replace("___", "<span class=linha></span>")}</td>'
-                   f'<td class="op">( {" · ".join(e(o) for o in sorted(x[2], key=lambda _: r.random()))} )</td></tr>' for k, x in enumerate(itens))
+    def um(k, x):
+        frase = e(dica(x[0], lang)).replace("___", "<span class=linha></span>")
+        ops = f'( {" · ".join(e(o) for o in sorted(x[2], key=lambda _: r.random()))} )'
+        # opções longas (frases inteiras, ex.: "Ordem certa") vão numa linha própria, embaixo da frase
+        if sum(len(o) for o in x[2]) > 45:
+            return f'<tr><td class="k">{ini + k + 1}.</td><td colspan="2">{frase}<div class="op2">{ops}</div></td></tr>'
+        return f'<tr><td class="k">{ini + k + 1}.</td><td>{frase}</td><td class="op">{ops}</td></tr>'
+    return "".join(um(k, x) for k, x in enumerate(itens))
 
 
 def ex_liga(B, pares, r):
