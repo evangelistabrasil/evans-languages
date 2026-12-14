@@ -1,0 +1,611 @@
+# Evans Languages — inglês v2 · A2 · Unidade 25 "The future: will" · lições 241–245
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=241, tit="I think it will rain", pt="will para previsões: I think…, probably", es="will para predicciones: I think…, probably", en="will for predictions: I think…, probably",
+ cenas=[dict(pt="O piquenique", es="El pícnic", en="The picnic"), dict(pt="O jogo de amanhã", es="El partido de mañana", en="Tomorrow's match")],
+ dlg=[
+  ["Ella", "Let's have a picnic in the park tomorrow!", "Vamos fazer um piquenique no parque amanhã!", "¡Hagamos un pícnic en el parque mañana!"],
+  ["Sam", "Hmm, look at the sky. I think it will rain.", "Hum, olha o céu. Acho que vai chover.", "Mmm, mira el cielo. Creo que va a llover."],
+  ["Ella", "No, it won't. The clouds will go away tonight.", "Não vai, não. As nuvens vão embora hoje à noite.", "No, no lloverá. Las nubes se irán esta noche."],
+  ["Sam", "Are you sure? It'll probably be cold, too.", "Tem certeza? Provavelmente vai fazer frio também.", "¿Estás segura? Probablemente hará frío también."],
+  ["Ella", "We'll take blankets. And I'll make my famous sandwiches.", "A gente leva cobertores. E eu faço os meus sanduíches famosos.", "Llevaremos mantas. Y yo haré mis famosos bocadillos."],
+  ["Sam", "OK. Will Tom and Lucy come?", "Tá. O Tom e a Lucy vão?", "Vale. ¿Vendrán Tom y Lucy?"],
+  ["Ella", "Tom will definitely come. Lucy probably won't — she works on Saturdays.", "O Tom vai com certeza. A Lucy provavelmente não — ela trabalha aos sábados.", "Tom vendrá seguro. Lucy probablemente no, trabaja los sábados."],
+  ["Sam", "Fine. But if it rains, I'll say \"I told you so\"!", "Tudo bem. Mas, se chover, eu vou dizer \"eu avisei\"!", "Vale. ¡Pero si llueve, diré \"te lo dije\"!"],
+ ],
+ cena2=[
+  ["Dad", "Who do you think will win the match tomorrow?", "Quem você acha que vai ganhar o jogo amanhã?", "¿Quién crees que ganará el partido mañana?"],
+  ["Kid", "City, of course. They'll score at least three goals.", "O City, claro. Eles vão fazer pelo menos três gols.", "El City, claro. Marcarán por lo menos tres goles."],
+  ["Dad", "I don't think they'll win. Their best player is injured.", "Acho que eles não vão ganhar. O melhor jogador deles está machucado.", "No creo que ganen. Su mejor jugador está lesionado."],
+  ["Kid", "Don't worry, Dad. You'll see!", "Não se preocupa, pai. Você vai ver!", "No te preocupes, papá. ¡Ya verás!"],
+ ],
+ voc=[
+  ["will", "(futuro) vai…, -rá", "(futuro) -rá", "used to talk about the future"],
+  ["it will rain", "vai chover", "lloverá, va a llover", "a prediction about the weather"],
+  ["won't (= will not)", "não vai", "no -rá", "negative of will"],
+  ["'ll (= will)", "(forma curta de will)", "(forma corta de will)", "I'll, you'll, it'll…"],
+  ["picnic", "piquenique", "pícnic", "a meal you eat outside"],
+  ["sky", "céu", "cielo", "where you see clouds and the sun"],
+  ["cloud", "nuvem", "nube", "white or grey thing in the sky"],
+  ["go away", "ir embora", "irse", "leave, disappear"],
+  ["probably", "provavelmente", "probablemente", "it's likely"],
+  ["blanket", "cobertor", "manta", "a warm cover for a bed or picnic"],
+  ["definitely", "com certeza", "seguro, sin duda", "100% sure"],
+  ["I told you so.", "Eu avisei.", "Te lo dije.", "I was right"],
+  ["win the match", "ganhar o jogo", "ganar el partido", "be the best team in a game"],
+  ["score a goal", "fazer um gol", "marcar un gol", "put the ball in the net"],
+  ["at least", "pelo menos", "por lo menos", "not less than"],
+  ["injured", "machucado, lesionado", "lesionado", "hurt, often in sport"],
+ ],
+ gram=dict(
+  pt="<b>will — previsões</b><br>• Forma: <b>will + verbo</b> (igual para todas as pessoas): <i>It <b>will rain</b>. · They<b>'ll win</b>. · She<b>'ll come</b>.</i><br>• Forma curta: <i>I'll · you'll · he'll · she'll · it'll · we'll · they'll</i>" + HR +
+     "<b>Negativa e pergunta</b><br>• <b>won't</b> (= will not): <i>It <b>won't</b> rain. · Lucy <b>won't</b> come.</i><br>• <i><b>Will</b> Tom <b>come</b>? — Yes, he <b>will</b>. / No, he <b>won't</b>.</i>" + HR +
+     "<b>Opinião sobre o futuro</b><br>• <i><b>I think</b> it will rain. · <b>I don't think</b> they'll win.</i> (não diga <i>I think they won't win</i>)<br>• <i>It'll <b>probably</b> be cold. · Tom will <b>definitely</b> come.</i><br>• Posição: <i>will <b>probably</b></i> · mas <i><b>probably</b> won't</i>" + HR +
+     "<b>Cuidado</b><br>• Sem <i>to</i>: <i>It will <b>to</b> rain</i> ✘ → <i>It will rain</i> ✔ · Sem -s: <i>She will comes</i> ✘",
+  es="<b>will — predicciones</b><br>• Forma: <b>will + verbo</b> (igual para todas las personas): <i>It <b>will rain</b>. · They<b>'ll win</b>. · She<b>'ll come</b>.</i><br>• Forma corta: <i>I'll · you'll · he'll · she'll · it'll · we'll · they'll</i>" + HR +
+     "<b>Negativa y pregunta</b><br>• <b>won't</b> (= will not): <i>It <b>won't</b> rain. · Lucy <b>won't</b> come.</i><br>• <i><b>Will</b> Tom <b>come</b>? — Yes, he <b>will</b>. / No, he <b>won't</b>.</i>" + HR +
+     "<b>Opinión sobre el futuro</b><br>• <i><b>I think</b> it will rain. · <b>I don't think</b> they'll win.</i> (no digas <i>I think they won't win</i>)<br>• <i>It'll <b>probably</b> be cold. · Tom will <b>definitely</b> come.</i><br>• Posición: <i>will <b>probably</b></i> · pero <i><b>probably</b> won't</i>" + HR +
+     "<b>Cuidado</b><br>• Sin <i>to</i>: <i>It will <b>to</b> rain</i> ✘ → <i>It will rain</i> ✔ · Sin -s: <i>She will comes</i> ✘",
+  en="<b>will — predictions</b>: <b>will + verb</b> (same for all persons): <i>It will rain. · They'll win.</i>" + HR +
+     "<b>Negative / question</b>: <i>It won't rain. · Will Tom come? — Yes, he will. / No, he won't.</i>" + HR +
+     "<b>Opinions</b>: <i>I think it will rain. · I don't think they'll win. · It'll probably be cold. · He'll definitely come. · She probably won't.</i>" + HR +
+     "No <i>to</i>, no <i>-s</i>: <i>It will rain. · She will come.</i>",
+ ),
+ leitura=dict(
+  tit="What will school be like in 2040?",
+  texto="We asked teachers and students: what will schools be like in fifteen years?\n\"I think every student will have a robot assistant,\" says Max, fourteen. \"It'll help with homework and explain the hardest maths.\"\nTeacher Ana Ruiz doesn't agree. \"I don't think robots will replace teachers. Children will always need people to talk to.\" But she thinks lessons will probably be shorter, and students will learn more outside, in parks and museums.\nWill there be books? \"Definitely,\" says librarian Joe Park. \"People said books would disappear twenty years ago, and they're still here.\"\nAnd exams? Most students hope they won't exist. \"They'll probably still exist,\" laughs Ana, \"but maybe they'll be on computers.\"\nOne thing is sure: in 2040, students will still forget their homework!",
+  perguntas=[
+   ["What does Max think every student will have?", "a robot assistant", ["a robot assistant", "a laptop", "a private teacher"]],
+   ["What does Ana Ruiz think about robots?", "They won't replace teachers.", ["They won't replace teachers.", "They will replace teachers.", "They will teach maths."]],
+   ["Where will students learn more, according to Ana?", "outside, in parks and museums", ["outside, in parks and museums", "at home", "on robots"]],
+   ["What does Joe Park think about books?", "They will definitely exist.", ["They will definitely exist.", "They will disappear.", "They will be very expensive."]],
+   ["What is sure for 2040?", "Students will still forget their homework.", ["Students will still forget their homework.", "There will be no exams.", "Schools will close."]],
+  ],
+  glossario=[["assistant", "assistente", "asistente", "a helper"], ["replace", "substituir", "sustituir", "take the place of"], ["librarian", "bibliotecário", "bibliotecario", "a person who works in a library"], ["disappear", "desaparecer", "desaparecer", "stop existing"], ["exist", "existir", "existir", "be real"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva previsões para o próximo ano (cerca de 80 palavras): sobre você, a sua família, o seu time ou a sua cidade. Use I think … will, I don't think … will, probably e definitely.",
+   es="Escribe predicciones para el próximo año (unas 80 palabras): sobre ti, tu familia, tu equipo o tu ciudad. Usa I think … will, I don't think … will, probably y definitely.",
+   en="Write predictions for next year (about 80 words): about you, your family, your team or your city. Use I think … will, I don't think … will, probably and definitely."),
+  min=70, usar=["I think", "will", "I don't think", "probably", "definitely"],
+  modelo="Next year will be an exciting year for my family. I think my sister will finish university in June, and she'll probably get a job in a hospital. My parents will definitely go to Portugal, because they've already bought the tickets. I don't think my brother will pass his driving test the first time. He's a terrible driver! And me? I think I'll speak much better English, and I'll probably start my own app business. My football team won't win the league, but I'll still watch every match.",
+  dicas=dict(pt="will + verbo (sem to); won't; I think / I don't think + will; will probably / probably won't; definitely.", es="will + verbo (sin to); won't; I think / I don't think + will; will probably / probably won't; definitely.", en="will + verb (no to); won't; I think / I don't think + will; will probably / probably won't; definitely."),
+ ),
+ ex=[
+  ["Let's have a ___ in the park tomorrow!", "picnic", ["picnic", "picnics", "picnicking"]],
+  ["Look at the ___.", "sky", ["sky", "ski", "skies'"]],
+  ["I think it will ___.", "rain", ["rain", "to rain", "rains"]],
+  ["No, it ___. The clouds will go away.", "won't", ["won't", "doesn't", "isn't"]],
+  ["The ___ will go away tonight.", "clouds", ["clouds", "clowns", "crowds"]],
+  ["It'll ___ be cold, too.", "probably", ["probably", "probable", "probability"]],
+  ["We'll take ___.", "blankets", ["blankets", "blanks", "blanket's"]],
+  ["___ Tom and Lucy come?", "Will", ["Will", "Do", "Are"]],
+  ["Tom will ___ come.", "definitely", ["definitely", "definite", "define"]],
+  ["Lucy probably ___ — she works on Saturdays.", "won't", ["won't", "will not to", "doesn't will"]],
+  ["They'll score at ___ three goals.", "least", ["least", "last", "less"]],
+  ["Their best player is ___.", "injured", ["injured", "injury", "injure"]],
+ ],
+ ex2=[
+  ["She will ___ late. (chegar)", "arrive", ["arrive", "arrives", "to arrive"]],
+  ["I ___ think it will snow.", "don't", ["don't", "won't", "am not"]],
+  ["Will it rain? — No, it ___.", "won't", ["won't", "doesn't", "will"]],
+  ["It ___ probably be hot tomorrow.", "will", ["will", "is", "does"]],
+  ["They ___ win. (não vão)", "won't", ["won't", "don't", "aren't"]],
+  ["will not = ___", "won't", ["won't", "wont", "willn't"]],
+  ["He'll ___ be there. (com certeza)", "definitely", ["definitely", "definite", "sure"]],
+  ["She probably ___ come.", "won't", ["won't", "will", "doesn't"]],
+ ],
+ falar=[
+  ["Let's have a picnic tomorrow!", "Vamos fazer um piquenique amanhã!", "¡Hagamos un pícnic mañana!"],
+  ["Look at the sky. I think it will rain.", "Olha o céu. Acho que vai chover.", "Mira el cielo. Creo que va a llover."],
+  ["No, it won't.", "Não vai, não.", "No, no lloverá."],
+  ["It'll probably be cold, too.", "Provavelmente vai fazer frio também.", "Probablemente hará frío también."],
+  ["We'll take blankets.", "A gente leva cobertores.", "Llevaremos mantas."],
+  ["Tom will definitely come.", "O Tom vai com certeza.", "Tom vendrá seguro."],
+  ["If it rains, I'll say I told you so!", "Se chover, vou dizer que eu avisei!", "¡Si llueve, diré que te lo dije!"],
+  ["Who do you think will win the match?", "Quem você acha que vai ganhar o jogo?", "¿Quién crees que ganará el partido?"],
+  ["I don't think they'll win.", "Acho que eles não vão ganhar.", "No creo que ganen."],
+  ["You'll see!", "Você vai ver!", "¡Ya verás!"],
+ ],
+ trans=[
+  ["neg", "It will rain tomorrow.", ["It won't rain tomorrow.", "It will not rain tomorrow."]],
+  ["perg", "Tom will come.", ["Will Tom come?"]],
+  ["sim", "Will they win?", ["Yes, they will."]],
+  ["nao", "Will it be cold?", ["No, it won't.", "No, it will not."]],
+  ["corrigir", "It will to rain.", ["It will rain.", "It'll rain."]],
+  ["corrigir", "She will comes tomorrow.", ["She will come tomorrow.", "She'll come tomorrow."]],
+  ["corrigir", "I think they won't win.", ["I don't think they'll win.", "I don't think they will win."]],
+  ["completar", "(Acho que vai fazer sol amanhã) ___.", ["I think it will be sunny tomorrow.", "I think it'll be sunny tomorrow."]],
+  ["completar", "(Ela provavelmente não vem) ___.", ["She probably won't come.", "She probably will not come."]],
+  ["completar", "(Quem vai ganhar?) ___?", ["Who will win?", "Who'll win?"]],
+ ],
+))
+
+L.append(dict(
+ id=242, tit="I'll get it!", pt="will para decisões na hora", es="will para decisiones en el momento", en="will for instant decisions",
+ cenas=[dict(pt="Uma noite agitada", es="Una noche movida", en="A busy evening"), dict(pt="No café", es="En la cafetería", en="At the café")],
+ dlg=[
+  ["Mum", "Oh, the phone's ringing!", "Ah, o telefone está tocando!", "¡Ay, está sonando el teléfono!"],
+  ["Leo", "I'll get it! … Mum, it's Aunt Sue.", "Eu atendo! … Mãe, é a tia Sue.", "¡Ya lo cojo yo! … Mamá, es la tía Sue."],
+  ["Mum", "Tell her I'll call her back in ten minutes. I'm cooking.", "Fala para ela que eu ligo de volta em dez minutos. Estou cozinhando.", "Dile que la llamo en diez minutos. Estoy cocinando."],
+  ["Leo", "OK. … Mum, we haven't got any milk.", "Tá. … Mãe, a gente não tem leite.", "Vale. … Mamá, no tenemos leche."],
+  ["Mum", "Really? Then I'll make the sauce without milk.", "Sério? Então eu faço o molho sem leite.", "¿En serio? Entonces haré la salsa sin leche."],
+  ["Leo", "No, wait. I'll go to the shop. It's only two minutes away.", "Não, espera. Eu vou à loja. É só a dois minutos daqui.", "No, espera. Voy yo a la tienda. Está a solo dos minutos."],
+  ["Mum", "Thanks, love. Take my purse — it's on the table.", "Obrigada, querido. Leva a minha carteira — está na mesa.", "Gracias, cariño. Coge mi monedero, está en la mesa."],
+  ["Leo", "Got it. And I'll buy some ice cream for dessert!", "Peguei. E vou comprar sorvete para a sobremesa!", "Vale. ¡Y compraré helado para el postre!"],
+ ],
+ cena2=[
+  ["Waiter", "What would you like?", "O que vai querer?", "¿Qué le pongo?"],
+  ["Jo", "I'll have a cappuccino and a piece of carrot cake, please.", "Vou querer um cappuccino e um pedaço de bolo de cenoura, por favor.", "Tomaré un capuchino y un trozo de tarta de zanahoria, por favor."],
+  ["Waiter", "Sorry, there's no carrot cake left.", "Desculpe, não sobrou bolo de cenoura.", "Lo siento, no queda tarta de zanahoria."],
+  ["Jo", "Oh. Then I'll try the lemon tart.", "Ah. Então vou experimentar a torta de limão.", "Ah. Entonces probaré la tarta de limón."],
+ ],
+ voc=[
+  ["I'll get it!", "Eu atendo! / Deixa que eu pego!", "¡Ya lo cojo yo!", "I'll answer the phone or the door"],
+  ["ring → ringing", "tocar (telefone)", "sonar", "make a sound (phone, bell)"],
+  ["call back", "ligar de volta", "devolver la llamada", "phone someone again later"],
+  ["cook → cooking", "cozinhar", "cocinar", "make food"],
+  ["haven't got any", "não ter nenhum", "no tener nada de", "have zero of something"],
+  ["sauce", "molho", "salsa", "a liquid you put on food"],
+  ["without", "sem", "sin", "not with"],
+  ["Wait.", "Espera.", "Espera.", "stop for a moment"],
+  ["two minutes away", "a dois minutos daqui", "a dos minutos", "near: a two-minute walk"],
+  ["love (to a person)", "querido(a)", "cariño", "a friendly word in British English"],
+  ["purse", "carteira, porta-moedas", "monedero", "a small bag for money"],
+  ["Got it.", "Entendi. / Peguei.", "Vale. / Entendido.", "I understand"],
+  ["dessert", "sobremesa", "postre", "sweet food after the main meal"],
+  ["ready to order", "pronto para pedir", "listo para pedir", "you know what you want to eat"],
+  ["I'll have…", "Vou querer…", "Tomaré…", "used to order food"],
+  ["there's no … left", "não sobrou …", "no queda …", "it's finished"],
+ ],
+ gram=dict(
+  pt="<b>will — decisão na hora</b><br>• Usamos <b>I'll</b> quando decidimos <b>no momento em que falamos</b>:<br>• <i>The phone's ringing. — <b>I'll get it!</b></i><br>• <i>We haven't got any milk. — <b>I'll go</b> to the shop.</i>" + HR +
+     "<b>Pedir num restaurante ou café</b><br>• <i><b>I'll have</b> a cappuccino, please. · Then <b>I'll try</b> the lemon tart.</i>" + HR +
+     "<b>will × going to</b><br>• Decisão <b>agora</b> → <b>will</b>: <i>OK, I'll call her back.</i><br>• Plano <b>já decidido antes</b> → <b>going to</b>: <i>I'm going to visit Sue on Sunday.</i> (mais na lição 245)" + HR +
+     "<b>Cuidado</b><br>• Para decisões na hora, não use o presente: <i>I go to the shop!</i> ✘ → <i>I'll go to the shop!</i> ✔",
+  es="<b>will — decisión en el momento</b><br>• Usamos <b>I'll</b> cuando decidimos <b>en el momento en que hablamos</b>:<br>• <i>The phone's ringing. — <b>I'll get it!</b></i><br>• <i>We haven't got any milk. — <b>I'll go</b> to the shop.</i>" + HR +
+     "<b>Pedir en un restaurante o cafetería</b><br>• <i><b>I'll have</b> a cappuccino, please. · Then <b>I'll try</b> the lemon tart.</i>" + HR +
+     "<b>will × going to</b><br>• Decisión <b>ahora</b> → <b>will</b>: <i>OK, I'll call her back.</i><br>• Plan <b>ya decidido antes</b> → <b>going to</b>: <i>I'm going to visit Sue on Sunday.</i> (más en la lección 245)" + HR +
+     "<b>Cuidado</b><br>• Para decisiones en el momento, no uses el presente: <i>I go to the shop!</i> ✘ → <i>I'll go to the shop!</i> ✔",
+  en="<b>will — instant decisions</b>: we decide <b>while we're speaking</b>: <i>The phone's ringing. — I'll get it! · We haven't got any milk. — I'll go to the shop.</i>" + HR +
+     "<b>Ordering</b>: <i>I'll have a cappuccino, please.</i>" + HR +
+     "<b>will × going to</b>: decision now → will · plan made before → going to." + HR +
+     "Not <i>I go to the shop!</i> → <i>I'll go to the shop!</i>",
+ ),
+ leitura=dict(
+  tit="The day everything went wrong",
+  texto="Last Saturday was my sister Kate's wedding, and I was in charge of the party. At ten o'clock everything was perfect. Then the problems started.\nFirst, the florist called: the flowers were in the wrong town. \"Don't worry,\" I said. \"I'll drive there and get them.\"\nAt twelve, the cake fell on the floor. My uncle Peter, a baker, said, \"I'll make a new one. Give me three hours!\"\nAt three, the DJ said he was ill. My cousin Ana smiled. \"No problem. I'll play the music — I've got a great playlist on my phone.\"\nThen, at five, it started to rain. Everybody looked at me. I took a deep breath and said, \"OK. We'll move the party inside.\"\nAnd you know what? It was the best wedding party our family has ever had.",
+  perguntas=[
+   ["What was the writer in charge of?", "the party", ["the party", "the flowers", "the music"]],
+   ["What was wrong with the flowers?", "They were in the wrong town.", ["They were in the wrong town.", "They were the wrong colour.", "They were too expensive."]],
+   ["Who made a new cake?", "Uncle Peter", ["Uncle Peter", "Ana", "Kate"]],
+   ["Why did Ana play the music?", "The DJ was ill.", ["The DJ was ill.", "The DJ was late.", "Kate asked her."]],
+   ["What did they do when it started to rain?", "They moved the party inside.", ["They moved the party inside.", "They stopped the party.", "They went home."]],
+  ],
+  glossario=[["in charge of", "responsável por", "a cargo de", "the person who organises"], ["florist", "florista", "florista", "a person who sells flowers"], ["baker", "padeiro, confeiteiro", "pastelero, panadero", "a person who makes bread and cakes"], ["playlist", "lista de músicas", "lista de canciones", "a list of songs"], ["deep breath", "respiração funda", "respiración profunda", "a lot of air into your body"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um pequeno diálogo ou história (cerca de 80 palavras) em que acontecem vários problemas e as pessoas decidem na hora o que fazer. Use I'll, we'll e she'll/he'll para as decisões.",
+   es="Escribe un pequeño diálogo o historia (unas 80 palabras) en la que pasan varios problemas y las personas deciden en el momento qué hacer. Usa I'll, we'll y she'll/he'll para las decisiones.",
+   en="Write a short dialogue or story (about 80 words) where several problems happen and people decide what to do at that moment. Use I'll, we'll and she'll/he'll for the decisions."),
+  min=70, usar=["I'll", "We'll", "Don't worry", "I'll call"],
+  modelo="Yesterday my friends came to my flat to watch a film. Ten minutes before they arrived, the TV stopped working. \"Don't worry,\" said my brother. \"I'll fix it.\" But he couldn't. Then Marta had an idea: \"We'll watch it on my laptop.\" Next, we didn't have any popcorn. \"I'll go to the supermarket,\" said Rafa. Finally, the pizza was very late. \"I'll call the restaurant,\" I said. In the end, we watched the film at eleven, but it was a great night!",
+  dicas=dict(pt="I'll / we'll + verbo para decisões na hora; os problemas no passado; Don't worry.", es="I'll / we'll + verbo para decisiones en el momento; los problemas en pasado; Don't worry.", en="I'll / we'll + verb for instant decisions; the problems in the past; Don't worry."),
+ ),
+ ex=[
+  ["Oh, the phone's ___!", "ringing", ["ringing", "ring", "rang"]],
+  ["I'll ___ it!", "get", ["get", "got", "getting"]],
+  ["Tell her I'll call her ___ in ten minutes.", "back", ["back", "again", "return"]],
+  ["We haven't got ___ milk.", "any", ["any", "some", "no"]],
+  ["Then I'll make the ___ without milk.", "sauce", ["sauce", "source", "saucer"]],
+  ["I'll go to the shop. It's only two minutes ___.", "away", ["away", "far", "long"]],
+  ["Take my ___ — it's on the table.", "purse", ["purse", "pulse", "purpose"]],
+  ["And I'll buy some ice cream for ___!", "dessert", ["dessert", "desert", "deserve"]],
+  ["What would you like? — I'll have a ___ and a piece of cake.", "cappuccino", ["cappuccino", "capuccino", "cappucino"]],
+  ["I'll ___ a cappuccino, please.", "have", ["have", "having", "had"]],
+  ["Sorry, there's no carrot cake ___.", "left", ["left", "leave", "last"]],
+  ["Then I'll ___ the lemon tart.", "try", ["try", "tried", "trying"]],
+ ],
+ ex2=[
+  ["Someone's at the door. — I'll ___ it.", "get", ["get", "to get", "getting"]],
+  ["I'm hungry. — I'll ___ you a sandwich.", "make", ["make", "do", "made"]],
+  ["It's cold in here. — I'll ___ the window.", "close", ["close", "closing", "closed"]],
+  ["Decisão na hora → ___", "will", ["will", "going to", "present simple"]],
+  ["I can't open this jar. — I'll ___ you.", "help", ["help", "helping", "to help"]],
+  ["You look tired. — OK, I'll go ___ bed.", "to", ["to", "in", "at"]],
+  ["I'll ___ the chicken salad, please. (pedir)", "have", ["have", "take of", "eat of"]],
+  ["The bus is late. — We'll ___ a taxi.", "take", ["take", "do", "make"]],
+ ],
+ falar=[
+  ["The phone's ringing!", "O telefone está tocando!", "¡Está sonando el teléfono!"],
+  ["I'll get it!", "Eu atendo!", "¡Ya lo cojo yo!"],
+  ["Tell her I'll call her back.", "Fala para ela que eu ligo de volta.", "Dile que la llamo luego."],
+  ["Then I'll make the sauce without milk.", "Então eu faço o molho sem leite.", "Entonces haré la salsa sin leche."],
+  ["Wait. I'll go to the shop.", "Espera. Eu vou à loja.", "Espera. Voy yo a la tienda."],
+  ["I'll buy some ice cream for dessert!", "Vou comprar sorvete para a sobremesa!", "¡Compraré helado para el postre!"],
+  ["What would you like?", "O que vai querer?", "¿Qué le pongo?"],
+  ["I'll have a cappuccino, please.", "Vou querer um cappuccino, por favor.", "Tomaré un capuchino, por favor."],
+  ["Sorry, there's no carrot cake left.", "Desculpe, não sobrou bolo de cenoura.", "Lo siento, no queda tarta de zanahoria."],
+  ["Then I'll try the lemon tart.", "Então vou experimentar a torta de limão.", "Entonces probaré la tarta de limón."],
+ ],
+ trans=[
+  ["neg", "I'll call her back.", ["I won't call her back.", "I will not call her back."]],
+  ["perg", "You'll get it.", ["Will you get it?"]],
+  ["sujeito", "I'll go to the shop.", ["We'll go to the shop.", "We will go to the shop."], "We"],
+  ["corrigir", "The phone's ringing. — I get it!", ["I'll get it!", "I will get it!"]],
+  ["corrigir", "I'll to make the sauce.", ["I'll make the sauce.", "I will make the sauce."]],
+  ["corrigir", "I will having the fish, please.", ["I will have the fish, please.", "I'll have the fish, please."]],
+  ["corrigir", "There's no cake leave.", ["There's no cake left.", "There is no cake left."]],
+  ["completar", "(Eu abro a porta) ___.", ["I'll open the door.", "I will open the door."]],
+  ["completar", "(Vou querer uma água, por favor) ___.", ["I'll have a water, please.", "I'll have some water, please.", "I will have a water, please."]],
+  ["completar", "(Então a gente pega um táxi) ___.", ["Then we'll take a taxi.", "Then we will take a taxi.", "Then we'll get a taxi."]],
+ ],
+))
+
+L.append(dict(
+ id=243, tit="I promise I won't forget", pt="Ofertas e promessas: I'll…, Shall I…?", es="Ofrecimientos y promesas: I'll…, Shall I…?", en="Offers and promises: I'll…, Shall I…?",
+ cenas=[dict(pt="Antes da viagem", es="Antes del viaje", en="Before the trip"), dict(pt="A caixa pesada", es="La caja pesada", en="The heavy box")],
+ dlg=[
+  ["Grace", "Thanks for looking after my flat while I'm away, Tim.", "Obrigada por cuidar do meu apartamento enquanto eu estiver fora, Tim.", "Gracias por cuidar de mi piso mientras estoy fuera, Tim."],
+  ["Tim", "No problem. I'll water the plants every day, I promise.", "Sem problema. Vou regar as plantas todo dia, prometo.", "No hay problema. Regaré las plantas todos los días, te lo prometo."],
+  ["Grace", "And please feed the cat twice a day.", "E, por favor, dê comida para o gato duas vezes por dia.", "Y, por favor, da de comer al gato dos veces al día."],
+  ["Tim", "Of course. I won't forget. Shall I take your post in too?", "Claro. Não vou esquecer. Quer que eu pegue a sua correspondência também?", "Claro. No se me olvidará. ¿Te recojo también el correo?"],
+  ["Grace", "Yes, please. That's very kind. Oh, and the heating is broken.", "Sim, por favor. Muita gentileza. Ah, e o aquecedor está quebrado.", "Sí, por favor. Qué amable. Ah, y la calefacción está rota."],
+  ["Tim", "Don't worry. I'll call a repair man on Monday.", "Não se preocupe. Eu chamo um técnico na segunda.", "No te preocupes. Llamaré a un técnico el lunes."],
+  ["Grace", "You're the best neighbour ever. I'll bring you something from Japan!", "Você é o melhor vizinho do mundo. Vou te trazer alguma coisa do Japão!", "Eres el mejor vecino del mundo. ¡Te traeré algo de Japón!"],
+  ["Tim", "Have a great trip. I'll send you photos of the cat every day!", "Faça uma ótima viagem. Vou te mandar fotos do gato todo dia!", "¡Buen viaje! ¡Te mandaré fotos del gato todos los días!"],
+ ],
+ cena2=[
+  ["Old man", "Oh dear, this box is so heavy.", "Ai, ai, esta caixa é tão pesada.", "Ay, qué caja tan pesada."],
+  ["Girl", "Shall I help you? I'll carry it.", "Quer que eu ajude? Eu carrego.", "¿Le ayudo? Yo la llevo."],
+  ["Old man", "Thank you! Shall we take it to the car?", "Obrigado! Vamos levar até o carro?", "¡Gracias! ¿La llevamos al coche?"],
+  ["Girl", "Sure. I'll put it in the boot for you.", "Claro. Eu coloco no porta-malas para o senhor.", "Claro. Se la meto en el maletero."],
+ ],
+ voc=[
+  ["promise", "prometer, promessa", "prometer, promesa", "say you will definitely do something"],
+  ["I promise.", "Prometo.", "Te lo prometo.", "I will definitely do it"],
+  ["look after", "cuidar de", "cuidar de", "take care of"],
+  ["while I'm away", "enquanto eu estiver fora", "mientras estoy fuera", "during the time I'm not here"],
+  ["water (the plants)", "regar (as plantas)", "regar (las plantas)", "give water to plants"],
+  ["feed", "dar comida", "dar de comer", "give food to an animal or person"],
+  ["twice a day", "duas vezes por dia", "dos veces al día", "two times every day"],
+  ["Shall I…?", "Quer que eu…?", "¿Quieres que…? / ¿…yo?", "an offer to do something"],
+  ["post", "correspondência", "correo", "letters that arrive at your house"],
+  ["That's very kind.", "Muita gentileza.", "Qué amable.", "thank you, you're nice"],
+  ["heating", "aquecimento, aquecedor", "calefacción", "the system that makes a house warm"],
+  ["repair man", "técnico, consertador", "técnico", "a person who fixes things"],
+  ["Have a great trip.", "Faça uma ótima viagem.", "¡Buen viaje!", "said to someone who is travelling"],
+  ["heavy", "pesado", "pesado", "difficult to carry"],
+  ["carry", "carregar", "llevar, cargar", "take something in your arms"],
+  ["boot (of a car)", "porta-malas", "maletero", "the back part of a car for bags"],
+ ],
+ gram=dict(
+  pt="<b>will — oferecer e prometer</b><br>• <b>Oferecer</b>: <i><b>I'll</b> carry it. · <b>I'll</b> call a repair man.</i><br>• <b>Prometer</b>: <i><b>I'll</b> water the plants, <b>I promise</b>. · <b>I won't</b> forget.</i>" + HR +
+     "<b>Shall I…? / Shall we…?</b> (perguntas para oferecer ou sugerir)<br>• <i><b>Shall I</b> help you?</i> = Quer que eu ajude?<br>• <i><b>Shall I</b> take your post in?</i> = Quer que eu pegue a sua correspondência?<br>• <i><b>Shall we</b> take it to the car?</i> = Vamos levar até o carro?<br>• Só com <b>I</b> e <b>we</b>, e mais comum no inglês britânico." + HR +
+     "<b>Responder</b><br>• <i>Yes, please. That's very kind. · No, thanks. I'm fine.</i>" + HR +
+     "<b>Prometer algo negativo</b><br>• <i>I promise I <b>won't</b> be late. · I <b>won't</b> tell anyone.</i>",
+  es="<b>will — ofrecer y prometer</b><br>• <b>Ofrecer</b>: <i><b>I'll</b> carry it. · <b>I'll</b> call a repair man.</i><br>• <b>Prometer</b>: <i><b>I'll</b> water the plants, <b>I promise</b>. · <b>I won't</b> forget.</i>" + HR +
+     "<b>Shall I…? / Shall we…?</b> (preguntas para ofrecer o sugerir)<br>• <i><b>Shall I</b> help you?</i> = ¿Te ayudo?<br>• <i><b>Shall I</b> take your post in?</i> = ¿Te recojo el correo?<br>• <i><b>Shall we</b> take it to the car?</i> = ¿La llevamos al coche?<br>• Solo con <b>I</b> y <b>we</b>, y más común en inglés británico." + HR +
+     "<b>Responder</b><br>• <i>Yes, please. That's very kind. · No, thanks. I'm fine.</i>" + HR +
+     "<b>Prometer algo negativo</b><br>• <i>I promise I <b>won't</b> be late. · I <b>won't</b> tell anyone.</i>",
+  en="<b>will — offers and promises</b>: <i>I'll carry it. · I'll water the plants, I promise. · I won't forget.</i>" + HR +
+     "<b>Shall I…? / Shall we…?</b>: <i>Shall I help you? · Shall we take it to the car?</i> (only I / we; mostly British)" + HR +
+     "<b>Answers</b>: <i>Yes, please. That's very kind. · No, thanks. I'm fine.</i>",
+ ),
+ leitura=dict(
+  tit="Promises to myself",
+  texto="Every January, people make New Year's resolutions — promises for the next twelve months. Most of them don't last until February! This year, our readers sent us their promises.\n\"I'll walk to work every day. I promise I won't take the car — unless it rains!\" — Pablo, 35\n\"I won't look at my phone in bed. I'll read a book instead.\" — Mei, 22\n\"I'll call my grandmother every Sunday. She lives alone, and she always says I'm too busy.\" — Jack, 19\n\"I'll learn to swim. I'm forty, and I've never learned. This year I'll do it!\" — Sara, 40\n\"I won't make any promises this year. Then I won't break any!\" — Tom, 50\nOur advice: choose one small promise, write it on a piece of paper and put it on your fridge. You'll see it every day.",
+  perguntas=[
+   ["What are New Year's resolutions?", "promises for the new year", ["promises for the new year", "parties in January", "presents for friends"]],
+   ["When will Pablo take the car?", "when it rains", ["when it rains", "never", "every day"]],
+   ["What will Mei do in bed?", "read a book", ["read a book", "look at her phone", "call her grandmother"]],
+   ["What has Sara never learned?", "to swim", ["to swim", "to drive", "to read"]],
+   ["Why won't Tom make any promises?", "Then he won't break any.", ["Then he won't break any.", "He's too busy.", "He forgets them."]],
+  ],
+  glossario=[["resolutions", "resoluções", "propósitos", "decisions to change something"], ["last", "durar", "durar", "continue"], ["unless", "a não ser que", "a no ser que", "except if"], ["instead", "em vez disso", "en su lugar", "as a different choice"], ["break (a promise)", "quebrar (uma promessa)", "romper (una promesa)", "not do what you promised"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva cinco promessas para o próximo ano (cerca de 80 palavras): três coisas que você vai fazer (I'll…) e duas que não vai fazer mais (I won't…). Explique o porquê de cada uma.",
+   es="Escribe cinco promesas para el próximo año (unas 80 palabras): tres cosas que harás (I'll…) y dos que ya no harás (I won't…). Explica el porqué de cada una.",
+   en="Write five promises for next year (about 80 words): three things you'll do (I'll…) and two things you won't do anymore (I won't…). Explain why for each one."),
+  min=70, usar=["I'll", "I won't", "I promise", "because"],
+  modelo="These are my promises for next year. First, I'll study English for twenty minutes every day, because I want to travel to Canada. I'll also visit my grandparents more often. They live only an hour away, but I don't go there enough. I'll drink more water and less coffee. I won't stay up late on my phone, because I'm always tired in the morning. And I promise I won't eat chocolate every night. Well, maybe only on Saturdays!",
+  dicas=dict(pt="I'll / I won't + verbo; I promise; because para explicar.", es="I'll / I won't + verbo; I promise; because para explicar.", en="I'll / I won't + verb; I promise; because to explain."),
+ ),
+ ex=[
+  ["Thanks for ___ after my flat.", "looking", ["looking", "look", "looked"]],
+  ["I'll ___ the plants every day.", "water", ["water", "waters", "watering"]],
+  ["Please ___ the cat twice a day.", "feed", ["feed", "food", "fed"]],
+  ["Of course. I ___ forget.", "won't", ["won't", "don't", "am not"]],
+  ["___ I take your post in too?", "Shall", ["Shall", "Will", "Do"]],
+  ["Yes, please. That's very ___.", "kind", ["kind", "kindly", "kindness"]],
+  ["The ___ is broken.", "heating", ["heating", "heater's", "heat"]],
+  ["I'll call a repair ___ on Monday.", "man", ["man", "men", "person's"]],
+  ["You're the best ___ ever.", "neighbour", ["neighbour", "neighbourhood", "neighbours"]],
+  ["Oh dear, this box is so ___.", "heavy", ["heavy", "heavily", "heavier"]],
+  ["Shall I help you? I'll ___ it.", "carry", ["carry", "car", "carrying"]],
+  ["I'll put it in the ___ for you.", "boot", ["boot", "boat", "booth"]],
+ ],
+ ex2=[
+  ["___ I open the window? (Quer que eu…?)", "Shall", ["Shall", "Will", "Am"]],
+  ["___ we go to the cinema tonight? (Vamos…?)", "Shall", ["Shall", "Do", "Are"]],
+  ["I promise I ___ be late.", "won't", ["won't", "don't", "not"]],
+  ["Your bag looks heavy. I'll ___ it.", "carry", ["carry", "carrying", "to carry"]],
+  ["Shall I help you? — Yes, ___. That's kind.", "please", ["please", "thanks you", "sure please"]],
+  ["Shall I make some tea? — No, ___. I'm fine.", "thanks", ["thanks", "please", "sorry"]],
+  ["I won't ___ anyone. (contar)", "tell", ["tell", "say", "told"]],
+  ["Shall é usado com ___", "I and we", ["I and we", "you and they", "he and she"]],
+ ],
+ falar=[
+  ["Thanks for looking after my flat.", "Obrigada por cuidar do meu apartamento.", "Gracias por cuidar de mi piso."],
+  ["I'll water the plants every day, I promise.", "Vou regar as plantas todo dia, prometo.", "Regaré las plantas todos los días, te lo prometo."],
+  ["I won't forget.", "Não vou esquecer.", "No se me olvidará."],
+  ["Shall I take your post in too?", "Quer que eu pegue a sua correspondência também?", "¿Te recojo también el correo?"],
+  ["Yes, please. That's very kind.", "Sim, por favor. Muita gentileza.", "Sí, por favor. Qué amable."],
+  ["Don't worry. I'll call a repair man.", "Não se preocupe. Eu chamo um técnico.", "No te preocupes. Llamaré a un técnico."],
+  ["I'll bring you something from Japan!", "Vou te trazer alguma coisa do Japão!", "¡Te traeré algo de Japón!"],
+  ["Shall I help you? I'll carry it.", "Quer que eu ajude? Eu carrego.", "¿Le ayudo? Yo la llevo."],
+  ["Shall we take it to the car?", "Vamos levar até o carro?", "¿La llevamos al coche?"],
+  ["I'll put it in the boot for you.", "Eu coloco no porta-malas para você.", "Se la meto en el maletero."],
+ ],
+ trans=[
+  ["neg", "I'll forget.", ["I won't forget.", "I will not forget."]],
+  ["sujeito", "I'll water the plants.", ["We'll water the plants.", "We will water the plants."], "We"],
+  ["perg", "I help you.", ["Shall I help you?"]],
+  ["perg", "We take it to the car.", ["Shall we take it to the car?"]],
+  ["corrigir", "I promise I don't forget.", ["I promise I won't forget.", "I promise I will not forget."]],
+  ["corrigir", "Shall you help me?", ["Will you help me?", "Can you help me?"]],
+  ["corrigir", "I'll to carry your bag.", ["I'll carry your bag.", "I will carry your bag."]],
+  ["completar", "(Quer que eu feche a porta?) ___?", ["Shall I close the door?", "Shall I shut the door?"]],
+  ["completar", "(Prometo que não vou contar para ninguém) ___.", ["I promise I won't tell anyone.", "I promise I won't tell anybody.", "I promise I will not tell anyone."]],
+  ["completar", "(Eu te ligo amanhã) ___.", ["I'll call you tomorrow.", "I will call you tomorrow.", "I'll phone you tomorrow."]],
+ ],
+))
+
+L.append(dict(
+ id=244, tit="Will you help me?", pt="Will you…? pedidos, perguntas e respostas curtas", es="Will you…? peticiones, preguntas y respuestas cortas", en="Will you…? requests, questions and short answers",
+ cenas=[dict(pt="O dia da mudança", es="El día de la mudanza", en="Moving day"), dict(pt="No aeroporto", es="En el aeropuerto", en="At the airport")],
+ dlg=[
+  ["Rob", "Will you help me move on Saturday? I'll buy pizza for everyone.", "Você me ajuda na mudança no sábado? Eu compro pizza para todo mundo.", "¿Me ayudarás con la mudanza el sábado? Pagaré pizza para todos."],
+  ["Kate", "Sure. What time will the van arrive?", "Claro. A que horas a van vai chegar?", "Claro. ¿A qué hora llegará la furgoneta?"],
+  ["Rob", "At nine. Will that be too early for you?", "Às nove. Vai ser cedo demais para você?", "A las nueve. ¿Será demasiado pronto para ti?"],
+  ["Kate", "No, it won't. I'll be there at half past eight.", "Não vai, não. Eu chego lá às oito e meia.", "No. Estaré allí a las ocho y media."],
+  ["Rob", "Great. Will Mark come too?", "Ótimo. O Mark vai também?", "Genial. ¿Vendrá Mark también?"],
+  ["Kate", "Yes, he will. But he won't carry anything heavy — he's got a bad back.", "Vai, sim. Mas ele não vai carregar nada pesado — ele tem problema nas costas.", "Sí. Pero no llevará nada pesado, tiene mal la espalda."],
+  ["Rob", "OK. How long will it take, do you think?", "Tá. Quanto tempo vai levar, você acha?", "Vale. ¿Cuánto tardaremos, crees?"],
+  ["Kate", "With four people? We'll finish before lunch, I'm sure.", "Com quatro pessoas? A gente termina antes do almoço, tenho certeza.", "¿Con cuatro personas? Terminaremos antes de comer, seguro."],
+ ],
+ cena2=[
+  ["Passenger", "Excuse me, will the flight leave on time?", "Com licença, o voo vai sair no horário?", "Perdone, ¿saldrá el vuelo a su hora?"],
+  ["Agent", "I'm afraid it won't. There's a delay of about an hour.", "Infelizmente não. Há um atraso de mais ou menos uma hora.", "Me temo que no. Hay un retraso de una hora más o menos."],
+  ["Passenger", "Will I miss my connection in Madrid?", "Vou perder a minha conexão em Madri?", "¿Perderé mi conexión en Madrid?"],
+  ["Agent", "No, you won't. You'll have forty minutes. Don't worry.", "Não vai, não. Você vai ter quarenta minutos. Não se preocupe.", "No. Tendrá cuarenta minutos. No se preocupe."],
+ ],
+ voc=[
+  ["Will you help me?", "Você me ajuda?", "¿Me ayudarás?", "a request for help"],
+  ["move (house)", "mudar-se", "mudarse", "go to live in a new home"],
+  ["van", "van, furgão", "furgoneta", "a small truck"],
+  ["too early", "cedo demais", "demasiado pronto", "earlier than is good"],
+  ["half past eight", "oito e meia", "las ocho y media", "8:30"],
+  ["a bad back", "problema nas costas", "mal la espalda", "pain in your back"],
+  ["How long will it take?", "Quanto tempo vai levar?", "¿Cuánto tardará?", "a question about duration"],
+  ["I'm sure.", "Tenho certeza.", "Seguro.", "I have no doubt"],
+  ["passenger", "passageiro", "pasajero", "a person who travels on a plane, bus or train"],
+  ["on time", "no horário", "a su hora", "not late"],
+  ["I'm afraid…", "Infelizmente…", "Me temo que…", "a polite way to give bad news"],
+  ["delay", "atraso", "retraso", "when something is late"],
+  ["miss", "perder (um voo, um ônibus)", "perder", "not catch a plane, bus or train"],
+  ["connection", "conexão", "conexión", "the second flight of a journey"],
+  ["agent", "atendente", "agente", "a person who works at the airport desk"],
+  ["before lunch", "antes do almoço", "antes de comer", "in the morning"],
+ ],
+ gram=dict(
+  pt="<b>Perguntas com will</b><br>• <b>Will + sujeito + verbo?</b>: <i><b>Will</b> Mark <b>come</b>? · What time <b>will</b> the van <b>arrive</b>? · How long <b>will</b> it <b>take</b>?</i>" + HR +
+     "<b>Respostas curtas</b><br>• <i>Yes, he <b>will</b>. · No, it <b>won't</b>. · No, you <b>won't</b>.</i><br>• Nunca <i>Yes, he'll.</i> ✘ (a forma curta não fica no fim)" + HR +
+     "<b>Will you…? = pedido</b><br>• <i><b>Will you</b> help me move on Saturday?</i> = Você me ajuda…?<br>• Mais educado: <i><b>Could you</b> help me?</i>" + HR +
+     "<b>Notícia ruim com educação</b><br>• <i><b>I'm afraid</b> it won't.</i> = Infelizmente não.",
+  es="<b>Preguntas con will</b><br>• <b>Will + sujeto + verbo?</b>: <i><b>Will</b> Mark <b>come</b>? · What time <b>will</b> the van <b>arrive</b>? · How long <b>will</b> it <b>take</b>?</i>" + HR +
+     "<b>Respuestas cortas</b><br>• <i>Yes, he <b>will</b>. · No, it <b>won't</b>. · No, you <b>won't</b>.</i><br>• Nunca <i>Yes, he'll.</i> ✘ (la forma corta no va al final)" + HR +
+     "<b>Will you…? = petición</b><br>• <i><b>Will you</b> help me move on Saturday?</i> = ¿Me ayudas…?<br>• Más educado: <i><b>Could you</b> help me?</i>" + HR +
+     "<b>Malas noticias con educación</b><br>• <i><b>I'm afraid</b> it won't.</i> = Me temo que no.",
+  en="<b>Questions with will</b>: <i>Will Mark come? · What time will the van arrive? · How long will it take?</i>" + HR +
+     "<b>Short answers</b>: <i>Yes, he will. · No, it won't.</i> (never <i>Yes, he'll.</i>)" + HR +
+     "<b>Will you…?</b> = a request: <i>Will you help me?</i> (more polite: <i>Could you…?</i>)" + HR +
+     "<b>Polite bad news</b>: <i>I'm afraid it won't.</i>",
+ ),
+ leitura=dict(
+  tit="Ask the expert: \"Will my dog be OK?\"",
+  texto="Dear Dr Pets,\nNext month we're moving to a new city, four hundred kilometres away. Our dog, Bruno, is eleven years old. Will the journey be too long for him? Will he be happy in a flat? He has always had a garden. — Laura\n\nDear Laura,\nDon't worry. Most dogs travel well. The journey will take about five hours, so stop every two hours. Bruno will need water and a short walk each time. He probably won't eat much on the day, and that's normal.\nWill he be happy in a flat? Yes, he will — if he gets long walks. Older dogs sleep a lot, so he won't need as much space as a young dog.\nThe first week will be strange for him. Keep his old bed and his favourite toys. They'll smell like home. In a month, he'll love his new life — I'm sure.\n— Dr Pets",
+  perguntas=[
+   ["How far is the new city?", "four hundred kilometres", ["four hundred kilometres", "forty kilometres", "five hours by plane"]],
+   ["How often should they stop?", "every two hours", ["every two hours", "every five hours", "every hour"]],
+   ["What is normal on the day of the journey?", "Bruno won't eat much.", ["Bruno won't eat much.", "Bruno will be sick.", "Bruno will sleep all day."]],
+   ["What will Bruno need to be happy in a flat?", "long walks", ["long walks", "a garden", "a young dog"]],
+   ["Why should they keep his old bed?", "It will smell like home.", ["It will smell like home.", "It's cheap.", "He won't sleep without it."]],
+  ],
+  glossario=[["normal", "normal", "normal", "usual, as expected"], ["journey", "viagem", "viaje", "travelling from one place to another"], ["space", "espaço", "espacio", "room to move"], ["strange", "estranho", "extraño", "not normal"], ["smell like", "ter cheiro de", "oler a", "have the same smell as"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Você vai organizar algo com amigos (uma mudança, uma viagem, uma festa). Escreva uma mensagem para o grupo (cerca de 80 palavras) com pedidos (Will you…?), perguntas com will e informações sobre o que vai acontecer.",
+   es="Vas a organizar algo con amigos (una mudanza, un viaje, una fiesta). Escribe un mensaje al grupo (unas 80 palabras) con peticiones (Will you…?), preguntas con will e información sobre lo que pasará.",
+   en="You're organising something with friends (a move, a trip, a party). Write a message to the group (about 80 words) with requests (Will you…?), questions with will and information about what will happen."),
+  min=70, usar=["Will you", "will", "How long will", "won't"],
+  modelo="Hi everyone! The camping trip is next weekend, and I need your help. Paulo, will you bring your big tent? It's perfect for four people. Bia, will you make your famous potato salad? I'll buy the drinks and the meat. The train will leave at eight on Saturday, so please don't be late! How long will the journey take? About two hours. It won't be very cold, but it will probably rain at night, so bring a jacket. Will everyone be at the station by quarter to eight?",
+  dicas=dict(pt="Will you + verbo? (pedido); What time / How long will…?; will / won't; I'll para oferecer.", es="Will you + verbo? (petición); What time / How long will…?; will / won't; I'll para ofrecer.", en="Will you + verb? (request); What time / How long will…?; will / won't; I'll to offer."),
+ ),
+ ex=[
+  ["Will you help me ___ on Saturday?", "move", ["move", "moving", "to moving"]],
+  ["What time will the ___ arrive?", "van", ["van", "fan", "vain"]],
+  ["Will that be too ___ for you?", "early", ["early", "earlier", "soon"]],
+  ["No, it ___.", "won't", ["won't", "doesn't", "will"]],
+  ["I'll be there at half ___ eight.", "past", ["past", "passed", "after"]],
+  ["Will Mark come too? — Yes, he ___.", "will", ["will", "'ll", "does"]],
+  ["He's got a bad ___.", "back", ["back", "bag", "pack"]],
+  ["How long will it ___, do you think?", "take", ["take", "last of", "spend"]],
+  ["Will the flight leave on ___?", "time", ["time", "hour", "clock"]],
+  ["I'm ___ it won't.", "afraid", ["afraid", "afraided", "fear"]],
+  ["There's a ___ of about an hour.", "delay", ["delay", "relay", "late"]],
+  ["Will I miss my ___ in Madrid?", "connection", ["connection", "connect", "collection"]],
+ ],
+ ex2=[
+  ["___ you help me, please?", "Will", ["Will", "Shall", "Do"]],
+  ["Will she come? — No, she ___.", "won't", ["won't", "doesn't", "'ll not"]],
+  ["Will they be late? — Yes, they ___.", "will", ["will", "'ll", "are"]],
+  ["What time ___ the train leave?", "will", ["will", "shall", "is"]],
+  ["How long will it ___?", "take", ["take", "takes", "taking"]],
+  ["Infelizmente não = I'm ___ not.", "afraid", ["afraid", "sorry of", "sad"]],
+  ["___ I miss the bus? (Vou perder…?)", "Will", ["Will", "Shall", "Do"]],
+  ["Will you help me? — Yes, I ___.", "will", ["will", "'ll", "do"]],
+ ],
+ falar=[
+  ["Will you help me move on Saturday?", "Você me ajuda na mudança no sábado?", "¿Me ayudarás con la mudanza el sábado?"],
+  ["What time will the van arrive?", "A que horas a van vai chegar?", "¿A qué hora llegará la furgoneta?"],
+  ["Will that be too early for you?", "Vai ser cedo demais para você?", "¿Será demasiado pronto para ti?"],
+  ["I'll be there at half past eight.", "Eu chego lá às oito e meia.", "Estaré allí a las ocho y media."],
+  ["How long will it take, do you think?", "Quanto tempo vai levar, você acha?", "¿Cuánto tardaremos, crees?"],
+  ["We'll finish before lunch, I'm sure.", "A gente termina antes do almoço, tenho certeza.", "Terminaremos antes de comer, seguro."],
+  ["Will the flight leave on time?", "O voo vai sair no horário?", "¿Saldrá el vuelo a su hora?"],
+  ["I'm afraid it won't.", "Infelizmente não.", "Me temo que no."],
+  ["Will I miss my connection?", "Vou perder a minha conexão?", "¿Perderé mi conexión?"],
+  ["No, you won't. Don't worry.", "Não vai, não. Não se preocupe.", "No. No se preocupe."],
+ ],
+ trans=[
+  ["perg", "The van will arrive at nine.", ["Will the van arrive at nine?", "What time will the van arrive?"]],
+  ["perg", "Mark will come.", ["Will Mark come?"]],
+  ["sim", "Will you help me?", ["Yes, I will."]],
+  ["nao", "Will the flight leave on time?", ["No, it won't.", "No, it will not."]],
+  ["corrigir", "Will you help me? — Yes, I'll.", ["Yes, I will."]],
+  ["corrigir", "What time the van will arrive?", ["What time will the van arrive?"]],
+  ["corrigir", "How long it will take?", ["How long will it take?"]],
+  ["completar", "(Você vem amanhã?) ___?", ["Will you come tomorrow?", "Are you coming tomorrow?"]],
+  ["completar", "(Quanto tempo vai levar?) ___?", ["How long will it take?"]],
+  ["completar", "(Infelizmente o trem vai atrasar) ___.", ["I'm afraid the train will be late.", "I'm afraid the train is going to be late."]],
+ ],
+))
+
+L.append(dict(
+ id=245, tit="Will or going to?", pt="will × going to", es="will × going to", en="will × going to",
+ cenas=[dict(pt="Planos para o verão", es="Planes para el verano", en="Summer plans"), dict(pt="Cuidado!", es="¡Cuidado!", en="Look out!")],
+ dlg=[
+  ["Nina", "Have you got any plans for the summer?", "Você tem planos para o verão?", "¿Tienes planes para el verano?"],
+  ["Ali", "Yes! I'm going to work in a hotel in Greece. I've already got the job.", "Tenho! Vou trabalhar num hotel na Grécia. Já consegui o emprego.", "¡Sí! Voy a trabajar en un hotel en Grecia. Ya tengo el trabajo."],
+  ["Nina", "Wow! That'll be amazing. Is your sister going to go with you?", "Uau! Vai ser incrível. A sua irmã vai com você?", "¡Hala! Será increíble. ¿Tu hermana va a ir contigo?"],
+  ["Ali", "No, she's going to stay here and study for her exams.", "Não, ela vai ficar aqui e estudar para as provas.", "No, se va a quedar aquí estudiando para los exámenes."],
+  ["Nina", "I haven't got any plans yet. Maybe I'll visit you in Greece!", "Eu ainda não tenho planos. Talvez eu te visite na Grécia!", "Yo todavía no tengo planes. ¡A lo mejor te visito en Grecia!"],
+  ["Ali", "Great idea! I'll send you the name of the hotel.", "Ótima ideia! Vou te mandar o nome do hotel.", "¡Buena idea! Te mandaré el nombre del hotel."],
+  ["Nina", "Is it near the beach?", "Fica perto da praia?", "¿Está cerca de la playa?"],
+  ["Ali", "Right next to it. You'll love it — I'm sure.", "Bem do lado. Você vai adorar — tenho certeza.", "Justo al lado. Te encantará, seguro."],
+ ],
+ cena2=[
+  ["Dad", "Look at that dark sky! It's going to rain.", "Olha esse céu escuro! Vai chover.", "¡Mira qué cielo tan oscuro! Va a llover."],
+  ["Lily", "I'll get the umbrellas.", "Eu pego os guarda-chuvas.", "Voy a por los paraguas."],
+  ["Dad", "And look out! That glass is going to fall!", "E cuidado! Aquele copo vai cair!", "¡Y cuidado! ¡Ese vaso se va a caer!"],
+  ["Lily", "Too late… Don't worry, I'll clean it up.", "Tarde demais… Não se preocupe, eu limpo.", "Demasiado tarde… No te preocupes, yo lo limpio."],
+ ],
+ voc=[
+  ["plans", "planos", "planes", "things you've decided to do"],
+  ["going to", "vou / vai (plano)", "voy a / va a (plan)", "for plans made before now"],
+  ["Greece", "Grécia", "Grecia", "a country in southern Europe"],
+  ["That'll be amazing.", "Vai ser incrível.", "Será increíble.", "a prediction: it will be great"],
+  ["stay here", "ficar aqui", "quedarse aquí", "not go away"],
+  ["exams", "provas", "exámenes", "tests at school or university"],
+  ["maybe", "talvez", "a lo mejor, quizás", "perhaps"],
+  ["Great idea!", "Ótima ideia!", "¡Buena idea!", "I like your suggestion"],
+  ["right next to", "bem do lado de", "justo al lado de", "very close to"],
+  ["You'll love it.", "Você vai adorar.", "Te encantará.", "a prediction"],
+  ["dark sky", "céu escuro", "cielo oscuro", "a sign of rain"],
+  ["It's going to rain.", "Vai chover.", "Va a llover.", "a prediction with evidence"],
+  ["umbrella", "guarda-chuva", "paraguas", "it protects you from the rain"],
+  ["Look out!", "Cuidado!", "¡Cuidado!", "be careful, danger!"],
+  ["fall", "cair", "caerse", "go down to the floor"],
+  ["clean up", "limpar", "limpiar", "make a place clean again"],
+ ],
+ gram=dict(
+  pt="<b>will × going to</b><br>• <b>going to</b> = <b>plano</b> já decidido: <i>I<b>'m going to</b> work in a hotel. (já tenho o emprego)</i><br>• <b>will</b> = <b>decisão na hora</b>: <i>Maybe <b>I'll</b> visit you! · <b>I'll</b> get the umbrellas.</i>" + HR +
+     "<b>Previsões</b><br>• <b>going to</b> = há <b>evidência agora</b>: <i>Look at those clouds! It<b>'s going to</b> rain. · That glass <b>is going to</b> fall!</i><br>• <b>will</b> = <b>opinião</b> / certeza pessoal: <i>You<b>'ll</b> love it. · That<b>'ll</b> be amazing.</i>" + HR +
+     "<b>Resumo</b><br>• Plano → <i>going to</i> · Decisão agora → <i>will</i><br>• Evidência → <i>going to</i> · Opinião → <i>will</i> (I think…, I'm sure…, probably)" + HR +
+     "<b>Na prática</b><br>• Nas previsões, muitas vezes os dois estão corretos. Nas decisões, a diferença importa: <i>I've decided. I'm going to buy a car.</i> × <i>OK, I'll buy the blue one.</i>",
+  es="<b>will × going to</b><br>• <b>going to</b> = <b>plan</b> ya decidido: <i>I<b>'m going to</b> work in a hotel. (ya tengo el trabajo)</i><br>• <b>will</b> = <b>decisión en el momento</b>: <i>Maybe <b>I'll</b> visit you! · <b>I'll</b> get the umbrellas.</i>" + HR +
+     "<b>Predicciones</b><br>• <b>going to</b> = hay <b>evidencia ahora</b>: <i>Look at those clouds! It<b>'s going to</b> rain. · That glass <b>is going to</b> fall!</i><br>• <b>will</b> = <b>opinión</b> / seguridad personal: <i>You<b>'ll</b> love it. · That<b>'ll</b> be amazing.</i>" + HR +
+     "<b>Resumen</b><br>• Plan → <i>going to</i> · Decisión ahora → <i>will</i><br>• Evidencia → <i>going to</i> · Opinión → <i>will</i> (I think…, I'm sure…, probably)" + HR +
+     "<b>En la práctica</b><br>• En las predicciones, muchas veces los dos son correctos. En las decisiones, la diferencia importa: <i>I've decided. I'm going to buy a car.</i> × <i>OK, I'll buy the blue one.</i>",
+  en="<b>will × going to</b><br>• <b>going to</b> = a plan: <i>I'm going to work in a hotel.</i><br>• <b>will</b> = a decision now: <i>Maybe I'll visit you! · I'll get the umbrellas.</i>" + HR +
+     "<b>Predictions</b>: <b>going to</b> = evidence now (<i>Look at those clouds! It's going to rain.</i>) · <b>will</b> = opinion (<i>You'll love it.</i>)" + HR +
+     "Plan → going to · Decision now → will · Evidence → going to · Opinion → will",
+ ),
+ leitura=dict(
+  tit="Gap year plans",
+  texto="Many young people in Britain take a gap year — a year between school and university. We asked three students about their plans.\nChloe, 18: \"I'm going to work in a café until March to save money. Then I'm going to travel around South America for four months. I've already bought my ticket to Lima! I think it will be the best experience of my life.\"\nAdam, 19: \"I'm going to volunteer in a school in Kenya. I'm going to teach English and help build a new classroom. I'm a bit nervous, but I'm sure I'll learn a lot.\"\nZara, 18: \"I haven't decided yet. My parents think I'll get bored at home! Maybe I'll learn to code, or maybe I'll get a job. I'll decide after my exams.\"\nWhat do teachers think? \"Most students come back more mature,\" says one. \"They'll be better students — and they'll know what they really want.\"",
+  perguntas=[
+   ["What is a gap year?", "a year between school and university", ["a year between school and university", "a year at university", "a summer holiday"]],
+   ["Why is Chloe going to work in a café?", "to save money", ["to save money", "to learn to cook", "to meet people"]],
+   ["What has Chloe already done?", "bought her ticket to Lima", ["bought her ticket to Lima", "visited Kenya", "finished university"]],
+   ["What is Adam going to do in Kenya?", "teach English and help build a classroom", ["teach English and help build a classroom", "work in a café", "learn to code"]],
+   ["When will Zara decide?", "after her exams", ["after her exams", "in March", "she has already decided"]],
+  ],
+  glossario=[["gap year", "ano sabático", "año sabático", "a year off between school and university"], ["save money", "economizar dinheiro", "ahorrar dinero", "keep money for later"], ["volunteer", "ser voluntário", "hacer voluntariado", "work for free to help"], ["get bored", "ficar entediado", "aburrirse", "not have anything interesting to do"], ["mature", "maduro", "maduro", "acting like an adult"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva sobre os seus planos para as próximas férias ou o próximo ano (cerca de 90 palavras). Use going to para o que você já decidiu, will para previsões (I think…, I'm sure…) e maybe I'll para o que ainda não decidiu.",
+   es="Escribe sobre tus planes para las próximas vacaciones o el próximo año (unas 90 palabras). Usa going to para lo que ya has decidido, will para predicciones (I think…, I'm sure…) y maybe I'll para lo que todavía no has decidido.",
+   en="Write about your plans for your next holiday or next year (about 90 words). Use going to for what you've already decided, will for predictions (I think…, I'm sure…) and maybe I'll for what you haven't decided yet."),
+  min=80, usar=["I'm going to", "I think", "will", "Maybe I'll"],
+  modelo="In January I'm going to visit my cousins in Fortaleza. I've already bought the bus ticket, and I'm going to stay there for two weeks. We're going to spend every day at the beach! I think it will be very hot, but I'm sure we'll have a great time. My aunt is going to teach me how to make tapioca. I haven't decided everything yet. Maybe I'll take a boat trip, or maybe I'll go to Jericoacoara for a weekend. I'll decide when I'm there!",
+  dicas=dict(pt="going to = plano; will = previsão / decisão agora; I think / I'm sure + will; Maybe I'll…", es="going to = plan; will = predicción / decisión ahora; I think / I'm sure + will; Maybe I'll…", en="going to = plan; will = prediction / decision now; I think / I'm sure + will; Maybe I'll…"),
+ ),
+ ex=[
+  ["Have you got any ___ for the summer?", "plans", ["plans", "plants", "planes"]],
+  ["I'm going ___ work in a hotel in Greece.", "to", ["to", "for", "—"]],
+  ["That'll ___ amazing.", "be", ["be", "is", "being"]],
+  ["Is your sister going to go ___ you?", "with", ["with", "to", "for"]],
+  ["She's going to ___ here and study.", "stay", ["stay", "stays", "staying"]],
+  ["___ I'll visit you in Greece!", "Maybe", ["Maybe", "May be", "Might"]],
+  ["Great idea! I'll ___ you the name of the hotel.", "send", ["send", "sent", "sending"]],
+  ["Right ___ to it.", "next", ["next", "near", "close"]],
+  ["Look at that dark sky! It's going to ___.", "rain", ["rain", "raining", "rains"]],
+  ["I'll ___ the umbrellas.", "get", ["get", "got", "getting"]],
+  ["Look ___! That glass is going to fall!", "out", ["out", "at", "for"]],
+  ["Too late… Don't worry, I'll clean it ___.", "up", ["up", "on", "off"]],
+ ],
+ ex2=[
+  ["I've decided. I'm ___ to learn Japanese.", "going", ["going", "go", "will"]],
+  ["Someone's at the door. — I'___ open it.", "ll", ["ll", "m going to", "m"]],
+  ["Look at that man! He's going to ___!", "fall", ["fall", "falls", "falling"]],
+  ["Plano já decidido → ___", "going to", ["going to", "will", "shall"]],
+  ["I think you'll ___ this film.", "love", ["love", "loving", "to love"]],
+  ["She's bought the paint. She's going to ___ her room.", "paint", ["paint", "painting", "painted"]],
+  ["Evidência agora (nuvens pretas) → It's ___ rain.", "going to", ["going to", "will", "goes to"]],
+  ["I'm sure they ___ win.", "will", ["will", "are", "going to"]],
+ ],
+ falar=[
+  ["Have you got any plans for the summer?", "Você tem planos para o verão?", "¿Tienes planes para el verano?"],
+  ["I'm going to work in a hotel in Greece.", "Vou trabalhar num hotel na Grécia.", "Voy a trabajar en un hotel en Grecia."],
+  ["That'll be amazing.", "Vai ser incrível.", "Será increíble."],
+  ["She's going to stay here and study.", "Ela vai ficar aqui e estudar.", "Se va a quedar aquí estudiando."],
+  ["Maybe I'll visit you in Greece!", "Talvez eu te visite na Grécia!", "¡A lo mejor te visito en Grecia!"],
+  ["You'll love it — I'm sure.", "Você vai adorar — tenho certeza.", "Te encantará, seguro."],
+  ["Look at that dark sky! It's going to rain.", "Olha esse céu escuro! Vai chover.", "¡Mira qué cielo tan oscuro! Va a llover."],
+  ["I'll get the umbrellas.", "Eu pego os guarda-chuvas.", "Voy a por los paraguas."],
+  ["Look out! That glass is going to fall!", "Cuidado! Aquele copo vai cair!", "¡Cuidado! ¡Ese vaso se va a caer!"],
+  ["Don't worry, I'll clean it up.", "Não se preocupe, eu limpo.", "No te preocupes, yo lo limpio."],
+ ],
+ trans=[
+  ["perg", "She's going to stay here.", ["Is she going to stay here?"]],
+  ["neg", "I'm going to work in Greece.", ["I'm not going to work in Greece.", "I am not going to work in Greece."]],
+  ["sujeito", "I'm going to work in a hotel.", ["He's going to work in a hotel.", "He is going to work in a hotel."], "He"],
+  ["corrigir", "Look at those clouds! It will rain now.", ["Look at those clouds! It's going to rain.", "Look at those clouds! It is going to rain."]],
+  ["corrigir", "The phone's ringing. — I'm going to get it!", ["I'll get it!", "I will get it!"]],
+  ["corrigir", "I'm going work in a hotel.", ["I'm going to work in a hotel.", "I am going to work in a hotel."]],
+  ["corrigir", "Maybe I visit you in Greece!", ["Maybe I'll visit you in Greece!", "Maybe I will visit you in Greece!"]],
+  ["completar", "(Vou estudar medicina) ___.", ["I'm going to study medicine.", "I am going to study medicine."]],
+  ["completar", "(Cuidado! Você vai cair!) ___!", ["Look out! You're going to fall!", "Careful! You're going to fall!", "Look out! You are going to fall!"]],
+  ["completar", "(Tenho certeza de que você vai passar) ___.", ["I'm sure you'll pass.", "I'm sure you will pass.", "I am sure you'll pass."]],
+ ],
+))
