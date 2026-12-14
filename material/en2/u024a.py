@@ -1,0 +1,611 @@
+# Evans Languages — inglês v2 · A2 · Unidade 24 "Comparing: the biggest, the best" · lições 231–235
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=231, tit="The tallest tower in the city", pt="Superlativos com -est", es="Superlativos con -est", en="Superlatives with -est",
+ cenas=[dict(pt="No alto da torre", es="En lo alto de la torre", en="At the top of the tower"), dict(pt="Na família", es="En la familia", en="In the family")],
+ dlg=[
+  ["Guide", "Welcome to Sky Tower! It's the tallest building in the city.", "Bem-vindos à Sky Tower! É o prédio mais alto da cidade.", "¡Bienvenidos a la Sky Tower! Es el edificio más alto de la ciudad."],
+  ["Kid", "How tall is it?", "Qual é a altura dela?", "¿Cuánto mide?"],
+  ["Guide", "Three hundred metres. And this lift is the fastest in the country.", "Trezentos metros. E este elevador é o mais rápido do país.", "Trescientos metros. Y este ascensor es el más rápido del país."],
+  ["Mum", "Look, you can see the river from here. It's the longest river in the region.", "Olha, dá para ver o rio daqui. É o rio mais comprido da região.", "Mira, desde aquí se ve el río. Es el río más largo de la región."],
+  ["Kid", "And what's that big green area?", "E o que é aquela área verde grande?", "¿Y qué es esa zona verde tan grande?"],
+  ["Guide", "That's Central Park. It's the biggest park in town, and the oldest too.", "É o Parque Central. É o maior parque da cidade, e o mais antigo também.", "Es el Parque Central. Es el parque más grande de la ciudad, y el más antiguo también."],
+  ["Kid", "Which is the highest floor we can visit?", "Qual é o andar mais alto que podemos visitar?", "¿Cuál es la planta más alta que podemos visitar?"],
+  ["Guide", "Floor ninety. But be careful — it's also the windiest place in the city!", "O andar noventa. Mas cuidado — é também o lugar com mais vento da cidade!", "La planta noventa. Pero cuidado: ¡es también el sitio con más viento de la ciudad!"],
+ ],
+ cena2=[
+  ["Lily", "Who's the oldest in your family?", "Quem é o mais velho da sua família?", "¿Quién es el mayor de tu familia?"],
+  ["Ravi", "My great-grandmother. She's ninety-eight!", "A minha bisavó. Ela tem noventa e oito anos!", "Mi bisabuela. ¡Tiene noventa y ocho años!"],
+  ["Lily", "Wow! And who's the youngest?", "Uau! E quem é o mais novo?", "¡Hala! ¿Y el más pequeño?"],
+  ["Ravi", "My cousin's baby. She's the smallest, but she's the loudest!", "O bebê da minha prima. Ela é a menor, mas é a mais barulhenta!", "El bebé de mi prima. Es la más pequeña, ¡pero la más ruidosa!"],
+ ],
+ voc=[
+  ["superlative", "superlativo", "superlativo", "the form for number one: the biggest"],
+  ["tall → the tallest", "alto → o mais alto", "alto → el más alto", "number one in height"],
+  ["fast → the fastest", "rápido → o mais rápido", "rápido → el más rápido", "number one in speed"],
+  ["lift", "elevador", "ascensor", "it takes you up and down in a building"],
+  ["long → the longest", "comprido → o mais comprido", "largo → el más largo", "number one in length"],
+  ["region", "região", "región", "a large area of a country"],
+  ["big → the biggest", "grande → o maior", "grande → el más grande", "double g before -est"],
+  ["old → the oldest", "velho → o mais velho", "viejo → el más viejo", "number one in age"],
+  ["high → the highest", "alto → o mais alto", "alto → el más alto", "used for floors, mountains, prices"],
+  ["floor", "andar", "planta, piso", "a level of a building"],
+  ["windy → the windiest", "com vento → com mais vento", "ventoso → el más ventoso", "y becomes i before -est"],
+  ["great-grandmother", "bisavó", "bisabuela", "your grandmother's mother"],
+  ["young → the youngest", "novo → o mais novo", "joven → el más pequeño", "number one in being young"],
+  ["small → the smallest", "pequeno → o menor", "pequeño → el más pequeño", "number one in size, the other way"],
+  ["loud → the loudest", "barulhento → o mais barulhento", "ruidoso → el más ruidoso", "making the most noise"],
+  ["in the city", "da cidade", "de la ciudad", "after a superlative we say in + place"],
+ ],
+ gram=dict(
+  pt="<b>Superlativo de adjetivos curtos: the + -est</b><br>• <i>tall → <b>the tallest</b> · fast → <b>the fastest</b> · old → <b>the oldest</b> · long → <b>the longest</b></i><br>• Sempre com <b>the</b>: <i>It's <b>the</b> tallest building.</i>" + HR +
+     "<b>Ortografia</b><br>• Termina em <b>-e</b>: só <b>-st</b> → <i>nice → the nicest · large → the largest</i><br>• Consoante + vogal + consoante: <b>dobra</b> → <i>big → the bi<b>gg</b>est · hot → the ho<b>tt</b>est · thin → the thi<b>nn</b>est</i><br>• Termina em <b>-y</b>: <b>y → i</b> → <i>windy → the wind<b>i</b>est · happy → the happ<b>i</b>est · easy → the eas<b>i</b>est</i>" + HR +
+     "<b>Depois do superlativo: in + lugar / grupo</b><br>• <i>the tallest building <b>in</b> the city · the oldest <b>in</b> my family · the fastest <b>in</b> the country</i><br>• Não diga <i>of the city</i> ✘" + HR +
+     "<b>Comparativo × superlativo</b><br>• <i>This park is <b>bigger than</b> that one.</i> (dois)<br>• <i>It's <b>the biggest</b> park in town.</i> (todos)",
+  es="<b>Superlativo de adjetivos cortos: the + -est</b><br>• <i>tall → <b>the tallest</b> · fast → <b>the fastest</b> · old → <b>the oldest</b> · long → <b>the longest</b></i><br>• Siempre con <b>the</b>: <i>It's <b>the</b> tallest building.</i>" + HR +
+     "<b>Ortografía</b><br>• Termina en <b>-e</b>: solo <b>-st</b> → <i>nice → the nicest · large → the largest</i><br>• Consonante + vocal + consonante: <b>se dobla</b> → <i>big → the bi<b>gg</b>est · hot → the ho<b>tt</b>est · thin → the thi<b>nn</b>est</i><br>• Termina en <b>-y</b>: <b>y → i</b> → <i>windy → the wind<b>i</b>est · happy → the happ<b>i</b>est · easy → the eas<b>i</b>est</i>" + HR +
+     "<b>Después del superlativo: in + lugar / grupo</b><br>• <i>the tallest building <b>in</b> the city · the oldest <b>in</b> my family · the fastest <b>in</b> the country</i><br>• No digas <i>of the city</i> ✘" + HR +
+     "<b>Comparativo × superlativo</b><br>• <i>This park is <b>bigger than</b> that one.</i> (dos)<br>• <i>It's <b>the biggest</b> park in town.</i> (todos)",
+  en="<b>Short adjectives: the + -est</b><br>• <i>tall → <b>the tallest</b> · fast → <b>the fastest</b> · old → <b>the oldest</b></i> — always with <b>the</b>." + HR +
+     "<b>Spelling</b>: <i>nice → the nicest · big → the biggest · hot → the hottest · windy → the windiest · happy → the happiest</i>" + HR +
+     "<b>After the superlative: in + place / group</b>: <i>the tallest building <b>in</b> the city · the oldest <b>in</b> my family</i>" + HR +
+     "<b>Comparative × superlative</b>: <i>bigger than</i> (two) · <i>the biggest</i> (all)",
+ ),
+ leitura=dict(
+  tit="A town of records",
+  texto="Little Hampton is one of the smallest towns in England. Only nine hundred people live there. But it has some surprising records.\nThe church on the hill is the oldest building in the county. It is more than eight hundred years old. Next to it grows the biggest oak tree in the region — five people can hold hands around it.\nEvery summer the town has a famous race: people carry a heavy cheese up the steepest street in town. The fastest runner this year was a sixty-year-old farmer, Bob Lane. \"I'm not the youngest,\" he laughed, \"but I'm the strongest!\"\nLittle Hampton is also one of the sunniest places in England. And the café on the main square sells the cheapest tea in the country: only fifty pence a cup!",
+  perguntas=[
+   ["How many people live in Little Hampton?", "nine hundred", ["nine hundred", "ninety", "nine thousand"]],
+   ["What is the oldest building in the county?", "the church", ["the church", "the café", "the farm"]],
+   ["What grows next to the church?", "the biggest oak tree in the region", ["the biggest oak tree in the region", "the tallest flowers in England", "a famous cheese"]],
+   ["Who was the fastest runner this year?", "a sixty-year-old farmer", ["a sixty-year-old farmer", "the youngest girl in town", "the café owner"]],
+   ["How much is a cup of tea at the café?", "fifty pence", ["fifty pence", "five pounds", "nothing"]],
+  ],
+  glossario=[["records", "recordes", "récords", "the best results ever"], ["county", "condado", "condado", "a region of England"], ["oak tree", "carvalho", "roble", "a big, strong tree"], ["steepest", "mais íngreme", "más empinada", "going up most quickly"], ["pence", "centavos (de libra)", "peniques", "small British money"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva sobre a sua cidade ou o seu bairro (cerca de 80 palavras): o prédio mais alto, a rua mais comprida, o lugar mais antigo, o parque maior, o restaurante mais barato… Use pelo menos cinco superlativos com -est.",
+   es="Escribe sobre tu ciudad o tu barrio (unas 80 palabras): el edificio más alto, la calle más larga, el lugar más antiguo, el parque más grande, el restaurante más barato… Usa al menos cinco superlativos con -est.",
+   en="Write about your town or neighbourhood (about 80 words): the tallest building, the longest street, the oldest place, the biggest park, the cheapest restaurant… Use at least five -est superlatives."),
+  min=70, usar=["the tallest", "the oldest", "the biggest", "the cheapest"],
+  modelo="I live in Niterói, a city near Rio. The tallest building here is a hotel next to the beach, and from the top you can see the whole bay. The oldest place in the city is a small fort from the 1500s. The biggest park is called Parque da Cidade, and it's the highest point too. On Saturdays I go to the busiest street in the centre to buy cheap clothes. And the cheapest restaurant? A little place near the station with the best fish!",
+  dicas=dict(pt="the + adjetivo + -est; cuidado com a ortografia (biggest, busiest, nicest); in + lugar.", es="the + adjetivo + -est; cuidado con la ortografía (biggest, busiest, nicest); in + lugar.", en="the + adjective + -est; watch the spelling (biggest, busiest, nicest); in + place."),
+ ),
+ ex=[
+  ["It's the ___ building in the city.", "tallest", ["tallest", "taller", "most tall"]],
+  ["How ___ is it?", "tall", ["tall", "tallest", "height"]],
+  ["This ___ is the fastest in the country.", "lift", ["lift", "left", "life"]],
+  ["It's the ___ river in the region.", "longest", ["longest", "longer", "most long"]],
+  ["It's the ___ park in town.", "biggest", ["biggest", "bigest", "most big"]],
+  ["And the ___ too.", "oldest", ["oldest", "older", "eldest of"]],
+  ["Which is the ___ floor we can visit?", "highest", ["highest", "higher", "most high"]],
+  ["It's also the ___ place in the city!", "windiest", ["windiest", "windyest", "most windy"]],
+  ["Who's the oldest ___ your family?", "in", ["in", "of", "from"]],
+  ["My ___. She's ninety-eight!", "great-grandmother", ["great-grandmother", "grandmother's mother's", "great grandmum's"]],
+  ["And who's the ___?", "youngest", ["youngest", "younger", "most young"]],
+  ["She's the smallest, but she's the ___!", "loudest", ["loudest", "louder", "most loud"]],
+ ],
+ ex2=[
+  ["hot → the ___", "hottest", ["hottest", "hotest", "most hot"]],
+  ["happy → the ___", "happiest", ["happiest", "happyest", "most happy"]],
+  ["nice → the ___", "nicest", ["nicest", "niceest", "most nice"]],
+  ["clean → the ___", "cleanest", ["cleanest", "cleannest", "most clean"]],
+  ["It's ___ coldest month of the year.", "the", ["the", "a", "—"]],
+  ["She's the tallest girl ___ the class.", "in", ["in", "of", "than"]],
+  ["This car is faster ___ that one.", "than", ["than", "that", "the"]],
+  ["thin → the ___", "thinnest", ["thinnest", "thinest", "most thin"]],
+ ],
+ falar=[
+  ["It's the tallest building in the city.", "É o prédio mais alto da cidade.", "Es el edificio más alto de la ciudad."],
+  ["This lift is the fastest in the country.", "Este elevador é o mais rápido do país.", "Este ascensor es el más rápido del país."],
+  ["It's the longest river in the region.", "É o rio mais comprido da região.", "Es el río más largo de la región."],
+  ["It's the biggest park in town, and the oldest too.", "É o maior parque da cidade, e o mais antigo também.", "Es el parque más grande de la ciudad, y el más antiguo también."],
+  ["Which is the highest floor we can visit?", "Qual é o andar mais alto que podemos visitar?", "¿Cuál es la planta más alta que podemos visitar?"],
+  ["It's the windiest place in the city!", "É o lugar com mais vento da cidade!", "¡Es el sitio con más viento de la ciudad!"],
+  ["Who's the oldest in your family?", "Quem é o mais velho da sua família?", "¿Quién es el mayor de tu familia?"],
+  ["My great-grandmother. She's ninety-eight!", "A minha bisavó. Ela tem noventa e oito anos!", "Mi bisabuela. ¡Tiene noventa y ocho años!"],
+  ["Who's the youngest?", "Quem é o mais novo?", "¿Quién es el más pequeño?"],
+  ["She's the smallest, but she's the loudest!", "Ela é a menor, mas é a mais barulhenta!", "Es la más pequeña, ¡pero la más ruidosa!"],
+ ],
+ trans=[
+  ["perg", "It's the tallest building in the city.", ["Is it the tallest building in the city?"]],
+  ["neg", "He's the youngest in the family.", ["He isn't the youngest in the family.", "He's not the youngest in the family.", "He is not the youngest in the family."]],
+  ["sujeito", "This lift is the fastest in the country.", ["These lifts are the fastest in the country."], "These lifts"],
+  ["corrigir", "It's the most big park in town.", ["It's the biggest park in town.", "It is the biggest park in town."]],
+  ["corrigir", "She's the oldest of the family.", ["She's the oldest in the family.", "She is the oldest in the family."]],
+  ["corrigir", "It's tallest building in the city.", ["It's the tallest building in the city.", "It is the tallest building in the city."]],
+  ["corrigir", "It's the happyest day of my life.", ["It's the happiest day of my life.", "It is the happiest day of my life."]],
+  ["completar", "(É o dia mais quente do ano) ___.", ["It's the hottest day of the year.", "It is the hottest day of the year.", "Today is the hottest day of the year."]],
+  ["completar", "(Ela é a mais nova da turma) ___.", ["She's the youngest in the class.", "She is the youngest in the class."]],
+  ["completar", "(Qual é o rio mais comprido do mundo?) ___?", ["What's the longest river in the world?", "Which is the longest river in the world?", "What is the longest river in the world?"]],
+ ],
+))
+
+L.append(dict(
+ id=232, tit="The most beautiful beach", pt="Superlativos com most", es="Superlativos con most", en="Superlatives with most",
+ cenas=[dict(pt="Escolhendo a praia", es="Eligiendo la playa", en="Choosing a beach"), dict(pt="O museu", es="El museo", en="The museum")],
+ dlg=[
+  ["Lisa", "We've got one free day. Which beach should we visit?", "Temos um dia livre. Que praia a gente deve visitar?", "Tenemos un día libre. ¿Qué playa visitamos?"],
+  ["Matt", "The guidebook says Blue Bay is the most beautiful beach on the island.", "O guia diz que a Blue Bay é a praia mais bonita da ilha.", "La guía dice que Blue Bay es la playa más bonita de la isla."],
+  ["Lisa", "Is it the most popular too? I hate crowds.", "Ela é a mais popular também? Eu odeio multidão.", "¿Es también la más popular? Odio las multitudes."],
+  ["Matt", "Yes, it's the most crowded in summer. What about Coral Beach?", "É, é a mais cheia no verão. E a Coral Beach?", "Sí, es la más llena en verano. ¿Y Coral Beach?"],
+  ["Lisa", "It's the most expensive — you have to take a boat.", "É a mais cara — tem que pegar um barco.", "Es la más cara: tienes que coger un barco."],
+  ["Matt", "OK. And Sunset Point is the most relaxing, but it's far.", "Tá. E a Sunset Point é a mais tranquila, mas é longe.", "Vale. Y Sunset Point es la más relajante, pero está lejos."],
+  ["Lisa", "Far is fine. Relaxing is the most important thing for me today!", "Longe tudo bem. Tranquilidade é a coisa mais importante para mim hoje!", "Lejos no importa. ¡Lo más importante para mí hoy es relajarme!"],
+  ["Matt", "Then Sunset Point it is. Let's pack the sun cream!", "Então vai ser a Sunset Point. Vamos levar o protetor solar!", "Pues Sunset Point. ¡Llevemos la crema solar!"],
+ ],
+ cena2=[
+  ["Boy", "What's the most famous painting in this museum?", "Qual é o quadro mais famoso deste museu?", "¿Cuál es el cuadro más famoso de este museo?"],
+  ["Guide", "This one. It's also the most valuable.", "Este. É também o mais valioso.", "Este. También es el más valioso."],
+  ["Boy", "It's very small!", "Ele é muito pequeno!", "¡Es muy pequeño!"],
+  ["Guide", "Yes. The smallest painting, but the most interesting story!", "É. O menor quadro, mas a história mais interessante!", "Sí. El cuadro más pequeño, ¡pero la historia más interesante!"],
+ ],
+ voc=[
+  ["the most + adjective", "o mais + adjetivo", "el más + adjetivo", "superlative of long adjectives"],
+  ["free day", "dia livre", "día libre", "a day with no plans"],
+  ["guidebook", "guia (livro)", "guía (libro)", "a book with information for tourists"],
+  ["beautiful → the most beautiful", "bonito → o mais bonito", "bonito → el más bonito", "superlative of beautiful"],
+  ["island", "ilha", "isla", "land with sea all around it"],
+  ["popular → the most popular", "popular → o mais popular", "popular → el más popular", "liked by the most people"],
+  ["crowd", "multidão", "multitud", "a lot of people together"],
+  ["crowded → the most crowded", "cheio → o mais cheio", "lleno → el más lleno", "with the most people"],
+  ["expensive → the most expensive", "caro → o mais caro", "caro → el más caro", "costing the most"],
+  ["relaxing → the most relaxing", "tranquilo → o mais tranquilo", "relajante → el más relajante", "the best for resting"],
+  ["far", "longe", "lejos", "not near"],
+  ["the most important thing", "a coisa mais importante", "lo más importante", "number one in importance"],
+  ["sun cream", "protetor solar", "crema solar", "it protects your skin from the sun"],
+  ["famous → the most famous", "famoso → o mais famoso", "famoso → el más famoso", "known by the most people"],
+  ["painting", "quadro, pintura", "cuadro", "a picture made with paint"],
+  ["valuable → the most valuable", "valioso → o mais valioso", "valioso → el más valioso", "worth the most money"],
+ ],
+ gram=dict(
+  pt="<b>Superlativo de adjetivos longos: the most + adjetivo</b><br>• Adjetivos de <b>2 sílabas ou mais</b> (que não terminam em -y): <i>beautiful → <b>the most beautiful</b> · expensive → <b>the most expensive</b> · important → <b>the most important</b> · famous → <b>the most famous</b></i>" + HR +
+     "<b>Curto ou longo?</b><br>• 1 sílaba → <b>-est</b>: <i>the cheapest, the smallest</i><br>• 2 sílabas terminando em <b>-y</b> → <b>-iest</b>: <i>the busiest, the funniest</i><br>• Os outros → <b>most</b>: <i>the most crowded, the most relaxing, the most popular</i>" + HR +
+     "<b>Erros comuns</b><br>• <i>the most cheap</i> ✘ → <i>the cheapest</i> ✔<br>• <i>the beautifulest</i> ✘ → <i>the most beautiful</i> ✔<br>• <i>the most biggest</i> ✘ (nunca use os dois)" + HR +
+     "<b>Lugar depois do superlativo</b><br>• <i>the most beautiful beach <b>on</b> the island · the most famous painting <b>in</b> this museum</i>",
+  es="<b>Superlativo de adjetivos largos: the most + adjetivo</b><br>• Adjetivos de <b>2 sílabas o más</b> (que no terminan en -y): <i>beautiful → <b>the most beautiful</b> · expensive → <b>the most expensive</b> · important → <b>the most important</b> · famous → <b>the most famous</b></i>" + HR +
+     "<b>¿Corto o largo?</b><br>• 1 sílaba → <b>-est</b>: <i>the cheapest, the smallest</i><br>• 2 sílabas terminadas en <b>-y</b> → <b>-iest</b>: <i>the busiest, the funniest</i><br>• Los demás → <b>most</b>: <i>the most crowded, the most relaxing, the most popular</i>" + HR +
+     "<b>Errores comunes</b><br>• <i>the most cheap</i> ✘ → <i>the cheapest</i> ✔<br>• <i>the beautifulest</i> ✘ → <i>the most beautiful</i> ✔<br>• <i>the most biggest</i> ✘ (nunca uses los dos)" + HR +
+     "<b>Lugar después del superlativo</b><br>• <i>the most beautiful beach <b>on</b> the island · the most famous painting <b>in</b> this museum</i>",
+  en="<b>Long adjectives: the most + adjective</b><br>• <i>beautiful → <b>the most beautiful</b> · expensive → <b>the most expensive</b> · important → <b>the most important</b></i>" + HR +
+     "<b>Short or long?</b> 1 syllable → <b>-est</b> · 2 syllables ending in <b>-y</b> → <b>-iest</b> · others → <b>most</b>" + HR +
+     "<b>Mistakes</b>: <i>the most cheap</i> → <i>the cheapest</i> · <i>the most biggest</i> ✘",
+ ),
+ leitura=dict(
+  tit="Island guide: where to go",
+  texto="Are you visiting Palm Island? Here's our guide to its four best beaches.\nBlue Bay is the most beautiful beach on the island, with white sand and clear water. But it's also the most crowded, so go early in the morning.\nCoral Beach is the most expensive. You need a boat to get there, and the tickets cost forty dollars. But it has the most colourful fish — bring a mask!\nFamily Beach is the safest for small children. The water is calm and there are lifeguards all day. It's also the most convenient: it's next to the bus station.\nSunset Point is the most relaxing beach. It's the furthest from the town, so there are never many people. And, of course, it has the most romantic sunsets on the island. Don't forget a camera!",
+  perguntas=[
+   ["Which beach is the most beautiful?", "Blue Bay", ["Blue Bay", "Coral Beach", "Family Beach"]],
+   ["When should you go to Blue Bay?", "early in the morning", ["early in the morning", "at night", "in the afternoon"]],
+   ["How do you get to Coral Beach?", "by boat", ["by boat", "by bus", "on foot"]],
+   ["Why is Family Beach the most convenient?", "It's next to the bus station.", ["It's next to the bus station.", "It's free.", "It has lifeguards."]],
+   ["Why are there few people at Sunset Point?", "It's the furthest from the town.", ["It's the furthest from the town.", "It's the most expensive.", "It's dangerous."]],
+  ],
+  glossario=[["sand", "areia", "arena", "the yellow ground on a beach"], ["mask", "máscara de mergulho", "gafas de buceo", "you wear it to see under water"], ["safest", "mais segura", "más segura", "with the least danger"], ["lifeguards", "salva-vidas", "socorristas", "people who help swimmers in danger"], ["sunsets", "pores do sol", "puestas de sol", "when the sun goes down"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um pequeno guia de três lugares da sua região (praias, parques, restaurantes, museus) para um turista (cerca de 90 palavras). Use superlativos com most e com -est.",
+   es="Escribe una pequeña guía de tres lugares de tu región (playas, parques, restaurantes, museos) para un turista (unas 90 palabras). Usa superlativos con most y con -est.",
+   en="Write a short guide to three places in your area (beaches, parks, restaurants, museums) for a tourist (about 90 words). Use superlatives with most and with -est."),
+  min=80, usar=["the most beautiful", "the most", "the cheapest", "the busiest"],
+  modelo="If you visit Florianópolis, here are my three favourite places. Joaquina is the most beautiful beach on the island, and it has the biggest sand dunes. It's also the most popular with surfers. Lagoa da Conceição is the busiest area at night. It has the most interesting restaurants and the cheapest bars. And for the most relaxing afternoon, go to Santo Antônio de Lisboa. It's the oldest village on the island, and it has the most amazing sunsets. Don't forget your sun cream!",
+  dicas=dict(pt="the most + adjetivo longo; the + adjetivo curto + -est; on the island / in the city.", es="the most + adjetivo largo; the + adjetivo corto + -est; on the island / in the city.", en="the most + long adjective; the + short adjective + -est; on the island / in the city."),
+ ),
+ ex=[
+  ["We've got one ___ day.", "free", ["free", "freedom", "freely"]],
+  ["The ___ says Blue Bay is the most beautiful beach.", "guidebook", ["guidebook", "guide's book", "guided"]],
+  ["It's the most ___ beach on the island.", "beautiful", ["beautiful", "beautifullest", "beauty"]],
+  ["I hate ___.", "crowds", ["crowds", "crowded", "clouds"]],
+  ["It's the most ___ in summer.", "crowded", ["crowded", "crowd", "crowdest"]],
+  ["It's the ___ expensive.", "most", ["most", "more", "much"]],
+  ["Sunset Point is the most ___, but it's far.", "relaxing", ["relaxing", "relaxed", "relax"]],
+  ["Relaxing is the most important ___ for me today!", "thing", ["thing", "think", "things"]],
+  ["Let's pack the sun ___!", "cream", ["cream", "screen's", "crime"]],
+  ["What's the most ___ painting in this museum?", "famous", ["famous", "fame", "famousest"]],
+  ["It's also the most ___.", "valuable", ["valuable", "value", "valued"]],
+  ["The smallest painting, but the most interesting ___!", "story", ["story", "history's", "stories"]],
+ ],
+ ex2=[
+  ["expensive → the ___ expensive", "most", ["most", "more", "-est"]],
+  ["cheap → the ___", "cheapest", ["cheapest", "most cheap", "cheaper"]],
+  ["funny → the ___", "funniest", ["funniest", "most funny", "funnyest"]],
+  ["important → the ___", "most important", ["most important", "importantest", "more important"]],
+  ["busy → the ___", "busiest", ["busiest", "most busy", "busyest"]],
+  ["It's the most beautiful beach ___ the island.", "on", ["on", "of", "at"]],
+  ["It's the ___ popular beach on the island.", "most", ["most", "more", "-est"]],
+  ["interesting → the ___", "most interesting", ["most interesting", "interestingest", "more interesting"]],
+ ],
+ falar=[
+  ["Which beach should we visit?", "Que praia a gente deve visitar?", "¿Qué playa visitamos?"],
+  ["It's the most beautiful beach on the island.", "É a praia mais bonita da ilha.", "Es la playa más bonita de la isla."],
+  ["Is it the most popular too?", "Ela é a mais popular também?", "¿Es también la más popular?"],
+  ["It's the most crowded in summer.", "É a mais cheia no verão.", "Es la más llena en verano."],
+  ["It's the most expensive — you have to take a boat.", "É a mais cara — tem que pegar um barco.", "Es la más cara: tienes que coger un barco."],
+  ["Sunset Point is the most relaxing, but it's far.", "A Sunset Point é a mais tranquila, mas é longe.", "Sunset Point es la más relajante, pero está lejos."],
+  ["Let's pack the sun cream!", "Vamos levar o protetor solar!", "¡Llevemos la crema solar!"],
+  ["What's the most famous painting in this museum?", "Qual é o quadro mais famoso deste museu?", "¿Cuál es el cuadro más famoso de este museo?"],
+  ["It's also the most valuable.", "É também o mais valioso.", "También es el más valioso."],
+  ["The smallest painting, but the most interesting story!", "O menor quadro, mas a história mais interessante!", "El cuadro más pequeño, ¡pero la historia más interesante!"],
+ ],
+ trans=[
+  ["perg", "It's the most expensive beach.", ["Is it the most expensive beach?"]],
+  ["neg", "It's the most popular beach.", ["It isn't the most popular beach.", "It's not the most popular beach.", "It is not the most popular beach."]],
+  ["plural", "This is the most famous painting.", ["These are the most famous paintings."]],
+  ["corrigir", "It's the beautifulest beach.", ["It's the most beautiful beach.", "It is the most beautiful beach."]],
+  ["corrigir", "It's the most cheap hotel.", ["It's the cheapest hotel.", "It is the cheapest hotel."]],
+  ["corrigir", "It's the most biggest museum.", ["It's the biggest museum.", "It is the biggest museum."]],
+  ["corrigir", "It's the most relaxing beach of the island.", ["It's the most relaxing beach on the island.", "It is the most relaxing beach on the island."]],
+  ["completar", "(É a cidade mais cara do país) ___.", ["It's the most expensive city in the country.", "It is the most expensive city in the country."]],
+  ["completar", "(Qual é o lugar mais famoso daqui?) ___?", ["What's the most famous place here?", "Which is the most famous place here?", "What is the most famous place here?"]],
+  ["completar", "(A coisa mais importante é a família) ___.", ["The most important thing is family.", "The most important thing is the family.", "The most important thing is my family."]],
+ ],
+))
+
+L.append(dict(
+ id=233, tit="The best and the worst", pt="Irregulares: best, worst, furthest", es="Irregulares: best, worst, furthest", en="Irregular: best, worst, furthest",
+ cenas=[dict(pt="As notas", es="Las notas", en="The marks"), dict(pt="A pior pizza", es="La peor pizza", en="The worst pizza")],
+ dlg=[
+  ["Dad", "So, how was your report? What's your best subject?", "Então, como foi o boletim? Qual é a sua melhor matéria?", "Bueno, ¿qué tal las notas? ¿Cuál es tu mejor asignatura?"],
+  ["Mia", "Art. I got the best mark in the class!", "Artes. Tirei a melhor nota da turma!", "Plástica. ¡Saqué la mejor nota de la clase!"],
+  ["Dad", "Well done! And your worst subject?", "Parabéns! E a sua pior matéria?", "¡Muy bien! ¿Y tu peor asignatura?"],
+  ["Mia", "Maths, as always. But it isn't the worst mark this year.", "Matemática, como sempre. Mas não é a pior nota este ano.", "Mates, como siempre. Pero no es la peor nota de este año."],
+  ["Dad", "Good. And what did the teacher write?", "Ótimo. E o que a professora escreveu?", "Bien. ¿Y qué escribió la profesora?"],
+  ["Mia", "She says I'm one of the best readers in the school.", "Ela diz que eu sou uma das melhores leitoras da escola.", "Dice que soy una de las mejores lectoras del colegio."],
+  ["Dad", "Fantastic. You know, maths was my worst subject too.", "Fantástico. Sabe, matemática também era a minha pior matéria.", "Fantástico. ¿Sabes? Las mates también eran mi peor asignatura."],
+  ["Mia", "Really? Then this is the best day ever. No extra maths homework!", "Sério? Então este é o melhor dia de todos. Nada de lição extra de matemática!", "¿En serio? Entonces este es el mejor día de la historia. ¡Nada de deberes extra de mates!"],
+ ],
+ cena2=[
+  ["Kim", "How was the new pizza place?", "Como foi a pizzaria nova?", "¿Qué tal la pizzería nueva?"],
+  ["Joe", "Terrible! It was the worst pizza in the world.", "Horrível! Foi a pior pizza do mundo.", "¡Horrible! Fue la peor pizza del mundo."],
+  ["Kim", "Oh no. And it's the furthest one from our house!", "Ah, não. E é a mais longe da nossa casa!", "Oh, no. ¡Y es la que está más lejos de casa!"],
+  ["Joe", "Exactly. Next time, let's go to Mario's. He makes the best ones.", "Exatamente. Da próxima vez, vamos ao Mario's. Ele faz as melhores.", "Exacto. La próxima vez, vamos a Mario's. Hace las mejores."],
+ ],
+ voc=[
+  ["good → better → the best", "bom → melhor → o melhor", "bueno → mejor → el mejor", "irregular superlative"],
+  ["bad → worse → the worst", "ruim → pior → o pior", "malo → peor → el peor", "irregular superlative"],
+  ["far → further → the furthest", "longe → mais longe → o mais longe", "lejos → más lejos → el más lejano", "irregular superlative"],
+  ["report", "boletim", "boletín de notas", "a document with a student's marks"],
+  ["subject", "matéria", "asignatura", "maths, art, history…"],
+  ["art", "artes", "plástica, arte", "drawing and painting at school"],
+  ["mark", "nota", "nota", "a number that shows how good your work is"],
+  ["Well done!", "Parabéns! Muito bem!", "¡Muy bien!", "said for good work"],
+  ["maths", "matemática", "matemáticas", "numbers at school"],
+  ["as always", "como sempre", "como siempre", "the same as every time"],
+  ["one of the best", "um dos melhores", "uno de los mejores", "in the top group"],
+  ["reader", "leitor", "lector", "a person who reads"],
+  ["the best day ever", "o melhor dia de todos", "el mejor día de la historia", "better than all other days"],
+  ["homework", "lição de casa", "deberes", "school work you do at home"],
+  ["pizza place", "pizzaria", "pizzería", "a restaurant that makes pizza"],
+  ["in the world", "do mundo", "del mundo", "of all the places on Earth"],
+ ],
+ gram=dict(
+  pt="<b>Superlativos irregulares</b><br>• <i>good → better → <b>the best</b></i><br>• <i>bad → worse → <b>the worst</b></i><br>• <i>far → further / farther → <b>the furthest</b> / the farthest</i>" + HR +
+     "<b>one of the + superlativo + plural</b><br>• <i>She's <b>one of the best readers</b> in the school.</i> (substantivo no <b>plural</b>!)<br>• <i>It's <b>one of the oldest buildings</b> in Europe.</i>" + HR +
+     "<b>Para dar ênfase</b><br>• <i>the best day <b>ever</b> · the worst pizza <b>in the world</b></i><br>• (Com o present perfect: <i>the best film I've ever seen</i> — lição 208)" + HR +
+     "<b>Cuidado</b><br>• <i>the most good</i> ✘ → <i>the best</i> ✔ · <i>the baddest</i> ✘ → <i>the worst</i> ✔<br>• <i>one of the best reader</i> ✘ → <i>one of the best <b>readers</b></i> ✔",
+  es="<b>Superlativos irregulares</b><br>• <i>good → better → <b>the best</b></i><br>• <i>bad → worse → <b>the worst</b></i><br>• <i>far → further / farther → <b>the furthest</b> / the farthest</i>" + HR +
+     "<b>one of the + superlativo + plural</b><br>• <i>She's <b>one of the best readers</b> in the school.</i> (¡sustantivo en <b>plural</b>!)<br>• <i>It's <b>one of the oldest buildings</b> in Europe.</i>" + HR +
+     "<b>Para dar énfasis</b><br>• <i>the best day <b>ever</b> · the worst pizza <b>in the world</b></i><br>• (Con el present perfect: <i>the best film I've ever seen</i> — lección 208)" + HR +
+     "<b>Cuidado</b><br>• <i>the most good</i> ✘ → <i>the best</i> ✔ · <i>the baddest</i> ✘ → <i>the worst</i> ✔<br>• <i>one of the best reader</i> ✘ → <i>one of the best <b>readers</b></i> ✔",
+  en="<b>Irregular superlatives</b>: <i>good → better → <b>the best</b> · bad → worse → <b>the worst</b> · far → further → <b>the furthest</b></i>" + HR +
+     "<b>one of the + superlative + plural</b>: <i>She's one of the best <b>readers</b> in the school.</i>" + HR +
+     "<b>Emphasis</b>: <i>the best day ever · the worst pizza in the world</i>" + HR +
+     "Not <i>the most good</i> / <i>the baddest</i>.",
+ ),
+ leitura=dict(
+  tit="The best and worst jobs",
+  texto="A website asked ten thousand people about their jobs. Here are some of the results.\nThe best job in the survey was gardener. Gardeners said they work outside, they see the results of their work every day, and they're the least stressed workers. Second place went to librarians.\nThe worst job, people said, was working in a call centre. The pay is low, the hours are long, and customers are often angry. Some workers said it was the worst year of their lives.\nThe job with the furthest commute was airline pilot — some pilots live in one country and fly from another!\nAnd the happiest workers of all? Dog walkers. \"I spend all day in the park with my best friends,\" said one. \"It's one of the best jobs in the world.\"",
+  perguntas=[
+   ["How many people answered the survey?", "ten thousand", ["ten thousand", "one thousand", "ten"]],
+   ["What was the best job?", "gardener", ["gardener", "librarian", "pilot"]],
+   ["What was the worst job?", "working in a call centre", ["working in a call centre", "dog walker", "gardener"]],
+   ["Who has the furthest commute?", "airline pilots", ["airline pilots", "gardeners", "librarians"]],
+   ["Who were the happiest workers?", "dog walkers", ["dog walkers", "pilots", "call centre workers"]],
+  ],
+  glossario=[["survey", "pesquisa", "encuesta", "questions to many people"], ["the least stressed", "os menos estressados", "los menos estresados", "with the smallest amount of stress"], ["librarians", "bibliotecários", "bibliotecarios", "people who work in a library"], ["pay", "salário", "sueldo", "the money you get for work"], ["commute", "trajeto para o trabalho", "trayecto al trabajo", "the journey to work"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva sobre o melhor e o pior: o melhor dia da sua semana, a sua melhor matéria ou habilidade, a pior comida, o lugar mais longe onde você já foi e uma das melhores pessoas que você conhece (cerca de 90 palavras).",
+   es="Escribe sobre lo mejor y lo peor: el mejor día de tu semana, tu mejor asignatura o habilidad, la peor comida, el lugar más lejano donde has estado y una de las mejores personas que conoces (unas 90 palabras).",
+   en="Write about the best and the worst: the best day of your week, your best subject or skill, the worst food, the furthest place you've been to and one of the best people you know (about 90 words)."),
+  min=80, usar=["the best", "the worst", "the furthest", "one of the best"],
+  modelo="The best day of my week is Saturday, because I play football with my friends in the morning. My best subject at school was history, and I still love reading about the past. The worst food for me is liver. My grandmother made it every Sunday when I was a child! The furthest place I've ever been to is Chile. I went there with my cousins two years ago. And one of the best people I know is my neighbour, Dona Lúcia. She helps everybody on our street.",
+  dicas=dict(pt="the best / the worst / the furthest; one of the best + plural; detalhes no passado.", es="the best / the worst / the furthest; one of the best + plural; detalles en pasado.", en="the best / the worst / the furthest; one of the best + plural; details in the past."),
+ ),
+ ex=[
+  ["How was your ___?", "report", ["report", "reporter", "repeat"]],
+  ["What's your best ___?", "subject", ["subject", "object", "subjective"]],
+  ["I got the best ___ in the class!", "mark", ["mark", "market", "marks's"]],
+  ["I got the best mark! — Well done! That's ___!", "fantastic", ["fantastic", "fantasy", "fan"]],
+  ["And your ___ subject?", "worst", ["worst", "worse", "baddest"]],
+  ["Maths, ___ always.", "as", ["as", "like", "how"]],
+  ["She says I'm one of the best ___ in the school.", "readers", ["readers", "reader", "readings"]],
+  ["Maths was my ___ subject too.", "worst", ["worst", "worse", "bad"]],
+  ["This is the best day ___!", "ever", ["ever", "never", "yet"]],
+  ["It was the worst pizza in the ___.", "world", ["world", "word", "work"]],
+  ["It's the ___ one from our house!", "furthest", ["furthest", "farest", "most far"]],
+  ["He makes the ___ ones.", "best", ["best", "better", "goodest"]],
+ ],
+ ex2=[
+  ["The X10 is good, the X8 is better, but the Nova is the ___ for me.", "best", ["best", "goodest", "most good"]],
+  ["bad → the ___", "worst", ["worst", "baddest", "worse"]],
+  ["far → the ___", "furthest", ["furthest", "farest", "most far"]],
+  ["It's one of the oldest ___ in Europe.", "cities", ["cities", "city", "city's"]],
+  ["This is ___ than that. (melhor)", "better", ["better", "best", "gooder"]],
+  ["It was the worst day ___ my life.", "of", ["of", "in", "on"]],
+  ["She's one ___ the best students.", "of", ["of", "from", "in"]],
+  ["Today is ___ than yesterday. (pior)", "worse", ["worse", "worst", "badder"]],
+ ],
+ falar=[
+  ["What's your best subject?", "Qual é a sua melhor matéria?", "¿Cuál es tu mejor asignatura?"],
+  ["I got the best mark in the class!", "Tirei a melhor nota da turma!", "¡Saqué la mejor nota de la clase!"],
+  ["Well done! And your worst subject?", "Parabéns! E a sua pior matéria?", "¡Muy bien! ¿Y tu peor asignatura?"],
+  ["Maths, as always.", "Matemática, como sempre.", "Mates, como siempre."],
+  ["I'm one of the best readers in the school.", "Sou uma das melhores leitoras da escola.", "Soy una de las mejores lectoras del colegio."],
+  ["This is the best day ever!", "Este é o melhor dia de todos!", "¡Este es el mejor día de la historia!"],
+  ["How was the new pizza place?", "Como foi a pizzaria nova?", "¿Qué tal la pizzería nueva?"],
+  ["It was the worst pizza in the world.", "Foi a pior pizza do mundo.", "Fue la peor pizza del mundo."],
+  ["It's the furthest one from our house!", "É a mais longe da nossa casa!", "¡Es la que está más lejos de casa!"],
+  ["He makes the best ones.", "Ele faz as melhores.", "Hace las mejores."],
+ ],
+ trans=[
+  ["perg", "Art is your best subject.", ["Is art your best subject?"]],
+  ["neg", "It was the worst pizza in the world.", ["It wasn't the worst pizza in the world.", "It was not the worst pizza in the world."]],
+  ["sujeito", "I'm one of the best readers in the school.", ["She's one of the best readers in the school.", "She is one of the best readers in the school."], "She"],
+  ["corrigir", "It's the most good restaurant in town.", ["It's the best restaurant in town.", "It is the best restaurant in town."]],
+  ["corrigir", "It was the baddest day of my life.", ["It was the worst day of my life."]],
+  ["corrigir", "She's one of the best student in the class.", ["She's one of the best students in the class.", "She is one of the best students in the class."]],
+  ["corrigir", "It's the farest beach from the hotel.", ["It's the furthest beach from the hotel.", "It's the farthest beach from the hotel.", "It is the furthest beach from the hotel."]],
+  ["completar", "(Ele é o melhor jogador do time) ___.", ["He's the best player in the team.", "He is the best player in the team.", "He's the best player on the team."]],
+  ["completar", "(Foi o pior filme do ano) ___.", ["It was the worst film of the year.", "It was the worst movie of the year."]],
+  ["completar", "(É uma das melhores cidades do mundo) ___.", ["It's one of the best cities in the world.", "It is one of the best cities in the world."]],
+ ],
+))
+
+L.append(dict(
+ id=234, tit="One of the biggest cities in the world", pt="one of the… e fatos sobre o mundo", es="one of the… y datos sobre el mundo", en="one of the… and world facts",
+ cenas=[dict(pt="O quiz da TV", es="El concurso de la tele", en="The TV quiz"), dict(pt="A aula de geografia", es="La clase de geografía", en="The geography lesson")],
+ dlg=[
+  ["Host", "Welcome back to World Quiz! Paula, first question: what's the highest mountain in the world?", "Bem-vindos de volta ao World Quiz! Paula, primeira pergunta: qual é a montanha mais alta do mundo?", "¡Bienvenidos de nuevo a World Quiz! Paula, primera pregunta: ¿cuál es la montaña más alta del mundo?"],
+  ["Paula", "Mount Everest. It's almost nine thousand metres high.", "O Monte Everest. Tem quase nove mil metros de altura.", "El Everest. Mide casi nueve mil metros."],
+  ["Host", "Correct! Second question: what's the largest ocean on Earth?", "Correto! Segunda pergunta: qual é o maior oceano da Terra?", "¡Correcto! Segunda pregunta: ¿cuál es el océano más grande de la Tierra?"],
+  ["Paula", "The Pacific. It's bigger than all the land on the planet.", "O Pacífico. Ele é maior que todas as terras do planeta.", "El Pacífico. Es más grande que toda la tierra del planeta."],
+  ["Host", "Excellent! Now, is Tokyo the biggest city in the world?", "Excelente! Agora, Tóquio é a maior cidade do mundo?", "¡Excelente! Ahora, ¿es Tokio la ciudad más grande del mundo?"],
+  ["Paula", "Hmm… it's one of the biggest cities in the world, but I'm not sure it's number one.", "Hum… é uma das maiores cidades do mundo, mas não tenho certeza se é a número um.", "Mmm… es una de las ciudades más grandes del mundo, pero no estoy segura de que sea la número uno."],
+  ["Host", "Good answer! Last question: what's the driest place on Earth?", "Boa resposta! Última pergunta: qual é o lugar mais seco da Terra?", "¡Buena respuesta! Última pregunta: ¿cuál es el lugar más seco de la Tierra?"],
+  ["Paula", "The Atacama Desert, in Chile. Some parts haven't had rain for hundreds of years!", "O Deserto do Atacama, no Chile. Algumas partes não têm chuva há centenas de anos!", "El desierto de Atacama, en Chile. ¡Algunas zonas no han tenido lluvia en cientos de años!"],
+ ],
+ cena2=[
+  ["Teacher", "Which is the coldest continent?", "Qual é o continente mais frio?", "¿Cuál es el continente más frío?"],
+  ["Pupil", "Antarctica. It's also the windiest and the emptiest.", "A Antártida. É também o com mais vento e o mais vazio.", "La Antártida. También es el que tiene más viento y el más vacío."],
+  ["Teacher", "Very good. Does anybody live there?", "Muito bem. Alguém mora lá?", "Muy bien. ¿Vive alguien allí?"],
+  ["Pupil", "Only scientists — and lots of penguins!", "Só cientistas — e muitos pinguins!", "Solo científicos, ¡y muchos pingüinos!"],
+ ],
+ voc=[
+  ["one of the biggest", "um dos maiores", "uno de los más grandes", "in the top group"],
+  ["quiz", "quiz, competição de perguntas", "concurso de preguntas", "a game with questions"],
+  ["mountain", "montanha", "montaña", "a very high hill"],
+  ["almost", "quase", "casi", "nearly"],
+  ["metres high", "metros de altura", "metros de altura", "how tall"],
+  ["large → the largest", "grande → o maior", "grande → el mayor", "a formal word for big"],
+  ["ocean", "oceano", "océano", "a very big sea"],
+  ["Earth", "a Terra", "la Tierra", "our planet"],
+  ["land", "terra (firme)", "tierra (firme)", "the part of Earth that isn't sea"],
+  ["number one", "número um", "número uno", "the first, the best"],
+  ["dry → the driest", "seco → o mais seco", "seco → el más seco", "with the least rain"],
+  ["desert", "deserto", "desierto", "a very dry place with sand"],
+  ["continent", "continente", "continente", "a very big area of land, like Africa"],
+  ["empty → the emptiest", "vazio → o mais vazio", "vacío → el más vacío", "with the fewest people"],
+  ["scientist", "cientista", "científico", "a person who works in science"],
+  ["penguin", "pinguim", "pingüino", "a black and white bird that swims"],
+ ],
+ gram=dict(
+  pt="<b>one of the + superlativo + plural</b><br>• <i>Tokyo is <b>one of the biggest cities</b> in the world.</i> = uma das maiores cidades<br>• O substantivo vai no <b>plural</b>: <i>one of the best <b>restaurants</b> · one of the most famous <b>painters</b></i>" + HR +
+     "<b>Fatos sobre o mundo</b><br>• <i>the highest mountain <b>in the world</b> · the largest ocean <b>on Earth</b> · the coldest continent</i><br>• Perguntas: <i><b>What's</b> the highest mountain? · <b>Which is</b> the coldest continent?</i>" + HR +
+     "<b>Medidas</b><br>• <i>It's nine thousand metres <b>high</b>. · The river is six thousand kilometres <b>long</b>. · The lake is three hundred metres <b>deep</b>.</i>" + HR +
+     "<b>Ortografia -y → -iest</b><br>• <i>dry → the driest · empty → the emptiest · windy → the windiest</i>",
+  es="<b>one of the + superlativo + plural</b><br>• <i>Tokyo is <b>one of the biggest cities</b> in the world.</i> = una de las ciudades más grandes<br>• El sustantivo va en <b>plural</b>: <i>one of the best <b>restaurants</b> · one of the most famous <b>painters</b></i>" + HR +
+     "<b>Datos sobre el mundo</b><br>• <i>the highest mountain <b>in the world</b> · the largest ocean <b>on Earth</b> · the coldest continent</i><br>• Preguntas: <i><b>What's</b> the highest mountain? · <b>Which is</b> the coldest continent?</i>" + HR +
+     "<b>Medidas</b><br>• <i>It's nine thousand metres <b>high</b>. · The river is six thousand kilometres <b>long</b>. · The lake is three hundred metres <b>deep</b>.</i>" + HR +
+     "<b>Ortografía -y → -iest</b><br>• <i>dry → the driest · empty → the emptiest · windy → the windiest</i>",
+  en="<b>one of the + superlative + plural</b>: <i>Tokyo is one of the biggest <b>cities</b> in the world.</i>" + HR +
+     "<b>World facts</b>: <i>the highest mountain in the world · the largest ocean on Earth</i>" + HR +
+     "<b>Measurements</b>: <i>nine thousand metres high · six thousand kilometres long · three hundred metres deep</i>" + HR +
+     "<b>Spelling</b>: <i>dry → the driest · empty → the emptiest</i>",
+ ),
+ leitura=dict(
+  tit="Amazing animal records",
+  texto="The blue whale is the largest animal that has ever lived on Earth. It can be thirty metres long — longer than three buses! Its heart is as big as a small car.\nThe fastest animal on land is the cheetah. It can run at a hundred and ten kilometres an hour, but only for about thirty seconds. The fastest bird is the peregrine falcon: when it dives, it can fly at more than three hundred kilometres an hour.\nThe giraffe is the tallest animal in the world. Some giraffes are almost six metres tall. And one of the slowest animals is the sloth. It moves so slowly that plants grow on its fur!\nFinally, one of the longest-living animals is the Greenland shark. Scientists think some of these sharks are more than four hundred years old.",
+  perguntas=[
+   ["What is the largest animal that has ever lived?", "the blue whale", ["the blue whale", "the giraffe", "the Greenland shark"]],
+   ["How long can the cheetah run at top speed?", "about thirty seconds", ["about thirty seconds", "about thirty minutes", "all day"]],
+   ["What is the fastest bird?", "the peregrine falcon", ["the peregrine falcon", "the cheetah", "the sloth"]],
+   ["What grows on the sloth's fur?", "plants", ["plants", "flowers only", "nothing"]],
+   ["How old are some Greenland sharks?", "more than four hundred years", ["more than four hundred years", "about thirty years", "a hundred years"]],
+  ],
+  glossario=[["whale", "baleia", "ballena", "a huge sea animal"], ["cheetah", "guepardo", "guepardo", "a big fast cat with spots"], ["dives", "mergulha", "se lanza en picado", "goes down very fast"], ["sloth", "preguiça (animal)", "perezoso", "a very slow animal that lives in trees"], ["fur", "pelo", "pelaje", "the hair on an animal"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva sobre o seu país (cerca de 90 palavras): a cidade maior, o rio mais comprido, a montanha mais alta, o lugar mais quente ou mais frio e uma das coisas mais famosas. Use superlativos e one of the… com plural.",
+   es="Escribe sobre tu país (unas 90 palabras): la ciudad más grande, el río más largo, la montaña más alta, el lugar más caluroso o más frío y una de las cosas más famosas. Usa superlativos y one of the… con plural.",
+   en="Write about your country (about 90 words): the biggest city, the longest river, the highest mountain, the hottest or coldest place and one of the most famous things. Use superlatives and one of the… with a plural."),
+  min=80, usar=["the biggest", "the longest", "the highest", "one of the"],
+  modelo="Brazil is the biggest country in South America. São Paulo is the biggest city, and it's one of the biggest cities in the world. The longest river is the Amazon, and it carries more water than any other river on Earth. The highest mountain is Pico da Neblina, almost three thousand metres high. One of the hottest places is the north-east, but in the south it can snow in winter. And one of the most famous things about Brazil? Football, of course!",
+  dicas=dict(pt="the + -est / the most; in the world / in the country; one of the + plural; metres high / kilometres long.", es="the + -est / the most; in the world / in the country; one of the + plural; metres high / kilometres long.", en="the + -est / the most; in the world / in the country; one of the + plural; metres high / kilometres long."),
+ ),
+ ex=[
+  ["Welcome back to World ___!", "Quiz", ["Quiz", "Question", "Quest"]],
+  ["What's the ___ mountain in the world?", "highest", ["highest", "higher", "most high"]],
+  ["It's almost nine thousand metres ___.", "high", ["high", "height", "tall's"]],
+  ["What's the ___ ocean on Earth?", "largest", ["largest", "larger", "most large"]],
+  ["It's bigger ___ all the land on the planet.", "than", ["than", "that", "then"]],
+  ["It's one of the biggest ___ in the world.", "cities", ["cities", "city", "citys"]],
+  ["I'm not ___ it's number one.", "sure", ["sure", "shore", "safe"]],
+  ["What's the ___ place on Earth?", "driest", ["driest", "dryest", "most dry"]],
+  ["The Atacama ___, in Chile.", "Desert", ["Desert", "Dessert", "Dessert's"]],
+  ["Which is the coldest ___?", "continent", ["continent", "country's", "content"]],
+  ["It's also the windiest and the ___.", "emptiest", ["emptiest", "emptyest", "most empty"]],
+  ["Only ___ — and lots of penguins!", "scientists", ["scientists", "sciences", "scientific"]],
+ ],
+ ex2=[
+  ["She's one of the best ___ in the world.", "singers", ["singers", "singer", "singer's"]],
+  ["The river is six thousand kilometres ___.", "long", ["long", "length", "longest"]],
+  ["___ is the coldest month? (qual)", "Which", ["Which", "Who", "Where"]],
+  ["dry → the ___", "driest", ["driest", "dryest", "drier"]],
+  ["large → the ___", "largest", ["largest", "larggest", "most large"]],
+  ["It's one of the ___ famous buildings in Paris.", "most", ["most", "more", "best"]],
+  ["The lake is three hundred metres ___.", "deep", ["deep", "depth", "deeply"]],
+  ["the largest ocean ___ Earth", "on", ["on", "in", "of"]],
+ ],
+ falar=[
+  ["What's the highest mountain in the world?", "Qual é a montanha mais alta do mundo?", "¿Cuál es la montaña más alta del mundo?"],
+  ["It's almost nine thousand metres high.", "Tem quase nove mil metros de altura.", "Mide casi nueve mil metros."],
+  ["What's the largest ocean on Earth?", "Qual é o maior oceano da Terra?", "¿Cuál es el océano más grande de la Tierra?"],
+  ["It's one of the biggest cities in the world.", "É uma das maiores cidades do mundo.", "Es una de las ciudades más grandes del mundo."],
+  ["I'm not sure it's number one.", "Não tenho certeza se é a número um.", "No estoy segura de que sea la número uno."],
+  ["What's the driest place on Earth?", "Qual é o lugar mais seco da Terra?", "¿Cuál es el lugar más seco de la Tierra?"],
+  ["Some parts haven't had rain for hundreds of years!", "Algumas partes não têm chuva há centenas de anos!", "¡Algunas zonas no han tenido lluvia en cientos de años!"],
+  ["Which is the coldest continent?", "Qual é o continente mais frio?", "¿Cuál es el continente más frío?"],
+  ["It's also the windiest and the emptiest.", "É também o com mais vento e o mais vazio.", "También es el que tiene más viento y el más vacío."],
+  ["Only scientists — and lots of penguins!", "Só cientistas — e muitos pinguins!", "Solo científicos, ¡y muchos pingüinos!"],
+ ],
+ trans=[
+  ["perg", "Tokyo is the biggest city in the world.", ["Is Tokyo the biggest city in the world?"]],
+  ["neg", "It's the highest mountain in Europe.", ["It isn't the highest mountain in Europe.", "It's not the highest mountain in Europe.", "It is not the highest mountain in Europe."]],
+  ["corrigir", "It's one of the biggest city in the world.", ["It's one of the biggest cities in the world.", "It is one of the biggest cities in the world."]],
+  ["corrigir", "It's the dryest place on Earth.", ["It's the driest place on Earth.", "It is the driest place on Earth."]],
+  ["corrigir", "The mountain is nine thousand metres tall high.", ["The mountain is nine thousand metres high.", "The mountain is nine thousand metres tall."]],
+  ["corrigir", "It's the largest ocean of the Earth.", ["It's the largest ocean on Earth.", "It is the largest ocean on Earth."]],
+  ["sujeito", "It's one of the oldest cities in Europe.", ["Rome is one of the oldest cities in Europe."], "Rome"],
+  ["completar", "(Qual é o animal mais rápido?) ___?", ["What's the fastest animal?", "Which is the fastest animal?", "What is the fastest animal?"]],
+  ["completar", "(É um dos maiores países do mundo) ___.", ["It's one of the biggest countries in the world.", "It is one of the biggest countries in the world.", "It's one of the largest countries in the world."]],
+  ["completar", "(O rio tem seis mil quilômetros de comprimento) ___.", ["The river is six thousand kilometres long.", "The river is six thousand kilometers long.", "The river is 6,000 kilometres long."]],
+ ],
+))
+
+L.append(dict(
+ id=235, tit="Better than or the best?", pt="Comparativo × superlativo", es="Comparativo × superlativo", en="Comparatives × superlatives",
+ cenas=[dict(pt="Comprando um celular", es="Comprando un móvil", en="Buying a phone"), dict(pt="Qual é melhor?", es="¿Cuál es mejor?", en="Which is better?")],
+ dlg=[
+  ["Assistant", "Can I help you?", "Posso ajudar?", "¿Le puedo ayudar?"],
+  ["Ben", "Yes. I need a new phone. Which one is the best?", "Sim. Preciso de um celular novo. Qual é o melhor?", "Sí. Necesito un móvil nuevo. ¿Cuál es el mejor?"],
+  ["Assistant", "The X10 is the best phone in the shop. It has the biggest screen and the best camera.", "O X10 é o melhor celular da loja. Ele tem a maior tela e a melhor câmera.", "El X10 es el mejor móvil de la tienda. Tiene la pantalla más grande y la mejor cámara."],
+  ["Ben", "It's also the most expensive. Is the X8 cheaper?", "É também o mais caro. O X8 é mais barato?", "También es el más caro. ¿El X8 es más barato?"],
+  ["Assistant", "Yes, it's two hundred euros cheaper, but the battery is smaller than the X10's.", "Sim, é duzentos euros mais barato, mas a bateria é menor que a do X10.", "Sí, es doscientos euros más barato, pero la batería es más pequeña que la del X10."],
+  ["Ben", "And this one, the Nova?", "E este aqui, o Nova?", "¿Y este, el Nova?"],
+  ["Assistant", "That's the cheapest one, but it's slower than the others.", "Esse é o mais barato, mas é mais lento que os outros.", "Ese es el más barato, pero es más lento que los otros."],
+  ["Ben", "Hmm. I think the X8 is the best for me. Not the best phone, but the best price!", "Hum. Acho que o X8 é o melhor para mim. Não é o melhor celular, mas é o melhor preço!", "Mmm. Creo que el X8 es el mejor para mí. ¡No es el mejor móvil, pero sí el mejor precio!"],
+ ],
+ cena2=[
+  ["Ana", "Is the train faster than the bus?", "O trem é mais rápido que o ônibus?", "¿El tren es más rápido que el autobús?"],
+  ["Leo", "Yes, much faster. But the plane is the fastest.", "Sim, bem mais rápido. Mas o avião é o mais rápido de todos.", "Sí, mucho más rápido. Pero el avión es el más rápido."],
+  ["Ana", "And the cheapest?", "E o mais barato?", "¿Y el más barato?"],
+  ["Leo", "The bus. It's slower, but it's much cheaper than the others.", "O ônibus. É mais lento, mas é bem mais barato que os outros.", "El autobús. Es más lento, pero es mucho más barato que los otros."],
+ ],
+ voc=[
+  ["comparative", "comparativo", "comparativo", "bigger, more expensive (two things)"],
+  ["Can I help you?", "Posso ajudar?", "¿Le puedo ayudar?", "said by shop assistants"],
+  ["assistant", "vendedor", "dependiente", "a person who works in a shop"],
+  ["screen", "tela", "pantalla", "the part of a phone you look at"],
+  ["camera", "câmera", "cámara", "it takes photos"],
+  ["cheaper than", "mais barato que", "más barato que", "costing less than"],
+  ["battery", "bateria", "batería", "it gives power to a phone"],
+  ["smaller than", "menor que", "más pequeño que", "not as big as"],
+  ["slower than", "mais lento que", "más lento que", "not as fast as"],
+  ["the others", "os outros", "los otros", "the other ones"],
+  ["the best for me", "o melhor para mim", "el mejor para mí", "the right one for me"],
+  ["price", "preço", "precio", "how much it costs"],
+  ["much faster", "bem mais rápido", "mucho más rápido", "a lot faster"],
+  ["plane", "avião", "avión", "it flies people to places"],
+  ["X10's", "o do X10", "el del X10", "belonging to the X10"],
+  ["two hundred euros cheaper", "duzentos euros mais barato", "doscientos euros más barato", "the difference in price"],
+ ],
+ gram=dict(
+  pt="<b>Comparativo × superlativo</b><br>• <b>Dois</b> → comparativo + <b>than</b>: <i>The X8 is <b>cheaper than</b> the X10.</i><br>• <b>Três ou mais / todos</b> → <b>the</b> + superlativo: <i>The Nova is <b>the cheapest</b>.</i>" + HR +
+     "<b>Tabela</b><br>• <i>cheap → cheaper → the cheapest</i><br>• <i>big → bigger → the biggest</i><br>• <i>easy → easier → the easiest</i><br>• <i>expensive → more expensive → the most expensive</i><br>• <i>good → better → the best · bad → worse → the worst</i>" + HR +
+     "<b>Para mostrar a diferença</b><br>• <i><b>much</b> faster · <b>a bit</b> slower · two hundred euros cheaper</i><br>• Não diga <i>very faster</i> ✘" + HR +
+     "<b>Cuidado</b><br>• <i>cheaper <b>that</b></i> ✘ → <i>cheaper <b>than</b></i> ✔<br>• <i>the X10's battery</i> = a bateria do X10 · <i>smaller than the X10's</i> = menor que a do X10",
+  es="<b>Comparativo × superlativo</b><br>• <b>Dos</b> → comparativo + <b>than</b>: <i>The X8 is <b>cheaper than</b> the X10.</i><br>• <b>Tres o más / todos</b> → <b>the</b> + superlativo: <i>The Nova is <b>the cheapest</b>.</i>" + HR +
+     "<b>Tabla</b><br>• <i>cheap → cheaper → the cheapest</i><br>• <i>big → bigger → the biggest</i><br>• <i>easy → easier → the easiest</i><br>• <i>expensive → more expensive → the most expensive</i><br>• <i>good → better → the best · bad → worse → the worst</i>" + HR +
+     "<b>Para mostrar la diferencia</b><br>• <i><b>much</b> faster · <b>a bit</b> slower · two hundred euros cheaper</i><br>• No digas <i>very faster</i> ✘" + HR +
+     "<b>Cuidado</b><br>• <i>cheaper <b>that</b></i> ✘ → <i>cheaper <b>than</b></i> ✔<br>• <i>the X10's battery</i> = la batería del X10 · <i>smaller than the X10's</i> = más pequeña que la del X10",
+  en="<b>Comparative × superlative</b><br>• <b>Two</b> → comparative + <b>than</b>: <i>The X8 is <b>cheaper than</b> the X10.</i><br>• <b>All</b> → <b>the</b> + superlative: <i>The Nova is <b>the cheapest</b>.</i>" + HR +
+     "<i>cheap → cheaper → the cheapest · expensive → more expensive → the most expensive · good → better → the best</i>" + HR +
+     "<b>Difference</b>: <i>much faster · a bit slower · two hundred euros cheaper</i> (not <i>very faster</i>)",
+ ),
+ leitura=dict(
+  tit="Which phone should you buy?",
+  texto="We tested the three most popular phones of the year. Here are our results.\nThe X10 is the best phone you can buy. It has the biggest screen, the fastest processor and the best camera — its night photos are much better than the others'. But at 999 euros, it's also the most expensive.\nThe X8 is a bit slower than the X10, and its camera isn't as good at night. But it's two hundred euros cheaper, and its battery lasts longer than you think. For most people, it's the best choice.\nThe Nova is the cheapest phone in our test, at 299 euros. It's slower and heavier than the others, and the screen is the smallest. But it's the strongest: we dropped it from two metres and it didn't break!\nOur advice? Buy the X8 — unless you're very clumsy!",
+  perguntas=[
+   ["Which phone has the best camera?", "the X10", ["the X10", "the X8", "the Nova"]],
+   ["How much is the X10?", "999 euros", ["999 euros", "299 euros", "799 euros"]],
+   ["Which phone is the best choice for most people?", "the X8", ["the X8", "the X10", "the Nova"]],
+   ["What is good about the Nova?", "It's the strongest.", ["It's the strongest.", "It's the fastest.", "It has the biggest screen."]],
+   ["Who should buy the Nova?", "very clumsy people", ["very clumsy people", "photographers", "rich people"]],
+  ],
+  glossario=[["tested", "testamos", "probamos", "tried to see how good"], ["processor", "processador", "procesador", "the brain of a computer or phone"], ["lasts", "dura", "dura", "continues working"], ["dropped", "deixamos cair", "dejamos caer", "let it fall"], ["clumsy", "desastrado", "torpe", "often dropping or breaking things"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Compare três coisas do mesmo tipo (três celulares, três cidades, três times, três restaurantes) (cerca de 90 palavras). Use comparativos com than e superlativos, e diga qual é o melhor para você e por quê.",
+   es="Compara tres cosas del mismo tipo (tres móviles, tres ciudades, tres equipos, tres restaurantes) (unas 90 palabras). Usa comparativos con than y superlativos, y di cuál es el mejor para ti y por qué.",
+   en="Compare three things of the same type (three phones, three cities, three teams, three restaurants) (about 90 words). Use comparatives with than and superlatives, and say which is the best for you and why."),
+  min=80, usar=["than", "the cheapest", "the most", "the best"],
+  modelo="In my neighbourhood there are three pizza places. Pizza Roma is the most expensive, but it has the best pizzas and the friendliest waiters. Bella Napoli is cheaper than Pizza Roma, and its pizzas are bigger, but they are a bit too salty. Pizza Express is the cheapest and the fastest. It's also the closest to my house, only five minutes on foot. But the pizzas are much worse than the others. For me, Bella Napoli is the best choice: good food at a good price!",
+  dicas=dict(pt="comparativo + than (dois); the + superlativo (todos); much / a bit + comparativo.", es="comparativo + than (dos); the + superlativo (todos); much / a bit + comparativo.", en="comparative + than (two); the + superlative (all); much / a bit + comparative."),
+ ),
+ ex=[
+  ["Can I help you? — Yes. I need a new ___.", "phone", ["phone", "fone", "phones'"]],
+  ["Which one is the ___?", "best", ["best", "better", "good"]],
+  ["It has the biggest ___ and the best camera.", "screen", ["screen", "scream", "scene"]],
+  ["Is the X8 ___?", "cheaper", ["cheaper", "cheapest", "more cheap"]],
+  ["The battery is smaller ___ the X10's.", "than", ["than", "that", "then"]],
+  ["That's the ___ one.", "cheapest", ["cheapest", "cheaper", "most cheap"]],
+  ["It's slower than the ___.", "others", ["others", "other", "another"]],
+  ["Not the best phone, but the best ___!", "price", ["price", "prize", "precious"]],
+  ["Is the train ___ than the bus?", "faster", ["faster", "fastest", "more fast"]],
+  ["Yes, ___ faster.", "much", ["much", "very", "many"]],
+  ["But the plane is the ___.", "fastest", ["fastest", "faster", "most fast"]],
+  ["It's much cheaper than the ___.", "others", ["others", "other", "another"]],
+ ],
+ ex2=[
+  ["My car is ___ than yours. (old)", "older", ["older", "oldest", "more old"]],
+  ["She's the ___ in the class. (tall)", "tallest", ["tallest", "taller", "most tall"]],
+  ["This book is more ___ than that one.", "interesting", ["interesting", "interestinger", "interested"]],
+  ["Dois → ___", "comparative + than", ["comparative + than", "the + superlative", "the + comparative"]],
+  ["Today is ___ than yesterday. (hot)", "hotter", ["hotter", "hottest", "hoter"]],
+  ["It's a ___ slower. (um pouco)", "bit", ["bit", "few", "little bit of"]],
+  ["easy → ___ → the easiest", "easier", ["easier", "easyer", "more easy"]],
+  ["This film is ___ better than that one. (bem)", "much", ["much", "very", "more"]],
+ ],
+ falar=[
+  ["I need a new phone.", "Preciso de um celular novo.", "Necesito un móvil nuevo."],
+  ["Which one is the best?", "Qual é o melhor?", "¿Cuál es el mejor?"],
+  ["It has the biggest screen and the best camera.", "Ele tem a maior tela e a melhor câmera.", "Tiene la pantalla más grande y la mejor cámara."],
+  ["It's also the most expensive. Is the X8 cheaper?", "É também o mais caro. O X8 é mais barato?", "También es el más caro. ¿El X8 es más barato?"],
+  ["That's the cheapest one, but it's slower than the others.", "Esse é o mais barato, mas é mais lento que os outros.", "Ese es el más barato, pero es más lento que los otros."],
+  ["Not the best phone, but the best price!", "Não é o melhor celular, mas é o melhor preço!", "¡No es el mejor móvil, pero sí el mejor precio!"],
+  ["Is the train faster than the bus?", "O trem é mais rápido que o ônibus?", "¿El tren es más rápido que el autobús?"],
+  ["Yes, much faster. But the plane is the fastest.", "Sim, bem mais rápido. Mas o avião é o mais rápido de todos.", "Sí, mucho más rápido. Pero el avión es el más rápido."],
+  ["The bus is the cheapest.", "O ônibus é o mais barato.", "El autobús es el más barato."],
+  ["It's much cheaper than the others.", "É bem mais barato que os outros.", "Es mucho más barato que los otros."],
+ ],
+ trans=[
+  ["perg", "The X8 is cheaper than the X10.", ["Is the X8 cheaper than the X10?"]],
+  ["neg", "The bus is faster than the train.", ["The bus isn't faster than the train.", "The bus is not faster than the train."]],
+  ["corrigir", "The X8 is cheaper that the X10.", ["The X8 is cheaper than the X10."]],
+  ["corrigir", "It's very faster than the bus.", ["It's much faster than the bus.", "It is much faster than the bus."]],
+  ["corrigir", "This is the more expensive phone in the shop.", ["This is the most expensive phone in the shop."]],
+  ["corrigir", "My phone is more good than yours.", ["My phone is better than yours."]],
+  ["sujeito", "The bus is the cheapest.", ["The buses are the cheapest."], "The buses"],
+  ["completar", "(O avião é mais rápido que o trem) ___.", ["The plane is faster than the train."]],
+  ["completar", "(Este é o mais barato de todos) ___.", ["This is the cheapest of all.", "This one is the cheapest of all.", "This is the cheapest one of all."]],
+  ["completar", "(É bem melhor que o outro) ___.", ["It's much better than the other one.", "It is much better than the other one.", "It's much better than the other."]],
+ ],
+))
