@@ -1409,3 +1409,11 @@ details.unidade .lista{padding:0 6px 8px}
 .faixa-app span{flex:1;line-height:1.25}
 .faixa-app .bt{margin:0;text-decoration:none;padding:8px 12px;font-size:.85rem;white-space:nowrap}
 .faixa-app button{background:none;border:0;color:#fff;opacity:.7;font-size:1rem;padding:6px;cursor:pointer}
+
+/* níveis que abrem e fecham com um toque no título */
+.nivel.dobra>.nivel-topo{cursor:pointer;border-radius:var(--r-m);padding:6px 8px;margin:0 -8px 6px;transition:background .2s;-webkit-tap-highlight-color:transparent;user-select:none}
+.nivel.dobra>.nivel-topo:hover,.nivel.dobra>.nivel-topo:focus-visible{background:color-mix(in srgb,var(--cor) 12%,transparent);outline:none}
+.dobra-seta{width:12px;height:12px;flex:none;border-right:3px solid var(--brume);border-bottom:3px solid var(--brume);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s;margin-left:4px}
+.nivel.dobra.aberto .dobra-seta{transform:rotate(225deg) translate(-3px,-3px)}
+.nivel.dobra{margin:18px 0 4px}
+.nivel-corpo{margin-top:6px}
