@@ -1,0 +1,611 @@
+# Evans Languages — inglês v2 · A2 · Unidade 30 "Who, which and that" · lições 291–295
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=291, tit="It's a person who…", pt="who: descrever pessoas e profissões", es="who: describir personas y profesiones", en="who: describing people and jobs",
+ cenas=[dict(pt="O jogo de adivinhação", es="El juego de adivinanzas", en="The guessing game"), dict(pt="Na festa", es="En la fiesta", en="At the party")],
+ dlg=[
+  ["Nora", "Let's play a game. I describe a job, and you guess it. Ready?", "Vamos jogar um jogo. Eu descrevo uma profissão e você adivinha. Pronto?", "Juguemos a algo. Yo describo una profesión y tú la adivinas. ¿Listo?"],
+  ["Felix", "Ready!", "Pronto!", "¡Listo!"],
+  ["Nora", "It's a person who works on a plane and helps passengers.", "É uma pessoa que trabalha num avião e ajuda os passageiros.", "Es una persona que trabaja en un avión y ayuda a los pasajeros."],
+  ["Felix", "Easy — a flight attendant! My turn. It's someone who repairs cars.", "Fácil — comissário de bordo! Minha vez. É alguém que conserta carros.", "Fácil: ¡un auxiliar de vuelo! Me toca. Es alguien que arregla coches."],
+  ["Nora", "A mechanic. OK, this one is harder: it's a person who looks after people's teeth.", "Mecânico. Tá, esta é mais difícil: é uma pessoa que cuida dos dentes das pessoas.", "Un mecánico. Vale, esta es más difícil: es una persona que cuida los dientes de la gente."],
+  ["Felix", "That's not hard! A dentist. Now you: a person who designs buildings.", "Isso não é difícil! Dentista. Agora você: uma pessoa que projeta prédios.", "¡Eso no es difícil! Un dentista. Ahora tú: una persona que diseña edificios."],
+  ["Nora", "An architect! And the last one: someone who writes computer programs.", "Arquiteto! E a última: alguém que escreve programas de computador.", "¡Un arquitecto! Y la última: alguien que escribe programas de ordenador."],
+  ["Felix", "A programmer — like me! I win!", "Programador — como eu! Ganhei!", "Un programador, ¡como yo! ¡He ganado!"],
+ ],
+ cena2=[
+  ["Lea", "Who's the woman who's talking to your brother?", "Quem é a mulher que está conversando com o seu irmão?", "¿Quién es la mujer que está hablando con tu hermano?"],
+  ["Max", "That's Rosa. She's the girl who lived next door when we were kids.", "É a Rosa. Ela é a menina que morava na casa ao lado quando a gente era criança.", "Es Rosa. Es la chica que vivía en la casa de al lado cuando éramos niños."],
+  ["Lea", "And the man who's dancing badly?", "E o homem que está dançando mal?", "¿Y el hombre que baila mal?"],
+  ["Max", "Oh no… that's my dad!", "Ah, não… é o meu pai!", "Ay, no… ¡es mi padre!"],
+ ],
+ voc=[
+  ["who", "que (para pessoas)", "que (para personas)", "used to give information about a person"],
+  ["describe", "descrever", "describir", "say what something or someone is like"],
+  ["guess", "adivinhar", "adivinar", "give an answer when you aren't sure"],
+  ["Ready!", "Pronto!", "¡Listo!", "I can start now"],
+  ["flight attendant", "comissário de bordo", "auxiliar de vuelo", "a person who helps passengers on a plane"],
+  ["My turn.", "Minha vez.", "Me toca.", "it's my time to play"],
+  ["repair", "consertar", "arreglar", "make something work again"],
+  ["mechanic", "mecânico", "mecánico", "a person who repairs cars"],
+  ["look after", "cuidar de", "cuidar", "take care of"],
+  ["dentist", "dentista", "dentista", "a person who looks after teeth"],
+  ["design", "projetar, desenhar", "diseñar", "make the plan for something"],
+  ["architect", "arquiteto", "arquitecto", "a person who designs buildings"],
+  ["programmer", "programador", "programador", "a person who writes computer programs"],
+  ["next door", "na casa ao lado", "en la casa de al lado", "in the next house"],
+  ["kids", "crianças", "niños", "children"],
+  ["badly", "mal", "mal", "not well"],
+ ],
+ gram=dict(
+  pt="<b>who = que (para pessoas)</b><br>• Junta duas ideias sobre a mesma pessoa:<br>&nbsp;&nbsp;<i>A mechanic is a person. He repairs cars.</i> → <i>A mechanic is a person <b>who</b> repairs cars.</i>" + HR +
+     "<b>Não repita o sujeito</b><br>• ✔ <i>a person who repairs cars</i> · ✘ <i>a person who <b>he</b> repairs cars</i>" + HR +
+     "<b>O verbo concorda com a pessoa</b><br>• <i>a person who <b>works</b></i> (singular) · <i>people who <b>work</b></i> (plural)<br>• Funciona em todos os tempos: <i>the girl who <b>lived</b> next door · the woman who<b>'s talking</b> to your brother</i>" + HR +
+     "<b>Frases úteis</b><br>• <i>It's a person who… · It's someone who… · He's the man who…</i>",
+  es="<b>who = que (para personas)</b><br>• Une dos ideas sobre la misma persona:<br>&nbsp;&nbsp;<i>A mechanic is a person. He repairs cars.</i> → <i>A mechanic is a person <b>who</b> repairs cars.</i>" + HR +
+     "<b>No repitas el sujeto</b><br>• ✔ <i>a person who repairs cars</i> · ✘ <i>a person who <b>he</b> repairs cars</i>" + HR +
+     "<b>El verbo concuerda con la persona</b><br>• <i>a person who <b>works</b></i> (singular) · <i>people who <b>work</b></i> (plural)<br>• Funciona en todos los tiempos: <i>the girl who <b>lived</b> next door · the woman who<b>'s talking</b> to your brother</i>" + HR +
+     "<b>Frases útiles</b><br>• <i>It's a person who… · It's someone who… · He's the man who…</i>",
+  en="<b>who</b> for people: <i>A mechanic is a person who repairs cars.</i>" + HR +
+     "Don't repeat the subject: <i>a person who repairs</i> (not <i>who he repairs</i>)" + HR +
+     "<i>a person who works · people who work · the girl who lived next door</i>",
+ ),
+ leitura=dict(
+  tit="Jobs you've never heard of",
+  texto="Most people know what a teacher or a doctor does. But some jobs are much stranger.\nA chocolate taster is a person who tries new chocolates for a company and says if they're good enough to sell. It sounds like a dream job, but tasters have to eat very small pieces, and they can't eat chocolate when they're at home!\nA golf ball diver is someone who swims in the lakes on golf courses and collects the balls that players lose. Some divers find thousands of balls in a day.\nA professional sleeper is a person who sleeps in hotel beds and writes about how comfortable they are. Some scientists also pay people who sleep in laboratories, so they can study dreams.\nAnd a dog walker is someone who takes other people's dogs for walks. In big cities like New York, some dog walkers walk ten dogs at the same time — and earn more than many office workers!",
+  perguntas=[
+   ["What does a chocolate taster do?", "tries new chocolates for a company", ["tries new chocolates for a company", "sells chocolate in a shop", "makes chocolate at home"]],
+   ["What is difficult about being a chocolate taster?", "They can't eat chocolate at home.", ["They can't eat chocolate at home.", "They have to eat a lot.", "They work at night."]],
+   ["Where do golf ball divers work?", "in lakes on golf courses", ["in lakes on golf courses", "in the sea", "in swimming pools"]],
+   ["Why do some scientists pay people to sleep?", "to study dreams", ["to study dreams", "to test beds", "to write books"]],
+   ["How many dogs do some New York dog walkers walk at the same time?", "ten", ["ten", "two", "fifty"]],
+  ],
+  glossario=[["taster", "provador", "catador", "a person who tries food or drink"], ["dream job", "emprego dos sonhos", "trabajo soñado", "a perfect job"], ["diver", "mergulhador", "buceador", "a person who swims under water"], ["golf courses", "campos de golfe", "campos de golf", "big areas of grass where people play golf"], ["earn", "ganhar (dinheiro)", "ganar (dinero)", "get money for work"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva oito definições de profissões para um jogo de adivinhação (cerca de 80 palavras), sem dizer o nome da profissão. Use It's a person who… / It's someone who… e dê as respostas no fim.",
+   es="Escribe ocho definiciones de profesiones para un juego de adivinanzas (unas 80 palabras), sin decir el nombre. Usa It's a person who… / It's someone who… y da las respuestas al final.",
+   en="Write eight job definitions for a guessing game (about 80 words), without saying the name of the job. Use It's a person who… / It's someone who… and give the answers at the end."),
+  min=70, usar=["a person who", "someone who", "who", "Answers"],
+  modelo="1. It's a person who brings letters to your house. 2. It's someone who cuts people's hair. 3. It's a person who flies planes. 4. It's someone who helps sick animals. 5. It's a person who works in a kitchen and makes food in a restaurant. 6. It's someone who stops fires and saves people. 7. It's a person who takes photos at weddings. 8. It's someone who plays music in an orchestra. Answers: postman, hairdresser, pilot, vet, cook, firefighter, photographer, musician.",
+  dicas=dict(pt="It's a person who + verbo com -s (brings, cuts, flies…); não repita o sujeito (✘ who he…).", es="It's a person who + verbo con -s (brings, cuts, flies…); no repitas el sujeto (✘ who he…).", en="It's a person who + verb with -s (brings, cuts, flies…); don't repeat the subject (✘ who he…)."),
+ ),
+ ex=[
+  ["I describe a job, and you ___ it.", "guess", ["guess", "guest", "guessed"]],
+  ["It's a person ___ works on a plane.", "who", ["who", "which", "where"]],
+  ["Easy — a flight ___!", "attendant", ["attendant", "attention", "attending"]],
+  ["My ___. It's someone who repairs cars.", "turn", ["turn", "time", "tune"]],
+  ["It's someone who ___ cars.", "repairs", ["repairs", "repair", "repairing"]],
+  ["It's a person who looks ___ people's teeth.", "after", ["after", "for", "at"]],
+  ["A person who ___ buildings.", "designs", ["designs", "design", "designer"]],
+  ["An ___!", "architect", ["architect", "architecture", "archer"]],
+  ["Someone who writes computer ___.", "programs", ["programs", "programmers", "problems"]],
+  ["Who's the woman who's ___ to your brother?", "talking", ["talking", "talks", "talk"]],
+  ["She's the girl who lived next ___.", "door", ["door", "house of", "floor"]],
+  ["And the man who's dancing ___?", "badly", ["badly", "bad", "worse"]],
+ ],
+ ex2=[
+  ["A teacher is someone ___ helps students learn.", "who", ["who", "which", "what"]],
+  ["People who ___ in hospitals are very busy.", "work", ["work", "works", "working"]],
+  ["A vet is a person who ___ sick animals.", "helps", ["helps", "help", "helping"]],
+  ["Ordem certa: She's the woman ___.", "who lives upstairs", ["who lives upstairs", "who she lives upstairs", "which lives upstairs"]],
+  ["The boy who ___ the window ran away. (passado)", "broke", ["broke", "breaks", "broken"]],
+  ["A person who designs buildings is an ___.", "architect", ["architect", "engineer of", "artist"]],
+  ["Someone who repairs cars is a ___.", "mechanic", ["mechanic", "machine", "mechanical"]],
+  ["Who's the man ___ is singing?", "who", ["who", "which", "he"]],
+ ],
+ falar=[
+  ["Let's play a game. I describe a job, and you guess it.", "Vamos jogar um jogo. Eu descrevo uma profissão e você adivinha.", "Juguemos a algo. Yo describo una profesión y tú la adivinas."],
+  ["It's a person who works on a plane and helps passengers.", "É uma pessoa que trabalha num avião e ajuda os passageiros.", "Es una persona que trabaja en un avión y ayuda a los pasajeros."],
+  ["My turn. It's someone who repairs cars.", "Minha vez. É alguém que conserta carros.", "Me toca. Es alguien que arregla coches."],
+  ["It's a person who looks after people's teeth.", "É uma pessoa que cuida dos dentes das pessoas.", "Es una persona que cuida los dientes de la gente."],
+  ["A person who designs buildings.", "Uma pessoa que projeta prédios.", "Una persona que diseña edificios."],
+  ["Someone who writes computer programs.", "Alguém que escreve programas de computador.", "Alguien que escribe programas de ordenador."],
+  ["A programmer — like me! I win!", "Programador — como eu! Ganhei!", "Un programador, ¡como yo! ¡He ganado!"],
+  ["Who's the woman who's talking to your brother?", "Quem é a mulher que está conversando com o seu irmão?", "¿Quién es la mujer que está hablando con tu hermano?"],
+  ["She's the girl who lived next door when we were kids.", "Ela é a menina que morava na casa ao lado quando a gente era criança.", "Es la chica que vivía en la casa de al lado cuando éramos niños."],
+  ["And the man who's dancing badly?", "E o homem que está dançando mal?", "¿Y el hombre que baila mal?"],
+ ],
+ trans=[
+  ["plural", "He's a person who repairs cars.", ["They're people who repair cars.", "They are people who repair cars."]],
+  ["perg", "The woman is talking to your brother.", ["Who's the woman who's talking to your brother?", "Who is the woman who is talking to your brother?", "Is the woman talking to your brother?"]],
+  ["corrigir", "A dentist is a person who he looks after teeth.", ["A dentist is a person who looks after teeth."]],
+  ["corrigir", "A pilot is a person which flies planes.", ["A pilot is a person who flies planes."]],
+  ["corrigir", "Doctors are people who works in hospitals.", ["Doctors are people who work in hospitals."]],
+  ["corrigir", "She's the girl who live next door.", ["She's the girl who lives next door.", "She's the girl who lived next door."]],
+  ["completar", "(É alguém que conserta carros) ___.", ["It's someone who repairs cars.", "It's someone who fixes cars.", "It's a person who repairs cars."]],
+  ["completar", "(Quem é o homem que está dançando?) ___?", ["Who's the man who's dancing?", "Who is the man who is dancing?"]],
+  ["completar", "(Minha vez) ___.", ["My turn.", "It's my turn."]],
+  ["completar", "(Ela é a mulher que mora no andar de cima) ___.", ["She's the woman who lives upstairs.", "She is the woman who lives upstairs."]],
+ ],
+))
+
+L.append(dict(
+ id=292, tit="It's a thing which you use to…", pt="which: descrever coisas (quando falta a palavra)", es="which: describir cosas (cuando falta la palabra)", en="which: describing things (when you don't know the word)",
+ cenas=[dict(pt="Na loja de ferragens", es="En la ferretería", en="In the hardware shop"), dict(pt="Na cozinha", es="En la cocina", en="In the kitchen")],
+ dlg=[
+  ["Assistant", "Good morning. What can I do for you?", "Bom dia. Em que posso ajudar?", "Buenos días. ¿En qué puedo ayudarle?"],
+  ["Ana", "I'm looking for… I don't know the word in English. It's a thing which you use to put pictures on the wall.", "Estou procurando… não sei a palavra em inglês. É uma coisa que você usa para pendurar quadros na parede.", "Busco… no sé la palabra en inglés. Es una cosa que se usa para colgar cuadros en la pared."],
+  ["Assistant", "A nail? Or a hook?", "Um prego? Ou um gancho?", "¿Un clavo? ¿O un gancho?"],
+  ["Ana", "Yes, a hook! And I need the tool which you use to make holes in the wall.", "Isso, um gancho! E preciso da ferramenta que você usa para fazer furos na parede.", "¡Sí, un gancho! Y necesito la herramienta que se usa para hacer agujeros en la pared."],
+  ["Assistant", "A drill. The drills which we sell are on aisle four.", "Uma furadeira. As furadeiras que vendemos estão no corredor quatro.", "Un taladro. Los taladros que vendemos están en el pasillo cuatro."],
+  ["Ana", "Thanks. Oh, and that small thing which tells you if a picture is straight…", "Obrigada. Ah, e aquela coisinha que mostra se o quadro está reto…", "Gracias. Ah, y esa cosita que te dice si un cuadro está recto…"],
+  ["Assistant", "A spirit level. It's next to the drills.", "Um nível. Fica ao lado das furadeiras.", "Un nivel. Está al lado de los taladros."],
+  ["Ana", "Perfect. Explaining things is easier than learning all the words!", "Perfeito. Explicar as coisas é mais fácil do que aprender todas as palavras!", "Perfecto. ¡Explicar las cosas es más fácil que aprender todas las palabras!"],
+ ],
+ cena2=[
+  ["Tom", "Pass me the thing which opens bottles, please.", "Me passa aquela coisa que abre garrafas, por favor.", "Pásame la cosa que abre botellas, por favor."],
+  ["Kay", "The bottle opener? Here.", "O abridor de garrafas? Toma.", "¿El abrebotellas? Toma."],
+  ["Tom", "And the machine which makes coffee isn't working.", "E a máquina que faz café não está funcionando.", "Y la máquina que hace café no funciona."],
+  ["Kay", "Because you didn't plug it in!", "Porque você não ligou na tomada!", "¡Porque no la has enchufado!"],
+ ],
+ voc=[
+  ["which", "que (para coisas)", "que (para cosas)", "used to give information about a thing"],
+  ["What can I do for you?", "Em que posso ajudar?", "¿En qué puedo ayudarle?", "how can I help you?"],
+  ["I don't know the word.", "Não sei a palavra.", "No sé la palabra.", "I can't remember or don't know the name"],
+  ["thing", "coisa", "cosa", "an object"],
+  ["nail", "prego", "clavo", "a thin metal pin you hit with a hammer"],
+  ["hook", "gancho", "gancho", "a curved piece for hanging things"],
+  ["tool", "ferramenta", "herramienta", "something you hold to do a job"],
+  ["make holes", "fazer furos", "hacer agujeros", "make empty spaces through something"],
+  ["drill", "furadeira", "taladro", "an electric tool for making holes"],
+  ["aisle", "corredor (de loja)", "pasillo", "a passage between shelves in a shop"],
+  ["straight", "reto", "recto", "not bent, not crooked"],
+  ["spirit level", "nível (ferramenta)", "nivel", "a tool that shows if something is straight"],
+  ["hardware shop", "loja de ferragens", "ferretería", "a shop that sells tools"],
+  ["bottle opener", "abridor de garrafas", "abrebotellas", "a tool for opening bottles"],
+  ["plug in", "ligar na tomada", "enchufar", "connect to electricity"],
+  ["explain", "explicar", "explicar", "make clear"],
+ ],
+ gram=dict(
+  pt="<b>which = que (para coisas e animais)</b><br>• <i>It's a thing <b>which</b> you use to put pictures on the wall.</i><br>• <i>The drills <b>which</b> we sell are on aisle four.</i>" + HR +
+     "<b>Estratégia de sobrevivência: quando você não sabe a palavra</b><br>• <i>It's a thing which you use to + verbo…</i> (para que serve)<br>• <i>It's a machine which + verbo…</i> (o que faz)<br>• <i>It's a tool which… · It's something which… · It's a kind of…</i><br>• <i>I don't know the word in English.</i> · <i>What do you call the thing which…?</i>" + HR +
+     "<b>who × which</b><br>• pessoas → <b>who</b>: <i>a person who repairs cars</i><br>• coisas → <b>which</b>: <i>a tool which makes holes</i>" + HR +
+     "<b>Atenção</b>: ✘ <i>the machine which <b>it</b> makes coffee</i> → ✔ <i>the machine which makes coffee</i>",
+  es="<b>which = que (para cosas y animales)</b><br>• <i>It's a thing <b>which</b> you use to put pictures on the wall.</i><br>• <i>The drills <b>which</b> we sell are on aisle four.</i>" + HR +
+     "<b>Estrategia de supervivencia: cuando no sabes la palabra</b><br>• <i>It's a thing which you use to + verbo…</i> (para qué sirve)<br>• <i>It's a machine which + verbo…</i> (lo que hace)<br>• <i>It's a tool which… · It's something which… · It's a kind of…</i><br>• <i>I don't know the word in English.</i> · <i>What do you call the thing which…?</i>" + HR +
+     "<b>who × which</b><br>• personas → <b>who</b>: <i>a person who repairs cars</i><br>• cosas → <b>which</b>: <i>a tool which makes holes</i>" + HR +
+     "<b>Ojo</b>: ✘ <i>the machine which <b>it</b> makes coffee</i> → ✔ <i>the machine which makes coffee</i>",
+  en="<b>which</b> for things and animals: <i>It's a thing which you use to put pictures on the wall.</i>" + HR +
+     "<b>When you don't know the word</b>: <i>It's a thing which you use to… · It's a machine which… · What do you call the thing which…?</i>" + HR +
+     "people → <b>who</b> · things → <b>which</b>",
+ ),
+ leitura=dict(
+  tit="Everyday things which changed the world",
+  texto="Some inventions are so normal that we forget how important they are.\nThe paper clip is a small piece of wire which holds papers together. It's simple, cheap and you can use it again and again. Billions are made every year.\nThe zip is a fastener which closes clothes and bags in one second. Before zips, people used buttons — and buttons take much longer!\nThe fridge is a machine which keeps food cold. Before fridges, families had to buy fresh food every day, and a lot of food went bad in summer.\nThe washing machine is perhaps the invention which changed women's lives the most. Washing clothes by hand took a whole day every week. With a machine, it takes a few minutes of work.\nAnd the light bulb is the thing which gave us longer days. Before electric light, most people went to bed when it got dark.\nWhich everyday invention couldn't you live without?",
+  perguntas=[
+   ["What does a paper clip do?", "holds papers together", ["holds papers together", "makes holes in paper", "cuts paper"]],
+   ["What did people use before zips?", "buttons", ["buttons", "hooks", "nails"]],
+   ["What problem did families have before fridges?", "They had to buy fresh food every day.", ["They had to buy fresh food every day.", "They couldn't cook.", "They had no water."]],
+   ["How long did washing clothes by hand take?", "a whole day every week", ["a whole day every week", "a few minutes", "one hour a month"]],
+   ["What did most people do before electric light?", "went to bed when it got dark", ["went to bed when it got dark", "used candles all night", "worked at night"]],
+  ],
+  glossario=[["inventions", "invenções", "inventos", "new things that someone made for the first time"], ["wire", "arame", "alambre", "a long thin piece of metal"], ["zip", "zíper", "cremallera", "a fastener with two lines of small teeth"], ["by hand", "à mão", "a mano", "without a machine"], ["light bulb", "lâmpada", "bombilla", "the glass part that gives electric light"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escolha seis objetos da sua casa ou do seu trabalho e descreva cada um sem dizer o nome (cerca de 80 palavras), como se você não soubesse a palavra em inglês. Use It's a thing which… / It's a machine which… / It's a tool which you use to…",
+   es="Elige seis objetos de tu casa o de tu trabajo y describe cada uno sin decir el nombre (unas 80 palabras), como si no supieras la palabra en inglés. Usa It's a thing which… / It's a machine which… / It's a tool which you use to…",
+   en="Choose six objects from your home or work and describe each one without saying its name (about 80 words), as if you didn't know the English word. Use It's a thing which… / It's a machine which… / It's a tool which you use to…"),
+  min=70, usar=["a thing which", "a machine which", "you use to", "which"],
+  modelo="1. It's a thing which you use to open doors. It's small and made of metal. 2. It's a machine which washes plates and glasses. 3. It's a tool which you use to cut paper. 4. It's a small thing which you put on your ear to listen to music. 5. It's a machine which makes bread hot and brown in the morning. 6. It's a thing which tells you the time and wakes you up. Answers: a key, a dishwasher, scissors, an earphone, a toaster, an alarm clock.",
+  dicas=dict(pt="which para coisas; you use to + verbo (para que serve); acrescente cor, tamanho, material.", es="which para cosas; you use to + verbo (para qué sirve); añade color, tamaño, material.", en="which for things; you use to + verb (what it's for); add colour, size, material."),
+ ),
+ ex=[
+  ["What can I do ___ you?", "for", ["for", "to", "with"]],
+  ["I don't know the ___ in English.", "word", ["word", "world", "work"]],
+  ["It's a thing ___ you use to put pictures on the wall.", "which", ["which", "who", "where"]],
+  ["A nail? Or a ___?", "hook", ["hook", "book", "hood"]],
+  ["I need the ___ which you use to make holes.", "tool", ["tool", "tall", "toll"]],
+  ["The drills which we sell are on ___ four.", "aisle", ["aisle", "isle", "island"]],
+  ["That small thing which tells you if a picture is ___.", "straight", ["straight", "strait", "street"]],
+  ["A spirit ___.", "level", ["level", "label", "lever"]],
+  ["It's next ___ the drills.", "to", ["to", "of", "by of"]],
+  ["Pass me the thing which ___ bottles.", "opens", ["opens", "open", "opening"]],
+  ["The machine which makes coffee isn't ___.", "working", ["working", "work", "worked"]],
+  ["Because you didn't plug it ___!", "in", ["in", "on", "up"]],
+ ],
+ ex2=[
+  ["A fridge is a machine ___ keeps food cold.", "which", ["which", "who", "what"]],
+  ["A pilot is a person ___ flies planes.", "who", ["who", "which", "what"]],
+  ["Ordem certa: It's a tool ___.", "which cuts wood", ["which cuts wood", "which it cuts wood", "who cuts wood"]],
+  ["It's a thing which you use ___ open tins.", "to", ["to", "for", "that"]],
+  ["What do you ___ the thing which holds papers?", "call", ["call", "say", "name of"]],
+  ["The shoes which I ___ yesterday are too small.", "bought", ["bought", "buy", "brought"]],
+  ["It's a ___ of knife. (um tipo de)", "kind", ["kind", "kid", "type of of"]],
+  ["The cat ___ lives next door is very fat.", "which", ["which", "who", "what"]],
+ ],
+ falar=[
+  ["What can I do for you?", "Em que posso ajudar?", "¿En qué puedo ayudarle?"],
+  ["I don't know the word in English.", "Não sei a palavra em inglês.", "No sé la palabra en inglés."],
+  ["It's a thing which you use to put pictures on the wall.", "É uma coisa que você usa para pendurar quadros na parede.", "Es una cosa que se usa para colgar cuadros en la pared."],
+  ["I need the tool which you use to make holes in the wall.", "Preciso da ferramenta que você usa para fazer furos na parede.", "Necesito la herramienta que se usa para hacer agujeros en la pared."],
+  ["The drills which we sell are on aisle four.", "As furadeiras que vendemos estão no corredor quatro.", "Los taladros que vendemos están en el pasillo cuatro."],
+  ["That small thing which tells you if a picture is straight.", "Aquela coisinha que mostra se o quadro está reto.", "Esa cosita que te dice si un cuadro está recto."],
+  ["Explaining things is easier than learning all the words!", "Explicar as coisas é mais fácil do que aprender todas as palavras!", "¡Explicar las cosas es más fácil que aprender todas las palabras!"],
+  ["Pass me the thing which opens bottles, please.", "Me passa aquela coisa que abre garrafas, por favor.", "Pásame la cosa que abre botellas, por favor."],
+  ["The machine which makes coffee isn't working.", "A máquina que faz café não está funcionando.", "La máquina que hace café no funciona."],
+  ["Because you didn't plug it in!", "Porque você não ligou na tomada!", "¡Porque no la has enchufado!"],
+ ],
+ trans=[
+  ["neg", "The machine which makes coffee is working.", ["The machine which makes coffee isn't working.", "The machine which makes coffee is not working."]],
+  ["plural", "The drill which we sell is on aisle four.", ["The drills which we sell are on aisle four."]],
+  ["corrigir", "It's a machine who washes clothes.", ["It's a machine which washes clothes.", "It's a machine that washes clothes."]],
+  ["corrigir", "It's a tool which it makes holes.", ["It's a tool which makes holes.", "It's a tool that makes holes."]],
+  ["corrigir", "It's a thing which you use for open bottles.", ["It's a thing which you use to open bottles."]],
+  ["corrigir", "How do you call this in English?", ["What do you call this in English?"]],
+  ["completar", "(É uma coisa que você usa para cortar papel) ___.", ["It's a thing which you use to cut paper.", "It's a thing that you use to cut paper.", "It's something which you use to cut paper."]],
+  ["completar", "(Não sei a palavra em inglês) ___.", ["I don't know the word in English."]],
+  ["completar", "(É uma máquina que faz café) ___.", ["It's a machine which makes coffee.", "It's a machine that makes coffee."]],
+  ["completar", "(Como se chama isso em inglês?) ___?", ["What do you call this in English?", "What's this called in English?", "What is this called in English?"]],
+ ],
+))
+
+L.append(dict(
+ id=293, tit="The book that changed my life", pt="that: para pessoas e coisas", es="that: para personas y cosas", en="that: for people and things",
+ cenas=[dict(pt="No podcast", es="En el pódcast", en="On the podcast"), dict(pt="A música", es="La canción", en="The song")],
+ dlg=[
+  ["Host", "Welcome back to \"Life Stories\". Today my guest is the chef Lucia Ramos. Lucia, what's the book that changed your life?", "Bem-vindos de volta ao \"Life Stories\". Hoje a minha convidada é a chef Lucia Ramos. Lucia, qual é o livro que mudou a sua vida?", "Bienvenidos de nuevo a \"Life Stories\". Hoy mi invitada es la chef Lucía Ramos. Lucía, ¿cuál es el libro que te cambió la vida?"],
+  ["Lucia", "It's a cookbook that my grandmother gave me when I was twelve.", "É um livro de receitas que a minha avó me deu quando eu tinha doze anos.", "Es un libro de cocina que me regaló mi abuela cuando tenía doce años."],
+  ["Host", "Was she the person that taught you to cook?", "Ela foi a pessoa que te ensinou a cozinhar?", "¿Fue ella la persona que te enseñó a cocinar?"],
+  ["Lucia", "Yes. She was a woman that never measured anything. She just knew!", "Sim. Ela era uma mulher que nunca media nada. Ela simplesmente sabia!", "Sí. Era una mujer que nunca medía nada. ¡Simplemente lo sabía!"],
+  ["Host", "And the dish that made you famous?", "E o prato que te deixou famosa?", "¿Y el plato que te hizo famosa?"],
+  ["Lucia", "A fish soup that I learned from that book. I changed it a bit, of course.", "Uma sopa de peixe que eu aprendi naquele livro. Eu mudei um pouco, claro.", "Una sopa de pescado que aprendí en ese libro. La cambié un poco, claro."],
+  ["Host", "Is there a place that's special for you?", "Tem algum lugar que é especial para você?", "¿Hay algún lugar que sea especial para ti?"],
+  ["Lucia", "The little market that's near my grandmother's old house. I still go there every Saturday.", "O mercadinho que fica perto da antiga casa da minha avó. Ainda vou lá todo sábado.", "El mercadillo que está cerca de la antigua casa de mi abuela. Todavía voy todos los sábados."],
+ ],
+ cena2=[
+  ["Ivy", "What's the song that's playing? I love it!", "Que música é essa que está tocando? Eu adoro!", "¿Qué canción es la que suena? ¡Me encanta!"],
+  ["Gus", "It's by the band that played at the festival last summer.", "É da banda que tocou no festival no verão passado.", "Es del grupo que tocó en el festival el verano pasado."],
+  ["Ivy", "The one that we saw in the rain?", "Aquela que a gente viu na chuva?", "¿El que vimos bajo la lluvia?"],
+  ["Gus", "Yes! The singer that fell off the stage!", "Isso! O cantor que caiu do palco!", "¡Sí! ¡El cantante que se cayó del escenario!"],
+ ],
+ voc=[
+  ["that", "que (pessoas e coisas)", "que (personas y cosas)", "can be used instead of who or which"],
+  ["Welcome back.", "Bem-vindos de volta.", "Bienvenidos de nuevo.", "hello again"],
+  ["guest", "convidado", "invitado", "a person who visits a show or a home"],
+  ["chef", "chef", "chef", "a professional cook"],
+  ["cookbook", "livro de receitas", "libro de cocina", "a book with recipes"],
+  ["teach → taught", "ensinar → ensinou", "enseñar → enseñó", "help someone learn"],
+  ["measure", "medir", "medir", "find the exact size or amount"],
+  ["dish", "prato (comida)", "plato", "a type of food prepared in a special way"],
+  ["famous", "famoso", "famoso", "known by many people"],
+  ["fish soup", "sopa de peixe", "sopa de pescado", "a hot liquid food made with fish"],
+  ["special", "especial", "especial", "different and important"],
+  ["still", "ainda", "todavía", "continuing until now"],
+  ["playing", "tocando", "sonando", "music that you can hear now"],
+  ["band", "banda", "grupo, banda", "a group of musicians"],
+  ["The one that…", "Aquele que…", "El que…", "the person or thing that"],
+  ["fall off", "cair de", "caerse de", "fall from"],
+ ],
+ gram=dict(
+  pt="<b>that = who ou which</b><br>• Pessoas: <i>the person <b>that</b> taught you = the person <b>who</b> taught you</i><br>• Coisas: <i>the book <b>that</b> changed my life = the book <b>which</b> changed my life</i><br>• Na conversa, <b>that</b> é muito comum para coisas; para pessoas, <b>who</b> é mais comum." + HR +
+     "<b>the one that…</b><br>• <i>Which band? — <b>The one that</b> played at the festival.</i> = aquela que…<br>• Plural: <i><b>the ones that</b>…</i>" + HR +
+     "<b>Com superlativos e first/only, prefira that</b><br>• <i>the best film <b>that</b> I've seen · the only thing <b>that</b> matters · everything <b>that</b> I know</i>" + HR +
+     "<b>Atenção</b>: ✘ <i>the book that <b>it</b> changed my life</i> · ✘ <i>the book <b>what</b> changed my life</i>",
+  es="<b>that = who o which</b><br>• Personas: <i>the person <b>that</b> taught you = the person <b>who</b> taught you</i><br>• Cosas: <i>the book <b>that</b> changed my life = the book <b>which</b> changed my life</i><br>• Al hablar, <b>that</b> es muy común para cosas; para personas, <b>who</b> es más frecuente." + HR +
+     "<b>the one that…</b><br>• <i>Which band? — <b>The one that</b> played at the festival.</i> = el que…<br>• Plural: <i><b>the ones that</b>…</i>" + HR +
+     "<b>Con superlativos y first/only, mejor that</b><br>• <i>the best film <b>that</b> I've seen · the only thing <b>that</b> matters · everything <b>that</b> I know</i>" + HR +
+     "<b>Ojo</b>: ✘ <i>the book that <b>it</b> changed my life</i> · ✘ <i>the book <b>what</b> changed my life</i>",
+  en="<b>that</b> = who or which: <i>the person that taught you · the book that changed my life</i>" + HR +
+     "<b>the one(s) that</b>: <i>The one that played at the festival.</i>" + HR +
+     "After superlatives, <i>only</i>, <i>everything</i>: <i>the best film that I've seen</i>" + HR +
+     "Not <i>what</i>: ✘ <i>the book what…</i>",
+ ),
+ leitura=dict(
+  tit="Objects that tell a story",
+  texto="We asked readers to send us a photo of an object that is special to them, and to tell us why.\n\"This is the watch that my father wore every day for forty years. It doesn't work any more, but I wear it on important days, like my wedding.\" — Daniel\n\"This blue cup is the only thing that I took from my home in Ukraine. Every morning I drink tea from it and think of my mother's kitchen.\" — Olena\n\"This is a letter that my best friend wrote to me when we were ten. She lives in Australia now, but we still write letters — real ones, on paper!\" — Grace\n\"These are the running shoes that I wore in my first marathon. They're dirty and they smell terrible, but my wife isn't allowed to throw them away.\" — Martin\nOur favourite answer came from Sam, aged eight: \"This is the stone that I found on the beach the day my baby sister was born. It's the best stone that I've ever found.\"",
+  perguntas=[
+   ["When does Daniel wear his father's watch?", "on important days", ["on important days", "every day", "never"]],
+   ["What does Olena do every morning?", "drinks tea from the blue cup", ["drinks tea from the blue cup", "writes letters", "goes running"]],
+   ["Where does Grace's best friend live now?", "in Australia", ["in Australia", "in Ukraine", "next door"]],
+   ["What is Martin's wife not allowed to do?", "throw away his running shoes", ["throw away his running shoes", "wear his shoes", "run a marathon"]],
+   ["When did Sam find the stone?", "the day his baby sister was born", ["the day his baby sister was born", "on his birthday", "at school"]],
+  ],
+  glossario=[["any more", "mais (em negativas)", "ya (en negativas)", "not now, as before"], ["wedding", "casamento", "boda", "the ceremony when two people marry"], ["real ones", "de verdade", "de verdad", "true, not digital"], ["smell", "cheirar", "oler", "have a smell"], ["stone", "pedra", "piedra", "a small hard piece of rock"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Fale de três coisas e uma pessoa que são especiais na sua vida (cerca de 100 palavras): um objeto, um livro, filme ou música, um lugar e uma pessoa. Use that (e who/which) para explicar cada uma.",
+   es="Habla de tres cosas y una persona especiales en tu vida (unas 100 palabras): un objeto, un libro, película o canción, un lugar y una persona. Usa that (y who/which) para explicar cada una.",
+   en="Talk about three things and one person that are special in your life (about 100 words): an object, a book, film or song, a place and a person. Use that (and who/which) to explain each one."),
+  min=90, usar=["that", "the one that", "who", "the only"],
+  modelo="The object that I love most is an old radio that belonged to my grandfather. It still works! The book that changed my life is a book about electronics that I found in the school library when I was fourteen. That was the moment that I decided to study engineering. The place that is special for me is a small beach near my town. It's the only place that is completely quiet. And the person who helped me most is my uncle. He's the one that taught me to repair computers when I was a boy.",
+  dicas=dict(pt="the … that + verbo; the one that…; the only … that…; who para pessoas.", es="the … that + verbo; the one that…; the only … that…; who para personas.", en="the … that + verb; the one that…; the only … that…; who for people."),
+ ),
+ ex=[
+  ["Today my ___ is the chef Lucia Ramos.", "guest", ["guest", "guess", "ghost"]],
+  ["What's the book ___ changed your life?", "that", ["that", "what", "who"]],
+  ["It's a ___ that my grandmother gave me.", "cookbook", ["cookbook", "cooker", "cook's book of"]],
+  ["Was she the person that ___ you to cook?", "taught", ["taught", "teached", "thought"]],
+  ["She was a woman that never ___ anything.", "measured", ["measured", "measure", "measures"]],
+  ["And the ___ that made you famous?", "dish", ["dish", "dash", "fish of"]],
+  ["A fish ___ that I learned from that book.", "soup", ["soup", "soap", "soap of"]],
+  ["Is there a place that's ___ for you?", "special", ["special", "specially", "species"]],
+  ["I ___ go there every Saturday.", "still", ["still", "yet", "already"]],
+  ["What's the song that's ___?", "playing", ["playing", "play", "played of"]],
+  ["The ___ that we saw in the rain?", "one", ["one", "once", "won"]],
+  ["The singer that fell ___ the stage!", "off", ["off", "of", "out"]],
+ ],
+ ex2=[
+  ["The film ___ we saw was great. (that/what)", "that", ["that", "what", "who"]],
+  ["It's the best pizza ___ I've ever eaten.", "that", ["that", "what", "who"]],
+  ["Which bag? — The ___ that's on the chair.", "one", ["one", "it", "this"]],
+  ["The people ___ live here are very friendly.", "that", ["that", "which", "what"]],
+  ["It's the only thing that ___. (importa)", "matters", ["matters", "matter", "mattering"]],
+  ["Ordem certa: It's a song ___.", "that I love", ["that I love", "that I love it", "what I love"]],
+  ["Which shoes? — The ___ that are under the bed.", "ones", ["ones", "one", "them"]],
+  ["The man that ___ me the map was very kind.", "gave", ["gave", "give", "given"]],
+ ],
+ falar=[
+  ["What's the book that changed your life?", "Qual é o livro que mudou a sua vida?", "¿Cuál es el libro que te cambió la vida?"],
+  ["It's a cookbook that my grandmother gave me.", "É um livro de receitas que a minha avó me deu.", "Es un libro de cocina que me regaló mi abuela."],
+  ["Was she the person that taught you to cook?", "Ela foi a pessoa que te ensinou a cozinhar?", "¿Fue ella la persona que te enseñó a cocinar?"],
+  ["She was a woman that never measured anything.", "Ela era uma mulher que nunca media nada.", "Era una mujer que nunca medía nada."],
+  ["And the dish that made you famous?", "E o prato que te deixou famosa?", "¿Y el plato que te hizo famosa?"],
+  ["Is there a place that's special for you?", "Tem algum lugar que é especial para você?", "¿Hay algún lugar que sea especial para ti?"],
+  ["I still go there every Saturday.", "Ainda vou lá todo sábado.", "Todavía voy todos los sábados."],
+  ["What's the song that's playing? I love it!", "Que música é essa que está tocando? Eu adoro!", "¿Qué canción es la que suena? ¡Me encanta!"],
+  ["The one that we saw in the rain?", "Aquela que a gente viu na chuva?", "¿El que vimos bajo la lluvia?"],
+  ["The singer that fell off the stage!", "O cantor que caiu do palco!", "¡El cantante que se cayó del escenario!"],
+ ],
+ trans=[
+  ["perg", "The song that's playing is new.", ["Is the song that's playing new?", "Is the song that is playing new?"]],
+  ["plural", "The book that I love is old.", ["The books that I love are old."]],
+  ["corrigir", "It's the book what changed my life.", ["It's the book that changed my life.", "It's the book which changed my life."]],
+  ["corrigir", "It's the song that I love it.", ["It's the song that I love."]],
+  ["corrigir", "She's the person that she taught me.", ["She's the person that taught me.", "She's the person who taught me."]],
+  ["corrigir", "It's the best film who I've seen.", ["It's the best film that I've seen.", "It's the best film I've seen."]],
+  ["completar", "(Qual é a música que está tocando?) ___?", ["What's the song that's playing?", "What's the song that is playing?", "Which song is playing?"]],
+  ["completar", "(Aquele que a gente viu ontem) ___.", ["The one that we saw yesterday.", "The one we saw yesterday."]],
+  ["completar", "(É a única coisa que importa) ___.", ["It's the only thing that matters.", "It is the only thing that matters."]],
+  ["completar", "(Bem-vindos de volta) ___.", ["Welcome back."]],
+ ],
+))
+
+L.append(dict(
+ id=294, tit="The man I met on the train", pt="Quando podemos tirar who/which/that", es="Cuándo podemos quitar who/which/that", en="Leaving out who/which/that",
+ cenas=[dict(pt="Na lanchonete", es="En la cafetería", en="At the café"), dict(pt="A foto", es="La foto", en="The photo")],
+ dlg=[
+  ["Lily", "Guess what? The man I met on the train last week called me!", "Adivinha? O homem que eu conheci no trem semana passada me ligou!", "¿Sabes qué? ¡El hombre que conocí en el tren la semana pasada me ha llamado!"],
+  ["Zara", "The one you talked to for three hours?", "Aquele com quem você conversou por três horas?", "¿Aquel con el que hablaste tres horas?"],
+  ["Lily", "Yes! He found the scarf I left on my seat.", "Sim! Ele achou o cachecol que eu deixei no banco.", "¡Sí! Encontró la bufanda que me dejé en el asiento."],
+  ["Zara", "The red scarf your sister gave you?", "O cachecol vermelho que a sua irmã te deu?", "¿La bufanda roja que te regaló tu hermana?"],
+  ["Lily", "Exactly. He wants to give it back — at the café we talked about on the train.", "Exatamente. Ele quer devolver — no café de que a gente falou no trem.", "Exacto. Quiere devolvérmela en la cafetería de la que hablamos en el tren."],
+  ["Zara", "So it's a date!", "Então é um encontro!", "¡O sea, que es una cita!"],
+  ["Lily", "No, it isn't! It's… just coffee.", "Não é, não! É… só um café.", "¡Que no! Es… solo un café."],
+  ["Zara", "Just coffee with the man you can't stop talking about!", "Só um café com o homem de quem você não para de falar!", "¡Solo un café con el hombre del que no paras de hablar!"],
+ ],
+ cena2=[
+  ["Dan", "Is this the photo you took in Paris?", "Esta é a foto que você tirou em Paris?", "¿Es esta la foto que hiciste en París?"],
+  ["Mei", "Yes. And that's the hotel we stayed in.", "É. E esse é o hotel em que a gente ficou.", "Sí. Y ese es el hotel en el que nos alojamos."],
+  ["Dan", "Who's the man who's standing next to you?", "Quem é o homem que está em pé do seu lado?", "¿Quién es el hombre que está de pie a tu lado?"],
+  ["Mei", "No idea! Just a tourist who walked into my photo.", "Não faço ideia! Só um turista que entrou na minha foto.", "¡Ni idea! Solo un turista que se coló en mi foto."],
+ ],
+ voc=[
+  ["Guess what?", "Adivinha?", "¿Sabes qué?", "I have news for you"],
+  ["meet → met", "conhecer → conheceu", "conocer → conoció", "see someone for the first time"],
+  ["call → called", "ligar → ligou", "llamar → llamó", "phone"],
+  ["talk to", "conversar com", "hablar con", "speak with"],
+  ["scarf", "cachecol", "bufanda", "a long piece of cloth you wear around your neck"],
+  ["leave → left", "deixar (esquecer)", "dejarse, olvidar", "forget to take with you"],
+  ["seat", "assento, banco", "asiento", "a place to sit"],
+  ["Exactly.", "Exatamente.", "Exacto.", "yes, that's right"],
+  ["give back", "devolver", "devolver", "return to the owner"],
+  ["talk about", "falar de", "hablar de", "speak about a topic"],
+  ["date", "encontro (romântico)", "cita", "a romantic meeting"],
+  ["just", "só, apenas", "solo", "only"],
+  ["can't stop talking about", "não parar de falar de", "no parar de hablar de", "talk about something all the time"],
+  ["take a photo → took", "tirar uma foto", "hacer una foto", "use a camera"],
+  ["No idea!", "Não faço ideia!", "¡Ni idea!", "I don't know"],
+  ["walk into", "entrar em", "meterse en", "go into"],
+ ],
+ gram=dict(
+  pt="<b>Quando o who/which/that é o OBJETO, podemos tirá-lo</b><br>• <i>the man (who) I met</i> → <i>the man <b>I met</b></i> (I = sujeito de <i>met</i>)<br>• <i>the scarf (that) I left</i> → <i>the scarf <b>I left</b></i><br>• <i>the photo (which) you took</i> → <i>the photo <b>you took</b></i>" + HR +
+     "<b>Quando é o SUJEITO, NÃO podemos tirar</b><br>• <i>the man <b>who</b> is standing next to you</i> (who = sujeito de <i>is standing</i>)<br>• ✘ <i>the man is standing next to you</i> (vira outra frase!)" + HR +
+     "<b>Teste rápido</b><br>• Depois do who/which/that vem um sujeito (I, you, he, my sister…)? → pode tirar.<br>• Vem direto um verbo? → não pode tirar." + HR +
+     "<b>Preposição no final</b> (muito natural em inglês)<br>• <i>the hotel we stayed <b>in</b> · the café we talked <b>about</b> · the man you can't stop talking <b>about</b></i>",
+  es="<b>Cuando who/which/that es el OBJETO, podemos quitarlo</b><br>• <i>the man (who) I met</i> → <i>the man <b>I met</b></i> (I = sujeto de <i>met</i>)<br>• <i>the scarf (that) I left</i> → <i>the scarf <b>I left</b></i><br>• <i>the photo (which) you took</i> → <i>the photo <b>you took</b></i>" + HR +
+     "<b>Cuando es el SUJETO, NO podemos quitarlo</b><br>• <i>the man <b>who</b> is standing next to you</i> (who = sujeto de <i>is standing</i>)<br>• ✘ <i>the man is standing next to you</i> (¡es otra frase!)" + HR +
+     "<b>Prueba rápida</b><br>• ¿Después de who/which/that viene un sujeto (I, you, he, my sister…)? → se puede quitar.<br>• ¿Viene directamente un verbo? → no se puede quitar." + HR +
+     "<b>Preposición al final</b> (muy natural en inglés)<br>• <i>the hotel we stayed <b>in</b> · the café we talked <b>about</b> · the man you can't stop talking <b>about</b></i>",
+  en="<b>Object → you can leave it out</b>: <i>the man (who) I met · the scarf (that) I left · the photo (which) you took</i>" + HR +
+     "<b>Subject → you can't</b>: <i>the man who is standing next to you</i>" + HR +
+     "Test: is there a subject after it? → you can leave it out." + HR +
+     "<b>Preposition at the end</b>: <i>the hotel we stayed in · the café we talked about</i>",
+ ),
+ leitura=dict(
+  tit="The stranger I'll never forget",
+  texto="Ten years ago, I was a student in Edinburgh. One night in December, I missed the last bus home. It was snowing, my phone was dead, and I had no money for a taxi.\nA stranger, an old woman I'd never seen before, stopped next to me. \"Are you lost?\" she asked. I told her the name of the street I lived on. \"That's a long walk,\" she said. \"Come with me.\"\nShe took me to a small café she knew, bought me a hot chocolate and let me use her phone. My flatmate came to get me in his car half an hour later. I wanted to pay her back, but she just smiled and said, \"One day, help someone you don't know. That's how you can pay me.\"\nI never learned her name. But I still think about the woman I met that night every winter. And last month, when I saw a young tourist who was crying at the train station, I knew exactly what I had to do.",
+  perguntas=[
+   ["Why couldn't the writer get home?", "He missed the last bus.", ["He missed the last bus.", "He was lost in the snow.", "His car broke down."]],
+   ["What did the woman buy him?", "a hot chocolate", ["a hot chocolate", "a taxi", "a bus ticket"]],
+   ["Who came to get him?", "his flatmate", ["his flatmate", "the old woman", "a taxi driver"]],
+   ["How did the woman want him to pay her back?", "by helping someone he doesn't know", ["by helping someone he doesn't know", "with money", "by writing to her"]],
+   ["What happened last month?", "He saw a young tourist who was crying.", ["He saw a young tourist who was crying.", "He met the old woman again.", "He missed another bus."]],
+  ],
+  glossario=[["stranger", "desconhecido", "desconocido", "a person you don't know"], ["dead", "descarregado (celular)", "sin batería", "with no battery"], ["lost", "perdido", "perdido", "not knowing where you are"], ["flatmate", "colega de apartamento", "compañero de piso", "a person you share a flat with"], ["pay her back", "retribuir, pagar de volta", "devolverle el favor", "give her something because she helped you"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Conte a história de uma pessoa desconhecida que te ajudou ou que você ajudou (cerca de 100 palavras). Use pelo menos três orações sem who/that (the man I met, the street I lived on…) e uma com preposição no final.",
+   es="Cuenta la historia de una persona desconocida que te ayudó o a la que ayudaste (unas 100 palabras). Usa al menos tres oraciones sin who/that (the man I met, the street I lived on…) y una con preposición al final.",
+   en="Tell the story of a stranger who helped you or who you helped (about 100 words). Use at least three clauses without who/that (the man I met, the street I lived on…) and one with a preposition at the end."),
+  min=90, usar=["I never met", "who", "the one", "I"],
+  modelo="Last year I was in Madrid for a conference. On the first day, I lost the bag I had my laptop in. I was in a panic, because all the work I'd done for a month was on it. I went back to the restaurant I had lunch in, but it wasn't there. Then a waiter who spoke a little English ran after me. \"Is this the one you're looking for?\" he asked. A woman found it under her table and gave it to him. I never met the woman who found it, but I still have the card the waiter wrote his name on.",
+  dicas=dict(pt="the bag I lost; the restaurant I had lunch in; the one you're looking for; who quando vem verbo depois.", es="the bag I lost; the restaurant I had lunch in; the one you're looking for; who cuando viene un verbo después.", en="the bag I lost; the restaurant I had lunch in; the one you're looking for; who when a verb comes next."),
+ ),
+ ex=[
+  ["___ what? The man I met on the train called me!", "Guess", ["Guess", "Guest", "Know"]],
+  ["The man I ___ on the train last week.", "met", ["met", "meet", "meeted"]],
+  ["The one you talked ___ for three hours?", "to", ["to", "with of", "at"]],
+  ["He found the ___ I left on my seat.", "scarf", ["scarf", "scar", "scare"]],
+  ["The red scarf your sister ___ you?", "gave", ["gave", "give", "given"]],
+  ["___. He wants to give it back.", "Exactly", ["Exactly", "Exact", "Exactness"]],
+  ["At the café we talked ___ on the train.", "about", ["about", "on", "of"]],
+  ["So it's a ___!", "date", ["date", "data", "day"]],
+  ["The man you can't stop talking ___!", "about", ["about", "of", "for"]],
+  ["Is this the photo you ___ in Paris?", "took", ["took", "take", "taked"]],
+  ["That's the hotel we stayed ___.", "in", ["in", "at of", "on"]],
+  ["No ___! Just a tourist.", "idea", ["idea", "ideas", "ideal"]],
+ ],
+ ex2=[
+  ["Pode tirar o that? The book that I read was long. → ___", "Yes", ["Yes", "No", "Only with which"]],
+  ["Pode tirar o who? The man who lives here is nice. → ___", "No", ["No", "Yes", "Only with that"]],
+  ["Ordem certa: That's the house ___.", "I grew up in", ["I grew up in", "I grew up", "in I grew up"]],
+  ["The film we ___ last night was boring.", "watched", ["watched", "watch", "watching"]],
+  ["Is this the key you're looking ___?", "for", ["for", "at", "after of"]],
+  ["The girl ___ won the race is my cousin.", "who", ["who", "—", "which"]],
+  ["The restaurant we went ___ was closed.", "to", ["to", "in", "at"]],
+  ["Who's the woman ___ is waving at us?", "who", ["who", "—", "she"]],
+ ],
+ falar=[
+  ["Guess what? The man I met on the train called me!", "Adivinha? O homem que eu conheci no trem me ligou!", "¿Sabes qué? ¡El hombre que conocí en el tren me ha llamado!"],
+  ["The one you talked to for three hours?", "Aquele com quem você conversou por três horas?", "¿Aquel con el que hablaste tres horas?"],
+  ["He found the scarf I left on my seat.", "Ele achou o cachecol que eu deixei no banco.", "Encontró la bufanda que me dejé en el asiento."],
+  ["The red scarf your sister gave you?", "O cachecol vermelho que a sua irmã te deu?", "¿La bufanda roja que te regaló tu hermana?"],
+  ["He wants to give it back.", "Ele quer devolver.", "Quiere devolvérmela."],
+  ["So it's a date!", "Então é um encontro!", "¡O sea, que es una cita!"],
+  ["Is this the photo you took in Paris?", "Esta é a foto que você tirou em Paris?", "¿Es esta la foto que hiciste en París?"],
+  ["That's the hotel we stayed in.", "Esse é o hotel em que a gente ficou.", "Ese es el hotel en el que nos alojamos."],
+  ["Who's the man who's standing next to you?", "Quem é o homem que está em pé do seu lado?", "¿Quién es el hombre que está de pie a tu lado?"],
+  ["Just a tourist who walked into my photo.", "Só um turista que entrou na minha foto.", "Solo un turista que se coló en mi foto."],
+ ],
+ trans=[
+  ["perg", "This is the photo you took.", ["Is this the photo you took?"]],
+  ["plural", "This is the photo I took.", ["These are the photos I took."]],
+  ["corrigir", "The man is standing next to you is my uncle.", ["The man who is standing next to you is my uncle.", "The man who's standing next to you is my uncle.", "The man standing next to you is my uncle."]],
+  ["corrigir", "That's the hotel we stayed.", ["That's the hotel we stayed in.", "That's the hotel where we stayed."]],
+  ["corrigir", "The scarf I left it on the seat was red.", ["The scarf I left on the seat was red."]],
+  ["corrigir", "The man I met him on the train called me.", ["The man I met on the train called me."]],
+  ["completar", "(O homem que eu conheci no trem) ___.", ["The man I met on the train.", "The man who I met on the train.", "The man that I met on the train."]],
+  ["completar", "(O hotel em que a gente ficou) ___.", ["The hotel we stayed in.", "The hotel where we stayed.", "The hotel that we stayed in."]],
+  ["completar", "(Não faço ideia!) ___!", ["No idea!", "I have no idea!"]],
+  ["completar", "(Adivinha?) ___?", ["Guess what?"]],
+ ],
+))
+
+L.append(dict(
+ id=295, tit="The village where I grew up", pt="where e whose", es="where y whose", en="where and whose",
+ cenas=[dict(pt="Mostrando a cidade natal", es="Enseñando el pueblo natal", en="Showing my home town"), dict(pt="Na reunião de pais", es="En la reunión de padres", en="At the parents' meeting")],
+ dlg=[
+  ["Pedro", "This is the village where I grew up. It hasn't changed much.", "Este é o vilarejo onde eu cresci. Não mudou muito.", "Este es el pueblo donde me crié. No ha cambiado mucho."],
+  ["Hanna", "It's lovely! What's that building?", "É lindo! O que é aquele prédio?", "¡Es precioso! ¿Qué es ese edificio?"],
+  ["Pedro", "That's the school where my mother taught for thirty years.", "É a escola onde a minha mãe deu aula por trinta anos.", "Es el colegio donde mi madre dio clase treinta años."],
+  ["Hanna", "And the house with the blue door?", "E a casa com a porta azul?", "¿Y la casa de la puerta azul?"],
+  ["Pedro", "That's Mr Costa's house — the man whose dog chased me every day!", "É a casa do Sr. Costa — o homem cujo cachorro corria atrás de mim todo dia!", "Es la casa del señor Costa, ¡el hombre cuyo perro me perseguía todos los días!"],
+  ["Hanna", "Ha! Is there a place where we can have lunch?", "Ha! Tem algum lugar onde a gente possa almoçar?", "¡Ja! ¿Hay algún sitio donde podamos comer?"],
+  ["Pedro", "Yes, the café on the square, where everybody goes on Sundays. The owner is a woman whose cakes are famous.", "Sim, o café da praça, onde todo mundo vai aos domingos. A dona é uma mulher cujos bolos são famosos.", "Sí, el café de la plaza, donde va todo el mundo los domingos. La dueña es una mujer cuyos pasteles son famosos."],
+  ["Hanna", "Then that's where we're going!", "Então é para lá que a gente vai!", "¡Pues ahí es donde vamos!"],
+ ],
+ cena2=[
+  ["Teacher", "Are you Leo's dad?", "O senhor é o pai do Leo?", "¿Es usted el padre de Leo?"],
+  ["Man", "No, I'm the father of the boy whose bag Leo took by mistake.", "Não, sou o pai do menino cuja mochila o Leo levou por engano.", "No, soy el padre del niño cuya mochila se llevó Leo por error."],
+  ["Teacher", "Oh, Jake's dad! Sorry. The bags are in the room where we have art.", "Ah, o pai do Jake! Desculpe. As mochilas estão na sala onde temos artes.", "¡Ah, el padre de Jake! Perdone. Las mochilas están en el aula donde damos plástica."],
+  ["Man", "Thank you. Jake's homework is in that bag!", "Obrigado. O dever de casa do Jake está naquela mochila!", "Gracias. ¡Los deberes de Jake están en esa mochila!"],
+ ],
+ voc=[
+  ["where", "onde (lugar)", "donde (lugar)", "used to give information about a place"],
+  ["whose", "cujo, de quem", "cuyo", "used to show that something belongs to a person"],
+  ["village", "vilarejo, aldeia", "pueblo", "a very small town"],
+  ["grow up → grew up", "crescer", "criarse, crecer", "change from a child to an adult"],
+  ["change", "mudar", "cambiar", "become different"],
+  ["building", "prédio, edifício", "edificio", "a house, school, office…"],
+  ["teach → taught", "dar aula, ensinar", "dar clase, enseñar", "work as a teacher"],
+  ["chase", "correr atrás, perseguir", "perseguir", "run after"],
+  ["have lunch", "almoçar", "comer, almorzar", "eat in the middle of the day"],
+  ["square", "praça", "plaza", "an open area in a town"],
+  ["owner", "dono", "dueño", "the person who has something"],
+  ["cakes", "bolos", "pasteles", "sweet food you bake"],
+  ["That's where…", "É lá que…", "Ahí es donde…", "that is the place"],
+  ["by mistake", "por engano", "por error", "not on purpose"],
+  ["art", "artes (matéria)", "plástica, arte", "drawing and painting at school"],
+  ["dad", "pai", "padre, papá", "father"],
+ ],
+ gram=dict(
+  pt="<b>where = onde (para lugares)</b><br>• <i>the village <b>where</b> I grew up · the school <b>where</b> my mother taught · a place <b>where</b> we can have lunch</i><br>• <i>where</i> = <i>in which / at which</i>: <i>the hotel <b>where</b> we stayed = the hotel we stayed <b>in</b></i>" + HR +
+     "<b>whose = cujo / de quem (posse)</b><br>• <i>the man <b>whose</b> dog chased me</i> = o homem cujo cachorro…<br>• <i>a woman <b>whose</b> cakes are famous · the boy <b>whose</b> bag Leo took</i><br>• Depois de <b>whose</b> vem sempre um substantivo: <i>whose <b>dog</b>, whose <b>cakes</b>, whose <b>bag</b></i>" + HR +
+     "<b>Não confunda</b><br>• <i><b>whose</b></i> (de quem) e <i><b>who's</b></i> (= who is) têm o mesmo som!<br>• <i>Whose bag is this?</i> × <i>Who's that man?</i>" + HR +
+     "<b>Resumo: who · which · that · where · whose</b><br>• pessoa → who / that · coisa → which / that · lugar → where · posse → whose",
+  es="<b>where = donde (para lugares)</b><br>• <i>the village <b>where</b> I grew up · the school <b>where</b> my mother taught · a place <b>where</b> we can have lunch</i><br>• <i>where</i> = <i>in which / at which</i>: <i>the hotel <b>where</b> we stayed = the hotel we stayed <b>in</b></i>" + HR +
+     "<b>whose = cuyo / de quien (posesión)</b><br>• <i>the man <b>whose</b> dog chased me</i> = el hombre cuyo perro…<br>• <i>a woman <b>whose</b> cakes are famous · the boy <b>whose</b> bag Leo took</i><br>• Después de <b>whose</b> siempre va un sustantivo: <i>whose <b>dog</b>, whose <b>cakes</b>, whose <b>bag</b></i>" + HR +
+     "<b>No confundas</b><br>• <i><b>whose</b></i> (de quién) y <i><b>who's</b></i> (= who is) ¡suenan igual!<br>• <i>Whose bag is this?</i> × <i>Who's that man?</i>" + HR +
+     "<b>Resumen: who · which · that · where · whose</b><br>• persona → who / that · cosa → which / that · lugar → where · posesión → whose",
+  en="<b>where</b> for places: <i>the village where I grew up</i> (= the village I grew up in)" + HR +
+     "<b>whose</b> for possession: <i>the man whose dog chased me</i> (whose + noun)" + HR +
+     "<i>whose</i> ≠ <i>who's</i> (who is) — same sound!" + HR +
+     "person → who/that · thing → which/that · place → where · possession → whose",
+ ),
+ leitura=dict(
+  tit="Famous people and the places where they started",
+  texto="Many famous people started their careers in small, unusual places.\nApple began in a garage in California, where Steve Jobs and Steve Wozniak built their first computers. The garage belonged to Jobs's parents, whose kitchen table was also full of computer parts.\nJ.K. Rowling, the writer whose Harry Potter books sold more than 600 million copies, wrote much of the first book in cafés in Edinburgh, where she sat for hours with her baby daughter sleeping next to her.\nThe Beatles played hundreds of times in Hamburg, Germany, in small clubs where they had to play for eight hours a night. That's where they became a great live band.\nAnd Amazon started in Jeff Bezos's garage in Seattle, where the first desks were made from old doors.\nSo if you're working in a small room where nobody can see you, don't worry. You're in very good company!",
+  perguntas=[
+   ["Where did Apple begin?", "in a garage in California", ["in a garage in California", "in an office in New York", "in a university"]],
+   ["Whose parents owned the Apple garage?", "Steve Jobs's", ["Steve Jobs's", "Steve Wozniak's", "Jeff Bezos's"]],
+   ["Where did J.K. Rowling write much of the first book?", "in cafés in Edinburgh", ["in cafés in Edinburgh", "in a garage", "in Hamburg"]],
+   ["How long did the Beatles play each night in Hamburg?", "eight hours", ["eight hours", "two hours", "all day"]],
+   ["What were Amazon's first desks made from?", "old doors", ["old doors", "boxes", "kitchen tables"]],
+  ],
+  glossario=[["careers", "carreiras", "carreras", "the jobs people do in their lives"], ["belonged to", "pertencia a", "pertenecía a", "was owned by"], ["parts", "peças", "piezas", "small pieces of a machine"], ["copies", "exemplares", "ejemplares", "single books of the same title"], ["in good company", "em boa companhia", "en buena compañía", "with other people who are like you"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Descreva o lugar onde você cresceu (cerca de 100 palavras): a rua ou o bairro, a escola, um lugar especial e duas pessoas de lá. Use where, whose, who e that.",
+   es="Describe el lugar donde creciste (unas 100 palabras): la calle o el barrio, la escuela, un lugar especial y dos personas de allí. Usa where, whose, who y that.",
+   en="Describe the place where you grew up (about 100 words): the street or neighbourhood, the school, a special place and two people from there. Use where, whose, who and that."),
+  min=90, usar=["where", "whose", "who", "that"],
+  modelo="I grew up in a small town in the north-east of Brazil, in a street where all the children played football in the evening. My school was a yellow building where my aunt was the head teacher, so I had to be very good! The place that I remember most is the river where we swam in summer. There was an old man whose house was next to the river, and he always gave us mangoes from his tree. My best friend was a boy who lived opposite my house. We still talk every week.",
+  dicas=dict(pt="where para lugares; whose + substantivo para posse; who para pessoas; that para coisas.", es="where para lugares; whose + sustantivo para posesión; who para personas; that para cosas.", en="where for places; whose + noun for possession; who for people; that for things."),
+ ),
+ ex=[
+  ["This is the village ___ I grew up.", "where", ["where", "which", "whose"]],
+  ["It hasn't ___ much.", "changed", ["changed", "change", "changing"]],
+  ["That's the school where my mother ___ for thirty years.", "taught", ["taught", "teached", "thought"]],
+  ["The man ___ dog chased me every day!", "whose", ["whose", "who's", "who"]],
+  ["The man whose dog ___ me every day!", "chased", ["chased", "chase", "chasing"]],
+  ["Is there a place where we can have ___?", "lunch", ["lunch", "launch", "lunches of"]],
+  ["The café on the ___, where everybody goes on Sundays.", "square", ["square", "squirrel", "squad"]],
+  ["The ___ is a woman whose cakes are famous.", "owner", ["owner", "own", "owned"]],
+  ["Then that's ___ we're going!", "where", ["where", "were", "wear"]],
+  ["The boy whose bag Leo took by ___.", "mistake", ["mistake", "mistaken", "error of"]],
+  ["The bags are in the room where we have ___.", "art", ["art", "arts of", "artist"]],
+  ["Jake's ___ is in that bag!", "homework", ["homework", "homeworks", "housework"]],
+ ],
+ ex2=[
+  ["That's the woman ___ son is a famous footballer.", "whose", ["whose", "who's", "who"]],
+  ["___ that man over there? (= Who is)", "Who's", ["Who's", "Whose", "Who"]],
+  ["The hospital ___ I was born is very old.", "where", ["where", "which", "whose"]],
+  ["That's the shop ___ sells the best bread.", "that", ["that", "where", "whose"]],
+  ["The hotel where we stayed = the hotel we stayed ___.", "in", ["in", "on", "at of"]],
+  ["Depois de whose vem sempre um ___.", "substantivo", ["substantivo", "verbo", "adjetivo"]],
+  ["I know a man ___ car is older than him!", "whose", ["whose", "who", "which"]],
+  ["Is there a place ___ I can charge my phone?", "where", ["where", "which", "who"]],
+ ],
+ falar=[
+  ["This is the village where I grew up.", "Este é o vilarejo onde eu cresci.", "Este es el pueblo donde me crié."],
+  ["It hasn't changed much.", "Não mudou muito.", "No ha cambiado mucho."],
+  ["That's the school where my mother taught for thirty years.", "É a escola onde a minha mãe deu aula por trinta anos.", "Es el colegio donde mi madre dio clase treinta años."],
+  ["That's the man whose dog chased me every day!", "É o homem cujo cachorro corria atrás de mim todo dia!", "¡Es el hombre cuyo perro me perseguía todos los días!"],
+  ["Is there a place where we can have lunch?", "Tem algum lugar onde a gente possa almoçar?", "¿Hay algún sitio donde podamos comer?"],
+  ["The owner is a woman whose cakes are famous.", "A dona é uma mulher cujos bolos são famosos.", "La dueña es una mujer cuyos pasteles son famosos."],
+  ["Then that's where we're going!", "Então é para lá que a gente vai!", "¡Pues ahí es donde vamos!"],
+  ["I'm the father of the boy whose bag Leo took by mistake.", "Sou o pai do menino cuja mochila o Leo levou por engano.", "Soy el padre del niño cuya mochila se llevó Leo por error."],
+  ["The bags are in the room where we have art.", "As mochilas estão na sala onde temos artes.", "Las mochilas están en el aula donde damos plástica."],
+  ["Jake's homework is in that bag!", "O dever de casa do Jake está naquela mochila!", "¡Los deberes de Jake están en esa mochila!"],
+ ],
+ trans=[
+  ["perg", "There's a place where we can have lunch.", ["Is there a place where we can have lunch?"]],
+  ["neg", "The village has changed a lot.", ["The village hasn't changed a lot.", "The village has not changed a lot.", "The village hasn't changed much."]],
+  ["corrigir", "That's the man who's dog chased me.", ["That's the man whose dog chased me."]],
+  ["corrigir", "This is the village which I grew up.", ["This is the village where I grew up.", "This is the village I grew up in."]],
+  ["corrigir", "She's the woman whose her cakes are famous.", ["She's the woman whose cakes are famous."]],
+  ["corrigir", "The school where my mother taught there is very old.", ["The school where my mother taught is very old."]],
+  ["completar", "(O lugar onde eu nasci) ___.", ["The place where I was born.", "The place I was born in."]],
+  ["completar", "(O homem cujo carro é vermelho) ___.", ["The man whose car is red."]],
+  ["completar", "(É lá que a gente vai!) ___!", ["That's where we're going!", "That's where we are going!"]],
+  ["completar", "(por engano) ___", ["by mistake"]],
+ ],
+))
