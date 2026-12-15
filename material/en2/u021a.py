@@ -70,7 +70,7 @@ L.append(dict(
   ["I've ___ in Kenya.", "worked", ["worked", "work", "working"]],
   ["Those are the places I ___ visited yet.", "haven't", ["haven't", "didn't", "don't"]],
   ["I've always ___ to see Peru.", "wanted", ["wanted", "want", "wanting"]],
-  ["I've ___ travelled outside Europe.", "never", ["never", "not", "ever"]],
+  ["I've ___ travelled outside Europe.", "never", ["never", "no", "ever"]],
   ["I've ___ a wonderful life.", "had", ["had", "have", "haved"]],
   ["What's your ___?", "secret", ["secret", "secrete", "secretary"]],
   ["I've never ___. (fumei)", "smoked", ["smoked", "smoke", "smoking"]],
@@ -522,7 +522,7 @@ L.append(dict(
   ["What ___ the concert like? — It was great!", "was", ["was", "has", "did"]],
   ["I've visited thirty countries so ___.", "far", ["far", "long", "much"]],
   ["A shop that sells books: a ___", "bookshop", ["bookshop", "library", "bookstand"]],
-  ["A group of musicians: a ___", "band", ["band", "bend", "bank"]],
+  ["A group of people who play music together: a ___", "band", ["band", "bend", "bank"]],
  ],
  falar=[
   ["Have you ever been to a music festival?", "Você já foi a um festival de música?", "¿Has ido alguna vez a un festival de música?"],

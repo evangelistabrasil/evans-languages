@@ -568,7 +568,7 @@ L.append(dict(
   ["Now we get ___ really well.", "on", ["on", "up", "along of"]],
   ["We looked ___ her together.", "after", ["after", "for", "at"]],
   ["That brought us ___.", "closer", ["closer", "close", "closest"]],
-  ["Have you and Jake made up ___?", "yet", ["yet", "already", "still"]],
+  ["Have you and Jake made up ___?", "yet", ["yet", "ago", "still"]],
   ["Someone has to make the first ___.", "move", ["move", "movie", "moment"]],
  ],
  ex2=[

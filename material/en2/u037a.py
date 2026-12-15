@@ -79,7 +79,7 @@ L.append(dict(
   ["When ___ it open?", "did", ["did", "has", "was"]],
   ["It ___ on Monday.", "opened", ["opened", "has opened", "opens"]],
   ["The ___ cut the ribbon.", "mayor", ["mayor", "major", "manager"]],
-  ["Have you been there ___?", "yet", ["yet", "already", "since"]],
+  ["Have you been there ___?", "yet", ["yet", "ago", "still"]],
   ["Yes, I ___ yesterday after work.", "went", ["went", "have gone", "go"]],
   ["They've ___ the old clock.", "kept", ["kept", "keeped", "keep"]],
   ["Did you ___ anything?", "borrow", ["borrow", "borrowed", "lend"]],
@@ -94,7 +94,7 @@ L.append(dict(
   ["Ordem certa: ___", "Have you heard the news?", ["Have you heard the news?", "Did you heard the news?", "You have heard the news?"]],
   ["She ___ a new job! She starts next month.", "'s got", ["'s got", "got yesterday of", "gets"]],
   ["I ___ to the new café yesterday.", "went", ["went", "have been", "go"]],
-  ["Have you finished it ___?", "yet", ["yet", "already", "still"]],
+  ["Have you finished it ___?", "yet", ["yet", "ago", "still"]],
   ["We've lived here ___ 2015.", "since", ["since", "for", "from"]],
  ],
  falar=[

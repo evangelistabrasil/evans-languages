@@ -456,7 +456,7 @@ L.append(dict(
   ["___ ten years I'll be thirty. (daqui a)", "In", ["In", "After", "On"]],
   ["Will you still ___ the guitar?", "play", ["play", "plays", "playing"]],
   ["You probably ___ live here. (não vai)", "won't", ["won't", "don't", "aren't"]],
-  ["Have you visited Canada ___?", "yet", ["yet", "already", "still"]],
+  ["Have you visited Canada ___?", "yet", ["yet", "ago", "still"]],
   ["Começo de carta para si mesmo: Dear ___,", "me", ["me", "I", "my"]],
   ["Fim de carta: Love, ___", "Me", ["Me", "I", "Mine"]],
   ["You've wanted to go ___ you were twelve.", "since", ["since", "for", "when"]],

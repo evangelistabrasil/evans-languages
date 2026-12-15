@@ -329,7 +329,7 @@ L.append(dict(
   ["And there are enough ___?", "chairs", ["chairs", "cheers", "chair"]],
   ["People can ___.", "stand", ["stand", "stay up", "stop"]],
   ["We don't have enough time ___ cook more.", "to", ["to", "for", "that"]],
-  ["It's ___ seven o'clock!", "already", ["already", "yet", "still"]],
+  ["It's ___ seven o'clock!", "already", ["already", "yet", "ago"]],
   ["There's too ___ stress in this kitchen!", "much", ["much", "many", "lot"]],
   ["The teachers give us too much ___.", "homework", ["homework", "homeworks", "housework"]],
   ["I don't get enough sleep ___!", "either", ["either", "too", "also"]],

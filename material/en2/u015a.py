@@ -264,7 +264,7 @@ L.append(dict(
   en="<b>Work routine (present simple)</b>: <i>I usually arrive two hours before the flight. I answer 100 emails a day.</i><hr class=\"gram-sep\"><b>Sequence</b>: <i>First… Then… After that… After the flight…</i><hr class=\"gram-sep\"><i>What's a normal day like? How many hours do you work a day? Do you have a lunch break?</i><hr class=\"gram-sep\">Preview: <i>How was work? I had four meetings.</i><hr class=\"gram-sep\"><i>before / after + noun</i>",
  ),
  leitura=dict(
-  tit="Meet Sam, the zookeeper",
+  tit="Meet Ben, the zookeeper",
   texto="Ben Carter is a zookeeper at Bristol Zoo. He starts work at seven in the morning, before the zoo opens.\nFirst, he checks all the animals. Are they healthy? Are they eating? Then he cleans the cages and gives the animals their breakfast. The gorillas eat fruit and vegetables, and the penguins eat fish — about two kilos each a day!\nAt eleven, Ben gives a talk to the visitors about the penguins. Children ask a lot of questions.\nHe has a lunch break at one, usually in the staff room. In the afternoon, he works with the vet, prepares food for the next day and writes reports.\nBen finishes at four, but sometimes he works overtime when an animal is sick. \"It's hard work, and it's dirty,\" he says. \"But I love my job. Every day is different.\"",
   perguntas=[
    ["What time does Ben start work?", "at seven", ["at seven", "at eleven", "at four"]],

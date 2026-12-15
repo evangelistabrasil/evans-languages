@@ -210,7 +210,7 @@ L.append(dict(
   ["Yes, I ___. They're sending them this afternoon.", "have", ["have", "did", "am"]],
  ],
  ex2=[
-  ["Has she called ___?", "yet", ["yet", "just", "already"]],
+  ["Has she called ___?", "yet", ["yet", "just", "ago"]],
   ["I ___ seen it yet.", "haven't", ["haven't", "hasn't", "didn't"]],
   ["Have you eaten yet? — ___ yet.", "Not", ["Not", "No", "Don't"]],
   ["Has he finished yet? — Yes, he ___.", "has", ["has", "have", "did"]],
@@ -333,7 +333,7 @@ L.append(dict(
  ],
  ex2=[
   ["I've ___ seen this film. (já)", "already", ["already", "yet", "ever"]],
-  ["Have you seen this film ___?", "yet", ["yet", "already", "never"]],
+  ["Have you seen this film ___?", "yet", ["yet", "ago", "never"]],
   ["She ___ already left.", "has", ["has", "have", "is"]],
   ["We haven't eaten ___.", "yet", ["yet", "already", "just"]],
   ["They've already ___ the tickets.", "bought", ["bought", "buy", "buying"]],
@@ -441,7 +441,7 @@ L.append(dict(
  ),
  ex=[
   ["The ___ arrive at eight.", "guests", ["guests", "guest", "guesses"]],
-  ["Have you made the salad ___?", "yet", ["yet", "just", "already"]],
+  ["Have you made the salad ___?", "yet", ["yet", "just", "ago"]],
   ["Yes, I've just ___ it.", "made", ["made", "make", "maked"]],
   ["It's in the ___.", "fridge", ["fridge", "freeze", "fry"]],
   ["I've already ___ them.", "bought", ["bought", "brought", "buy"]],
@@ -455,7 +455,7 @@ L.append(dict(
  ],
  ex2=[
   ["I've ___ finished. (acabei de)", "just", ["just", "yet", "ever"]],
-  ["Have they arrived ___?", "yet", ["yet", "just", "already"]],
+  ["Have they arrived ___?", "yet", ["yet", "just", "ago"]],
   ["She's ___ done it. (já, antes do esperado)", "already", ["already", "yet", "ever"]],
   ["We haven't decided ___.", "yet", ["yet", "already", "just"]],
   ["Has he ___ left? (pergunta surpresa: já?)", "already", ["already", "yet", "ever"]],
@@ -569,7 +569,7 @@ L.append(dict(
   ["They called me an hour ___.", "ago", ["ago", "before", "since"]],
   ["___! What are you going to do there?", "Congratulations", ["Congratulations", "Happy birthday", "Sorry"]],
   ["I'm going to look ___ the sharks!", "after", ["after", "at", "for"]],
-  ["Have you told your mum ___?", "yet", ["yet", "already", "ago"]],
+  ["Have you told your mum ___?", "yet", ["yet", "still", "ago"]],
   ["I've ___ my driving test.", "failed", ["failed", "fell", "fallen"]],
   ["Oh no! What ___?", "happened", ["happened", "happens", "has happen"]],
   ["I drove through a red ___.", "light", ["light", "line", "lamp"]],

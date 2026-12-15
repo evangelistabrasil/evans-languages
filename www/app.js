@@ -936,6 +936,8 @@ function formas(s) {
   }
   return res;
 }
+// lacuna com contração ("I ___ here" + "'ve lived"): sem espaço antes do apóstrofo
+const encaixar = (f, r) => /^['’]/.test(r) ? f.replace(/\s*___/, r) : f.replace("___", r);
 const mesmaFrase = (a, b) => { const A = new Set(formas(a)); return formas(b).some(x => A.has(x)); };
 const comAcento = s => String(s).toLowerCase().replace(/[’`]/g, "'").replace(/\([^)]*\)/g, "").replace(/[.,!?;:«»"“”„…]/g, " ").replace(/\s+/g, " ").trim();
 const blocosDe = s => String(s).replace(/[«»"“”„]/g, "").split(/\s+/).map(w => w.replace(/[.,!?;:…]+$/g, "")).filter(w => w && /[\p{L}\p{N}]/u.test(w));
@@ -950,7 +952,7 @@ function montarQuiz(l, modo) {
       const sutil = aceitas.some(c => mesmaFrase(base, c));
       return { tipo: "transformar", instr: (ti[cod] || "") + (extra ? ": " + extra : ""), texto: base, certa: aceitas[0], aceitas, mostrar: aceitas0, falar: aceitas[0], sutil };
     });
-    (l.ex || []).slice(IDI.qtdLacunas || 6).forEach(e => qp.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: e[0].replace("___", e[1]) }));
+    (l.ex || []).slice(IDI.qtdLacunas || 6).forEach(e => qp.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: encaixar(e[0], e[1]) }));
     return embaralhar(qp);
   }
   // lições com mais conteúdo (ex.: A1 ampliado) ganham mais questões, sorteadas a cada vez
@@ -958,7 +960,7 @@ function montarQuiz(l, modo) {
   const VT = x => x.voc.map((v, i) => [v[0], vocTr(x, i)]), lv = VT(l), ld = l.dlg.map((d, i) => [d[0], d[1], dlgTr(l, i)]);
   const grande = lv.length >= 16;
   const V2 = !!IDI.versao, n2 = (a, b) => V2 ? b : a;   // v2: mais questões de cada tipo
-  (V2 ? l.ex.slice(0, IDI.qtdLacunas) : embaralhar(l.ex).slice(0, IDI.qtdLacunas || 6)).forEach(e => q.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: e[0].replace("___", e[1]) }));
+  (V2 ? l.ex.slice(0, IDI.qtdLacunas) : embaralhar(l.ex).slice(0, IDI.qtdLacunas || 6)).forEach(e => q.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: encaixar(e[0], e[1]) }));
   const vs = embaralhar(lv); let p = 0;
   const tira = n => { const r = vs.slice(p, p + n); p += n; return r; };
   tira(n2(3, 5)).forEach(v => q.push({ tipo: "sentido", texto: v[0], certa: v[idx], ops: embaralhar(unicos([v[idx], ...embaralhar(lv.filter(x => x !== v)).map(x => x[idx])]).slice(0, 4)), falar: v[0] }));

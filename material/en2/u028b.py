@@ -76,7 +76,7 @@ L.append(dict(
  ex=[
   ["We want to hear your ideas for our ___.", "neighbourhood", ["neighbourhood", "neighbour", "neighbourly"]],
   ["The biggest problem is ___.", "traffic", ["traffic", "trafficking", "tragic"]],
-  ["There are too ___ cars on Main Street.", "many", ["many", "much", "few"]],
+  ["There are too ___ cars on Main Street.", "many", ["many", "much", "lot"]],
   ["There's too much ___ in the park.", "rubbish", ["rubbish", "rubbishes", "robbish"]],
   ["There aren't enough ___.", "bins", ["bins", "beans", "bings"]],
   ["Good ___. What about the young people?", "points", ["points", "paints", "pints"]],
@@ -318,7 +318,7 @@ L.append(dict(
   ["About five kilometres, ___ a week.", "twice", ["twice", "two", "double"]],
   ["Hmm. That isn't ___.", "enough", ["enough", "too", "very"]],
   ["Am I too old ___ start?", "to", ["to", "for", "that"]],
-  ["No, you're ___ too old.", "never", ["never", "ever", "not"]],
+  ["No, you're ___ too old.", "never", ["never", "ever", "no"]],
   ["But you aren't ___ enough yet.", "fit", ["fit", "fat", "feet"]],
   ["What do I need to ___?", "change", ["change", "chance", "charge"]],
   ["And ___ one kilometre every week.", "add", ["add", "and", "had"]],

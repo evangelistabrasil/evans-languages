@@ -545,7 +545,7 @@ L.append(dict(
   dicas=dict(pt="Confira: present perfect × passado; for / since; used to; was …-ing when…; -ed / -ing; comparativo; should; going to; If + presente, might.", es="Revisa: present perfect × pasado; for / since; used to; was …-ing when…; -ed / -ing; comparativo; should; going to; If + presente, might.", en="Check: present perfect × past; for / since; used to; was …-ing when…; -ed / -ing; comparative; should; going to; If + present, might."),
  ),
  ex=[
-  ["Have you checked your results ___?", "yet", ["yet", "already", "just"]],
+  ["Have you checked your results ___?", "yet", ["yet", "ago", "just"]],
   ["I've ___ seen them.", "just", ["just", "yet", "ever"]],
   ["Eighty-four ___ cent!", "per", ["per", "for", "by"]],
   ["My speaking was ___ than my writing.", "better", ["better", "best", "more good"]],
