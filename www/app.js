@@ -21,6 +21,12 @@ const MODO_TESTE = false;
 const anteriorDe = n => n.libera ? NIVEIS.find(x => x.cod === n.libera) : NIVEIS[NIVEIS.indexOf(n) - 1];
 const nivelLiberado = n => { if (MODO_TESTE || (Conta && Conta.testador && Conta.testador())) return true; if (S.liberados && S.liberados.includes(n.cod)) return true; const a = anteriorDe(n); return !a || doNivel(a).every(feita); };
 const liberada = l => nivelLiberado(nivelDe(l));
+// QR code do livro (#licao/N ao abrir o site ou o app): o Diálogo e a Fala dessa lição abrem mesmo com o nível ainda bloqueado;
+// os outros exercícios e a ordem dos níveis continuam iguais. O Premium (B1 em diante) continua valendo.
+const QR_ABAS = ["dialogo", "fala"];
+const marcarQR = rota => { const m = /^licao\/(\d+)/.exec(rota || ""); if (!m) return; try { const v = JSON.parse(sessionStorage.getItem("evans-qr") || "[]"); if (!v.includes(+m[1])) { v.push(+m[1]); sessionStorage.setItem("evans-qr", JSON.stringify(v)); } } catch (e) {} };
+const peloQR = l => { try { return JSON.parse(sessionStorage.getItem("evans-qr") || "[]").includes(l.id); } catch (e) { return false; } };
+marcarQR(location.hash.slice(1));
 const txtNivel = (k, n) => { const ant = anteriorDe(n) || NIVEIS[0]; return t(k).replace("{ant}", ant.cod).replace("{niv}", n.rotulo || n.cod); };
 const avisoBloq = l => avisar(txtNivel("bloqueada", nivelDe(l)));
 const temAcesso = l => !Conta || Conta.acesso(l);
@@ -486,7 +492,9 @@ function metaHoje() {
 let mostrarTrad = false;
 function licao(id, aba) {
   const l = L.find(x => x.id === +id); if (!l) return inicio();
-  if (!liberada(l)) { avisoBloq(l); location.replace("#inicio"); return; }
+  const soQR = !liberada(l) && peloQR(l);
+  if (!liberada(l) && !soQR) { avisoBloq(l); location.replace("#inicio"); return; }
+  if (soQR && !QR_ABAS.includes(aba)) { avisoBloq(l); location.replace("#licao/" + l.id + "/dialogo"); return; }
   if (!temAcesso(l)) { location.replace("#inicio"); Conta.abrirPaywall(l, nivelDe(l), () => { location.hash = "licao/" + l.id + "/dialogo"; }); return; }
   if (l.parcial && IDI.carregar) {   // curso v2: a unidade é baixada na primeira vez
     cabecalho(`<small class="selo-mini">${nivelDe(l).cod}</small> ${l.id}. ${esc(l.fr)}`, true);
@@ -501,6 +509,7 @@ function licao(id, aba) {
   if (!S.visto[l.id]) { S.visto[l.id] = 1; salvar(); }
   cabecalho(`<small class="selo-mini">${nivelDe(l).cod}</small> ${l.id}. ${esc(l.fr)}`, true);
   const abas = ["dialogo", "vocab", "gramatica", ...(l.trans && l.trans.length ? ["pratica"] : []), ...(l.leitura ? ["leitura"] : []), ...(l.escrita ? ["escrita"] : []), "exercicios", ...(window.EvansFala && window.EvansFala.suportado() ? ["fala"] : []), ...(RQ_OK() && window.Raquel.serve(l) ? ["raquel"] : [])];
+  if (soQR) abas.splice(0, abas.length, ...abas.filter(a => QR_ABAS.includes(a)));
   tela.innerHTML = `<div class="sub">${abas.map(a => `<button data-a="${a}" class="${a === aba ? "ativa" : ""}">${ico(a)}${a === "raquel" ? "RAQUEL" : a === "fala" ? esc(window.EvansFala.aba(S.lang)) : t(a)}</button>`).join("")}</div>${IDI.linguaDe(l, S.lang) !== S.lang && aba !== "raquel" ? `<p class="dica aviso-lingua" style="margin:0 0 10px">${esc(t("expOutra").replace("{lingua}", LGS.NOMES[S.lang][IDI.linguaDe(l, S.lang)]))}</p>` : ""}<div id="conteudo"></div>`;
   tela.querySelectorAll(".sub button").forEach(b => b.onclick = () => { pararVoz(); if (window.EvansFala) window.EvansFala.parar(); location.replace("#licao/" + l.id + "/" + b.dataset.a); });
   const c = $("#conteudo");
@@ -944,15 +953,19 @@ const blocosDe = s => String(s).replace(/[«»"“”„]/g, "").split(/\s+/).ma
 const unicos = a => [...new Set(a)];
 
 function montarQuiz(l, modo) {
+  // app em espanhol: as dicas e frases que estão em português têm versão em espanhol (exEs / trEs, geradas pelo build.py)
+  const emEs = S.lang === "es";
+  const exPares = x => (x.ex || []).map((e, k) => [(emEs && x.exEs && x.exEs[k]) || e, e]);
   // curso v2, aba Praticar: reescrever frases (gramática) + as lacunas que sobraram dos exercícios
   if (modo === "pratica") {
-    const qp = (l.trans || []).map(tr => {
-      const [cod, base, aceitas0, extra, outras] = tr, ti = t("ti") || {}, aceitas = aceitas0.concat(outras || []);
+    const qp = (l.trans || []).map((tr, k) => {
+      const es = emEs && l.trEs && l.trEs[k];
+      const [cod, base0, aceitas0, extra0, outras] = tr, base = es ? es[0] : base0, extra = es && es[1] ? es[1] : extra0, ti = t("ti") || {}, aceitas = aceitas0.concat(outras || []);
       // "sutil": a mudança pedida é só contração, maiúscula ou vírgula → a conferência fica exata (senão a frase original já valeria)
       const sutil = aceitas.some(c => mesmaFrase(base, c));
       return { tipo: "transformar", instr: (ti[cod] || "") + (extra ? ": " + extra : ""), texto: base, certa: aceitas[0], aceitas, mostrar: aceitas0, falar: aceitas[0], sutil };
     });
-    (l.ex || []).slice(IDI.qtdLacunas || 6).forEach(e => qp.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: encaixar(e[0], e[1]) }));
+    exPares(l).slice(IDI.qtdLacunas || 6).forEach(([e, o]) => qp.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: encaixar(o[0], o[1]) }));
     return embaralhar(qp);
   }
   // lições com mais conteúdo (ex.: A1 ampliado) ganham mais questões, sorteadas a cada vez
@@ -960,7 +973,7 @@ function montarQuiz(l, modo) {
   const VT = x => x.voc.map((v, i) => [v[0], vocTr(x, i)]), lv = VT(l), ld = l.dlg.map((d, i) => [d[0], d[1], dlgTr(l, i)]);
   const grande = lv.length >= 16;
   const V2 = !!IDI.versao, n2 = (a, b) => V2 ? b : a;   // v2: mais questões de cada tipo
-  (V2 ? l.ex.slice(0, IDI.qtdLacunas) : embaralhar(l.ex).slice(0, IDI.qtdLacunas || 6)).forEach(e => q.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: encaixar(e[0], e[1]) }));
+  (V2 ? exPares(l).slice(0, IDI.qtdLacunas) : embaralhar(exPares(l)).slice(0, IDI.qtdLacunas || 6)).forEach(([e, o]) => q.push({ tipo: "lacuna", texto: e[0], certa: e[1], ops: embaralhar(e[2]), falar: encaixar(o[0], o[1]) }));
   const vs = embaralhar(lv); let p = 0;
   const tira = n => { const r = vs.slice(p, p + n); p += n; return r; };
   tira(n2(3, 5)).forEach(v => q.push({ tipo: "sentido", texto: v[0], certa: v[idx], ops: embaralhar(unicos([v[idx], ...embaralhar(lv.filter(x => x !== v)).map(x => x[idx])]).slice(0, 4)), falar: v[0] }));
@@ -1598,6 +1611,7 @@ const abrirLink = url => { try {
   const curso = u.searchParams.get("curso"), rota = (u.hash || "").slice(1) || u.searchParams.get("r") || "";
   let atual = null; try { atual = localStorage.getItem("evans-curso"); } catch (e) {}
   if (curso && curso !== atual) { location.href = "index.html?curso=" + encodeURIComponent(curso) + (rota ? "#" + rota : ""); return; }
+  marcarQR(rota);
   if (rota && location.hash.slice(1) !== rota) location.hash = rota;
 } catch (e) {} };
 if (App) {
