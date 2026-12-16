@@ -4,12 +4,14 @@
 #   Diálogos ....... voz Chirp 3 HD de mulher ou de homem, conforme o personagem
 #                    (ferramentas/vozes/personagens.json); personagens diferentes na
 #                    mesma lição nunca repetem a voz.
-#   Vocabulário .... voz WaveNet do idioma estudado.
+#   Vocabulário .... voz WaveNet feminina do idioma estudado.
 #   Explicações .... narradora WaveNet em português ou espanhol; os exemplos em itálico
-#                    são lidos com a voz WaveNet do idioma estudado.
+#                    são lidos com a voz WaveNet feminina do idioma estudado.
+#   O gênero vem de personagens.json (conferido pelas falas com conferir_generos.py),
+#   inclusive lição por lição quando o mesmo nome é de outra pessoa.
 #
 # Cada áudio é salvo em ~/evans-audio/<curso>/<código>.mp3, onde o código vem do texto.
-# Se um texto mudar, só aquele áudio é gerado de novo; o que já existe é pulado.
+# Se um texto ou a voz dele mudar, só aquele áudio é gerado de novo; o resto é pulado.
 #
 # Cota grátis do Google (por mês): Chirp 3 HD 1 milhão de caracteres, WaveNet 4 milhões.
 # O gerador para sozinho antes de passar dela (guarda o gasto em ~/evans-audio/uso.json).
@@ -160,8 +162,10 @@ def escolher_vozes(todas):
                 sys.exit(f"Nenhuma voz Chirp 3 HD de {g} para {cod}.")
             esc["dialogo"][idi][g] = lista
         wn = sorted((v for v in todas if cod in v["languageCodes"] and "Wavenet" in v["name"]), key=lambda v: v["name"])
-        homem = [v["name"] for v in wn if v.get("ssmlGender") == "MALE"]
-        esc["alvo"][idi] = (homem or [v["name"] for v in wn])[0]
+        # vocabulário e exemplos das explicações: voz feminina do idioma estudado,
+        # para soar como a mesma professora (a narradora) lendo no outro idioma
+        mulher = [v["name"] for v in wn if v.get("ssmlGender") == "FEMALE"]
+        esc["alvo"][idi] = (mulher or [v["name"] for v in wn])[0]
     for idi, cod in NARRADOR.items():
         wn = sorted((v for v in todas if cod in v["languageCodes"] and "Wavenet" in v["name"]), key=lambda v: v["name"])
         mulher = [v["name"] for v in wn if v.get("ssmlGender") == "FEMALE"]
@@ -181,22 +185,23 @@ def cod_da_voz(nome):
 def carregar_generos():
     g = {}
     for o in json.loads((AQUI / "personagens.json").read_text(encoding="utf-8")):
-        g[(o["curso"], o["personagem"])] = o["genero"]
+        g[(o["curso"], o["personagem"])] = (o["genero"], o.get("licoes", {}))
     return g
 
 
 def vozes_da_licao(curso, licao, generos, esc):
     """Voz de cada personagem: sempre a mesma para o mesmo nome, sem repetir na mesma lição."""
-    usadas, mapa = set(), {}
+    usadas, mapa = set(), {}  # a voz é por pessoa: o mesmo nome com outro gênero vira outra pessoa
     for nome, _ in licao["dlg"]:
         if nome in mapa:
             continue
-        gen = generos.get((curso, nome), "F")
+        geral, por_licao = generos.get((curso, nome), ("F", {}))
+        gen = por_licao.get(licao["id"], geral)
         if gen == "N":
             mapa[nome] = esc["alvo"][curso]
             continue
         lista = esc["dialogo"][curso]["FEMALE" if gen == "F" else "MALE"]
-        ini = int(hashlib.md5(f"{curso}|{nome}".encode()).hexdigest(), 16) % len(lista)
+        ini = int(hashlib.md5(f"{curso}|{nome}|{gen}".encode()).hexdigest(), 16) % len(lista)
         voz = next((lista[(ini + j) % len(lista)] for j in range(len(lista)) if lista[(ini + j) % len(lista)] not in usadas), lista[ini])
         usadas.add(voz)
         mapa[nome] = voz
@@ -293,6 +298,30 @@ def gerar(t, k, uso):
         return f"erro: {e}"
 
 
+class Assinaturas:
+    """Guarda qual voz gerou cada arquivo, para refazer só o que mudou de voz."""
+    def __init__(self):
+        self.arq = SAIDA / "vozes-dos-arquivos.json"
+        self.d = json.loads(self.arq.read_text()) if self.arq.exists() else {}
+        self.trava = threading.Lock()
+
+    @staticmethod
+    def de(t):
+        return "+".join(v for v, _ in t["partes"])
+
+    def ok(self, t):
+        return t["arquivo"].exists() and self.d.get(str(t["arquivo"].relative_to(SAIDA))) == self.de(t)
+
+    def marcar(self, t):
+        with self.trava:
+            self.d[str(t["arquivo"].relative_to(SAIDA))] = self.de(t)
+
+    def salvar(self):
+        with self.trava:
+            SAIDA.mkdir(exist_ok=True)
+            self.arq.write_text(json.dumps(self.d))
+
+
 def custo(total):
     return sum(max(0, total.get(tp, 0) - COTA[tp]) / 1e6 * PRECO[tp] for tp in COTA)
 
@@ -349,7 +378,8 @@ def main():
     generos = carregar_generos()
     trabs = montar_trabalhos(dados, cursos, sel, generos, esc)
 
-    falta = [t for t in trabs if not t["arquivo"].exists()]
+    ass = Assinaturas()
+    falta = [t for t in trabs if not ass.ok(t)]
     total = {}
     for t in falta:
         for tp, n in caracteres(t).items():
@@ -369,7 +399,10 @@ def main():
     feitos = 0
 
     def um(t):
-        return t, gerar(t, k, uso)
+        r = gerar(t, k, uso)
+        if r == "ok":
+            ass.marcar(t)
+        return t, r
 
     try:
         with ThreadPoolExecutor(max_workers=a.paralelo) as ex:
@@ -389,9 +422,11 @@ def main():
                         break
                 if feitos % 200 == 0 or feitos == len(falta):
                     uso.salvar()
+                    ass.salvar()
                     print(f"  {feitos}/{len(falta)} · gerados {cont['ok']} · fora da cota {cont['cota']} · erros {cont['erro']}")
     finally:
         uso.salvar()
+        ass.salvar()
 
     print(f"\nGerados agora: {cont['ok']}. Gasto do mês {uso.mes}: Chirp 3 HD {uso.atual['chirp']:,} · WaveNet {uso.atual['wavenet']:,} caracteres.".replace(",", "."))
     if cont["cota"]:

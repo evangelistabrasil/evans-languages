@@ -1,5 +1,6 @@
 // Evans Languages — extrai das lições o que vira áudio (diálogos, vocabulário e explicações).
-// Uso: node ferramentas/vozes/extrair.js  > lições em JSON na saída padrão
+// Uso: node ferramentas/vozes/extrair.js            > lições em JSON na saída padrão
+//      node ferramentas/vozes/extrair.js --completo  > idem, com as traduções das falas (para conferir gêneros)
 // Cursos: fr, es, de, pt e en (inglês novo, v2). Made by Evangelista PS
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const WWW = path.join(__dirname, "..", "..", "www");
@@ -20,6 +21,7 @@ const CURSOS = {
   en: { arqs: arquivos(/^u\d+\.js$/, "en2"), chaves: ["EN2_LICOES"] },
 };
 
+const COMPLETO = process.argv.includes("--completo");
 const saida = {};
 for (const [curso, cfg] of Object.entries(CURSOS)) {
   const licoes = [];
@@ -35,7 +37,7 @@ for (const [curso, cfg] of Object.entries(CURSOS)) {
         if (l.gram && typeof l.gram === "object") for (const lg of ["pt", "es"]) if (l.gram[lg]) gram[lg] = l.gram[lg];
         licoes.push({
           id: l.id != null ? String(l.id) : `${arq.replace(/\.js$/, "")}-${i + 1}`,
-          dlg: (l.dlg || []).map((d) => [String(d[0]), String(d[1])]),
+          dlg: (l.dlg || []).map((d) => (COMPLETO ? d.map(String) : [String(d[0]), String(d[1])])),
           voc: (l.voc || []).map((v) => String(v[0])),
           gram,
         });

@@ -522,7 +522,10 @@
   "personagem": "Ana",
   "genero": "F",
   "origem": "nome",
-  "falas": 459
+  "falas": 459,
+  "licoes": {
+   "736": "M"
+  }
  },
  {
   "curso": "en",
@@ -730,8 +733,8 @@
  {
   "curso": "en",
   "personagem": "Bennett",
-  "genero": "M",
-  "origem": "nome",
+  "genero": "F",
+  "origem": "conferido pelas falas",
   "falas": 4
  },
  {
@@ -823,7 +826,10 @@
   "personagem": "Caller",
   "genero": "M",
   "origem": "pela fala (ex.: \"obrigado\")",
-  "falas": 29
+  "falas": 29,
+  "licoes": {
+   "381": "F"
+  }
  },
  {
   "curso": "en",
@@ -907,7 +913,10 @@
   "personagem": "Chair",
   "genero": "F",
   "origem": "pela fala (ex.: \"obrigada\")",
-  "falas": 44
+  "falas": 44,
+  "licoes": {
+   "867": "M"
+  }
  },
  {
   "curso": "en",
@@ -1040,7 +1049,10 @@
   "personagem": "Customer",
   "genero": "M",
   "origem": "pela fala (ex.: \"obrigado\")",
-  "falas": 22
+  "falas": 22,
+  "licoes": {
+   "92": "F"
+  }
  },
  {
   "curso": "en",
@@ -1206,8 +1218,8 @@
  {
   "curso": "en",
   "personagem": "Dr Vela",
-  "genero": "M",
-  "origem": "título",
+  "genero": "F",
+  "origem": "conferido pelas falas",
   "falas": 6
  },
  {
@@ -1376,7 +1388,10 @@
   "personagem": "Examiner",
   "genero": "M",
   "origem": "pela fala (ex.: \"obrigado\")",
-  "falas": 47
+  "falas": 47,
+  "licoes": {
+   "1186": "F"
+  }
  },
  {
   "curso": "en",
@@ -1908,7 +1923,10 @@
   "personagem": "Ivy",
   "genero": "F",
   "origem": "nome",
-  "falas": 105
+  "falas": 105,
+  "licoes": {
+   "225": "M"
+  }
  },
  {
   "curso": "en",
@@ -2111,7 +2129,10 @@
   "personagem": "Journalist",
   "genero": "M",
   "origem": "pela fala (ex.: \"obrigado\")",
-  "falas": 30
+  "falas": 30,
+  "licoes": {
+   "1002": "F"
+  }
  },
  {
   "curso": "en",
@@ -2186,8 +2207,8 @@
  {
   "curso": "en",
   "personagem": "Kay",
-  "genero": "M",
-  "origem": "nome",
+  "genero": "F",
+  "origem": "conferido pelas falas",
   "falas": 20
  },
  {
@@ -2221,8 +2242,8 @@
  {
   "curso": "en",
   "personagem": "Kid",
-  "genero": "F",
-  "origem": "criança (voz feminina mais aguda)",
+  "genero": "M",
+  "origem": "conferido pelas falas",
   "falas": 28
  },
  {
@@ -2615,7 +2636,10 @@
   "personagem": "Manager",
   "genero": "M",
   "origem": "pela fala (ex.: \"obrigado\")",
-  "falas": 103
+  "falas": 103,
+  "licoes": {
+   "206": "F"
+  }
  },
  {
   "curso": "en",
@@ -3175,7 +3199,11 @@
   "personagem": "Nina",
   "genero": "F",
   "origem": "nome",
-  "falas": 147
+  "falas": 147,
+  "licoes": {
+   "179": "M",
+   "741": "M"
+  }
  },
  {
   "curso": "en",
@@ -3250,8 +3278,8 @@
  {
   "curso": "en",
   "personagem": "Ola",
-  "genero": "M",
-  "origem": "nome",
+  "genero": "F",
+  "origem": "conferido pelas falas",
   "falas": 16
  },
  {
@@ -3714,7 +3742,10 @@
   "personagem": "Reporter",
   "genero": "F",
   "origem": "pela fala (ex.: \"obrigada\")",
-  "falas": 63
+  "falas": 63,
+  "licoes": {
+   "304": "M"
+  }
  },
  {
   "curso": "en",
@@ -3945,7 +3976,10 @@
   "personagem": "Student",
   "genero": "F",
   "origem": "pela fala (ex.: \"obrigada\")",
-  "falas": 137
+  "falas": 137,
+  "licoes": {
+   "405": "M"
+  }
  },
  {
   "curso": "en",
@@ -3987,7 +4021,10 @@
   "personagem": "Teacher",
   "genero": "M",
   "origem": "pela fala (ex.: \"obrigado\")",
-  "falas": 532
+  "falas": 532,
+  "licoes": {
+   "191": "F"
+  }
  },
  {
   "curso": "en",
@@ -4111,8 +4148,8 @@
  {
   "curso": "en",
   "personagem": "Tutor",
-  "genero": "F",
-  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "genero": "M",
+  "origem": "conferido pelas falas",
   "falas": 76
  },
  {
@@ -6101,7 +6138,10 @@
   "personagem": "Bia",
   "genero": "F",
   "origem": "profissão/nome",
-  "falas": 131
+  "falas": 131,
+  "licoes": {
+   "62": "M"
+  }
  },
  {
   "curso": "pt",
