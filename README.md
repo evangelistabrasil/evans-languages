@@ -37,6 +37,12 @@ cria o git local, instala as extensões do VS Code e abre o projeto no VS Code.
 | `www/licoes11.js` | C2 — lições 101 a 110 |
 | `www/licoes12.js` | C2 — lições 111 a 120 |
 | `www/privacidade.html` | política de privacidade (exigida pela Play Store) |
+| `www/termos.html` | termos de uso (planos, Família, instituições) |
+| `www/planos.html` · `www/instituicoes.html` | páginas de planos e de parcerias (só no site) |
+| `www/painel.html` · `www/painel.js` | painel do professor e do administrador |
+| `www/planos-textos.js` | textos dos planos Família, convênio e instituição (5 línguas) |
+| `functions/` | servidor: compras, família, instituições, convênio e relatórios |
+| `loja-play/produtos.py` | cria os produtos do Google Play pelo terminal |
 | `android/` | projeto Android (Capacitor 9), pacote `com.evangelistapsilva.evans` |
 | `.github/workflows/compilar.yml` | compila APK + AAB na nuvem e publica o site |
 

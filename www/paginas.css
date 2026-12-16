@@ -1,0 +1,56 @@
+/* Evans Languages — páginas do site: Planos, Para instituições e Painel do professor. Made by Evangelista PS */
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--nuit:#0F1B3D;--tunnel:#162550;--quai:#1F3266;--trilho:#2C4280;--craie:#EEF2FF;--brume:#A3AED3;--ouro:#FFB800;--ok:#2FD08A;--erro:#FF5A6E;--azul:#38B6FF;--coral:#FF7A45;
+  --display:"Bricolage",ui-sans-serif,system-ui,sans-serif;--texto:"Lexend",ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit)}
+body{font:16px/1.6 var(--texto);color:var(--craie);background:radial-gradient(1200px 600px at 80% -10%,#1d3a8a55,transparent),var(--nuit);min-height:100vh}
+a{color:#7da2ff}
+h1,h2,h3{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5vw,2.8rem)}
+h2{font-size:1.5rem;margin-bottom:10px}
+h3{font-size:1.15rem}
+.topo{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--trilho);position:sticky;top:0;background:color-mix(in srgb,var(--nuit) 94%,transparent);backdrop-filter:blur(6px);z-index:5}
+.topo img{height:34px}
+.topo nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+.topo nav a{color:var(--craie);text-decoration:none;opacity:.85}
+.topo nav a[aria-current]{opacity:1;font-weight:700;border-bottom:2px solid var(--ouro)}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.lead{color:var(--brume);font-size:1.08rem;max-width:720px;margin:10px 0 26px}
+section{margin:40px 0}
+.grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--tunnel);border:1px solid var(--trilho);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card.destaque{border:2px solid var(--ouro);box-shadow:0 10px 40px #ffb80022}
+.selo{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--ouro);color:#3A2400}
+.selo.azul{background:var(--azul);color:#062033}.selo.verde{background:var(--ok);color:#06331f}
+.preco{font:800 2rem var(--display)}
+.preco small{font:500 .9rem var(--texto);color:var(--brume)}
+.riscado{text-decoration:line-through;color:var(--brume);font-size:.95rem}
+.card ul{list-style:none;display:grid;gap:4px;font-size:.92rem}
+.card li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.nota{font-size:.85rem;color:var(--brume)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--trilho);vertical-align:top}
+th{font-family:var(--display);font-size:.85rem;color:var(--brume);font-weight:600}
+.tabela{background:var(--tunnel);border:1px solid var(--trilho);border-radius:16px;overflow:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:0;background:var(--ouro);color:#3A2400;font:800 1rem var(--display);cursor:pointer;text-decoration:none;box-shadow:0 4px 0 #8a6400}
+.bt:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6400}
+.bt.sec{background:var(--quai);color:var(--craie);box-shadow:0 4px 0 #0a1330;border:1px solid var(--trilho)}
+.bt.nao{background:transparent;color:var(--erro);box-shadow:none;border:1px solid var(--erro)}
+.bt:disabled{opacity:.5;cursor:default}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{display:grid;gap:4px;font-size:.85rem;color:var(--brume)}
+input,select,textarea{font:inherit;color:var(--craie);background:var(--nuit);border:1px solid var(--trilho);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+form.grade{align-items:end}
+.passos{counter-reset:p;display:grid;gap:12px;list-style:none}
+.passos li{counter-increment:p;position:relative;padding-left:42px;min-height:30px;padding-top:2px}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ouro);color:#3A2400;font:800 .95rem var(--display)}
+.aviso{padding:12px 16px;border-radius:14px;background:#38b6ff1a;border:1px solid #38b6ff55;font-size:.92rem}
+.erro{color:var(--erro)}
+.ok{color:var(--ok)}
+footer{border-top:1px solid var(--trilho);padding:24px 20px;text-align:center;color:var(--brume);font-size:.85rem}
+.oculto{display:none!important}
+.diag-ruim{color:var(--erro);font-weight:600}.diag-bom{color:var(--ok);font-weight:600}.diag-alerta{color:#FFC23D;font-weight:600}
+@media (max-width:600px){.topo nav{gap:10px;font-size:.8rem}.topo img{height:28px}}

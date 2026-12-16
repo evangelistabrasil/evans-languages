@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos e preços · Evans Languages</title>
+<meta name="description" content="Planos do Evans Languages: A1 e A2 grátis; Premium anual, vitalício e Família para os níveis B1 a C2 de português, francês, espanhol, alemão e inglês.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="paginas.css"></head>
+<body>
+<header class="topo"><a href="./"><img src="logo-nome.png" alt="Evans Languages"></a>
+  <nav><a href="./">Curso</a><a href="planos.html" aria-current="page">Planos</a><a href="instituicoes.html">Para instituições</a><a href="painel.html">Painel do professor</a></nav></header>
+<main>
+  <h1>Planos e preços</h1>
+  <p class="lead">Cinco idiomas (português, francês, espanhol, alemão e inglês), do A1 ao C2, com leitura, escrita, fala com reconhecimento de voz, exercícios, flashcards, material para imprimir e preparação para provas como TOEFL e IELTS.</p>
+
+  <div class="aviso"><b>Preço de lançamento até 31 de janeiro de 2027.</b> Quem comprar agora paga o valor de lançamento e continua com o que comprou depois.</div>
+
+  <section>
+    <h2>Para você</h2>
+    <div class="grade">
+      <div class="card"><span class="selo verde">Grátis</span><h3>A1 e A2</h3><div class="preco">R$ 0</div>
+        <ul><li>Níveis A1 e A2 de todos os idiomas</li><li>App Android e site</li><li>Progresso salvo na nuvem</li></ul></div>
+      <div class="card"><span class="selo">Premium</span><h3>Anual</h3><div class="preco" data-depois="R$ 79,90 <small>/ 1 ano</small>">R$ 59,90 <small>/ 1 ano</small></div><div class="riscado">depois de 31/01/2027: R$ 79,90</div>
+        <ul><li>Níveis B1 a C2 de todos os idiomas</li><li>Pagamento único: <b>não renova sozinho</b></li><li>No fim do ano, você decide se renova</li></ul></div>
+      <div class="card destaque"><span class="selo">Mais vantajoso</span><h3>Vitalício</h3><div class="preco" data-depois="R$ 249,90 <small>uma vez</small>">R$ 199,90 <small>uma vez</small></div><div class="riscado">depois de 31/01/2027: R$ 249,90</div>
+        <ul><li>Níveis B1 a C2 para sempre</li><li>Inclui os idiomas que chegarem</li><li>Pagamento único</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Para a família</h2>
+    <p class="lead">Você e mais 4 pessoas. Cada pessoa usa a própria conta e tem o próprio progresso.</p>
+    <div class="grade">
+      <div class="card"><span class="selo azul">Família</span><h3>Família anual</h3><div class="preco">R$ 149,90 <small>/ 1 ano</small></div>
+        <ul><li>Premium para 5 pessoas por 1 ano</li><li>Sai a R$ 30 por pessoa</li><li>Não renova sozinho</li></ul></div>
+      <div class="card destaque"><span class="selo azul">Família</span><h3>Família vitalício</h3><div class="preco">R$ 449,90 <small>uma vez</small></div>
+        <ul><li>Premium para 5 pessoas para sempre</li><li>Sai a R$ 90 por pessoa</li><li>Inclui os idiomas que chegarem</li></ul></div>
+      <div class="card"><span class="selo azul">Upgrade</span><h3>Já tem o individual?</h3><div class="preco" style="font-size:1.5rem">R$ 70 <small>anual</small> · R$ 200 <small>vitalício</small></div>
+        <ul><li>Paga só a diferença</li><li>O anual vira Família até a mesma data</li><li>Aparece em Conta, no app</li></ul></div>
+    </div>
+    <h3 style="margin-top:22px">Como funciona o plano Família</h3>
+    <ol class="passos" style="margin-top:12px">
+      <li>O titular compra o plano Família no app Android (Google Play).</li>
+      <li>Em <b>Progresso → Minha conta → Minha família</b>, ele digita o e-mail de até 4 pessoas.</li>
+      <li>Cada pessoa entra no Evans com esse e-mail (confirmado) e o Premium é liberado na hora, no app e no site.</li>
+      <li>O titular pode trocar uma pessoa uma vez a cada 30 dias.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Perguntas frequentes</h2>
+    <div class="grade">
+      <div class="card"><h3>Onde eu compro?</h3><p>No app Android, pelo Google Play. Depois, o Premium vale também no site, com a mesma conta.</p></div>
+      <div class="card"><h3>O anual renova sozinho?</h3><p>Não. É um pagamento único por 12 meses. No fim, você decide se compra mais um ano.</p></div>
+      <div class="card"><h3>E fora do Brasil?</h3><p>Os preços acima são do Brasil. Em outros países, o Google Play mostra o preço na moeda local.</p></div>
+      <div class="card"><h3>Sou de uma escola, faculdade ou ONG</h3><p>Temos licenças por aluno, programa social gratuito e convênios. <a href="instituicoes.html">Veja os planos para instituições</a>.</p></div>
+    </div>
+  </section>
+
+  <p class="linha"><a class="bt" href="https://play.google.com/store/apps/details?id=com.evangelistapsilva.evans" target="_blank" rel="noopener">Baixar na Google Play</a><a class="bt sec" href="./">Estudar grátis no site</a></p>
+</main>
+<script>
+// depois do fim do preço de lançamento, a página mostra os preços novos sozinha
+if (new Date() >= new Date("2027-02-01T00:00:00-03:00")) {
+  document.querySelectorAll("[data-depois]").forEach(e => e.innerHTML = e.dataset.depois);
+  document.querySelectorAll(".riscado,.aviso").forEach(e => e.remove());
+}
+</script>
+<footer>Evans Languages · Comunicação sem fronteiras · Made by Evangelista PS · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a> · contato@evanslanguages.com</footer>
+</body></html>

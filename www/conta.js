@@ -100,13 +100,14 @@ window.criarConta = function (ctx) {
     }
   };
   Object.assign(TX, LGS.TX);
+  // textos dos planos Família, convênio e instituição (planos-textos.js)
+  Object.entries(window.EVANS_PLANOS_TX || {}).forEach(([l, t]) => { TX[l] = Object.assign({}, TX[l] || {}, t); });
   const x = k => TX[L()][k] || (TX.en || {})[k] || TX.pt[k] || k;
 
   // ---------- estado ----------
   let usuario = null;            // { uid, nome, email, local }
   let pendente = null;           // conta criada com e-mail que ainda não confirmou o endereço
   let fb = null;                 // { app, auth, db, A (módulo auth), F (módulo firestore) }
-  let preco = "";
   let privacidadeAnuncios = false;
   let timerSync = null;
 
@@ -307,7 +308,7 @@ window.criarConta = function (ctx) {
     clearTimeout(timerSync);
     if (fb) { await enviarNuvem(); try { if (nativo && P.FirebaseAuthentication) await P.FirebaseAuthentication.signOut(); } catch (e) {} await fb.A.signOut(fb.auth); }
     else { if (usuario) gravarJ("ef-prog-demo:" + usuario.email, S()); localStorage.removeItem(LS); }
-    usuario = null; pendente = null; ctx.resetar(); ctx.aoSair && ctx.aoSair();
+    usuario = null; pendente = null; direitoServidor = null; ctx.resetar(); ctx.aoSair && ctx.aoSair();
   }
   async function excluirConta() {
     if (fb && fb.auth.currentUser) {
@@ -321,11 +322,23 @@ window.criarConta = function (ctx) {
   }
 
   // ---------- planos Premium (Google Play Billing) ----------
-  // vitalício = produto único (CFG.produtoPremium) · anual = assinatura PRÉ-PAGA de 1 ano, sem renovação automática (CFG.produtoAnual)
+  // Individual: vitalício = produto único · anual = assinatura PRÉ-PAGA de 1 ano, sem renovação automática.
+  // Família (titular + 4 pessoas), upgrade de individual para família e preços do convênio seguem o mesmo modelo.
+  // As chaves abaixo são as mesmas do servidor (functions/index.js).
   const IAP = () => nativo && P.NativePurchases;
   const ok1 = p => p && (p.purchaseState === undefined || String(p.purchaseState) === "1");
   const umAno = d => { const x = new Date(d); x.setFullYear(x.getFullYear() + 1); return x.toISOString(); };
-  let precoAnual = "";
+  const PR = Object.assign({
+    vitalicio:                 { id: CFG.produtoPremium || "evangelista_premium_b1_c2", loja: "inapp", plano: "vitalicio" },
+    anual:                     { id: CFG.produtoAnual || "evans_premium_anual", loja: "subs", base: CFG.planoAnual || "anual-prepago", plano: "anual" },
+    familia_anual:             { id: "evans_familia_anual", loja: "subs", base: "familia-anual-prepago", plano: "anual" },
+    familia_vitalicio:         { id: "evans_familia_vitalicio", loja: "inapp", plano: "vitalicio" },
+    upgrade_familia_anual:     { id: "evans_upgrade_familia_anual", loja: "inapp", upgrade: true, consumivel: true },
+    upgrade_familia_vitalicio: { id: "evans_upgrade_familia_vitalicio", loja: "inapp", upgrade: true },
+    convenio_anual:            { id: "evans_convenio_anual", loja: "subs", base: "convenio-anual-prepago", plano: "anual" },
+    convenio_vitalicio:        { id: "evans_convenio_vitalicio", loja: "inapp", plano: "vitalicio" }
+  }, CFG.produtos || {});
+  const precos = {};
   // Premium vale se for vitalício, ou anual dentro da validade (confere também sem internet)
   function premiumAtivo() {
     const s = S(); if (!s.premium) return false;
@@ -338,27 +351,57 @@ window.criarConta = function (ctx) {
     if (antes !== JSON.stringify([s.premium, s.premiumTipo, s.premiumAte])) { ctx.salvar(); if (redesenhar) (ctx.atualizar || ctx.rerender)(); }
   }
   // ---------- Premium no servidor (vale também no site) ----------
-  // O app manda o comprovante da compra para a função verificarCompra, que confere no Google Play
-  // e grava /direitos/{uid}. O site lê esse documento: quem comprou no app estuda B1–C2 no site também.
-  let direitoServidor = null;              // { tipo: "vitalicio" | "anual", ate }
+  // O servidor junta compra no Google Play, família e instituição e grava /direitos/{uid}.
+  // No app ele fica guardado no aparelho para funcionar também sem internet.
+  let direitoServidor = null;              // { tipo, ate, origem, familiaDe, instituicao, acompanhadoPor, titularFamilia, convenio }
   const direitoValido = d => !!d && (d.tipo === "vitalicio" || (d.tipo === "anual" && !!d.ate && new Date(d.ate) > new Date()));
+  const chaveDireito = () => usuario ? "evans-direito:" + usuario.uid : null;
+  function guardarDireito(d) {
+    direitoServidor = d || null;
+    const k = chaveDireito(); if (!k) return;
+    try { d ? localStorage.setItem(k, JSON.stringify(d)) : localStorage.removeItem(k); } catch (e) {}
+  }
+  function direitoDoAparelho() { const k = chaveDireito(); if (!k || !nativo) return; try { const d = JSON.parse(localStorage.getItem(k)); if (d) direitoServidor = d; } catch (e) {} }
+  const urlFuncao = nome => (CFG.funcoesUrl || String(CFG.verificarCompraUrl || "").replace(/[^/]+$/, "")) + nome;
+  async function chamarFuncao(nome, data) {
+    if (!CFG.servidorPremium || !fb) throw { code: "sem-servidor" };
+    const u = fb.auth.currentUser; if (!u) throw { code: "unauthenticated" };
+    const r = await fetch(urlFuncao(nome), { method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + await u.getIdToken() },
+      body: JSON.stringify({ data: data || {} }) });
+    const j = await r.json().catch(() => ({}));
+    if (j && j.error) throw { code: j.error.status, message: j.error.message };
+    if (!r.ok) throw { code: "http-" + r.status };
+    return j.result;
+  }
+  // comprovantes já enviados (não manda de novo a cada abertura) e pendentes (o upgrade anual é consumido na compra)
+  const LREG = "evans-compras-registradas", LPEND = "evans-compras-pendentes";
   async function registrarNoServidor(tipo, token) {
-    if (!CFG.servidorPremium || !CFG.verificarCompraUrl || !fb || !token) return;
-    const u = fb.auth.currentUser; if (!u) return;
+    if (!CFG.servidorPremium || !token) return false;
+    const reg = lerJ(LREG, []);
     try {
-      const r = await fetch(CFG.verificarCompraUrl, { method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + await u.getIdToken() },
-        body: JSON.stringify({ data: { tipo, token } }) });
-      const j = await r.json().catch(() => ({}));
-      if (j && j.result) direitoServidor = j.result;
-    } catch (e) { console.warn("servidor", e); }
+      const r = await chamarFuncao("verificarCompra", { tipo, token });
+      if (r) guardarDireito(r);
+      if (!reg.includes(token)) gravarJ(LREG, [...reg, token].slice(-50));
+      gravarJ(LPEND, lerJ(LPEND, []).filter(p => p.token !== token));
+      return true;
+    } catch (e) {
+      console.warn("servidor", e);
+      // erro de rede: guarda para tentar de novo; recusa do servidor: mostra a mensagem dele
+      if (!e || !e.code || /^http-5|unavailable|internal|deadline/i.test(e.code)) {
+        const pend = lerJ(LPEND, []); if (!pend.some(p => p.token === token)) gravarJ(LPEND, [...pend, { tipo, token }]);
+      } else if (e.message) ctx.avisar(e.message);
+      return false;
+    }
   }
   async function lerDireito() {
     if (!CFG.servidorPremium || !fb || !usuario) { direitoServidor = null; return; }
+    direitoDoAparelho();
+    try { guardarDireito(await chamarFuncao("meuAcesso")); return; } catch (e) { if (e && e.code === "sem-servidor") return; }
     try {
       const snap = await fb.F.getDoc(fb.F.doc(fb.db, "direitos", usuario.uid));
-      direitoServidor = snap.exists() ? snap.data() : null;
-    } catch (e) { direitoServidor = null; }
+      guardarDireito(snap.exists() ? snap.data() : null);
+    } catch (e) { /* sem internet: fica o que está guardado no aparelho */ }
   }
 
   async function verificarCompras() {
@@ -367,31 +410,41 @@ window.criarConta = function (ctx) {
       const [a, b] = await Promise.all([
         IAP().getPurchases({ productType: "inapp" }).catch(() => ({})),
         IAP().getPurchases({ productType: "subs" }).catch(() => ({}))]);
-      const vitalTx = (a.purchases || []).find(p => p.productIdentifier === CFG.produtoPremium && ok1(p)), vital = !!vitalTx;
-      const anual = (b.purchases || []).filter(p => p.productIdentifier === CFG.produtoAnual && ok1(p))
-        .sort((x, y) => new Date(y.purchaseDate) - new Date(x.purchaseDate))[0];
+      const todas = [...(a.purchases || []), ...(b.purchases || [])].filter(ok1);
+      const achadas = Object.entries(PR).map(([tipo, pr]) => {
+        const lista = todas.filter(p => p.productIdentifier === pr.id).sort((x, y) => new Date(y.purchaseDate) - new Date(x.purchaseDate));
+        return lista[0] ? { tipo, pr, t: lista[0] } : null;
+      }).filter(Boolean);
+      const vital = achadas.find(c => c.pr.plano === "vitalicio");
+      const anual = achadas.filter(c => c.pr.plano === "anual").sort((x, y) => new Date(y.t.purchaseDate) - new Date(x.t.purchaseDate))[0];
       // o Google só devolve o plano anual enquanto ele está válido; a data mostrada é a da compra + 1 ano
-      const ate = anual ? (S().premiumTipo === "anual" && S().premiumAte && new Date(S().premiumAte) > new Date(anual.purchaseDate) ? S().premiumAte : umAno(anual.purchaseDate)) : null;
+      const ate = anual ? (S().premiumTipo === "anual" && S().premiumAte && new Date(S().premiumAte) > new Date(anual.t.purchaseDate) ? S().premiumAte : umAno(anual.t.purchaseDate)) : null;
       gravarPlano(vital ? "vitalicio" : anual ? "anual" : null, ate, true);
-      if (vitalTx) registrarNoServidor("vitalicio", vitalTx.purchaseToken);
-      else if (anual) registrarNoServidor("anual", anual.purchaseToken);
+      const reg = lerJ(LREG, []);
+      for (const c of achadas) if (c.t.purchaseToken && !reg.includes(c.t.purchaseToken)) await registrarNoServidor(c.tipo, c.t.purchaseToken);
+      for (const p of lerJ(LPEND, [])) await registrarNoServidor(p.tipo, p.token);
     } catch (e) { console.warn("compras", e); }
-    try { const r = await IAP().getProduct({ productIdentifier: CFG.produtoPremium, productType: "inapp" }); preco = (r.product && r.product.priceString) || ""; } catch (e) {}
-    try { const r = await IAP().getProduct({ productIdentifier: CFG.produtoAnual, productType: "subs" }); precoAnual = (r.product && r.product.priceString) || ""; } catch (e) {}
+    await Promise.all(Object.entries(PR).map(async ([tipo, pr]) => {
+      try { const r = await IAP().getProduct({ productIdentifier: pr.id, productType: pr.loja }); precos[tipo] = (r.product && r.product.priceString) || ""; } catch (e) {}
+    }));
+    if (ctx.atualizar) ctx.atualizar();
   }
   async function comprar(tipo) {
-    const anual = tipo === "anual";
+    const pr = PR[tipo]; if (!pr) return false;
+    const anual = pr.plano === "anual";
     // comprar o anual de novo antes de vencer soma mais 1 ano (recarga do plano pré-pago)
     const base = d => (premiumAtivo() && S().premiumTipo === "anual" && S().premiumAte ? S().premiumAte : d);
-    const simular = () => { gravarPlano(anual ? "anual" : "vitalicio", anual ? umAno(base(new Date())) : null); return true; };
+    const simular = () => { if (pr.plano) gravarPlano(pr.plano, anual ? umAno(base(new Date())) : null); return true; };
     if (!IAP()) return ctx.modoTeste ? simular() : false;
     try {
-      const t = anual
-        ? await IAP().purchaseProduct({ productIdentifier: CFG.produtoAnual, planIdentifier: CFG.planoAnual, productType: "subs" })
-        : await IAP().purchaseProduct({ productIdentifier: CFG.produtoPremium, productType: "inapp" });
+      const t = pr.loja === "subs"
+        ? await IAP().purchaseProduct({ productIdentifier: pr.id, planIdentifier: pr.base, productType: "subs" })
+        : await IAP().purchaseProduct({ productIdentifier: pr.id, productType: "inapp", isConsumable: !!pr.consumivel });
       if (ok1(t)) {
-        if (anual) gravarPlano("anual", umAno(base(t.purchaseDate || new Date()))); else gravarPlano("vitalicio");
-        registrarNoServidor(anual ? "anual" : "vitalicio", t.purchaseToken);
+        if (pr.plano === "anual") gravarPlano("anual", umAno(base(t.purchaseDate || new Date())));
+        else if (pr.plano === "vitalicio") gravarPlano("vitalicio");
+        if (pr.consumivel) { const pend = lerJ(LPEND, []); gravarJ(LPEND, [...pend, { tipo, token: t.purchaseToken }]); }
+        await registrarNoServidor(tipo, t.purchaseToken);
         return true;
       }
     } catch (e) { console.warn("compra", e); }
@@ -402,8 +455,10 @@ window.criarConta = function (ctx) {
   async function restaurar() {
     if (!IAP()) return false;
     try { await IAP().restorePurchases(); } catch (e) {}
+    gravarJ(LREG, []);                     // manda de novo todos os comprovantes
     await verificarCompras();
-    return premiumAtivo();
+    await lerDireito();
+    return premiumAtivo() || direitoValido(direitoServidor);
   }
   const dataCurta = iso => { try { return new Date(iso).toLocaleDateString(LGS.LOCALE[L()] || "pt-BR"); } catch (e) { return ""; } };
 
@@ -450,8 +505,9 @@ window.criarConta = function (ctx) {
   const porAnuncio = l => (S().anuncio || []).includes(l.id);
   function acesso(l) {
     if (!paga(l) || testador()) return true;
-    if (!nativo && !ctx.modoTeste) return direitoValido(direitoServidor);   // no site: só com compra conferida pelo servidor
-    return premiumAtivo() || porAnuncio(l);
+    // no site: só com o direito conferido pelo servidor (compra no app, família ou instituição)
+    if (!nativo && !ctx.modoTeste) return direitoValido(direitoServidor);
+    return premiumAtivo() || direitoValido(direitoServidor) || porAnuncio(l);
   }
 
   // ---------- telas ----------
@@ -582,6 +638,20 @@ window.criarConta = function (ctx) {
     desenhar();
   }
 
+  // botões de compra: com convênio ativo, os planos individuais aparecem com o preço do convênio
+  const conv = () => direitoServidor && direitoServidor.convenio;
+  const trocar = (t, o) => Object.entries(o).reduce((r, [k, v]) => r.split("{" + k + "}").join(v), t);
+  function botaoPlano(tipo, rotulo, extra) {
+    const p = precos[tipo];
+    return `<button class="bt3d ouro" data-plano="${tipo}">${nativo ? "" : "🧪 "}${rotulo}${p ? ` · ${ctx.esc(p)}` : ""}${extra ? `<small class="plano-extra">${extra}</small>` : ""}</button>`;
+  }
+  function botoesPlanos() {
+    const c = conv(), tag = c ? trocar(x("convenioTag"), { nome: ctx.esc(c.nome), d: c.desconto }) : "";
+    return (c ? botaoPlano("convenio_anual", x("comprarAnual"), tag) + botaoPlano("convenio_vitalicio", x("comprarVital"), tag)
+              : botaoPlano("anual", x("comprarAnual")) + botaoPlano("vitalicio", x("comprarVital")))
+      + `<div class="planos-familia">${botaoPlano("familia_anual", x("famAnual"))}${botaoPlano("familia_vitalicio", x("famVital"))}</div>`;
+  }
+
   function abrirPaywall(l, nivel, aoLiberar) {
     const ant = document.querySelector(".paywall"); if (ant) ant.remove();
     const d = document.createElement("div"); d.className = "paywall"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
@@ -592,11 +662,11 @@ window.criarConta = function (ctx) {
       ${S().premium && S().premiumTipo === "anual" && !premiumAtivo() ? `<p><b>${x("venceu")}</b></p>` : ""}<p>${x(noApp ? "premiumTxt" : "soApp")}</p>
       <div class="paywall-acoes">${noApp ? `
         <button class="bt3d" id="pwAnuncio">${nativo ? "" : "🧪 "}${x(nativo ? "verAnuncio" : "simAnuncio")}</button>
-        <button class="bt3d ouro" data-plano="anual">${nativo ? "" : "🧪 "}${x("comprarAnual")}${precoAnual ? ` · ${ctx.esc(precoAnual)}` : ""}</button>
-        <button class="bt3d ouro" data-plano="vitalicio">${nativo ? "" : "🧪 "}${x("comprarVital")}${preco ? ` · ${ctx.esc(preco)}` : ""}</button>
-        <p class="nota-planos">${x("notaPlanos")}</p>
+        ${botoesPlanos()}
+        <p class="nota-planos">${x("notaPlanos")}</p><p class="nota-planos">${x("notaFamilia")}</p>
         ${nativo ? `<button class="link" id="pwRestaurar">${x("restaurar")}</button>` : ""}` :
-        `<a class="bt3d" href="${ctx.esc(CFG.linkPlayStore || "#")}" target="_blank" rel="noopener">${x("abrirPlay")}</a>`}
+        `<a class="bt3d" href="${ctx.esc(CFG.linkPlayStore || "#")}" target="_blank" rel="noopener">${x("abrirPlay")}</a>
+        <a class="link" href="planos.html" target="_blank" rel="noopener">${x("verPlanos")}</a>`}
         <button class="link" data-x>${x("fechar")}</button></div></div>`;
     document.body.appendChild(d);
     const fechar = () => d.remove();
@@ -618,19 +688,74 @@ window.criarConta = function (ctx) {
     setTimeout(() => { const b = d.querySelector(".bt3d"); if (b) b.focus(); }, 50);
   }
 
+  // ---------- Minha família (só o titular do plano Família) ----------
+  function abrirFamilia() {
+    const ant = document.querySelector(".paywall"); if (ant) ant.remove();
+    const d = document.createElement("div"); d.className = "paywall familia"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+    document.body.appendChild(d);
+    const fechar = () => d.remove();
+    let info = null, ocupado = false;
+    const desenhar = msg => {
+      const m = info ? info.membros : [];
+      d.innerHTML = `<div class="paywall-fundo" data-x></div><div class="paywall-caixa">
+        <div class="paywall-topo">${ctx.MASCOTE("feliz")}<div><span class="tag-premium">${x("tag")}</span><h3>${x("minhaFamilia")}</h3></div></div>
+        ${info ? `<p><b>${info.tipo === "vitalicio" ? x("famVital2") : trocar(x("famValeAte"), { data: dataCurta(info.ate) })}</b></p>
+        <p>${trocar(x("famTxt"), { n: info.max })}</p>
+        <ul class="familia-lista">${m.length ? m.map(e => `<li><span>${ctx.esc(e)}</span><button class="link" data-rem="${ctx.esc(e)}">${x("famRemover")}</button></li>`).join("") : `<li class="tr">${x("famVazia")}</li>`}</ul>
+        ${info.podeRemoverEm && new Date(info.podeRemoverEm) > new Date() ? `<p class="nota-planos">${trocar(x("famTrocaEm"), { data: dataCurta(info.podeRemoverEm) })}</p>` : ""}
+        ${m.length < info.max ? `<form class="familia-form"><label class="e-campo"><span>${x("famEmail")}</span><input type="email" required maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="bt3d">${x("famAdd")}</button></form>` : ""}`
+        : `<p>${msg ? ctx.esc(msg) : x("aguarde")}</p>`}
+        ${info && msg ? `<p class="nota-planos">${ctx.esc(msg)}</p>` : ""}
+        <div class="paywall-acoes"><button class="link" data-x>${x("fechar")}</button></div></div>`;
+      d.querySelectorAll("[data-x]").forEach(b => b.onclick = fechar);
+      const f = d.querySelector(".familia-form");
+      if (f) f.onsubmit = ev => { ev.preventDefault(); const email = f.querySelector("input").value.trim().toLowerCase(); acao("adicionar", email, trocar(x("famAddOk"), { email })); };
+      d.querySelectorAll("[data-rem]").forEach(b => b.onclick = () => {
+        if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = x("famRemover") + "?"; return; }
+        acao("remover", b.dataset.rem, x("famRemOk"));
+      });
+    };
+    async function acao(a, email, okMsg) {
+      if (ocupado) return; ocupado = true;
+      try { info = await chamarFuncao("familia", { acao: a, email }); desenhar(okMsg); }
+      catch (e) { desenhar((e && e.message) || x("erroServidor")); }
+      ocupado = false;
+    }
+    desenhar();
+    acao("ver");
+  }
+
   // no app vale a compra conferida no Google Play; no site, o direito gravado pelo servidor
   const noApp = () => nativo || ctx.modoTeste;
-  const premiumGeral = () => testador() || (noApp() ? premiumAtivo() : direitoValido(direitoServidor));
+  const premiumGeral = () => testador() || (noApp() && premiumAtivo()) || direitoValido(direitoServidor);
+  // a validade das licenças é gravada no horário de Brasília (fim do dia): mostra a mesma data do painel
+  const dataInst = iso => { try { return new Date(iso).toLocaleDateString(LGS.LOCALE[L()] || "pt-BR", { timeZone: "America/Sao_Paulo" }); } catch (e) { return dataCurta(iso); } };
+  function linhaPlano() {
+    const n = (S().anuncio || []).length, d = direitoServidor;
+    if (testador()) return "★ " + x("testador");
+    if (!premiumGeral()) return x("gratis") + (n ? ` · ${n} ${x("licoesAnuncio")}` : "");
+    // origem que vale mais: compra própria no aparelho, senão a que o servidor escolheu
+    const proprio = noApp() && premiumAtivo() && !(direitoValido(d) && d.tipo === "vitalicio" && S().premiumTipo !== "vitalicio");
+    if (!proprio && d && d.origem === "familia") return "★ " + trocar(x("pelaFamilia"), { nome: ctx.esc(d.familiaDe || "") });
+    if (!proprio && d && d.origem === "instituicao") return "★ " + trocar(x("pelaInst"), { nome: ctx.esc(d.instituicao || ""), data: dataInst(d.ate) });
+    const tipoP = proprio ? S().premiumTipo : d && d.tipo, ateP = proprio ? S().premiumAte : d && d.ate;
+    return "★ " + (tipoP === "anual" && ateP ? x("premiumAnual").replace("{data}", dataCurta(ateP)) : tipoP === "vitalicio" ? x("premiumVital") : x("premiumAtivo"));
+  }
   function cartaoConta() {
     if (!usuario) return "";
-    const n = (S().anuncio || []).length;
-    const tipoP = noApp() ? S().premiumTipo : direitoServidor && direitoServidor.tipo;
-    const ateP = noApp() ? S().premiumAte : direitoServidor && direitoServidor.ate;
+    const d = direitoServidor || {}, titular = !!d.titularFamilia, c = conv();
+    const individual = noApp() && premiumAtivo() && !titular;
     return `<div class="cartao conta-cartao"><div class="conta-topo"><span class="avatar">${ctx.esc((usuario.nome || "?").charAt(0).toUpperCase())}</span>
       <div><b>${ctx.esc(usuario.nome)}</b><div class="tr">${ctx.esc(usuario.email || "")}</div><div class="tr" style="font-size:.8rem">${x(usuario.local ? "local" : "sincronizado")}</div></div></div>
-      <div class="conta-plano ${premiumGeral() ? "premium" : ""}">${testador() ? "★ " + x("testador") : premiumGeral() ? "★ " + (tipoP === "anual" && ateP ? x("premiumAnual").replace("{data}", dataCurta(ateP)) : tipoP === "vitalicio" ? x("premiumVital") : x("premiumAtivo")) : x("gratis") + (n ? ` · ${n} ${x("licoesAnuncio")}` : "")}</div>
+      <div class="conta-plano ${premiumGeral() ? "premium" : ""}">${linhaPlano()}</div>
+      ${titular ? `<div class="conta-nota">👨‍👩‍👧 ${x("titularFam")}</div>` : ""}
+      ${(d.acompanhadoPor || []).length ? `<div class="conta-nota">🏫 ${trocar(x("acompanha"), { nome: ctx.esc(d.acompanhadoPor.join(", ")) })}</div>` : ""}
+      ${c ? `<div class="conta-nota">🤝 ${trocar(x("convenioAtivo"), { nome: ctx.esc(c.nome), d: c.desconto })}</div>` : ""}
       <div class="botoes" style="margin:12px 0 0">
-        ${(nativo || ctx.modoTeste) && premiumAtivo() && S().premiumTipo === "anual" ? `<button class="bt sec" id="cVital">${x("passarVital")}${preco ? ` · ${ctx.esc(preco)}` : ""}</button>` : ""}
+        ${titular ? `<button class="bt" id="cFamilia">${x("minhaFamilia")}</button>` : ""}
+        ${individual && S().premiumTipo === "anual" ? `<button class="bt sec" id="cVital">${x("passarVital")}${precos.vitalicio ? ` · ${ctx.esc(precos.vitalicio)}` : ""}</button>` : ""}
+        ${individual ? `<button class="bt sec" data-upg="${S().premiumTipo === "anual" ? "upgrade_familia_anual" : "upgrade_familia_vitalicio"}">${x(S().premiumTipo === "anual" ? "upgFamAnual" : "upgFamVital")}${(p => p ? ` · ${ctx.esc(p)}` : "")(precos[S().premiumTipo === "anual" ? "upgrade_familia_anual" : "upgrade_familia_vitalicio"])}</button>` : ""}
+        ${noApp() && !premiumGeral() && !c && temFirebase ? `<button class="bt sec" id="cConvenio">${x("temConvenio")}</button>` : ""}
         ${nativo && !premiumAtivo() ? `<button class="bt sec" id="cRestaurar">${x("restaurar")}</button>` : ""}
         ${privacidadeAnuncios ? `<button class="bt sec" id="cPriv">${x("privAnuncios")}</button>` : ""}
         <button class="bt sec" id="cSair">${x("sair")}</button><button class="bt nao" id="cExcluir">${x("excluir")}</button></div></div>`;
@@ -639,7 +764,22 @@ window.criarConta = function (ctx) {
     const q = s => raiz.querySelector(s);
     if (q("#cSair")) q("#cSair").onclick = () => sair();
     if (q("#cVital")) q("#cVital").onclick = async e => { const b = e.currentTarget; b.disabled = true; const ok = await comprar("vitalicio"); ctx.avisar(x(ok ? "compraOk" : "compraErro")); if (ok) ctx.rerender(); else b.disabled = false; };
-    if (q("#cRestaurar")) q("#cRestaurar").onclick = async () => { const ok = await restaurar(); ctx.avisar(x(ok ? "restaurado" : "nadaRestaurar")); };
+    if (q("#cRestaurar")) q("#cRestaurar").onclick = async () => { const ok = await restaurar(); ctx.avisar(x(ok ? "restaurado" : "nadaRestaurar")); if (ok) ctx.rerender(); };
+    raiz.querySelectorAll("[data-upg]").forEach(b => b.onclick = async () => { b.disabled = true; const ok = await comprar(b.dataset.upg); ctx.avisar(x(ok ? "compraOk" : "compraErro")); if (ok) ctx.rerender(); else b.disabled = false; });
+    if (q("#cFamilia")) q("#cFamilia").onclick = () => abrirFamilia();
+    if (q("#cConvenio")) q("#cConvenio").onclick = e => {
+      const b = e.currentTarget, caixa = document.createElement("form"); caixa.className = "convenio-form";
+      caixa.innerHTML = `<label class="e-campo"><span>${x("convenioCod")}</span><input id="cCod" maxlength="40" autocapitalize="characters" autocomplete="off" required></label><button class="bt">${x("usar")}</button>`;
+      b.replaceWith(caixa); caixa.querySelector("input").focus();
+      caixa.onsubmit = async ev => {
+        ev.preventDefault(); const bt = caixa.querySelector("button"); bt.disabled = true;
+        try {
+          const cv = await chamarFuncao("usarConvenio", { codigo: caixa.querySelector("input").value });
+          guardarDireito(Object.assign({}, direitoServidor || {}, { convenio: cv }));
+          ctx.avisar(trocar(x("convenioOk"), { nome: cv.nome, d: cv.desconto })); ctx.rerender();
+        } catch (er) { bt.disabled = false; ctx.avisar((er && er.message) || x("erroServidor")); }
+      };
+    };
     if (q("#cPriv")) q("#cPriv").onclick = () => { try { P.AdMob.showPrivacyOptionsForm(); } catch (e) {} };
     if (q("#cExcluir")) q("#cExcluir").onclick = async e => {
       const b = e.currentTarget;
