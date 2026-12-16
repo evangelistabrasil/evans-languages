@@ -25,6 +25,13 @@ window.EF_CONFIG = {
   // Só ligue (true) depois de publicar a função (precisa do plano Blaze).
   servidorPremium: true,
   verificarCompraUrl: "https://southamerica-east1-curso-de-frances-evans.cloudfunctions.net/verificarCompra",
+  // endereço das outras funções (meuAcesso, familia, usarConvenio, painel)
+  funcoesUrl: "https://southamerica-east1-curso-de-frances-evans.cloudfunctions.net/",
+  // Planos Família, upgrade e convênio (IDs criados pelo script loja-play/produtos.py):
+  //   evans_familia_anual (assinatura pré-paga, plano "familia-anual-prepago") · evans_familia_vitalicio
+  //   evans_upgrade_familia_anual (consumível) · evans_upgrade_familia_vitalicio
+  //   evans_convenio_anual (assinatura pré-paga, plano "convenio-anual-prepago") · evans_convenio_vitalicio
+  // Para trocar algum ID, use produtos: { familia_anual: { id: "...", loja: "subs", base: "...", plano: "anual" } }
 
   // AdMob → Apps → Evans Languages → bloco "Premiado - liberar licao" (rewarded).
   // Enquanto o app está em teste fechado, "anunciosDeTeste: true" mostra anúncios de TESTE

@@ -128,3 +128,71 @@ Teste num celular virtual **com Google Play** (o seu laboratório):
 | Site (GitHub Pages) | A1 e A2 grátis; B1–C2 mostram o botão “Baixar na Google Play” |
 
 **Segurança:** a compra é sempre conferida no Google Play, não na nuvem. Um próximo passo opcional é validar compras num servidor (Cloud Functions + API do Google Play), o que exige o plano pago do Firebase.
+
+---
+
+## 7. Planos Família, instituições e convênio (dez/2026)
+
+O que já está no código:
+
+| Parte | Arquivo |
+|---|---|
+| Regra única de acesso (compra, família, instituição) | `functions/index.js` + `functions/logica.js` |
+| Telas de compra, **Minha família**, código de convênio, aviso da instituição | `www/conta.js` + `www/planos-textos.js` (5 línguas) |
+| Página **Planos** (preços; troca sozinha para os preços novos em 01/02/2027) | `www/planos.html` |
+| Página **Para instituições** (formulário abre o e-mail para contato@) | `www/instituicoes.html` |
+| **Painel do professor** e área do administrador | `www/painel.html` + `www/painel.js` |
+| Termos de uso e política de privacidade atualizados | `www/termos.html`, `www/privacidade.html` |
+| Criar os produtos no Google Play pelo terminal | `loja-play/produtos.py` |
+
+### 7.1 Criar os produtos novos no Google Play
+
+1. Play Console → **Usuários e permissões** → a conta de serviço `play-publicar` → marque **Gerenciar pedidos e assinaturas** e **Gerenciar produtos no app** (ou o equivalente "Gerenciar loja e produtos").
+2. No terminal:
+   ```bash
+   pip install --user google-api-python-client google-auth
+   python3 loja-play/produtos.py --mostrar     # confere a lista
+   python3 loja-play/produtos.py --criar       # cria e ativa
+   ```
+   | ID | Tipo | Preço (Brasil) |
+   |---|---|---|
+   | `evans_familia_anual` (plano `familia-anual-prepago`) | assinatura pré-paga 1 ano | R$ 149,90 |
+   | `evans_familia_vitalicio` | produto único | R$ 449,90 |
+   | `evans_upgrade_familia_anual` | produto único **consumível** | R$ 70,00 |
+   | `evans_upgrade_familia_vitalicio` | produto único | R$ 200,00 |
+   | `evans_convenio_anual` (plano `convenio-anual-prepago`) | assinatura pré-paga 1 ano | R$ 55,90 |
+   | `evans_convenio_vitalicio` | produto único | R$ 174,90 |
+3. Os planos individuais (`evangelista_premium_b1_c2` e `evans_premium_anual`) **não mudam agora** (preço de lançamento). **A partir de 01/02/2027**:
+   ```bash
+   python3 loja-play/produtos.py --precos-novos   # R$ 249,90 e R$ 79,90
+   ```
+   Quem já comprou continua com o que comprou.
+
+> Por que o convênio tem produtos próprios: os códigos promocionais do Google Play dão o produto **de graça**, não com 30% de desconto. Então o desconto é um produto com preço menor, que o app só mostra para quem ativou um código de convênio válido.
+
+### 7.2 Publicar o servidor e as regras
+
+```bash
+cd ~/Projetos/evangelista-francais
+npm --prefix functions ci
+firebase deploy --only functions,firestore:rules
+```
+Isso publica as funções `verificarCompra` (atualizada), `meuAcesso`, `familia`, `usarConvenio` e `painel`, e as regras novas (que também corrigem o salvamento na nuvem do inglês v2, campo `estado_en2`).
+
+### 7.3 Cadastrar uma instituição (você, como administrador)
+
+1. Abra **evanslanguages.com/painel.html** e entre com **evangelistaps@gmail.com**.
+2. Em **Administração → Nova instituição**: nome, tipo (Institucional, Social, Empresa ou **Turma piloto** — 30 alunos por 30 dias), licenças, validade e os **e-mails dos professores**.
+3. O professor entra no mesmo painel com o e-mail dele (precisa ter conta no Evans com o e-mail confirmado), cria as turmas, cola os e-mails dos alunos e vê o relatório.
+4. O aluno entra no app ou no site com o e-mail cadastrado: B1–C2 ficam liberados até a data da licença, e o app mostra qual instituição acompanha o progresso dele.
+5. **Convênio:** em **Administração → Convênios**, crie um código (ex.: `UNIVX30`), opcionalmente só para e-mails `@universidade.edu.br`. O aluno digita o código em **Progresso → Minha conta → Tenho um código de convênio** e passa a ver os preços com 30% de desconto.
+
+### 7.4 Regras do Google Play (importante)
+
+- **Dentro do app não pode haver preço de instituição nem link para comprar fora do Google Play.** Por isso a página **Para instituições** só aparece no site, e o app só reconhece o acesso liberado pela instituição.
+- O pagamento das instituições é **fora do app** (Pix, boleto, transferência, com contrato). Antes do primeiro contrato pago, fale com um contador sobre a nota fiscal (você mora na Espanha).
+
+### 7.5 Testar
+
+- Com uma conta de **teste de licença**, compre o Família anual → **Progresso → Minha conta → Minha família** → adicione o e-mail de outra conta de teste → entre com essa outra conta: B1–C2 liberados, com "Premium pela família de …".
+- No painel, crie uma **Turma piloto**, adicione o e-mail de uma conta de teste → entre com ela: "Liberado pela instituição … até …".
