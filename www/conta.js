@@ -728,6 +728,8 @@ window.criarConta = function (ctx) {
   // no app vale a compra conferida no Google Play; no site, o direito gravado pelo servidor
   const noApp = () => nativo || ctx.modoTeste;
   const premiumGeral = () => testador() || (noApp() && premiumAtivo()) || direitoValido(direitoServidor);
+  // a validade das licenças é gravada no horário de Brasília (fim do dia): mostra a mesma data do painel
+  const dataInst = iso => { try { return new Date(iso).toLocaleDateString(LGS.LOCALE[L()] || "pt-BR", { timeZone: "America/Sao_Paulo" }); } catch (e) { return dataCurta(iso); } };
   function linhaPlano() {
     const n = (S().anuncio || []).length, d = direitoServidor;
     if (testador()) return "★ " + x("testador");
@@ -735,7 +737,7 @@ window.criarConta = function (ctx) {
     // origem que vale mais: compra própria no aparelho, senão a que o servidor escolheu
     const proprio = noApp() && premiumAtivo() && !(direitoValido(d) && d.tipo === "vitalicio" && S().premiumTipo !== "vitalicio");
     if (!proprio && d && d.origem === "familia") return "★ " + trocar(x("pelaFamilia"), { nome: ctx.esc(d.familiaDe || "") });
-    if (!proprio && d && d.origem === "instituicao") return "★ " + trocar(x("pelaInst"), { nome: ctx.esc(d.instituicao || ""), data: dataCurta(d.ate) });
+    if (!proprio && d && d.origem === "instituicao") return "★ " + trocar(x("pelaInst"), { nome: ctx.esc(d.instituicao || ""), data: dataInst(d.ate) });
     const tipoP = proprio ? S().premiumTipo : d && d.tipo, ateP = proprio ? S().premiumAte : d && d.ate;
     return "★ " + (tipoP === "anual" && ateP ? x("premiumAnual").replace("{data}", dataCurta(ateP)) : tipoP === "vitalicio" ? x("premiumVital") : x("premiumAtivo"));
   }

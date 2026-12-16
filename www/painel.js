@@ -126,10 +126,13 @@ async function abrirInstituicao(id) {
   mostrar("vInst", true);
   $("instNome").textContent = r.instituicao.nome;
   $("instResumo").textContent = `Licenças: ${r.instituicao.usadas} em uso de ${r.instituicao.licencas} · válida até ${data(r.instituicao.ate)}`;
-  $("turmaLista").innerHTML = r.turmas.map(t => `<tr><td><b>${esc(t.nome)}</b></td><td>${t.alunos}</td><td><button class="bt sec" data-turma="${esc(t.id)}" data-nome="${esc(t.nome)}">Abrir</button></td></tr>`).join("")
+  desenharTurmas(r.turmas);
+  $("vInst").scrollIntoView({ behavior: "smooth" });
+}
+function desenharTurmas(turmas) {
+  $("turmaLista").innerHTML = turmas.map(t => `<tr><td><b>${esc(t.nome)}</b></td><td>${t.alunos}</td><td><button class="bt sec" data-turma="${esc(t.id)}" data-nome="${esc(t.nome)}">Abrir</button></td></tr>`).join("")
     || `<tr><td colspan="3" class="nota">Nenhuma turma ainda. Crie a primeira acima.</td></tr>`;
   document.querySelectorAll("[data-turma]").forEach(b => b.onclick = () => abrirTurma(b.dataset.turma, b.dataset.nome));
-  $("vInst").scrollIntoView({ behavior: "smooth" });
 }
 $("fTurma").onsubmit = async e => {
   e.preventDefault();
@@ -163,9 +166,12 @@ async function carregarRelatorio() {
     if (r) { carregarRelatorio(); abrirInstituicaoQuieto(); }
   });
 }
+// atualiza o número de licenças e de alunos por turma, sem fechar a turma aberta
 async function abrirInstituicaoQuieto() {
   const r = await tentar(() => painel("turmas", { instituicaoId: instAtual }));
-  if (r) $("instResumo").textContent = `Licenças: ${r.instituicao.usadas} em uso de ${r.instituicao.licencas} · válida até ${data(r.instituicao.ate)}`;
+  if (!r) return;
+  $("instResumo").textContent = `Licenças: ${r.instituicao.usadas} em uso de ${r.instituicao.licencas} · válida até ${data(r.instituicao.ate)}`;
+  desenharTurmas(r.turmas);
 }
 $("bAdd").onclick = async () => {
   const v = $("tAdd").value.trim(); if (!v) return;
