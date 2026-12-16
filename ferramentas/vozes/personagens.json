@@ -1,0 +1,6372 @@
+[
+ {
+  "curso": "de",
+  "personagem": "Anna",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 196
+ },
+ {
+  "curso": "de",
+  "personagem": "Anwältin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Bahnmitarbeiter",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "de",
+  "personagem": "Beamter",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Chefin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 9
+ },
+ {
+  "curso": "de",
+  "personagem": "Diego",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 297
+ },
+ {
+  "curso": "de",
+  "personagem": "Dozent",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 9
+ },
+ {
+  "curso": "de",
+  "personagem": "Dozentin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "de",
+  "personagem": "Frau Klein",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Frau Schmidt",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Herr Becker",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "de",
+  "personagem": "Herr Weber",
+  "genero": "M",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "de",
+  "personagem": "Jonas",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 98
+ },
+ {
+  "curso": "de",
+  "personagem": "Journalist",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Kellner",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "de",
+  "personagem": "Kellnerin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Kind",
+  "genero": "F",
+  "origem": "criança (voz feminina mais aguda)",
+  "falas": 3
+ },
+ {
+  "curso": "de",
+  "personagem": "Klimaforscherin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Korrektorin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "de",
+  "personagem": "Kundin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Lautsprecher",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "de",
+  "personagem": "Lehrer",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Lehrerin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 39
+ },
+ {
+  "curso": "de",
+  "personagem": "Lektorin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Lena",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 232
+ },
+ {
+  "curso": "de",
+  "personagem": "Lukas",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 126
+ },
+ {
+  "curso": "de",
+  "personagem": "Mitarbeiter",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 1
+ },
+ {
+  "curso": "de",
+  "personagem": "Moderator",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "de",
+  "personagem": "Moderatorin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "de",
+  "personagem": "Mutter",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Oma",
+  "genero": "F",
+  "origem": "título",
+  "falas": 7
+ },
+ {
+  "curso": "de",
+  "personagem": "Passantin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "de",
+  "personagem": "Personalchefin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Philosophin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Professor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 10
+ },
+ {
+  "curso": "de",
+  "personagem": "Professorin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 11
+ },
+ {
+  "curso": "de",
+  "personagem": "Prüfer",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "de",
+  "personagem": "Prüferin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 10
+ },
+ {
+  "curso": "de",
+  "personagem": "Redakteur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Redakteurin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Redner",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Rezeptionistin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "de",
+  "personagem": "Sprecherin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "de",
+  "personagem": "Stadtführerin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Teamleiterin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Techniker",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Verkäufer",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Verkäuferin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "de",
+  "personagem": "Vermieter",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "de",
+  "personagem": "Vorsitzender",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "de",
+  "personagem": "Zuhörerin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 1
+ },
+ {
+  "curso": "de",
+  "personagem": "Ärztin",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Abuela",
+  "genero": "F",
+  "origem": "título",
+  "falas": 7
+ },
+ {
+  "curso": "en",
+  "personagem": "Ada",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Adam",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Adviser",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Advisor",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Agent",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 79
+ },
+ {
+  "curso": "en",
+  "personagem": "Ahmed",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Aimar",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Ainara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Ainhoa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 44
+ },
+ {
+  "curso": "en",
+  "personagem": "Aiora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Aitor",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 9
+ },
+ {
+  "curso": "en",
+  "personagem": "Aitziber",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Al",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Alan",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Alba",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Alex",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 32
+ },
+ {
+  "curso": "en",
+  "personagem": "Ali",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 89
+ },
+ {
+  "curso": "en",
+  "personagem": "All",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Amaia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 18
+ },
+ {
+  "curso": "en",
+  "personagem": "Amelia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Amy",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 78
+ },
+ {
+  "curso": "en",
+  "personagem": "Ana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 459
+ },
+ {
+  "curso": "en",
+  "personagem": "Analyst",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Anchor",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 29
+ },
+ {
+  "curso": "en",
+  "personagem": "Ander",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Ane",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 102
+ },
+ {
+  "curso": "en",
+  "personagem": "Ann",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 26
+ },
+ {
+  "curso": "en",
+  "personagem": "Anna",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 41
+ },
+ {
+  "curso": "en",
+  "personagem": "Announcer",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "App",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Applicant",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Archaeologist",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Architect",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 14
+ },
+ {
+  "curso": "en",
+  "personagem": "Arrate",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Asier",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 55
+ },
+ {
+  "curso": "en",
+  "personagem": "Assistant",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 132
+ },
+ {
+  "curso": "en",
+  "personagem": "Attendant",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Audience",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Audience member",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Aunt",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Aunt Rosa",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Aunt Sue",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Author",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Ava",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 45
+ },
+ {
+  "curso": "en",
+  "personagem": "Baker",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Banker",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Barista",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Bea",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 60
+ },
+ {
+  "curso": "en",
+  "personagem": "Beatriz",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Beekeeper",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Ben",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 327
+ },
+ {
+  "curso": "en",
+  "personagem": "Bennett",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Beñat",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 18
+ },
+ {
+  "curso": "en",
+  "personagem": "Bia",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 50
+ },
+ {
+  "curso": "en",
+  "personagem": "Bo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Boss",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 56
+ },
+ {
+  "curso": "en",
+  "personagem": "Boy",
+  "genero": "M",
+  "origem": "título",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Bram",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Bruna",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Bruno",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 37
+ },
+ {
+  "curso": "en",
+  "personagem": "Builder",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Buyer",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "CEO",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Caio",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Caller",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 29
+ },
+ {
+  "curso": "en",
+  "personagem": "Candidate",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Candidate A",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Candidate B",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 7
+ },
+ {
+  "curso": "en",
+  "personagem": "Captain",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Captain Diaz",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Carl",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 9
+ },
+ {
+  "curso": "en",
+  "personagem": "Carla",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 21
+ },
+ {
+  "curso": "en",
+  "personagem": "Carlos",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 21
+ },
+ {
+  "curso": "en",
+  "personagem": "Carmen",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Cashier",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 18
+ },
+ {
+  "curso": "en",
+  "personagem": "Cat",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Chair",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 44
+ },
+ {
+  "curso": "en",
+  "personagem": "Chatbot",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Chef",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 27
+ },
+ {
+  "curso": "en",
+  "personagem": "Child",
+  "genero": "F",
+  "origem": "criança (voz feminina mais aguda)",
+  "falas": 13
+ },
+ {
+  "curso": "en",
+  "personagem": "Chloe",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Citizen",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Clara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 90
+ },
+ {
+  "curso": "en",
+  "personagem": "Classmate",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Cleo",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Clerk",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 78
+ },
+ {
+  "curso": "en",
+  "personagem": "Client",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Coach",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 66
+ },
+ {
+  "curso": "en",
+  "personagem": "Colleague",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Commentator",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Coordinator",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Correspondent",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Councillor",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Critic",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Curator",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Customer",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 22
+ },
+ {
+  "curso": "en",
+  "personagem": "Dad",
+  "genero": "M",
+  "origem": "título",
+  "falas": 143
+ },
+ {
+  "curso": "en",
+  "personagem": "Dan",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 187
+ },
+ {
+  "curso": "en",
+  "personagem": "Dana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Dani",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 22
+ },
+ {
+  "curso": "en",
+  "personagem": "Daniel",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 19
+ },
+ {
+  "curso": "en",
+  "personagem": "Daniela",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Dara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Daughter",
+  "genero": "F",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Davi",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 26
+ },
+ {
+  "curso": "en",
+  "personagem": "David",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Dee",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Defence",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Designer",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Detective",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Dev",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 56
+ },
+ {
+  "curso": "en",
+  "personagem": "Developer",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Diego",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 36
+ },
+ {
+  "curso": "en",
+  "personagem": "Dietitian",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Director",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 26
+ },
+ {
+  "curso": "en",
+  "personagem": "Doctor",
+  "genero": "M",
+  "origem": "título",
+  "falas": 36
+ },
+ {
+  "curso": "en",
+  "personagem": "Dr Lee",
+  "genero": "M",
+  "origem": "título",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Dr Patel",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Dr Ruiz",
+  "genero": "M",
+  "origem": "título",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Dr Vela",
+  "genero": "M",
+  "origem": "título",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Dr Wood",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Dr. Kim",
+  "genero": "M",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Driver",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Economist",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Ed",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Editor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 119
+ },
+ {
+  "curso": "en",
+  "personagem": "Edurne",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Ekaitz",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Ekhi",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Elena",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 24
+ },
+ {
+  "curso": "en",
+  "personagem": "Eli",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 24
+ },
+ {
+  "curso": "en",
+  "personagem": "Ella",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 146
+ },
+ {
+  "curso": "en",
+  "personagem": "Ellie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 13
+ },
+ {
+  "curso": "en",
+  "personagem": "Emma",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 28
+ },
+ {
+  "curso": "en",
+  "personagem": "Eneko",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Engineer",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Eric",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Erik",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Erin",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Ethan",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Eva",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 191
+ },
+ {
+  "curso": "en",
+  "personagem": "Eve",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 24
+ },
+ {
+  "curso": "en",
+  "personagem": "Everyone",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Examiner",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 47
+ },
+ {
+  "curso": "en",
+  "personagem": "Expert",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 17
+ },
+ {
+  "curso": "en",
+  "personagem": "Farmer",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Father",
+  "genero": "M",
+  "origem": "título",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Fay",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Felipe",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Felix",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Finn",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 22
+ },
+ {
+  "curso": "en",
+  "personagem": "Firefighter",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Forecaster",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Forensics",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Formal",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Founder",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Friend",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 17
+ },
+ {
+  "curso": "en",
+  "personagem": "Gabi",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 29
+ },
+ {
+  "curso": "en",
+  "personagem": "Gael",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Gaizka",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Garazi",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 93
+ },
+ {
+  "curso": "en",
+  "personagem": "Garbiñe",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Gemma",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Gia",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Gil",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Gina",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 38
+ },
+ {
+  "curso": "en",
+  "personagem": "Girl",
+  "genero": "F",
+  "origem": "título",
+  "falas": 19
+ },
+ {
+  "curso": "en",
+  "personagem": "Gorka",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Grace",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 17
+ },
+ {
+  "curso": "en",
+  "personagem": "Gran",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 20
+ },
+ {
+  "curso": "en",
+  "personagem": "Grandad",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 23
+ },
+ {
+  "curso": "en",
+  "personagem": "Grandma",
+  "genero": "F",
+  "origem": "título",
+  "falas": 76
+ },
+ {
+  "curso": "en",
+  "personagem": "Grandpa",
+  "genero": "M",
+  "origem": "título",
+  "falas": 42
+ },
+ {
+  "curso": "en",
+  "personagem": "Greg",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 13
+ },
+ {
+  "curso": "en",
+  "personagem": "Guard",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Guest",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 41
+ },
+ {
+  "curso": "en",
+  "personagem": "Guide",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 125
+ },
+ {
+  "curso": "en",
+  "personagem": "Gus",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 50
+ },
+ {
+  "curso": "en",
+  "personagem": "Gwen",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "HR",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Hairdresser",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Haizea",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Hal",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Hana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 43
+ },
+ {
+  "curso": "en",
+  "personagem": "Hanna",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Hannah",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Hans",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Head",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Helen",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 17
+ },
+ {
+  "curso": "en",
+  "personagem": "Henry",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Historian",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Host",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 145
+ },
+ {
+  "curso": "en",
+  "personagem": "Hugo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 218
+ },
+ {
+  "curso": "en",
+  "personagem": "IT",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Ian",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 72
+ },
+ {
+  "curso": "en",
+  "personagem": "Ibai",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Ibon",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 49
+ },
+ {
+  "curso": "en",
+  "personagem": "Ida",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Igor",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Iker",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 107
+ },
+ {
+  "curso": "en",
+  "personagem": "Ines",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 60
+ },
+ {
+  "curso": "en",
+  "personagem": "Informal",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Innkeeper",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Inspector",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Intern",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Interviewer",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 69
+ },
+ {
+  "curso": "en",
+  "personagem": "Inventor",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Investor",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Inés",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Inês",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 18
+ },
+ {
+  "curso": "en",
+  "personagem": "Irati",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Iratxe",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Iris",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 42
+ },
+ {
+  "curso": "en",
+  "personagem": "Isa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Isaac",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Isla",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 7
+ },
+ {
+  "curso": "en",
+  "personagem": "Itziar",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Ivan",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 26
+ },
+ {
+  "curso": "en",
+  "personagem": "Ivo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 32
+ },
+ {
+  "curso": "en",
+  "personagem": "Ivy",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 105
+ },
+ {
+  "curso": "en",
+  "personagem": "Iván",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Iñaki",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Iñigo",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Jack",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 37
+ },
+ {
+  "curso": "en",
+  "personagem": "Jade",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 38
+ },
+ {
+  "curso": "en",
+  "personagem": "Jake",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 53
+ },
+ {
+  "curso": "en",
+  "personagem": "Jamal",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Jamie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Jan",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Jane",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Javi",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Javier",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Jay",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 27
+ },
+ {
+  "curso": "en",
+  "personagem": "Jen",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 40
+ },
+ {
+  "curso": "en",
+  "personagem": "Jenny",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Jess",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 42
+ },
+ {
+  "curso": "en",
+  "personagem": "Jim",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Jin",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Jo",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 104
+ },
+ {
+  "curso": "en",
+  "personagem": "Joana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Joe",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 116
+ },
+ {
+  "curso": "en",
+  "personagem": "Joel",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Jokin",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Jon",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 79
+ },
+ {
+  "curso": "en",
+  "personagem": "Jone",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 81
+ },
+ {
+  "curso": "en",
+  "personagem": "Josh",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 19
+ },
+ {
+  "curso": "en",
+  "personagem": "Josu",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Josune",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Journalist",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 30
+ },
+ {
+  "curso": "en",
+  "personagem": "Joy",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Judge",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 23
+ },
+ {
+  "curso": "en",
+  "personagem": "Judge 2",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Julen",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Julia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 37
+ },
+ {
+  "curso": "en",
+  "personagem": "Jun",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "June",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Kai",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 157
+ },
+ {
+  "curso": "en",
+  "personagem": "Kat",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Kate",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 85
+ },
+ {
+  "curso": "en",
+  "personagem": "Kay",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 20
+ },
+ {
+  "curso": "en",
+  "personagem": "Ken",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 36
+ },
+ {
+  "curso": "en",
+  "personagem": "Kenji",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Kepa",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Kevin",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Kid",
+  "genero": "F",
+  "origem": "criança (voz feminina mais aguda)",
+  "falas": 28
+ },
+ {
+  "curso": "en",
+  "personagem": "Kids",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Kim",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 182
+ },
+ {
+  "curso": "en",
+  "personagem": "Kit",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 18
+ },
+ {
+  "curso": "en",
+  "personagem": "Kofi",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Kwame",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Laida",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 53
+ },
+ {
+  "curso": "en",
+  "personagem": "Lander",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Landlord",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Lara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 34
+ },
+ {
+  "curso": "en",
+  "personagem": "Laura",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 15
+ },
+ {
+  "curso": "en",
+  "personagem": "Lawyer",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 17
+ },
+ {
+  "curso": "en",
+  "personagem": "Lea",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 45
+ },
+ {
+  "curso": "en",
+  "personagem": "Leader",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Lecturer",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 13
+ },
+ {
+  "curso": "en",
+  "personagem": "Lee",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 24
+ },
+ {
+  "curso": "en",
+  "personagem": "Leila",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Leire",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 72
+ },
+ {
+  "curso": "en",
+  "personagem": "Lena",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 116
+ },
+ {
+  "curso": "en",
+  "personagem": "Leo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 320
+ },
+ {
+  "curso": "en",
+  "personagem": "Lexicographer",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Lia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 170
+ },
+ {
+  "curso": "en",
+  "personagem": "Liam",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 35
+ },
+ {
+  "curso": "en",
+  "personagem": "Librarian",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Lide",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Lifeguard",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Lily",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 109
+ },
+ {
+  "curso": "en",
+  "personagem": "Lin",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 9
+ },
+ {
+  "curso": "en",
+  "personagem": "Lina",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Linda",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Linguist",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Lisa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 30
+ },
+ {
+  "curso": "en",
+  "personagem": "Liv",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 30
+ },
+ {
+  "curso": "en",
+  "personagem": "Liz",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 46
+ },
+ {
+  "curso": "en",
+  "personagem": "Local",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Lola",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Lorea",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Lou",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 38
+ },
+ {
+  "curso": "en",
+  "personagem": "Lu",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 13
+ },
+ {
+  "curso": "en",
+  "personagem": "Luana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Luc",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Luca",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Lucas",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 59
+ },
+ {
+  "curso": "en",
+  "personagem": "Lucia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Lucy",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 81
+ },
+ {
+  "curso": "en",
+  "personagem": "Lucía",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 22
+ },
+ {
+  "curso": "en",
+  "personagem": "Luis",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 30
+ },
+ {
+  "curso": "en",
+  "personagem": "Luke",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 30
+ },
+ {
+  "curso": "en",
+  "personagem": "Luna",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Madame Zara",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Maddi",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Mai",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 18
+ },
+ {
+  "curso": "en",
+  "personagem": "Maia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Maialen",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 97
+ },
+ {
+  "curso": "en",
+  "personagem": "Maite",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Man",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 53
+ },
+ {
+  "curso": "en",
+  "personagem": "Manager",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 103
+ },
+ {
+  "curso": "en",
+  "personagem": "Mara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 24
+ },
+ {
+  "curso": "en",
+  "personagem": "Marco",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 43
+ },
+ {
+  "curso": "en",
+  "personagem": "Marcos",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Maria",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 14
+ },
+ {
+  "curso": "en",
+  "personagem": "Mark",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 54
+ },
+ {
+  "curso": "en",
+  "personagem": "Marta",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 41
+ },
+ {
+  "curso": "en",
+  "personagem": "Mason",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Mateo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 24
+ },
+ {
+  "curso": "en",
+  "personagem": "Matt",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 21
+ },
+ {
+  "curso": "en",
+  "personagem": "Mattin",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Max",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 221
+ },
+ {
+  "curso": "en",
+  "personagem": "Maya",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 29
+ },
+ {
+  "curso": "en",
+  "personagem": "Mayor",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 15
+ },
+ {
+  "curso": "en",
+  "personagem": "Mechanic",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Meg",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 26
+ },
+ {
+  "curso": "en",
+  "personagem": "Mei",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 21
+ },
+ {
+  "curso": "en",
+  "personagem": "Mel",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 18
+ },
+ {
+  "curso": "en",
+  "personagem": "Member",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Mentor",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Mia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 277
+ },
+ {
+  "curso": "en",
+  "personagem": "Mike",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Mikel",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 40
+ },
+ {
+  "curso": "en",
+  "personagem": "Mila",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 16
+ },
+ {
+  "curso": "en",
+  "personagem": "Minister",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mirentxu",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Mo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Moderator",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Mom",
+  "genero": "F",
+  "origem": "título",
+  "falas": 16
+ },
+ {
+  "curso": "en",
+  "personagem": "Mona",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Mother",
+  "genero": "F",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Barros",
+  "genero": "M",
+  "origem": "título",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Brown",
+  "genero": "M",
+  "origem": "título",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Costa",
+  "genero": "M",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Dias",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Diaz",
+  "genero": "M",
+  "origem": "título",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Fox",
+  "genero": "M",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Grant",
+  "genero": "M",
+  "origem": "título",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Hall",
+  "genero": "M",
+  "origem": "título",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Hill",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Kumar",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Lee",
+  "genero": "M",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Okoye",
+  "genero": "M",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Ortega",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr Reed",
+  "genero": "M",
+  "origem": "título",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr. Brown",
+  "genero": "M",
+  "origem": "título",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr. Grant",
+  "genero": "M",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr. Hale",
+  "genero": "M",
+  "origem": "título",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr. Silva",
+  "genero": "M",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Mr. Wilson",
+  "genero": "M",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Mrs Brown",
+  "genero": "F",
+  "origem": "título",
+  "falas": 7
+ },
+ {
+  "curso": "en",
+  "personagem": "Mrs Clark",
+  "genero": "F",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mrs Cole",
+  "genero": "F",
+  "origem": "título",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Mrs Lee",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Mrs Lima",
+  "genero": "F",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mrs Oliveira",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Mrs Patel",
+  "genero": "F",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Mrs. Davis",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Ms Kerr",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Ms Murphy",
+  "genero": "F",
+  "origem": "título",
+  "falas": 106
+ },
+ {
+  "curso": "en",
+  "personagem": "Ms Silva",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Ms Ward",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Ms. Clark",
+  "genero": "F",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Ms. Costa",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Ms. Reyes",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Mum",
+  "genero": "F",
+  "origem": "título",
+  "falas": 244
+ },
+ {
+  "curso": "en",
+  "personagem": "Nadia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 61
+ },
+ {
+  "curso": "en",
+  "personagem": "Narrator",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Nat",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Nate",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Ned",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 22
+ },
+ {
+  "curso": "en",
+  "personagem": "Neighbour",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Nekane",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Nell",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Nerea",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 86
+ },
+ {
+  "curso": "en",
+  "personagem": "Neutral",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Nia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 29
+ },
+ {
+  "curso": "en",
+  "personagem": "Nick",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 14
+ },
+ {
+  "curso": "en",
+  "personagem": "Nico",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 40
+ },
+ {
+  "curso": "en",
+  "personagem": "Nils",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Nina",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 147
+ },
+ {
+  "curso": "en",
+  "personagem": "Noa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 15
+ },
+ {
+  "curso": "en",
+  "personagem": "Noah",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 17
+ },
+ {
+  "curso": "en",
+  "personagem": "Nora",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 159
+ },
+ {
+  "curso": "en",
+  "personagem": "Nuno",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Nurse",
+  "genero": "F",
+  "origem": "título",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Nutritionist",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Officer",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 48
+ },
+ {
+  "curso": "en",
+  "personagem": "Official",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Oier",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 91
+ },
+ {
+  "curso": "en",
+  "personagem": "Oihana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Ola",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 16
+ },
+ {
+  "curso": "en",
+  "personagem": "Olaia",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Olatz",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Old man",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Ole",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Olga",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Oliver",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 7
+ },
+ {
+  "curso": "en",
+  "personagem": "Olivia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 15
+ },
+ {
+  "curso": "en",
+  "personagem": "Ollie",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 38
+ },
+ {
+  "curso": "en",
+  "personagem": "Olly",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Omar",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 95
+ },
+ {
+  "curso": "en",
+  "personagem": "Operator",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Organiser",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Ortiz",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Oscar",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Owen",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 39
+ },
+ {
+  "curso": "en",
+  "personagem": "Owner",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 13
+ },
+ {
+  "curso": "en",
+  "personagem": "Pablo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 32
+ },
+ {
+  "curso": "en",
+  "personagem": "Pam",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 28
+ },
+ {
+  "curso": "en",
+  "personagem": "Parent",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Partner",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Passenger",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Pat",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 28
+ },
+ {
+  "curso": "en",
+  "personagem": "Patient",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 10
+ },
+ {
+  "curso": "en",
+  "personagem": "Pau",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 16
+ },
+ {
+  "curso": "en",
+  "personagem": "Paul",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 73
+ },
+ {
+  "curso": "en",
+  "personagem": "Paula",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 41
+ },
+ {
+  "curso": "en",
+  "personagem": "Paulo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 35
+ },
+ {
+  "curso": "en",
+  "personagem": "Pedro",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 47
+ },
+ {
+  "curso": "en",
+  "personagem": "Peio",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 48
+ },
+ {
+  "curso": "en",
+  "personagem": "Peru",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Pete",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 34
+ },
+ {
+  "curso": "en",
+  "personagem": "Peter",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Pharmacist",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Phil",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Philosopher",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Photographer",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Pia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 51
+ },
+ {
+  "curso": "en",
+  "personagem": "Pilot",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Player",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Player 1",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Player 2",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Plumber",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Presenter",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 31
+ },
+ {
+  "curso": "en",
+  "personagem": "Priya",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Producer",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Prof",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Professor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 23
+ },
+ {
+  "curso": "en",
+  "personagem": "Project manager",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Proofreader",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Prosecutor",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Pupil",
+  "genero": "F",
+  "origem": "criança (voz feminina mais aguda)",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Rachel",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Radio",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Rae",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Rafa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 30
+ },
+ {
+  "curso": "en",
+  "personagem": "Rafael",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Raj",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 64
+ },
+ {
+  "curso": "en",
+  "personagem": "Ranger",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Raul",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Ravi",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 22
+ },
+ {
+  "curso": "en",
+  "personagem": "Ray",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 28
+ },
+ {
+  "curso": "en",
+  "personagem": "Receptionist",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 120
+ },
+ {
+  "curso": "en",
+  "personagem": "Recording",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Recruiter",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Rep",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Reporter",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 63
+ },
+ {
+  "curso": "en",
+  "personagem": "Researcher",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Resident",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Rita",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 140
+ },
+ {
+  "curso": "en",
+  "personagem": "Rob",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 121
+ },
+ {
+  "curso": "en",
+  "personagem": "Ron",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Rosa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 152
+ },
+ {
+  "curso": "en",
+  "personagem": "Rose",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Ruby",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 17
+ },
+ {
+  "curso": "en",
+  "personagem": "Rubén",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Rui",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 148
+ },
+ {
+  "curso": "en",
+  "personagem": "Runner",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Ruth",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 83
+ },
+ {
+  "curso": "en",
+  "personagem": "Ryan",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 23
+ },
+ {
+  "curso": "en",
+  "personagem": "Sal",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Sales",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Sam",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 287
+ },
+ {
+  "curso": "en",
+  "personagem": "Sami",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Samir",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Sara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 141
+ },
+ {
+  "curso": "en",
+  "personagem": "Scientist",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Secretary",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Security",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Seller",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 42
+ },
+ {
+  "curso": "en",
+  "personagem": "Singer",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Sofi",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 13
+ },
+ {
+  "curso": "en",
+  "personagem": "Sofia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 43
+ },
+ {
+  "curso": "en",
+  "personagem": "Sol",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Son",
+  "genero": "M",
+  "origem": "título",
+  "falas": 8
+ },
+ {
+  "curso": "en",
+  "personagem": "Sophie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 23
+ },
+ {
+  "curso": "en",
+  "personagem": "Speaker",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 27
+ },
+ {
+  "curso": "en",
+  "personagem": "Staff",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 16
+ },
+ {
+  "curso": "en",
+  "personagem": "Steve",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Student",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 137
+ },
+ {
+  "curso": "en",
+  "personagem": "Students",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Sue",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 55
+ },
+ {
+  "curso": "en",
+  "personagem": "Supervisor",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Supplier",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Tara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 22
+ },
+ {
+  "curso": "en",
+  "personagem": "Teacher",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 532
+ },
+ {
+  "curso": "en",
+  "personagem": "Tech",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Technician",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 7
+ },
+ {
+  "curso": "en",
+  "personagem": "Ted",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 29
+ },
+ {
+  "curso": "en",
+  "personagem": "Teen",
+  "genero": "F",
+  "origem": "criança (voz feminina mais aguda)",
+  "falas": 7
+ },
+ {
+  "curso": "en",
+  "personagem": "Teo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 19
+ },
+ {
+  "curso": "en",
+  "personagem": "Tess",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 20
+ },
+ {
+  "curso": "en",
+  "personagem": "Theo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 50
+ },
+ {
+  "curso": "en",
+  "personagem": "Tia",
+  "genero": "F",
+  "origem": "título",
+  "falas": 18
+ },
+ {
+  "curso": "en",
+  "personagem": "Tiago",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 22
+ },
+ {
+  "curso": "en",
+  "personagem": "Tim",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 43
+ },
+ {
+  "curso": "en",
+  "personagem": "Tina",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Tom",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 290
+ },
+ {
+  "curso": "en",
+  "personagem": "Tomás",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Tourist",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 62
+ },
+ {
+  "curso": "en",
+  "personagem": "Trainer",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 19
+ },
+ {
+  "curso": "en",
+  "personagem": "Translator",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Traveller",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Tutor",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 76
+ },
+ {
+  "curso": "en",
+  "personagem": "Txomin",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Ty",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Unai",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 124
+ },
+ {
+  "curso": "en",
+  "personagem": "Unax",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Uri",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Uxue",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Vet",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 12
+ },
+ {
+  "curso": "en",
+  "personagem": "Victor",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Visitor",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 32
+ },
+ {
+  "curso": "en",
+  "personagem": "Voice",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 5
+ },
+ {
+  "curso": "en",
+  "personagem": "Voice message",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Voicemail",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 1
+ },
+ {
+  "curso": "en",
+  "personagem": "Waiter",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 68
+ },
+ {
+  "curso": "en",
+  "personagem": "Waitress",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "en",
+  "personagem": "Wife",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Witness",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 3
+ },
+ {
+  "curso": "en",
+  "personagem": "Woman",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 45
+ },
+ {
+  "curso": "en",
+  "personagem": "Writer",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 20
+ },
+ {
+  "curso": "en",
+  "personagem": "Xabi",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 82
+ },
+ {
+  "curso": "en",
+  "personagem": "Xabier",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Yara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 11
+ },
+ {
+  "curso": "en",
+  "personagem": "Yuki",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 26
+ },
+ {
+  "curso": "en",
+  "personagem": "Yumi",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Zac",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "en",
+  "personagem": "Zara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 36
+ },
+ {
+  "curso": "en",
+  "personagem": "Ziortza",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Zoe",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 147
+ },
+ {
+  "curso": "en",
+  "personagem": "Álex",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "en",
+  "personagem": "Íñigo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 9
+ },
+ {
+  "curso": "es",
+  "personagem": "Abogada",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Abogado",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Abuela",
+  "genero": "F",
+  "origem": "título",
+  "falas": 11
+ },
+ {
+  "curso": "es",
+  "personagem": "Abuelo",
+  "genero": "M",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Agente",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 10
+ },
+ {
+  "curso": "es",
+  "personagem": "Alumno",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "es",
+  "personagem": "Ana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 18
+ },
+ {
+  "curso": "es",
+  "personagem": "Anfitrión",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "es",
+  "personagem": "Asesor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 8
+ },
+ {
+  "curso": "es",
+  "personagem": "Cajera",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 1
+ },
+ {
+  "curso": "es",
+  "personagem": "Camarera",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Camarero",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Camila",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 106
+ },
+ {
+  "curso": "es",
+  "personagem": "Candidata",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 11
+ },
+ {
+  "curso": "es",
+  "personagem": "Candidato",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Científica",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "es",
+  "personagem": "Clara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "es",
+  "personagem": "Correctora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Dependienta",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Dependiente",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Diego",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 196
+ },
+ {
+  "curso": "es",
+  "personagem": "Directora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 29
+ },
+ {
+  "curso": "es",
+  "personagem": "Economista",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "es",
+  "personagem": "Elena",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 125
+ },
+ {
+  "curso": "es",
+  "personagem": "Empleada",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Empleado",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 1
+ },
+ {
+  "curso": "es",
+  "personagem": "Entrevistadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Escritora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Examinador",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Examinadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 10
+ },
+ {
+  "curso": "es",
+  "personagem": "Frutero",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "es",
+  "personagem": "Guía",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Hija",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Ingeniero",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Invitada",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 1
+ },
+ {
+  "curso": "es",
+  "personagem": "Invitado",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 1
+ },
+ {
+  "curso": "es",
+  "personagem": "Javier",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 111
+ },
+ {
+  "curso": "es",
+  "personagem": "Jefa",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Jefe",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Locutor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Locutora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "es",
+  "personagem": "Lucas",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "es",
+  "personagem": "Lucía",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 87
+ },
+ {
+  "curso": "es",
+  "personagem": "Madre",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Mariana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 15
+ },
+ {
+  "curso": "es",
+  "personagem": "Marta",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 86
+ },
+ {
+  "curso": "es",
+  "personagem": "Moderador",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "es",
+  "personagem": "Moderadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "es",
+  "personagem": "Médica",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Narrador",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Niño",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "es",
+  "personagem": "Orientadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Pablo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 100
+ },
+ {
+  "curso": "es",
+  "personagem": "Padre",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Pedro",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Periodista",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Profesor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 28
+ },
+ {
+  "curso": "es",
+  "personagem": "Profesora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 82
+ },
+ {
+  "curso": "es",
+  "personagem": "Recepcionista",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 10
+ },
+ {
+  "curso": "es",
+  "personagem": "Reportero",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "es",
+  "personagem": "Rosa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Señor",
+  "genero": "M",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Señora",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "es",
+  "personagem": "Sofía",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Sr. Gómez",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "es",
+  "personagem": "Sr. Lima",
+  "genero": "M",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Taquillero",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "es",
+  "personagem": "Tomás",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "es",
+  "personagem": "Tutor",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Adam",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Agathe",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Agent",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Amira",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Amélie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Ana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Animateur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Anna",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Antoine",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Apprentie",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Assistant",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Assistante",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Auditeur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Auditrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Auteur",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Avocat",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Avocate",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Axel",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Beatriz",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Bianca",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Bruno",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Bénévole",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Camila",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Camille",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Candidat",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Candidate",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 24
+ },
+ {
+  "curso": "fr",
+  "personagem": "Carlos",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Chef",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Chercheuse",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Chloé",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Clara",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Client",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Cliente",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 11
+ },
+ {
+  "curso": "fr",
+  "personagem": "Clémence",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Coach",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Collègue",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Conseillère",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Correctrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Correspondante",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "DRH",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Daniel",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Diego",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 9
+ },
+ {
+  "curso": "fr",
+  "personagem": "Directeur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Directrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 12
+ },
+ {
+  "curso": "fr",
+  "personagem": "Elena",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Elisa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Employé",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Employée",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Enzo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Examinateur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 14
+ },
+ {
+  "curso": "fr",
+  "personagem": "Examinatrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 9
+ },
+ {
+  "curso": "fr",
+  "personagem": "Felipe",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Formatrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Félix",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Gabriel",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Grand-mère",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Grand-père",
+  "genero": "M",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Guichetier",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Guide",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Hugo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 17
+ },
+ {
+  "curso": "fr",
+  "personagem": "Hélio",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Hélène",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 9
+ },
+ {
+  "curso": "fr",
+  "personagem": "Ingénieur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Inès",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 18
+ },
+ {
+  "curso": "fr",
+  "personagem": "Isabel",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Journaliste",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 31
+ },
+ {
+  "curso": "fr",
+  "personagem": "Journaliste A",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Journaliste B",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Juliana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Julie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 14
+ },
+ {
+  "curso": "fr",
+  "personagem": "Julien",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Jury",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Karim",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Karine",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Kevin",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Larissa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Laura",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Lina",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Linguiste",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Lisa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Louis",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Lucas",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 17
+ },
+ {
+  "curso": "fr",
+  "personagem": "Lucie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Léa",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Léo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 12
+ },
+ {
+  "curso": "fr",
+  "personagem": "Léon",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "M. Martin",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Maire",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Malik",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Maman",
+  "genero": "F",
+  "origem": "título",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Mamie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Manon",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 9
+ },
+ {
+  "curso": "fr",
+  "personagem": "Marc",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 11
+ },
+ {
+  "curso": "fr",
+  "personagem": "Marchand",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Marco",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Mariana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 15
+ },
+ {
+  "curso": "fr",
+  "personagem": "Marie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Marin",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Mathilde",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Mathis",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Membre du jury",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Mme Costa",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Mme Morel",
+  "genero": "F",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Mme Roux",
+  "genero": "F",
+  "origem": "título",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Modératrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Mère",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Médecin",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Nadia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Narrateur",
+  "genero": "N",
+  "origem": "narrador (coro, gravação ou aviso)",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Narratrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Nathan",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Nicolas",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Nina",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Noah",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Nora",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Notaire",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Omar",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Ophélie",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Organisatrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Papi",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Passante",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Paul",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Paul (courant)",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 1
+ },
+ {
+  "curso": "fr",
+  "personagem": "Paul (familier)",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 1
+ },
+ {
+  "curso": "fr",
+  "personagem": "Paul (soutenu)",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 1
+ },
+ {
+  "curso": "fr",
+  "personagem": "Pauline",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Paulo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Pedro",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Petit-fils",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Petite-fille",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Pierre",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Policier",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Professeur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 40
+ },
+ {
+  "curso": "fr",
+  "personagem": "Professeure",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 29
+ },
+ {
+  "curso": "fr",
+  "personagem": "Présentateur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Présentatrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "Présidente du jury",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Rafael",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 13
+ },
+ {
+  "curso": "fr",
+  "personagem": "Raphaël",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Recruteur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Recruteuse",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Rose",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Rui",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Réceptionniste",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Rédacteur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Rédacteur en chef",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Rédactrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 8
+ },
+ {
+  "curso": "fr",
+  "personagem": "Samir",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Samuel",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Sarah",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 13
+ },
+ {
+  "curso": "fr",
+  "personagem": "Secrétaire",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Serveur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 9
+ },
+ {
+  "curso": "fr",
+  "personagem": "Simon",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Sociologue",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Sofia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Stagiaire",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Thomas",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Théo",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Tom",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Touriste",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Traductrice",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Témoin",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Vendeur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 14
+ },
+ {
+  "curso": "fr",
+  "personagem": "Vendeuse",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Victor",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Visiteur",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Visiteuse",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "fr",
+  "personagem": "Yanis",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "fr",
+  "personagem": "Yann",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Yasmine",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Zoé",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 10
+ },
+ {
+  "curso": "fr",
+  "personagem": "Économiste",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Écrivaine",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Éditorialiste",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 4
+ },
+ {
+  "curso": "fr",
+  "personagem": "Élise",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "fr",
+  "personagem": "Élève",
+  "genero": "M",
+  "origem": "pela fala (ex.: \"obrigado\")",
+  "falas": 16
+ },
+ {
+  "curso": "fr",
+  "personagem": "Étudiant",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 20
+ },
+ {
+  "curso": "fr",
+  "personagem": "Étudiante",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 21
+ },
+ {
+  "curso": "pt",
+  "personagem": "Advogada",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Ana",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 172
+ },
+ {
+  "curso": "pt",
+  "personagem": "Apresentadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "pt",
+  "personagem": "Atendente",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 11
+ },
+ {
+  "curso": "pt",
+  "personagem": "Avaliador",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "pt",
+  "personagem": "Avaliadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 7
+ },
+ {
+  "curso": "pt",
+  "personagem": "Avó",
+  "genero": "F",
+  "origem": "título",
+  "falas": 7
+ },
+ {
+  "curso": "pt",
+  "personagem": "Bia",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 131
+ },
+ {
+  "curso": "pt",
+  "personagem": "Chefe",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 9
+ },
+ {
+  "curso": "pt",
+  "personagem": "Cientista",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Coordenadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Corretor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "pt",
+  "personagem": "Diretor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Editor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Editora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Examinadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "pt",
+  "personagem": "Feirante",
+  "genero": "M",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Filósofa",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Funcionária",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Funcionário",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 1
+ },
+ {
+  "curso": "pt",
+  "personagem": "Garçom",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "pt",
+  "personagem": "Guia",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 6
+ },
+ {
+  "curso": "pt",
+  "personagem": "Javier",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 260
+ },
+ {
+  "curso": "pt",
+  "personagem": "Jornalista",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Lucía",
+  "genero": "F",
+  "origem": "nome",
+  "falas": 149
+ },
+ {
+  "curso": "pt",
+  "personagem": "Mediadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "pt",
+  "personagem": "Moderador",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 3
+ },
+ {
+  "curso": "pt",
+  "personagem": "Moça",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "pt",
+  "personagem": "Mãe",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Médica",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 6
+ },
+ {
+  "curso": "pt",
+  "personagem": "Neto",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 4
+ },
+ {
+  "curso": "pt",
+  "personagem": "Oradora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Orientadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Ouvinte",
+  "genero": "F",
+  "origem": "pela fala (ex.: \"obrigada\")",
+  "falas": 1
+ },
+ {
+  "curso": "pt",
+  "personagem": "Pedro",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 123
+ },
+ {
+  "curso": "pt",
+  "personagem": "Professor",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 24
+ },
+ {
+  "curso": "pt",
+  "personagem": "Professora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 72
+ },
+ {
+  "curso": "pt",
+  "personagem": "Rafael",
+  "genero": "M",
+  "origem": "nome",
+  "falas": 100
+ },
+ {
+  "curso": "pt",
+  "personagem": "Recepcionista",
+  "genero": "F",
+  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "falas": 6
+ },
+ {
+  "curso": "pt",
+  "personagem": "Recrutadora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Revisora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 10
+ },
+ {
+  "curso": "pt",
+  "personagem": "Secretária",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Senhora",
+  "genero": "F",
+  "origem": "título",
+  "falas": 5
+ },
+ {
+  "curso": "pt",
+  "personagem": "Seu Carlos",
+  "genero": "M",
+  "origem": "título",
+  "falas": 2
+ },
+ {
+  "curso": "pt",
+  "personagem": "Seu Paulo",
+  "genero": "M",
+  "origem": "título",
+  "falas": 4
+ },
+ {
+  "curso": "pt",
+  "personagem": "Vendedora",
+  "genero": "F",
+  "origem": "profissão/nome",
+  "falas": 5
+ }
+]
