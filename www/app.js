@@ -247,6 +247,13 @@ const T = {
 // textos da escolha do curso e adaptação ao idioma estudado (inglês etc.)
 Object.assign(T.pt, { cursoTit: "Qual idioma você quer aprender?", cursoSub: "Você pode trocar quando quiser no botão da bandeira, lá em cima. O progresso de cada idioma fica guardado.", cursoLicoes: "lições", cursoBotao: "Trocar de idioma", fecharCurso: "Fechar" });
 Object.assign(T.es, { cursoTit: "¿Qué idioma quieres aprender?", cursoSub: "Puedes cambiarlo cuando quieras con el botón de la bandera, arriba. El progreso de cada idioma queda guardado.", cursoLicoes: "lecciones", cursoBotao: "Cambiar de idioma", fecharCurso: "Cerrar" });
+// vozes gravadas: botão de ouvir a explicação
+[["pt", { ouvirExpl: "Ouvir a explicação", semAudioExpl: "O áudio desta explicação ainda não está disponível. Tente de novo mais tarde, com internet." }],
+ ["es", { ouvirExpl: "Escuchar la explicación", semAudioExpl: "El audio de esta explicación todavía no está disponible. Inténtalo más tarde, con internet." }],
+ ["en", { ouvirExpl: "Listen to the explanation", semAudioExpl: "The audio for this explanation isn't available yet. Try again later, online." }],
+ ["fr", { ouvirExpl: "Écouter l'explication", semAudioExpl: "L'audio de cette explication n'est pas encore disponible. Réessayez plus tard, en ligne." }],
+ ["de", { ouvirExpl: "Erklärung anhören", semAudioExpl: "Der Ton zu dieser Erklärung ist noch nicht verfügbar. Versuche es später mit Internet." }]
+].forEach(([lg, o]) => { if (T[lg]) Object.assign(T[lg], o); });
 // francês, alemão e inglês vêm de linguas.js; textos que dependem do curso vêm do próprio curso ou dos modelos
 Object.assign(T, { en: LGS.T.en, fr: LGS.T.fr, de: LGS.T.de });
 const DADOS_CURSO = lg => Object.assign({ curso: IDI.min[lg], ola: IDI.ola, bravo: IDI.bravo, exemplo: IDI.exemplo, souRaquel: IDI.souRaquel }, IDI.exames || {});
@@ -291,7 +298,14 @@ function carregarVozes() {
 }
 if ("speechSynthesis" in window) { carregarVozes(); speechSynthesis.onvoiceschanged = carregarVozes; }
 const limparFala = s => s.replace(/\([^)]*\)/g, "").replace(/\s*\/\s*/g, ", ").replace(/___/g, "…").trim();
-function falar(txt) {
+// papel: nome do personagem (diálogo), "voc" (vocabulário)... Com papel, tenta primeiro a voz gravada (vozes.js);
+// sem gravação ou sem internet, usa a voz do aparelho.
+async function falar(txt, papel) {
+  if (papel && window.EvansVozes && window.EvansVozes.ativo()) {
+    const id0 = ++falando;
+    const tocou = await window.EvansVozes.tocar(IDI.cod, papel, txt, S.rate / 0.9);
+    if (tocou || id0 !== falando) return id0;
+  }
   const texto = limparFala(txt), id = ++falando;
   const p = capTTS();
   if (p) return p.speak({ text: texto, lang: IDI.voz, rate: S.rate, pitch: 1, volume: 1, category: "playback" }).catch(() => {});
@@ -305,7 +319,7 @@ function falar(txt) {
     setTimeout(res, 15000);
   });
 }
-function pararVoz() { falando++; const p = capTTS(); if (p) p.stop().catch(() => {}); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function pararVoz() { falando++; if (window.EvansVozes) window.EvansVozes.parar(); const p = capTTS(); if (p) p.stop().catch(() => {}); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 function avisar(m) { const d = document.createElement("div"); d.className = "cartao"; d.style.cssText = "position:fixed;left:16px;right:16px;bottom:90px;z-index:9;max-width:728px;margin:auto"; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 6000); }
 
 // ---------- cabeçalho, abas, idioma ----------
@@ -514,8 +528,25 @@ function licao(id, aba) {
   tela.querySelectorAll(".sub button").forEach(b => b.onclick = () => { pararVoz(); if (window.EvansFala) window.EvansFala.parar(); location.replace("#licao/" + l.id + "/" + b.dataset.a); });
   const c = $("#conteudo");
   if (aba === "vocab") return vocab(l, c);
-  if (aba === "gramatica") { c.innerHTML = `<div class="cartao gram">${gramDe(l)}</div>
-      <div class="botoes"><button class="bt" onclick="location.replace('#licao/${l.id}/${l.trans && l.trans.length ? "pratica" : "exercicios"}')">${t(l.trans && l.trans.length ? "pratica" : "comecar")}</button></div>`; return; }
+  if (aba === "gramatica") {
+    // explicação narrada (vozes gravadas em português e espanhol)
+    const lgE = IDI.linguaDe(l, S.lang), htmE = l.gram && l.gram[lgE];
+    const narrada = window.EvansVozes && window.EvansVozes.ativo() && (lgE === "pt" || lgE === "es") && htmE;
+    c.innerHTML = `${narrada ? `<div class="botoes"><button class="bt sec" id="ouvirExpl">${ico("play")}${t("ouvirExpl")}</button></div>` : ""}<div class="cartao gram">${gramDe(l)}</div>
+      <div class="botoes"><button class="bt" onclick="location.replace('#licao/${l.id}/${l.trans && l.trans.length ? "pratica" : "exercicios"}')">${t(l.trans && l.trans.length ? "pratica" : "comecar")}</button></div>`;
+    if (narrada) {
+      let lendo = false;
+      const bt = $("#ouvirExpl"), rot = on => bt.innerHTML = on ? `${ico("parar")}${t("parar")}` : `${ico("play")}${t("ouvirExpl")}`;
+      bt.onclick = async () => {
+        if (lendo) { lendo = false; pararVoz(); rot(false); return; }
+        pararVoz(); lendo = true; rot(true);
+        const ok = await window.EvansVozes.tocar(IDI.cod, "expl-" + lgE, htmE, S.rate / 0.9);
+        if (!ok && lendo) avisar(t("semAudioExpl"));
+        lendo = false; if (bt.isConnected) rot(false);
+      };
+    }
+    return;
+  }
   if (aba === "raquel") return raquelPainel(l, c);
   if (aba === "leitura" && l.leitura) return leitura(l, c);
   if (aba === "escrita" && l.escrita) return escrita(l, c);
@@ -540,13 +571,13 @@ function dialogo(l, c) {
       <button class="som" data-i="${i}" aria-label="ouvir">${ico("som")}</button></div>`).join("")}</div>`;
   const sons = [...c.querySelectorAll(".som")];
   const marcar = i => sons.forEach((s, j) => s.classList.toggle("tocando", j === i));
-  sons.forEach(b => b.onclick = async () => { pararVoz(); marcar(+b.dataset.i); await falar(l.dlg[b.dataset.i][1]); marcar(-1); });
+  sons.forEach(b => b.onclick = async () => { pararVoz(); marcar(+b.dataset.i); await falar(l.dlg[b.dataset.i][1], l.dlg[b.dataset.i][0]); marcar(-1); });
   let tocando = false;
   $("#tudo").onclick = async () => {
     const bt = $("#tudo");
     if (tocando) { tocando = false; pararVoz(); marcar(-1); bt.innerHTML = rotTudo(false); return; }
     tocando = true; bt.innerHTML = rotTudo(true); pararVoz();
-    for (let i = 0; i < l.dlg.length && tocando; i++) { marcar(i); await falar(l.dlg[i][1]); await new Promise(r => setTimeout(r, 350)); }
+    for (let i = 0; i < l.dlg.length && tocando; i++) { marcar(i); await falar(l.dlg[i][1], l.dlg[i][0]); await new Promise(r => setTimeout(r, 350)); }
     tocando = false; marcar(-1); if (bt.isConnected) bt.innerHTML = rotTudo(false);
   };
   $("#trad").onclick = () => { mostrarTrad = !mostrarTrad; dialogo(l, c); };
@@ -713,7 +744,7 @@ function escritaMontar(l, c, E, FR, abas, ligarAbas) {
 function vocab(l, c) {
   c.innerHTML = `<div class="voc">${l.voc.map((v, i) => `<div class="item"><div><b>${esc(v[0])}</b><div class="tr">${esc(vocTr(l, i))}</div></div>
     <button class="som" data-i="${i}" aria-label="ouvir">${ico("som")}</button></div>`).join("")}</div>`;
-  c.querySelectorAll(".som").forEach(b => b.onclick = async () => { b.classList.add("tocando"); await falar(l.voc[b.dataset.i][0]); b.classList.remove("tocando"); });
+  c.querySelectorAll(".som").forEach(b => b.onclick = async () => { b.classList.add("tocando"); await falar(l.voc[b.dataset.i][0], "voc"); b.classList.remove("tocando"); });
 }
 
 // ---------- sons (sintetizados, sem arquivos) ----------
@@ -1203,8 +1234,8 @@ function cartoes() {
     <div class="botoes" style="justify-content:center"><button class="bt nao" id="nao">${ico("x")}${t("naoSabia")}</button><button class="bt ok" id="sim">${ico("ok")}${t("sabia")}</button></div>${rodape()}`;
   $("#filtro").onchange = e => { filtroCartoes = e.target.value; cartoes(); };
   const f = $("#flash");
-  f.onclick = () => { f.classList.toggle("virado"); if (!f.classList.contains("virado")) falar(v[0]); };
-  falar(v[0]);
+  f.onclick = () => { f.classList.toggle("virado"); if (!f.classList.contains("virado")) falar(v[0], "voc"); };
+  falar(v[0], "voc");
   $("#sim").onclick = () => {
     S.leit[v[0]] = Math.min(5, nivel(v) + 1);
     if (S.pts.dia !== hoje) { S.pts.dia = hoje; S.pts.hoje = 0; }

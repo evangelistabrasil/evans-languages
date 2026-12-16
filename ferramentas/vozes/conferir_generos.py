@@ -6,6 +6,8 @@
 # Resultado gravado em personagens.json:
 #   "genero"  -> corrigido quando as lições mostram outro gênero com clareza;
 #   "licoes"  -> gênero lição por lição, para nomes que mudam de pessoa entre lições.
+# Personagens novos (que ainda não estão na lista) entram sozinhos: pelo título (Mrs, Herr, Señora...),
+# pelas falas ou, sem pista, como mulher e marcados "NOVO: revisar" — o gerador mostra esses nomes.
 # Uso: python3 ferramentas/vozes/conferir_generos.py   (mostra e grava as correções)
 # Made by Evangelista PS
 import json, re, subprocess, sys
@@ -51,17 +53,40 @@ def evidencia(curso, licao):
     return res
 
 
-def main():
+TIT_F = re.compile(r"^(mrs|ms|miss|madame|mme|mlle|frau|señora|sra|senhora|dona|doña|grandma|granny|mum|mom|mother|aunt|tia|tía|oma|mutter|mamá|mãe|maman|abuela|avó|girl|daughter|filha|hija|tochter|fille|wife|esposa|femme)(?![a-zà-ÿ])", re.I)
+TIT_M = re.compile(r"^(mr|monsieur|m\.|herr|señor|sr|senhor|seu|don|grandpa|granddad|dad|father|uncle|tio|tío|opa|vater|papá|pai|papa|abuelo|avô|boy|son|filho|hijo|sohn|fils|husband|marido|mari)(?![a-zà-ÿ])", re.I)
+FEM_PROF = re.compile(r"(in|euse|rice|ière|ora|era|eira|esa|essa)$")   # Lehrerin, vendeuse, directrice, profesora, camarera...
+
+
+def main(silencioso=False):
     dados = json.loads(subprocess.run(["node", str(AQUI / "extrair.js"), "--completo"], capture_output=True, text=True, check=True).stdout)
     arq = AQUI / "personagens.json"
     pers = json.loads(arq.read_text(encoding="utf-8"))
     idx = {(o["curso"], o["personagem"]): o for o in pers}
 
     por_licao = defaultdict(dict)       # (curso, nome) -> {id: F/M}
+    falas = defaultdict(int)
     for curso, licoes in dados.items():
         for l in licoes:
+            for d in l["dlg"]:
+                falas[(curso, d[0])] += 1
             for nome, g in evidencia(curso, l).items():
                 por_licao[(curso, nome)][l["id"]] = g
+
+    novos = []
+    for (curso, nome), n in falas.items():
+        if (curso, nome) in idx:
+            continue
+        lic = por_licao.get((curso, nome), {})
+        nf = sum(g == "F" for g in lic.values()); nm = sum(g == "M" for g in lic.values())
+        if TIT_F.search(nome): g, como = "F", "novo: título"
+        elif TIT_M.search(nome): g, como = "M", "novo: título"
+        elif nf != nm: g, como = ("F" if nf > nm else "M"), "novo: pelas falas"
+        elif FEM_PROF.search(nome.lower()) and curso in ("de", "fr", "es", "pt") and " " not in nome: g, como = "F", "NOVO: revisar (terminação feminina)"
+        else: g, como = "F", "NOVO: revisar"
+        o = {"curso": curso, "personagem": nome, "genero": g, "origem": como, "falas": n}
+        pers.append(o); idx[(curso, nome)] = o
+        novos.append(f"{curso} · {nome}: {g} ({como})")
 
     mudou = []
     for chave, lic in por_licao.items():
@@ -87,12 +112,21 @@ def main():
         else:
             o.pop("licoes", None)
 
-    arq.write_text(json.dumps(pers, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Personagens corrigidos: {len(mudou)}")
-    for m in mudou:
-        print("  " + m)
-    exc = sum(len(o.get("licoes", {})) for o in pers)
-    print(f"Lições com gênero próprio para o personagem: {exc}")
+    if mudou or novos or not silencioso:
+        arq.write_text(json.dumps(pers, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not silencioso:
+        print(f"Personagens corrigidos: {len(mudou)}")
+        for m in mudou:
+            print("  " + m)
+        exc = sum(len(o.get("licoes", {})) for o in pers)
+        print(f"Lições com gênero próprio para o personagem: {exc}")
+    if novos:
+        print(f"Personagens novos: {len(novos)}")
+        for n in novos:
+            print("  " + n)
+        if any("revisar" in n for n in novos):
+            print("  Os marcados \"revisar\" não tinham pista do gênero: confira e, se precisar, peça a correção.")
+    return novos
 
 
 if __name__ == "__main__":

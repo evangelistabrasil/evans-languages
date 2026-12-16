@@ -5,6 +5,9 @@
 // Enquanto "firebase.apiKey" estiver vazio, o app funciona em MODO DEMONSTRAÇÃO:
 // as contas ficam só no aparelho e o login com Google fica desativado.
 window.EF_CONFIG = {
+  // Vozes gravadas das lições (ferramentas/vozes): endereço onde ficam os áudios, sem barra no fim.
+  // Vazio = o app usa só a voz do aparelho.
+  audioBase: "",
   // Firebase → Configurações do projeto → Seus apps → App da Web → "firebaseConfig"
   firebase: {
     apiKey: "AIzaSyDihKDlBMbacsggv54Me1SFy6nPF5MkPoI",

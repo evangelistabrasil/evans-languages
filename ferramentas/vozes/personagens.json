@@ -6052,8 +6052,8 @@
  {
   "curso": "fr",
   "personagem": "Éditorialiste",
-  "genero": "F",
-  "origem": "NEUTRO: escolhido por sorteio, revisar",
+  "genero": "M",
+  "origem": "conferido pelas falas",
   "falas": 4
  },
  {
@@ -6408,5 +6408,12 @@
   "genero": "F",
   "origem": "profissão/nome",
   "falas": 5
+ },
+ {
+  "curso": "fr",
+  "personagem": "M. Dupont",
+  "genero": "M",
+  "origem": "novo: título",
+  "falas": 2
  }
 ]

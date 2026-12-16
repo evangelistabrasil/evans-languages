@@ -375,6 +375,10 @@ def main():
             SAIDA.mkdir(exist_ok=True)
             cache.write_text(json.dumps(todas))
     esc = escolher_vozes(todas)
+    # personagens novos e gêneros conferidos pelas falas (atualiza personagens.json se precisar)
+    sys.path.insert(0, str(AQUI))
+    import conferir_generos
+    conferir_generos.main(silencioso=True)
     generos = carregar_generos()
     trabs = montar_trabalhos(dados, cursos, sel, generos, esc)
 
