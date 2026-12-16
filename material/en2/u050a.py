@@ -1,0 +1,630 @@
+# Evans Languages — inglês v2 · B1 · Unidade 50 "Decisions: conditionals, unless and in case" · lições 491–495
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=491, tit="If you mix red and blue, you get purple", pt="O condicional zero: verdades gerais", es="El condicional cero: verdades generales", en="The zero conditional: general truths",
+ cenas=[dict(pt="Aula de artes", es="Clase de arte", en="The art class"), dict(pt="Dicas da casa", es="Trucos de la casa", en="Household tips")],
+ dlg=[
+  ["Teacher", "Right, everyone. What happens if you mix red and blue?", "Muito bem, pessoal. O que acontece se vocês misturarem vermelho e azul?", "Bien, a ver. ¿Qué pasa si mezcláis rojo y azul?"],
+  ["Sofi", "If you mix red and blue, you get purple.", "Se você mistura vermelho e azul, dá roxo.", "Si mezclas rojo y azul, sale morado."],
+  ["Teacher", "Exactly. And if you add white to any colour?", "Exatamente. E se você acrescenta branco a qualquer cor?", "Exacto. ¿Y si añades blanco a cualquier color?"],
+  ["Sofi", "It becomes lighter. And if you add black, it gets darker.", "Ela fica mais clara. E se você acrescenta preto, fica mais escura.", "Se vuelve más claro. Y si añades negro, se oscurece."],
+  ["Teacher", "Perfect. Now, what happens if you leave the brushes in water all night?", "Perfeito. Agora, o que acontece se vocês deixam os pincéis na água a noite toda?", "Perfecto. Y ahora, ¿qué pasa si dejáis los pinceles en agua toda la noche?"],
+  ["Leo", "They get ruined. The hairs bend.", "Eles estragam. Os pelos entortam.", "Se estropean. Los pelos se doblan."],
+  ["Teacher", "That's right. So when you finish, always wash them and lay them flat.", "Isso mesmo. Então, quando terminarem, sempre lavem e deixem deitados.", "Muy bien. Así que cuando terminéis, lavadlos siempre y dejadlos en horizontal."],
+  ["Leo", "And if the paint dries on our clothes?", "E se a tinta secar na nossa roupa?", "¿Y si la pintura se seca en la ropa?"],
+ ],
+ cena2=[
+  ["Teacher", "If acrylic paint dries, it doesn't come out. So wear an apron!", "Se a tinta acrílica seca, não sai. Então usem avental!", "Si la pintura acrílica se seca, no sale. ¡Así que poneos el delantal!"],
+  ["Sofi", "My grandmother says if you put salt on a fresh stain, it comes out.", "A minha avó diz que se você coloca sal numa mancha fresca, ela sai.", "Mi abuela dice que si echas sal en una mancha reciente, sale."],
+  ["Teacher", "That works for wine, not paint, unfortunately.", "Isso funciona para vinho, não para tinta, infelizmente.", "Eso funciona con el vino, no con la pintura, por desgracia."],
+  ["Leo", "Then I'll wear an apron. My mum gets angry if I ruin my clothes!", "Então vou usar avental. A minha mãe fica brava se eu estrago a roupa!", "Entonces me pondré el delantal. ¡Mi madre se enfada si me estropeo la ropa!"],
+ ],
+ voc=[
+  ["mix", "misturar", "mezclar", "put things together"],
+  ["purple", "roxo", "morado", "the colour of mixed red and blue"],
+  ["add", "acrescentar", "añadir", "put something more into"],
+  ["lighter / darker", "mais claro / mais escuro", "más claro / más oscuro", "with more / less light in a colour"],
+  ["brush", "pincel", "pincel", "a tool for painting"],
+  ["get ruined", "estragar", "estropearse", "become damaged"],
+  ["bend (bent)", "entortar, dobrar", "doblarse", "become curved"],
+  ["lay flat", "deixar deitado", "dejar en horizontal", "put horizontally"],
+  ["paint", "tinta", "pintura", "coloured liquid for painting"],
+  ["dry", "secar", "secarse", "become dry"],
+  ["come out (a stain)", "sair (mancha)", "salir (una mancha)", "disappear when you wash it"],
+  ["apron", "avental", "delantal", "clothing you wear to protect your clothes"],
+  ["stain", "mancha", "mancha", "a dirty mark that's hard to remove"],
+  ["fresh", "fresco, recente", "reciente, fresco", "new, recent"],
+  ["work (a method)", "funcionar", "funcionar", "be effective"],
+  ["general truth", "verdade geral", "verdad general", "something that is always true"],
+ ],
+ gram=dict(
+  pt="<b>Condicional zero: if + presente, presente</b><br>• Para <b>verdades gerais</b>, fatos científicos e coisas que <b>sempre</b> acontecem.<br>• <i>If you <b>mix</b> red and blue, you <b>get</b> purple.</i><br>• <i>If acrylic paint <b>dries</b>, it <b>doesn't come</b> out.</i>" + HR +
+     "<b>if = when</b> no condicional zero<br>• <i><b>If / When</b> you add white, it becomes lighter.</i> (sempre)<br>• Hábitos: <i>My mum <b>gets</b> angry <b>if</b> I <b>ruin</b> my clothes.</i>" + HR +
+     "<b>Zero × primeiro condicional</b><br>• Zero (sempre verdade): <i>If you <b>heat</b> ice, it <b>melts</b>.</i><br>• Primeiro (situação específica no futuro): <i>If you <b>leave</b> the ice cream in the sun, it<b>'ll melt</b>.</i>" + HR +
+     "<b>Instruções</b>: <i>If + presente, imperativo</i> — <i>If the paint dries, <b>wash</b> it with soap.</i>",
+  es="<b>Condicional cero: if + presente, presente</b><br>• Para <b>verdades generales</b>, hechos científicos y cosas que pasan <b>siempre</b>.<br>• <i>If you <b>mix</b> red and blue, you <b>get</b> purple.</i><br>• <i>If acrylic paint <b>dries</b>, it <b>doesn't come</b> out.</i>" + HR +
+     "<b>if = when</b> en el condicional cero<br>• <i><b>If / When</b> you add white, it becomes lighter.</i> (siempre)<br>• Hábitos: <i>My mum <b>gets</b> angry <b>if</b> I <b>ruin</b> my clothes.</i>" + HR +
+     "<b>Cero × primer condicional</b><br>• Cero (siempre verdad): <i>If you <b>heat</b> ice, it <b>melts</b>.</i><br>• Primero (situación concreta en el futuro): <i>If you <b>leave</b> the ice cream in the sun, it<b>'ll melt</b>.</i>" + HR +
+     "<b>Instrucciones</b>: <i>If + presente, imperativo</i> — <i>If the paint dries, <b>wash</b> it with soap.</i>",
+  en="<b>if + present, present</b> — general truths and things that always happen: <i>If you mix red and blue, you get purple.</i>" + HR +
+     "<i>if = when</i>: <i>If / When you add white, it becomes lighter. My mum gets angry if I ruin my clothes.</i>" + HR +
+     "Zero (always): <i>If you heat ice, it melts.</i> × First (one situation): <i>If you leave it in the sun, it'll melt.</i>" + HR +
+     "Instructions: <i>If the paint dries, wash it with soap.</i>",
+ ),
+ leitura=dict(
+  tit="Kitchen science: why does it happen?",
+  texto="Cooking is full of science. Here are some everyday kitchen facts — and the reasons behind them.\nIf you cut an onion, your eyes water. When you cut it, the onion releases a gas that reacts with the water in your eyes and makes them sting. If you put the onion in the fridge for half an hour before you cut it, the gas is weaker.\nIf you add salt to water, it boils at a slightly higher temperature. That's why some chefs say pasta cooks better in salty water — although the difference is very small.\nIf you leave a cut apple in the air, it turns brown. Oxygen reacts with the chemicals inside the fruit. If you squeeze lemon juice on it, it stays white for longer, because the acid slows down the reaction.\nIf bread gets old, it becomes hard. Surprisingly, this isn't because it dries out. The starch inside changes its structure. If you heat old bread in the oven for a few minutes, it becomes soft again — at least for a while.\nAnd finally, if you open the oven door too often while you're baking a cake, it doesn't rise properly. Every time you open the door, the temperature drops quickly. So be patient — and keep that door closed!",
+  perguntas=[
+   ["Why do your eyes water when you cut an onion?", "The onion releases a gas.", ["The onion releases a gas.", "The knife is sharp.", "Onions are cold."]],
+   ["What happens if you add salt to water?", "It boils at a slightly higher temperature.", ["It boils at a slightly higher temperature.", "It boils much faster.", "It never boils."]],
+   ["How can you keep a cut apple white for longer?", "squeeze lemon juice on it", ["squeeze lemon juice on it", "put it in the sun", "add salt"]],
+   ["Why does old bread become hard?", "The starch changes its structure.", ["The starch changes its structure.", "It dries out completely.", "It gets cold."]],
+   ["What happens if you open the oven door too often?", "The cake doesn't rise properly.", ["The cake doesn't rise properly.", "The cake burns.", "The cake cooks faster."]],
+  ],
+  glossario=[["water (eyes)", "lacrimejar", "llorar (los ojos)", "produce tears"], ["release", "liberar, soltar", "liberar", "let something come out"], ["sting", "arder", "escocer", "feel a sharp pain"], ["squeeze", "espremer", "exprimir", "press hard to get liquid out"], ["rise (a cake)", "crescer (bolo)", "subir (bizcocho)", "become bigger in the oven"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva dicas e fatos gerais sobre um assunto que você conhece (cozinha, plantas, animais, tecnologia, esporte) em cerca de 100 palavras. Use o condicional zero pelo menos 5 vezes e uma instrução com if + imperativo.",
+   es="Escribe consejos y hechos generales sobre un tema que conozcas (cocina, plantas, animales, tecnología, deporte) en unas 100 palabras. Usa el condicional cero al menos 5 veces y una instrucción con if + imperativo.",
+   en="Write tips and general facts about a topic you know (cooking, plants, animals, technology, sport) in about 100 words. Use the zero conditional at least 5 times and one instruction with if + imperative."),
+  min=90, usar=["If you", "it", "When you", "If your"],
+  modelo="I've been growing plants on my balcony for three years, and I've learned a lot. If you water most plants too much, their roots get rotten. If the leaves turn yellow, it usually means they're getting too much water. If they go brown and dry, they need more. When you put a plant in a dark corner, it grows towards the light, so turn the pot every week. If your plant has small white insects, spray it with water and a little soap. And if you talk to your plants, they don't grow faster — but you feel happier!",
+  dicas=dict(pt="If you…, it / they… · If the leaves…, it usually means… · When you…, … · If your… has…, + imperativo · And if you…, …", es="If you…, it / they… · If the leaves…, it usually means… · When you…, … · If your… has…, + imperativo · And if you…, …", en="If you…, it / they… · If the leaves…, it usually means… · When you…, … · If your… has…, + imperative · And if you…, …"),
+ ),
+ ex=[
+  ["What happens if you ___ red and blue?", "mix", ["mix", "mixed", "will mix"]],
+  ["If you mix red and blue, you ___ purple.", "get", ["get", "got", "would get"]],
+  ["If you add white, it ___ lighter.", "becomes", ["becomes", "became", "would become"]],
+  ["If you add black, it gets ___.", "darker", ["darker", "darkest", "more dark"]],
+  ["What happens if you leave the brushes in water all ___?", "night", ["night", "the night of", "nights"]],
+  ["They get ___.", "ruined", ["ruined", "ruin", "ruins"]],
+  ["Always wash them and lay them ___.", "flat", ["flat", "flatly", "flats"]],
+  ["If acrylic paint dries, it doesn't come ___.", "out", ["out", "off of", "away of"]],
+  ["So wear an ___!", "apron", ["apron", "uniform of", "aprons"]],
+  ["If you put salt on a fresh ___, it comes out.", "stain", ["stain", "stair", "stamp"]],
+  ["That ___ for wine, not paint.", "works", ["works", "functions of", "work"]],
+  ["My mum gets angry if I ___ my clothes!", "ruin", ["ruin", "ruined", "will ruin"]],
+ ],
+ ex2=[
+  ["If you heat water to 100°C, it ___.", "boils", ["boils", "will boil", "boiled"]],
+  ["Plants die if they ___ get any water.", "don't", ["don't", "won't", "didn't"]],
+  ["If you ___ the wrong button, the machine stops.", "press", ["press", "pressed", "will press"]],
+  ["Ice ___ if you leave it in the sun.", "melts", ["melts", "melted", "would melt"]],
+  ["If my dog sees a cat, it always ___.", "barks", ["barks", "barked", "would bark"]],
+  ["If the screen goes black, ___ the computer.", "restart", ["restart", "restarts", "you restart of"]],
+  ["When it ___, the streets get wet.", "rains", ["rains", "rained", "will rain"]],
+  ["If you don't sleep enough, you ___ tired.", "feel", ["feel", "felt", "would feel"]],
+ ],
+ falar=[
+  ["What happens if you mix red and blue?", "O que acontece se você mistura vermelho e azul?", "¿Qué pasa si mezclas rojo y azul?"],
+  ["If you mix red and blue, you get purple.", "Se você mistura vermelho e azul, dá roxo.", "Si mezclas rojo y azul, sale morado."],
+  ["If you add white to any colour, it becomes lighter.", "Se você acrescenta branco a qualquer cor, ela fica mais clara.", "Si añades blanco a cualquier color, se vuelve más claro."],
+  ["If you add black, it gets darker.", "Se você acrescenta preto, fica mais escura.", "Si añades negro, se oscurece."],
+  ["They get ruined. The hairs bend.", "Eles estragam. Os pelos entortam.", "Se estropean. Los pelos se doblan."],
+  ["When you finish, always wash them and lay them flat.", "Quando terminarem, sempre lavem e deixem deitados.", "Cuando terminéis, lavadlos siempre y dejadlos en horizontal."],
+  ["If acrylic paint dries, it doesn't come out.", "Se a tinta acrílica seca, não sai.", "Si la pintura acrílica se seca, no sale."],
+  ["So wear an apron!", "Então usem avental!", "¡Así que poneos el delantal!"],
+  ["If you put salt on a fresh stain, it comes out.", "Se você coloca sal numa mancha fresca, ela sai.", "Si echas sal en una mancha reciente, sale."],
+  ["My mum gets angry if I ruin my clothes!", "A minha mãe fica brava se eu estrago a roupa!", "¡Mi madre se enfada si me estropeo la ropa!"],
+ ],
+ trans=[
+  ["neg", "If paint dries, it comes out.", ["If paint dries, it doesn't come out.", "If paint dries, it does not come out."]],
+  ["perg", "If you mix red and blue, you get purple.", ["Do you get purple if you mix red and blue?", "If you mix red and blue, do you get purple?"]],
+  ["sujeito", "My mum gets angry if I ruin my clothes.", ["My dad gets angry if I ruin my clothes."], "My dad"],
+  ["corrigir", "If you mix red and blue, you got purple.", ["If you mix red and blue, you get purple."]],
+  ["corrigir", "If you heat ice, it melted.", ["If you heat ice, it melts."]],
+  ["corrigir", "If the screen goes black, you restart the computer, please.", ["If the screen goes black, restart the computer, please."]],
+  ["corrigir", "Plants die if they won't get water.", ["Plants die if they don't get water."]],
+  ["completar", "(Se você mistura vermelho e azul, dá roxo) ___.", ["If you mix red and blue, you get purple.", "When you mix red and blue, you get purple."]],
+  ["completar", "(Se a tinta seca, não sai) ___.", ["If the paint dries, it doesn't come out.", "If paint dries, it doesn't come out."]],
+  ["completar", "(Se você aquece gelo, ele derrete) ___.", ["If you heat ice, it melts.", "When you heat ice, it melts."]],
+ ],
+))
+
+L.append(dict(
+ id=492, tit="As long as you're home by midnight", pt="as long as, provided (that), unless", es="as long as, provided (that), unless", en="as long as, provided (that) and unless",
+ cenas=[dict(pt="Pedindo para sair", es="Pidiendo permiso para salir", en="Asking to go out"), dict(pt="O carro emprestado", es="El coche prestado", en="Borrowing the car")],
+ dlg=[
+  ["Jade", "Mum, can I go to Tina's party on Saturday?", "Mãe, posso ir na festa da Tina no sábado?", "Mamá, ¿puedo ir a la fiesta de Tina el sábado?"],
+  ["Mum", "You can go as long as you're home by midnight.", "Pode ir, contanto que esteja em casa até a meia-noite.", "Puedes ir siempre que estés en casa a medianoche."],
+  ["Jade", "Midnight? The party doesn't even start until nine!", "Meia-noite? A festa nem começa antes das nove!", "¿A medianoche? ¡Si la fiesta no empieza hasta las nueve!"],
+  ["Mum", "OK, half past twelve, provided that Dad picks you up.", "Tá, meia-noite e meia, desde que o pai vá te buscar.", "Vale, a las doce y media, siempre y cuando papá vaya a recogerte."],
+  ["Jade", "Can I sleep at Tina's house instead?", "Posso dormir na casa da Tina em vez disso?", "¿Puedo dormir en casa de Tina en su lugar?"],
+  ["Mum", "Not unless I speak to her parents first.", "Só se eu falar com os pais dela antes.", "No, a menos que hable antes con sus padres."],
+  ["Jade", "Fine. I'll give you their number.", "Tá bom. Eu te passo o número deles.", "Vale. Te doy su número."],
+  ["Mum", "And you're not going unless your homework is finished.", "E você não vai se o dever de casa não estiver terminado.", "Y no vas a menos que tengas los deberes hechos."],
+ ],
+ cena2=[
+  ["Jade", "Dad, could I borrow the car next week?", "Pai, eu poderia pegar o carro emprestado semana que vem?", "Papá, ¿me dejas el coche la semana que viene?"],
+  ["Dad", "Provided you fill the tank, yes.", "Desde que você encha o tanque, sim.", "Siempre que llenes el depósito, sí."],
+  ["Jade", "And as long as I drive carefully, of course.", "E contanto que eu dirija com cuidado, claro.", "Y siempre que conduzca con cuidado, claro."],
+  ["Dad", "Exactly. You've learned the rules!", "Exatamente. Você aprendeu as regras!", "Exacto. ¡Ya te sabes las normas!"],
+ ],
+ voc=[
+  ["as long as", "contanto que", "siempre que", "only if"],
+  ["provided (that) / providing", "desde que", "siempre y cuando", "only if (more formal)"],
+  ["unless", "a não ser que, se… não", "a menos que", "if… not"],
+  ["not… unless", "só se", "no… a menos que", "only if"],
+  ["be home by", "estar em casa até", "estar en casa para", "arrive home not later than"],
+  ["not even", "nem", "ni siquiera", "used to show surprise"],
+  ["pick (someone) up", "buscar (alguém)", "recoger (a alguien)", "collect someone by car"],
+  ["sleep at someone's house", "dormir na casa de alguém", "dormir en casa de alguien", "stay the night"],
+  ["instead", "em vez disso", "en su lugar", "as an alternative"],
+  ["parents", "pais", "padres", "mother and father"],
+  ["Fine.", "Tá bom.", "Vale.", "OK (sometimes not very happy)"],
+  ["homework", "dever de casa", "deberes", "school work you do at home"],
+  ["borrow", "pegar emprestado", "pedir prestado", "use something and give it back"],
+  ["fill the tank", "encher o tanque", "llenar el depósito", "put petrol in the car"],
+  ["carefully", "com cuidado", "con cuidado", "in a careful way"],
+  ["condition", "condição", "condición", "something that must happen first"],
+ ],
+ gram=dict(
+  pt="<b>as long as / provided (that) / providing (that)</b> = contanto que, desde que (condição forte)<br>• <i>You can go <b>as long as</b> you<b>'re</b> home by midnight.</i><br>• <i><b>Provided (that)</b> Dad <b>picks</b> you up.</i> · <i><b>Providing</b> you <b>fill</b> the tank.</i><br>• Depois deles: <b>presente</b> com sentido de futuro (como <i>if</i>)." + HR +
+     "<b>unless</b> = if… not (a não ser que)<br>• <i>You're not going <b>unless</b> your homework <b>is</b> finished.</i> = <i>…if your homework <b>isn't</b> finished.</i><br>• <i><b>Not unless</b> I speak to her parents.</i> = só se eu falar com eles." + HR +
+     "<b>Atenção</b><br>• ✘ <i>unless you don't finish</i> (dupla negativa) → ✔ <i>unless you finish</i> / <i>if you don't finish</i><br>• ✘ <i>as long as you will be home</i> → ✔ <i>as long as you <b>are</b> home</i>" + HR +
+     "<b>Com o segundo condicional</b>: <i>I'd lend you my car <b>as long as</b> you <b>drove</b> carefully.</i> · <i>I wouldn't go <b>unless</b> you <b>came</b> too.</i>",
+  es="<b>as long as / provided (that) / providing (that)</b> = siempre que, siempre y cuando (condición fuerte)<br>• <i>You can go <b>as long as</b> you<b>'re</b> home by midnight.</i><br>• <i><b>Provided (that)</b> Dad <b>picks</b> you up.</i> · <i><b>Providing</b> you <b>fill</b> the tank.</i><br>• Después de ellos: <b>presente</b> con sentido de futuro (como <i>if</i>)." + HR +
+     "<b>unless</b> = if… not (a menos que)<br>• <i>You're not going <b>unless</b> your homework <b>is</b> finished.</i> = <i>…if your homework <b>isn't</b> finished.</i><br>• <i><b>Not unless</b> I speak to her parents.</i> = solo si hablo con ellos." + HR +
+     "<b>Ojo</b><br>• ✘ <i>unless you don't finish</i> (doble negación) → ✔ <i>unless you finish</i> / <i>if you don't finish</i><br>• ✘ <i>as long as you will be home</i> → ✔ <i>as long as you <b>are</b> home</i>" + HR +
+     "<b>Con el segundo condicional</b>: <i>I'd lend you my car <b>as long as</b> you <b>drove</b> carefully.</i> · <i>I wouldn't go <b>unless</b> you <b>came</b> too.</i>",
+  en="<b>as long as / provided (that) / providing</b> = only if: <i>You can go as long as you're home by midnight. Provided Dad picks you up…</i>" + HR +
+     "<b>unless</b> = if… not: <i>You're not going unless your homework is finished. Not unless I speak to her parents.</i>" + HR +
+     "✘ <i>unless you don't</i> · ✘ <i>as long as you will be</i>" + HR +
+     "Second conditional: <i>I'd lend you my car as long as you drove carefully.</i>",
+ ),
+ leitura=dict(
+  tit="Renting a flat: read the small print!",
+  texto="Before you sign a rental contract, it's important to understand the conditions. Here are some typical rules from a flat contract in London — and what they really mean.\n\"Pets are allowed provided that the landlord gives written permission.\" You can have a cat or a dog, but only if the landlord agrees in writing. A text message usually isn't enough.\n\"The deposit will be returned in full, as long as the flat is left in the same condition.\" You'll get all your money back when you leave, but only if nothing is damaged. Take photos on your first day — they're your evidence!\n\"Tenants may not redecorate unless the landlord agrees.\" You can't paint the walls or put up shelves if the landlord says no.\n\"The contract can be ended early providing the tenant gives two months' notice.\" If you want to leave before the end of the contract, you have to tell the landlord two months before.\n\"Rent increases will not happen unless both parties agree.\" The landlord can't suddenly raise the rent without your agreement.\nAs a general rule, don't sign anything unless you understand every word. If something isn't clear, ask — and if the landlord won't answer, that might be a warning sign.",
+  perguntas=[
+   ["When can you have a pet?", "provided the landlord gives written permission", ["provided the landlord gives written permission", "always", "never"]],
+   ["When will you get your deposit back in full?", "as long as the flat is in the same condition", ["as long as the flat is in the same condition", "after one year", "if you pay extra"]],
+   ["Why should you take photos on your first day?", "as evidence", ["as evidence", "to send to friends", "for the landlord's website"]],
+   ["How much notice must you give to end the contract early?", "two months", ["two months", "two weeks", "one year"]],
+   ["What is the general rule?", "Don't sign anything unless you understand every word.", ["Don't sign anything unless you understand every word.", "Always sign quickly.", "Never rent a flat."]],
+  ],
+  glossario=[["small print", "letras miúdas", "letra pequeña", "important details in small writing in a contract"], ["landlord", "senhorio, proprietário", "casero, arrendador", "the owner who rents a home to you"], ["deposit", "caução, depósito", "fianza", "money you pay at the start and get back later"], ["tenant", "inquilino", "inquilino", "a person who rents a home"], ["notice", "aviso prévio", "preaviso", "a warning that something will happen"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Você vai emprestar algo (o seu apartamento, o carro, um equipamento caro) para um amigo. Escreva as suas condições (cerca de 100 palavras) usando as long as, provided (that), unless e not… unless.",
+   es="Vas a prestar algo (tu piso, el coche, un aparato caro) a un amigo. Escribe tus condiciones (unas 100 palabras) usando as long as, provided (that), unless y not… unless.",
+   en="You're going to lend something (your flat, your car, an expensive piece of equipment) to a friend. Write your conditions (about 100 words) using as long as, provided (that), unless and not… unless."),
+  min=90, usar=["as long as", "provided", "unless", "Not unless"],
+  modelo="Hi Teo,\nOf course you can stay in my flat while I'm away, as long as you look after my plants. Please water them every two days, unless it's very rainy — then once a week is enough. You can use my bike provided that you lock it every time you leave it. Can you have friends over? Yes, as long as there are no big parties and you keep the music low after ten. And my cat? Please don't let her go outside unless you're with her. Can you use my car? Not unless my insurance company agrees!\nThanks,\nBia",
+  dicas=dict(pt="Of course you can…, as long as you… · … unless… · You can use my… provided that you… · Can you…? Yes, as long as… · Please don't… unless… · Can you…? Not unless…", es="Of course you can…, as long as you… · … unless… · You can use my… provided that you… · Can you…? Yes, as long as… · Please don't… unless… · Can you…? Not unless…", en="Of course you can…, as long as you… · … unless… · You can use my… provided that you… · Can you…? Yes, as long as… · Please don't… unless… · Can you…? Not unless…"),
+ ),
+ ex=[
+  ["You can go as ___ as you're home by midnight.", "long", ["long", "soon", "far"]],
+  ["The party doesn't ___ start until nine!", "even", ["even", "ever", "never"]],
+  ["Half past twelve, provided ___ Dad picks you up.", "that", ["that", "if of", "what"]],
+  ["Provided that Dad ___ you up.", "picks", ["picks", "will pick", "picked"]],
+  ["Can I sleep at Tina's house ___?", "instead", ["instead", "instead of", "in place"]],
+  ["Not ___ I speak to her parents first.", "unless", ["unless", "if", "until of"]],
+  ["Fine. I'll give you their ___.", "number", ["number", "numeral", "count"]],
+  ["You're not going unless your homework ___ finished.", "is", ["is", "isn't", "will be"]],
+  ["Could I ___ the car next week?", "borrow", ["borrow", "lend", "loan of"]],
+  ["Provided you fill the ___, yes.", "tank", ["tank", "tanker", "thank"]],
+  ["As long as I ___ carefully, of course.", "drive", ["drive", "will drive", "drove"]],
+  ["You've learned the ___!", "rules", ["rules", "rulers", "roles"]],
+ ],
+ ex2=[
+  ["I'll help you as long as you ___ me lunch!", "buy", ["buy", "will buy", "bought"]],
+  ["You can't come in ___ you have a ticket.", "unless", ["unless", "if", "as long as"]],
+  ["We'll go to the beach provided it ___ rain.", "doesn't", ["doesn't", "won't", "isn't"]],
+  ["___ you work hard, you'll pass.", "As long as", ["As long as", "Unless", "Even of"]],
+  ["Don't call me unless it's ___.", "urgent", ["urgent", "urgency", "urgently"]],
+  ["She won't sign the contract unless her lawyer ___ it first.", "reads", ["reads", "doesn't read", "will read"]],
+  ["Providing the weather is good, we'll ___ a picnic.", "have", ["have", "had", "having"]],
+  ["I'd lend you my car as long as you ___ carefully.", "drove", ["drove", "driving", "will drive"]],
+ ],
+ falar=[
+  ["Mum, can I go to Tina's party on Saturday?", "Mãe, posso ir na festa da Tina no sábado?", "Mamá, ¿puedo ir a la fiesta de Tina el sábado?"],
+  ["You can go as long as you're home by midnight.", "Pode ir, contanto que esteja em casa até a meia-noite.", "Puedes ir siempre que estés en casa a medianoche."],
+  ["The party doesn't even start until nine!", "A festa nem começa antes das nove!", "¡Si la fiesta no empieza hasta las nueve!"],
+  ["OK, half past twelve, provided that Dad picks you up.", "Tá, meia-noite e meia, desde que o pai vá te buscar.", "Vale, a las doce y media, siempre y cuando papá vaya a recogerte."],
+  ["Can I sleep at Tina's house instead?", "Posso dormir na casa da Tina em vez disso?", "¿Puedo dormir en casa de Tina en su lugar?"],
+  ["Not unless I speak to her parents first.", "Só se eu falar com os pais dela antes.", "No, a menos que hable antes con sus padres."],
+  ["You're not going unless your homework is finished.", "Você não vai se o dever de casa não estiver terminado.", "No vas a menos que tengas los deberes hechos."],
+  ["Dad, could I borrow the car next week?", "Pai, eu poderia pegar o carro emprestado semana que vem?", "Papá, ¿me dejas el coche la semana que viene?"],
+  ["Provided you fill the tank, yes.", "Desde que você encha o tanque, sim.", "Siempre que llenes el depósito, sí."],
+  ["As long as I drive carefully, of course.", "Contanto que eu dirija com cuidado, claro.", "Siempre que conduzca con cuidado, claro."],
+ ],
+ trans=[
+  ["neg", "You can borrow the car.", ["You can't borrow the car.", "You cannot borrow the car."]],
+  ["perg", "I can borrow the car.", ["Can I borrow the car?"]],
+  ["sujeito", "You can go as long as you're home by midnight.", ["She can go as long as she's home by midnight.", "She can go as long as she is home by midnight."], "She"],
+  ["corrigir", "You can go as long as you will be home by midnight.", ["You can go as long as you're home by midnight.", "You can go as long as you are home by midnight."]],
+  ["corrigir", "You're not going unless you don't finish your homework.", ["You're not going unless you finish your homework.", "You're not going if you don't finish your homework."]],
+  ["corrigir", "Provided that Dad will pick you up, you can stay.", ["Provided that Dad picks you up, you can stay."]],
+  ["corrigir", "I'll help you as long you buy me lunch.", ["I'll help you as long as you buy me lunch."]],
+  ["completar", "(Contanto que você esteja em casa até a meia-noite) ___.", ["As long as you're home by midnight.", "As long as you are home by midnight.", "Provided you're home by midnight."]],
+  ["completar", "(Só se eu falar com os pais dela) ___.", ["Not unless I speak to her parents.", "Only if I speak to her parents.", "Not unless I talk to her parents."]],
+  ["completar", "(Desde que você encha o tanque) ___.", ["Provided you fill the tank.", "Provided that you fill the tank.", "As long as you fill the tank."]],
+ ],
+))
+
+L.append(dict(
+ id=493, tit="Take some cash in case the card doesn't work", pt="in case × if", es="in case × if", en="in case or if?",
+ cenas=[dict(pt="Fazendo as malas", es="Haciendo las maletas", en="Packing"), dict(pt="Precaução ou condição?", es="¿Precaución o condición?", en="Precaution or condition?")],
+ dlg=[
+  ["Nora", "Have you packed everything for the trip?", "Você já arrumou tudo para a viagem?", "¿Has hecho ya la maleta para el viaje?"],
+  ["Matt", "Almost. I'm taking a jumper in case it gets cold at night.", "Quase. Vou levar uma blusa caso esfrie à noite.", "Casi. Me llevo un jersey por si refresca por la noche."],
+  ["Nora", "Good idea. And take some cash in case the card doesn't work.", "Boa ideia. E leva um pouco de dinheiro caso o cartão não funcione.", "Buena idea. Y llévate algo de efectivo por si no funciona la tarjeta."],
+  ["Matt", "I've got fifty euros. Should I take my old phone too, in case I lose this one?", "Tenho cinquenta euros. Devo levar o meu celular velho também, caso eu perca este?", "Tengo cincuenta euros. ¿Me llevo también el móvil viejo, por si pierdo este?"],
+  ["Nora", "That's a bit much! But write down my number in case your battery dies.", "Isso é um pouco demais! Mas anota o meu número caso a sua bateria acabe.", "¡Eso es un poco exagerado! Pero apunta mi número por si se te acaba la batería."],
+  ["Matt", "OK. And if it rains, I'll buy an umbrella there.", "Tá. E se chover, eu compro um guarda-chuva lá.", "Vale. Y si llueve, me compro un paraguas allí."],
+  ["Nora", "Why not take one now, just in case?", "Por que não leva um agora, só por precaução?", "¿Por qué no te llevas uno ya, por si acaso?"],
+  ["Matt", "Because my suitcase is already full!", "Porque a minha mala já está cheia!", "¡Porque ya tengo la maleta llena!"],
+ ],
+ cena2=[
+  ["Nora", "Here's a spare key in case you get back before me.", "Toma uma chave reserva caso você volte antes de mim.", "Toma una llave de repuesto por si vuelves antes que yo."],
+  ["Matt", "Thanks. If I get back first, I'll start dinner.", "Valeu. Se eu voltar primeiro, começo o jantar.", "Gracias. Si vuelvo yo primero, empiezo la cena."],
+  ["Nora", "Perfect. And I'll buy bread in case we run out.", "Perfeito. E eu compro pão caso acabe.", "Perfecto. Y compro pan por si se nos acaba."],
+  ["Matt", "We always run out of bread!", "O pão sempre acaba!", "¡Siempre se nos acaba el pan!"],
+ ],
+ voc=[
+  ["pack", "arrumar a mala", "hacer la maleta", "put things in a bag for a trip"],
+  ["in case", "caso, para o caso de", "por si", "because something might happen"],
+  ["just in case", "só por precaução", "por si acaso", "as a precaution"],
+  ["jumper", "blusa de lã, suéter", "jersey", "a warm piece of clothing"],
+  ["get cold", "esfriar", "refrescar, hacer frío", "become cold"],
+  ["cash", "dinheiro (em espécie)", "efectivo", "notes and coins"],
+  ["card", "cartão", "tarjeta", "a bank card"],
+  ["lose (lost)", "perder", "perder", "not be able to find"],
+  ["That's a bit much!", "Isso é um pouco demais!", "¡Es un poco exagerado!", "that's too much"],
+  ["write down", "anotar", "apuntar", "write on paper"],
+  ["the battery dies", "a bateria acaba", "se acaba la batería", "the phone has no power"],
+  ["umbrella", "guarda-chuva", "paraguas", "a thing that protects you from rain"],
+  ["suitcase", "mala", "maleta", "a bag for clothes when you travel"],
+  ["spare key", "chave reserva", "llave de repuesto", "an extra key"],
+  ["get back", "voltar", "volver", "return"],
+  ["run out (of)", "acabar, ficar sem", "acabarse, quedarse sin", "have no more of something"],
+ ],
+ gram=dict(
+  pt="<b>in case</b> = <b>como precaução</b>, para o caso de algo acontecer<br>• <i>Take some cash <b>in case</b> the card <b>doesn't work</b>.</i> (leve <b>agora</b>, porque talvez o cartão não funcione)<br>• <i>I'm taking a jumper <b>in case</b> it <b>gets</b> cold.</i>" + HR +
+     "<b>if</b> = <b>condição</b>: faço algo só <b>se</b> acontecer<br>• <i><b>If</b> it <b>rains</b>, I<b>'ll buy</b> an umbrella there.</i> (compro só se chover)<br>• Compare: <i>I'll take an umbrella <b>in case</b> it rains.</i> (levo agora, chova ou não)" + HR +
+     "<b>Forma</b>: depois de <i>in case</i> → <b>presente</b> (sentido de futuro) · ✘ <i>in case it will rain</i><br>• <b>just in case</b> no fim da frase: <i>Take one now, just in case.</i>" + HR +
+     "<b>Em português</b>: <i>\"caso\"</i> pode ser <i>if</i> ou <i>in case</i>. Pergunte-se: é uma <b>precaução</b> (faço agora) ou uma <b>condição</b> (faço só se acontecer)?",
+  es="<b>in case</b> = <b>como precaución</b>, por si pasa algo<br>• <i>Take some cash <b>in case</b> the card <b>doesn't work</b>.</i> (llévalo <b>ahora</b>, porque quizá la tarjeta no funcione)<br>• <i>I'm taking a jumper <b>in case</b> it <b>gets</b> cold.</i>" + HR +
+     "<b>if</b> = <b>condición</b>: hago algo solo <b>si</b> pasa<br>• <i><b>If</b> it <b>rains</b>, I<b>'ll buy</b> an umbrella there.</i> (lo compro solo si llueve)<br>• Compara: <i>I'll take an umbrella <b>in case</b> it rains.</i> (lo llevo ya, llueva o no)" + HR +
+     "<b>Forma</b>: después de <i>in case</i> → <b>presente</b> (sentido de futuro) · ✘ <i>in case it will rain</i><br>• <b>just in case</b> al final de la frase: <i>Take one now, just in case.</i>" + HR +
+     "<b>En español</b>: <i>\"por si\"</i> = <i>in case</i>; <i>\"si\"</i> = <i>if</i>. Pregúntate: ¿es una <b>precaución</b> (lo hago ahora) o una <b>condición</b> (lo hago solo si pasa)?",
+  en="<b>in case</b> = as a precaution: <i>Take some cash in case the card doesn't work.</i> (take it now)" + HR +
+     "<b>if</b> = a condition: <i>If it rains, I'll buy an umbrella there.</i> (only if it happens)" + HR +
+     "<i>in case</i> + present · ✘ <i>in case it will rain</i> · <i>just in case</i>",
+ ),
+ leitura=dict(
+  tit="What's in your emergency kit?",
+  texto="Emergency services in many countries advise every family to prepare an emergency kit — a bag with essential things in case of a power cut, a flood or a storm. But what should you put in it?\nWater is the most important thing. Experts suggest keeping three litres per person per day for at least three days, in case the water supply is cut off.\nNext, food that doesn't need cooking: tins, nuts, dried fruit and energy bars. Remember a tin opener, in case your tins don't have easy-open lids!\nA torch and extra batteries are essential in case the electricity goes off at night. A wind-up radio is also useful, because you'll need information if the phone network stops working.\nKeep a small first-aid kit and enough of any medicine your family takes for a week, in case you can't get to a pharmacy.\nPut copies of important documents — passports, insurance papers — in a waterproof bag, in case your house is damaged.\nFinally, keep some cash in small notes, in case card machines don't work.\nIf you never need your kit, great! But if something does happen, you'll be very glad you prepared it — just in case.",
+  perguntas=[
+   ["What is the most important thing in an emergency kit?", "water", ["water", "a radio", "cash"]],
+   ["Why do you need a tin opener?", "in case the tins don't have easy-open lids", ["in case the tins don't have easy-open lids", "to cook food", "to repair things"]],
+   ["Why is a wind-up radio useful?", "You'll need information if the phone network stops.", ["You'll need information if the phone network stops.", "It plays music.", "It charges phones."]],
+   ["Where should you keep copies of documents?", "in a waterproof bag", ["in a waterproof bag", "in the car", "online only"]],
+   ["Why should you keep cash in small notes?", "in case card machines don't work", ["in case card machines don't work", "to pay the emergency services", "because it's lighter"]],
+  ],
+  glossario=[["power cut", "queda de energia", "apagón", "when the electricity stops"], ["supply", "abastecimento", "suministro", "the system that provides something"], ["torch", "lanterna", "linterna", "a small light you carry"], ["first-aid kit", "kit de primeiros socorros", "botiquín", "a box with things to treat small injuries"], ["waterproof", "à prova d'água", "impermeable", "that water can't go through"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Você vai fazer uma viagem ou acampar. Escreva (cerca de 100 palavras) o que você vai levar e por quê, usando in case pelo menos 4 vezes, just in case e if para uma condição.",
+   es="Vas a hacer un viaje o ir de acampada. Escribe (unas 100 palabras) qué vas a llevar y por qué, usando in case al menos 4 veces, just in case e if para una condición.",
+   en="You're going on a trip or camping. Write (about 100 words) what you're going to take and why, using in case at least 4 times, just in case and if for a condition."),
+  min=90, usar=["in case", "just in case", "If", "I'm taking"],
+  modelo="Next weekend I'm going camping in the mountains with my cousins, and I'm a very careful person! I'm taking a warm sleeping bag in case it gets cold at night, and a raincoat in case it rains. I'm also packing extra socks in case my feet get wet in the river. I'll take a power bank in case my phone battery dies, because I want to take lots of photos. My cousin says I'm taking too much, but I'm bringing some plasters too, just in case. If the weather is terrible, we'll stay in a small hotel instead.",
+  dicas=dict(pt="Next weekend I'm going… · I'm taking… in case… · I'm also packing… in case… · I'll take… in case… · …, just in case · If…, we'll…", es="Next weekend I'm going… · I'm taking… in case… · I'm also packing… in case… · I'll take… in case… · …, just in case · If…, we'll…", en="Next weekend I'm going… · I'm taking… in case… · I'm also packing… in case… · I'll take… in case… · …, just in case · If…, we'll…"),
+ ),
+ ex=[
+  ["Have you ___ everything for the trip?", "packed", ["packed", "packaged", "package"]],
+  ["I'm taking a jumper in case it ___ cold at night.", "gets", ["gets", "will get", "got"]],
+  ["Take some ___ in case the card doesn't work.", "cash", ["cash", "cashes", "money of"]],
+  ["In case the card ___ work.", "doesn't", ["doesn't", "won't", "isn't"]],
+  ["Should I take my old phone, in case I ___ this one?", "lose", ["lose", "will lose", "lost"]],
+  ["That's a bit ___!", "much", ["much", "many", "more"]],
+  ["Write down my number in case your battery ___.", "dies", ["dies", "will die", "died"]],
+  ["___ it rains, I'll buy an umbrella there.", "If", ["If", "In case", "Unless"]],
+  ["Why not take one now, just in ___?", "case", ["case", "cause", "time"]],
+  ["My suitcase is ___ full!", "already", ["already", "yet", "still of"]],
+  ["Here's a ___ key in case you get back before me.", "spare", ["spare", "spear", "extra of"]],
+  ["I'll buy bread in case we run ___.", "out", ["out", "off", "away"]],
+ ],
+ ex2=[
+  ["Take a map in case you ___ lost.", "get", ["get", "will get", "got"]],
+  ["Call me ___ you need help. I'll come immediately.", "if", ["if", "in case", "unless"]],
+  ["I'll write it down in case I ___.", "forget", ["forget", "will forget", "forgot"]],
+  ["Bring a coat, just in ___.", "case", ["case", "time", "need"]],
+  ["She saved some money in case she ___ her job.", "lost", ["lost", "loses", "would lose"]],
+  ["___ you see Tom, tell him to call me.", "If", ["If", "In case", "Unless"]],
+  ["Keep the receipt in case you ___ to return it.", "need", ["need", "will need", "needed"]],
+  ["I'm leaving early in case there ___ traffic.", "is", ["is", "will be", "was"]],
+ ],
+ falar=[
+  ["Have you packed everything for the trip?", "Você já arrumou tudo para a viagem?", "¿Has hecho ya la maleta para el viaje?"],
+  ["I'm taking a jumper in case it gets cold at night.", "Vou levar uma blusa caso esfrie à noite.", "Me llevo un jersey por si refresca por la noche."],
+  ["Take some cash in case the card doesn't work.", "Leva um pouco de dinheiro caso o cartão não funcione.", "Llévate algo de efectivo por si no funciona la tarjeta."],
+  ["Should I take my old phone too, in case I lose this one?", "Devo levar o meu celular velho também, caso eu perca este?", "¿Me llevo también el móvil viejo, por si pierdo este?"],
+  ["Write down my number in case your battery dies.", "Anota o meu número caso a sua bateria acabe.", "Apunta mi número por si se te acaba la batería."],
+  ["If it rains, I'll buy an umbrella there.", "Se chover, eu compro um guarda-chuva lá.", "Si llueve, me compro un paraguas allí."],
+  ["Why not take one now, just in case?", "Por que não leva um agora, só por precaução?", "¿Por qué no te llevas uno ya, por si acaso?"],
+  ["Here's a spare key in case you get back before me.", "Toma uma chave reserva caso você volte antes de mim.", "Toma una llave de repuesto por si vuelves antes que yo."],
+  ["If I get back first, I'll start dinner.", "Se eu voltar primeiro, começo o jantar.", "Si vuelvo yo primero, empiezo la cena."],
+  ["We always run out of bread!", "O pão sempre acaba!", "¡Siempre se nos acaba el pan!"],
+ ],
+ trans=[
+  ["neg", "I'm taking a jumper.", ["I'm not taking a jumper.", "I am not taking a jumper."]],
+  ["perg", "You've packed everything.", ["Have you packed everything?"]],
+  ["sujeito", "I'm taking a jumper in case it gets cold.", ["She's taking a jumper in case it gets cold.", "She is taking a jumper in case it gets cold."], "She"],
+  ["corrigir", "Take an umbrella in case it will rain.", ["Take an umbrella in case it rains."]],
+  ["corrigir", "In case you see Tom tomorrow, tell him to call me.", ["If you see Tom tomorrow, tell him to call me."]],
+  ["corrigir", "Take some cash in case of the card doesn't work.", ["Take some cash in case the card doesn't work."]],
+  ["corrigir", "Bring a coat, just in cause.", ["Bring a coat, just in case."]],
+  ["completar", "(Leva dinheiro caso o cartão não funcione) ___.", ["Take some cash in case the card doesn't work.", "Take cash in case the card doesn't work.", "Take money in case the card doesn't work."]],
+  ["completar", "(Só por precaução) Take an umbrella, ___.", ["just in case"]],
+  ["completar", "(Se chover, eu compro um guarda-chuva) ___.", ["If it rains, I'll buy an umbrella.", "If it rains, I will buy an umbrella."]],
+ ],
+))
+
+L.append(dict(
+ id=494, tit="I'd rather stay in tonight", pt="Preferências: would rather e would prefer", es="Preferencias: would rather y would prefer", en="Preferences: would rather and would prefer",
+ cenas=[dict(pt="Sexta à noite", es="Viernes por la noche", en="Friday night"), dict(pt="Escolhendo o restaurante", es="Eligiendo restaurante", en="Choosing a restaurant")],
+ dlg=[
+  ["Kim", "There's a new club in town. Do you want to go tonight?", "Abriu uma balada nova na cidade. Você quer ir hoje à noite?", "Han abierto una discoteca nueva. ¿Quieres ir esta noche?"],
+  ["Ben", "Honestly, I'd rather stay in. I'm exhausted after this week.", "Sinceramente, eu prefiro ficar em casa. Estou exausto depois desta semana.", "Sinceramente, prefiero quedarme en casa. Estoy agotado después de esta semana."],
+  ["Kim", "Would you prefer to see a film, then?", "Você prefere ver um filme, então?", "¿Prefieres ver una película, entonces?"],
+  ["Ben", "I'd prefer to watch something at home, if that's OK.", "Eu preferiria assistir alguma coisa em casa, se não tiver problema.", "Preferiría ver algo en casa, si te parece bien."],
+  ["Kim", "Fine. Would you rather order pizza or cook something?", "Tá bom. Você prefere pedir pizza ou cozinhar alguma coisa?", "Vale. ¿Prefieres pedir pizza o cocinar algo?"],
+  ["Ben", "I'd rather order pizza. I don't feel like cooking.", "Prefiro pedir pizza. Não estou a fim de cozinhar.", "Prefiero pedir pizza. No me apetece cocinar."],
+  ["Kim", "And the film? Comedy or thriller?", "E o filme? Comédia ou suspense?", "¿Y la película? ¿Comedia o thriller?"],
+  ["Ben", "I'd rather not watch anything scary. A comedy, please!", "Prefiro não assistir nada de terror. Uma comédia, por favor!", "Prefiero no ver nada de miedo. ¡Una comedia, por favor!"],
+ ],
+ cena2=[
+  ["Kim", "For Mum's birthday, would you prefer the Italian or the Japanese restaurant?", "Para o aniversário da mãe, você prefere o restaurante italiano ou o japonês?", "Para el cumpleaños de mamá, ¿prefieres el italiano o el japonés?"],
+  ["Ben", "I'd prefer the Italian. Mum doesn't like raw fish.", "Eu prefiro o italiano. A mãe não gosta de peixe cru.", "Prefiero el italiano. A mamá no le gusta el pescado crudo."],
+  ["Kim", "Good point. I'd rather book now than wait — it gets very busy.", "Bem lembrado. Prefiro reservar agora do que esperar — fica muito cheio.", "Buena observación. Prefiero reservar ahora que esperar: se llena mucho."],
+  ["Ben", "Go ahead. I'd rather you did it — you're better on the phone!", "Pode ir. Eu prefiro que você faça — você é melhor no telefone!", "Adelante. Prefiero que lo hagas tú: ¡se te da mejor el teléfono!"],
+ ],
+ voc=[
+  ["would rather ('d rather)", "preferiria, prefiro", "preferiría, prefiero", "would prefer (+ base form)"],
+  ["would prefer to", "preferiria", "preferiría", "would like more (+ to)"],
+  ["club", "balada, boate", "discoteca", "a place to dance at night"],
+  ["honestly", "sinceramente", "sinceramente", "to tell the truth"],
+  ["stay in", "ficar em casa", "quedarse en casa", "not go out"],
+  ["exhausted", "exausto", "agotado", "extremely tired"],
+  ["if that's OK", "se não tiver problema", "si te parece bien", "if you agree"],
+  ["order (food)", "pedir", "pedir", "ask a restaurant for food"],
+  ["feel like + -ing", "estar a fim de", "apetecer", "want to do"],
+  ["comedy", "comédia", "comedia", "a funny film"],
+  ["thriller", "suspense, thriller", "thriller", "an exciting film about crime or danger"],
+  ["scary", "assustador, de terror", "de miedo", "making you feel afraid"],
+  ["raw fish", "peixe cru", "pescado crudo", "fish that isn't cooked"],
+  ["book", "reservar", "reservar", "arrange a table in advance"],
+  ["get busy", "ficar cheio", "llenarse", "become full of people"],
+  ["preference", "preferência", "preferencia", "what you like better"],
+ ],
+ gram=dict(
+  pt="<b>would rather + verbo (sem to)</b> = preferiria<br>• <i>I<b>'d rather stay</b> in.</i> · Negativa: <i>I<b>'d rather not</b> watch anything scary.</i><br>• Pergunta: <i><b>Would</b> you <b>rather</b> order pizza <b>or</b> cook?</i><br>• Comparação: <i>I'd rather book now <b>than</b> wait.</i>" + HR +
+     "<b>would prefer + to + verbo</b> = preferiria (um pouco mais formal)<br>• <i>I<b>'d prefer to</b> watch something at home.</i><br>• Com substantivo: <i>I'd prefer <b>the Italian</b>.</i><br>• Negativa: <i>I'd prefer <b>not to</b> go.</i>" + HR +
+     "<b>prefer × would prefer</b><br>• <i>I <b>prefer</b> comedies.</i> (gosto em geral)<br>• <i>I<b>'d prefer</b> a comedy tonight.</i> (agora, nesta situação)<br>• <i>I prefer tea <b>to</b> coffee.</i> (prefer A <b>to</b> B)" + HR +
+     "<b>Atenção</b>: ✘ <i>I'd rather to stay</i> · ✘ <i>I'd prefer stay</i> · ✘ <i>I'd rather don't</i> → ✔ <i>I'd rather <b>not</b></i><br>• Avançado: <i>I'd rather <b>you did</b> it.</i> (prefiro que <b>você</b> faça — passado!)",
+  es="<b>would rather + verbo (sin to)</b> = preferiría<br>• <i>I<b>'d rather stay</b> in.</i> · Negativa: <i>I<b>'d rather not</b> watch anything scary.</i><br>• Pregunta: <i><b>Would</b> you <b>rather</b> order pizza <b>or</b> cook?</i><br>• Comparación: <i>I'd rather book now <b>than</b> wait.</i>" + HR +
+     "<b>would prefer + to + verbo</b> = preferiría (algo más formal)<br>• <i>I<b>'d prefer to</b> watch something at home.</i><br>• Con sustantivo: <i>I'd prefer <b>the Italian</b>.</i><br>• Negativa: <i>I'd prefer <b>not to</b> go.</i>" + HR +
+     "<b>prefer × would prefer</b><br>• <i>I <b>prefer</b> comedies.</i> (gusto en general)<br>• <i>I<b>'d prefer</b> a comedy tonight.</i> (ahora, en esta situación)<br>• <i>I prefer tea <b>to</b> coffee.</i> (prefer A <b>to</b> B)" + HR +
+     "<b>Ojo</b>: ✘ <i>I'd rather to stay</i> · ✘ <i>I'd prefer stay</i> · ✘ <i>I'd rather don't</i> → ✔ <i>I'd rather <b>not</b></i><br>• Avanzado: <i>I'd rather <b>you did</b> it.</i> (prefiero que lo hagas <b>tú</b> — ¡pasado!)",
+  en="<b>would rather + base form</b>: <i>I'd rather stay in. I'd rather not. Would you rather… or…? I'd rather book now than wait.</i>" + HR +
+     "<b>would prefer + to</b>: <i>I'd prefer to watch something at home. I'd prefer the Italian. I'd prefer not to.</i>" + HR +
+     "<i>I prefer comedies</i> (in general) × <i>I'd prefer a comedy tonight</i> · <i>prefer A to B</i>" + HR +
+     "✘ <i>'d rather to</i> · ✘ <i>'d prefer stay</i> · ✘ <i>'d rather don't</i> · <i>I'd rather you did it.</i>",
+ ),
+ leitura=dict(
+  tit="Would you rather…? The game that reveals your personality",
+  texto="\"Would you rather…?\" is one of the most popular party games in the world. The rules are simple: someone asks you to choose between two options, and you have to explain your choice. There are no right answers — but psychologists say the answers can reveal a lot about you.\nTake this classic question: \"Would you rather be able to fly or be invisible?\" According to some surveys, people who'd rather fly tend to be more adventurous and optimistic. People who'd prefer to be invisible are often more curious — or just more private!\nAnother favourite is: \"Would you rather live without music or without films?\" Most people find this one surprisingly hard. \"I'd rather lose films,\" says Jess, 24. \"I listen to music all day, but I'd rather not imagine a world without it.\"\nSome questions are funny: \"Would you rather have a nose that whistles every time you breathe, or hands that sing every time you clap?\" And some are serious: \"Would you rather know the date of your death or the way you'll die?\"\nTeachers also use the game in language classes, because it practises would rather, would prefer and the second conditional in a natural way. \"Students would rather play a game than do a grammar exercise,\" says English teacher Marcos Silva. \"And they learn more.\"",
+  perguntas=[
+   ["What do you have to do in the game?", "choose between two options and explain why", ["choose between two options and explain why", "answer questions correctly", "act out a story"]],
+   ["What are people who'd rather fly often like?", "adventurous and optimistic", ["adventurous and optimistic", "curious and private", "shy and quiet"]],
+   ["Which would Jess rather lose?", "films", ["films", "music", "both"]],
+   ["Which question is described as serious?", "knowing the date or the way you'll die", ["knowing the date or the way you'll die", "flying or being invisible", "a whistling nose or singing hands"]],
+   ["Why do teachers use the game?", "It practises grammar in a natural way.", ["It practises grammar in a natural way.", "It's very short.", "Students don't have to speak."]],
+  ],
+  glossario=[["reveal", "revelar", "revelar", "show something hidden"], ["adventurous", "aventureiro", "aventurero", "liking new and exciting experiences"], ["curious", "curioso", "curioso", "wanting to know things"], ["private", "reservado", "reservado", "not wanting to share personal things"], ["whistle", "assobiar", "silbar", "make a high sound by blowing"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Responda a três perguntas \"Would you rather…?\" (inventadas por você ou da leitura) em cerca de 100 palavras, explicando os seus motivos. Use would rather (+ than), would prefer to, I'd rather not e prefer… to…",
+   es="Contesta tres preguntas \"Would you rather…?\" (inventadas por ti o de la lectura) en unas 100 palabras, explicando tus motivos. Usa would rather (+ than), would prefer to, I'd rather not y prefer… to…",
+   en="Answer three \"Would you rather…?\" questions (your own or from the reading) in about 100 words, explaining your reasons. Use would rather (+ than), would prefer to, I'd rather not and prefer… to…"),
+  min=90, usar=["I'd rather", "than", "I'd prefer to", "I'd rather not"],
+  modelo="Would I rather live in the city or in the countryside? I'd rather live in the countryside, because I prefer fresh air to traffic and noise. Would I rather be famous or rich? Definitely rich! I'd rather not have photographers following me everywhere. I'd prefer to be able to travel without anybody recognising me. Would I rather lose my phone or my wallet? That's a hard one. I'd rather lose my wallet than my phone, because all my photos and contacts are on it. Although, to be honest, I'd prefer not to lose either of them!",
+  dicas=dict(pt="Would I rather…? I'd rather…, because I prefer… to… · Definitely…! I'd rather not… · I'd prefer to… · That's a hard one · I'd rather… than… · I'd prefer not to…", es="Would I rather…? I'd rather…, because I prefer… to… · Definitely…! I'd rather not… · I'd prefer to… · That's a hard one · I'd rather… than… · I'd prefer not to…", en="Would I rather…? I'd rather…, because I prefer… to… · Definitely…! I'd rather not… · I'd prefer to… · That's a hard one · I'd rather… than… · I'd prefer not to…"),
+ ),
+ ex=[
+  ["Honestly, I'd rather ___ in.", "stay", ["stay", "to stay", "staying"]],
+  ["Would you prefer ___ a film, then?", "to see", ["to see", "see", "seeing of"]],
+  ["I'd prefer to watch something at home, if that's ___.", "OK", ["OK", "good of", "agree"]],
+  ["Would you rather order pizza ___ cook something?", "or", ["or", "than", "and"]],
+  ["I don't feel like ___.", "cooking", ["cooking", "to cook", "cook"]],
+  ["I'd rather ___ watch anything scary.", "not", ["not", "don't", "no"]],
+  ["Would you prefer the Italian ___ the Japanese restaurant?", "or", ["or", "than", "to"]],
+  ["Mum doesn't like ___ fish.", "raw", ["raw", "row", "crude"]],
+  ["I'd rather book now ___ wait.", "than", ["than", "that", "then"]],
+  ["It gets very ___.", "busy", ["busy", "business", "busily"]],
+  ["I'd rather you ___ it.", "did", ["did", "do", "will do"]],
+  ["You're better ___ the phone!", "on", ["on", "in", "at"]],
+ ],
+ ex2=[
+  ["I'd rather ___ by train.", "go", ["go", "to go", "going"]],
+  ["She'd prefer ___ at home tonight.", "to stay", ["to stay", "stay", "staying of"]],
+  ["Would you rather have tea ___ coffee?", "or", ["or", "than", "to"]],
+  ["I prefer summer ___ winter.", "to", ["to", "than", "that"]],
+  ["I'd rather walk ___ take the bus.", "than", ["than", "to", "that"]],
+  ["They'd prefer ___ to go out tonight.", "not", ["not", "don't", "no"]],
+  ["I'd rather ___ talk about it.", "not", ["not", "don't", "to not"]],
+  ["I ___ comedies. I watch them all the time.", "prefer", ["prefer", "'d rather", "'d prefer"]],
+ ],
+ falar=[
+  ["There's a new club in town. Do you want to go tonight?", "Abriu uma balada nova na cidade. Você quer ir hoje à noite?", "Han abierto una discoteca nueva. ¿Quieres ir esta noche?"],
+  ["Honestly, I'd rather stay in.", "Sinceramente, eu prefiro ficar em casa.", "Sinceramente, prefiero quedarme en casa."],
+  ["Would you prefer to see a film, then?", "Você prefere ver um filme, então?", "¿Prefieres ver una película, entonces?"],
+  ["I'd prefer to watch something at home, if that's OK.", "Eu preferiria assistir alguma coisa em casa, se não tiver problema.", "Preferiría ver algo en casa, si te parece bien."],
+  ["Would you rather order pizza or cook something?", "Você prefere pedir pizza ou cozinhar alguma coisa?", "¿Prefieres pedir pizza o cocinar algo?"],
+  ["I'd rather order pizza. I don't feel like cooking.", "Prefiro pedir pizza. Não estou a fim de cozinhar.", "Prefiero pedir pizza. No me apetece cocinar."],
+  ["I'd rather not watch anything scary.", "Prefiro não assistir nada de terror.", "Prefiero no ver nada de miedo."],
+  ["I'd prefer the Italian. Mum doesn't like raw fish.", "Eu prefiro o italiano. A mãe não gosta de peixe cru.", "Prefiero el italiano. A mamá no le gusta el pescado crudo."],
+  ["I'd rather book now than wait.", "Prefiro reservar agora do que esperar.", "Prefiero reservar ahora que esperar."],
+  ["I'd rather you did it — you're better on the phone!", "Eu prefiro que você faça — você é melhor no telefone!", "Prefiero que lo hagas tú: ¡se te da mejor el teléfono!"],
+ ],
+ trans=[
+  ["neg", "I'd rather watch a thriller.", ["I'd rather not watch a thriller.", "I would rather not watch a thriller."]],
+  ["perg", "You'd rather order pizza.", ["Would you rather order pizza?"]],
+  ["sujeito", "I'd prefer to stay at home.", ["She'd prefer to stay at home.", "She would prefer to stay at home."], "She"],
+  ["corrigir", "I'd rather to stay in tonight.", ["I'd rather stay in tonight.", "I would rather stay in tonight."]],
+  ["corrigir", "I'd prefer stay at home.", ["I'd prefer to stay at home.", "I would prefer to stay at home."]],
+  ["corrigir", "I'd rather don't watch a horror film.", ["I'd rather not watch a horror film."]],
+  ["corrigir", "I prefer tea than coffee.", ["I prefer tea to coffee."]],
+  ["completar", "(Eu prefiro ficar em casa) ___.", ["I'd rather stay in.", "I'd rather stay at home.", "I'd prefer to stay at home."]],
+  ["completar", "(Você prefere pizza ou massa?) ___", ["Would you rather have pizza or pasta?", "Would you prefer pizza or pasta?", "Would you rather pizza or pasta?"]],
+  ["completar", "(Prefiro não falar sobre isso) ___.", ["I'd rather not talk about it.", "I'd prefer not to talk about it.", "I would rather not talk about it."]],
+ ],
+))
+
+L.append(dict(
+ id=495, tit="Should I take the job?", pt="Tomar decisões: prós e contras", es="Tomar decisiones: pros y contras", en="Making decisions: pros and cons",
+ cenas=[dict(pt="A oferta de emprego", es="La oferta de trabajo", en="The job offer"), dict(pt="A decisão", es="La decisión", en="The decision")],
+ dlg=[
+  ["Ana", "I've been offered a job in Barcelona. I can't decide whether to take it.", "Me ofereceram um emprego em Barcelona. Não consigo decidir se aceito.", "Me han ofrecido un trabajo en Barcelona. No me decido a aceptarlo."],
+  ["Hugo", "Let's look at the pros and cons. What are the advantages?", "Vamos ver os prós e os contras. Quais são as vantagens?", "Veamos los pros y los contras. ¿Cuáles son las ventajas?"],
+  ["Ana", "The salary is much higher, and it's a big step in my career.", "O salário é bem maior, e é um grande passo na minha carreira.", "El sueldo es mucho más alto y es un gran paso en mi carrera."],
+  ["Hugo", "And the disadvantages?", "E as desvantagens?", "¿Y los inconvenientes?"],
+  ["Ana", "On the other hand, I'd be far from my family, and rents in Barcelona are crazy.", "Por outro lado, eu ficaria longe da minha família, e os aluguéis em Barcelona são absurdos.", "Por otro lado, estaría lejos de mi familia, y los alquileres en Barcelona son una locura."],
+  ["Hugo", "Is it worth moving for the money?", "Vale a pena se mudar pelo dinheiro?", "¿Merece la pena mudarse por el dinero?"],
+  ["Ana", "Not only for the money. It's worth it for the experience too.", "Não só pelo dinheiro. Vale a pena pela experiência também.", "No solo por el dinero. Merece la pena también por la experiencia."],
+  ["Hugo", "Then I think you should go for it. If you don't like it, you can always come back.", "Então acho que você deveria arriscar. Se não gostar, sempre pode voltar.", "Entonces creo que deberías lanzarte. Si no te gusta, siempre puedes volver."],
+ ],
+ cena2=[
+  ["Ana", "OK, I've made up my mind. I'm going to accept!", "Tá, eu me decidi. Vou aceitar!", "Vale, ya me he decidido. ¡Voy a aceptar!"],
+  ["Hugo", "Great decision. When do you start?", "Ótima decisão. Quando você começa?", "Muy buena decisión. ¿Cuándo empiezas?"],
+  ["Ana", "In March. It's not worth looking for a flat yet — prices change every week.", "Em março. Não vale a pena procurar apartamento ainda — os preços mudam toda semana.", "En marzo. No merece la pena buscar piso todavía: los precios cambian cada semana."],
+  ["Hugo", "And there's no point worrying now. You'll find something!", "E não adianta se preocupar agora. Você vai achar alguma coisa!", "Y no tiene sentido preocuparse ahora. ¡Ya encontrarás algo!"],
+ ],
+ voc=[
+  ["be offered a job", "receber uma oferta de emprego", "ofrecerle a uno un trabajo", "someone asks you to work for them"],
+  ["can't decide whether to", "não conseguir decidir se", "no decidirse a", "not know if you should do something"],
+  ["pros and cons", "prós e contras", "pros y contras", "good and bad points"],
+  ["advantage", "vantagem", "ventaja", "a good point"],
+  ["disadvantage", "desvantagem", "inconveniente, desventaja", "a bad point"],
+  ["salary", "salário", "sueldo", "money you earn from a job"],
+  ["a big step", "um grande passo", "un gran paso", "an important change"],
+  ["career", "carreira", "carrera profesional", "your working life"],
+  ["on the other hand", "por outro lado", "por otro lado", "introducing the opposite idea"],
+  ["far from", "longe de", "lejos de", "at a big distance from"],
+  ["be worth + -ing", "valer a pena", "merecer la pena", "be useful or good enough to do"],
+  ["experience", "experiência", "experiencia", "knowledge you get from doing things"],
+  ["go for it", "arriscar, ir em frente", "lanzarse", "try something, take the chance"],
+  ["make up your mind", "decidir-se", "decidirse", "make a decision"],
+  ["accept", "aceitar", "aceptar", "say yes to an offer"],
+  ["there's no point + -ing", "não adianta", "no tiene sentido", "it's useless to"],
+ ],
+ gram=dict(
+  pt="<b>Pesar prós e contras</b><br>• <i>Let's look at the <b>pros and cons</b>. · The main <b>advantage</b> is… · One <b>disadvantage</b> is…</i><br>• <i><b>On the one hand</b>, … <b>On the other hand</b>, …</i>" + HR +
+     "<b>be worth + -ing / be worth it</b> = valer a pena<br>• <i>Is it <b>worth moving</b> for the money?</i> · <i>It's <b>worth it</b> for the experience.</i><br>• <i>It's <b>not worth looking</b> for a flat yet.</i> ✘ <i>It's worth to move</i>" + HR +
+     "<b>there's no point + -ing</b> = não adianta<br>• <i><b>There's no point worrying</b> now.</i> ✘ <i>no point to worry</i>" + HR +
+     "<b>Decidir</b><br>• <i>I <b>can't decide whether to</b> take it.</i> (whether + to + verbo)<br>• <i>I've <b>made up my mind</b>. · I've <b>decided to</b> accept. · <b>Go for it!</b></i>",
+  es="<b>Sopesar pros y contras</b><br>• <i>Let's look at the <b>pros and cons</b>. · The main <b>advantage</b> is… · One <b>disadvantage</b> is…</i><br>• <i><b>On the one hand</b>, … <b>On the other hand</b>, …</i>" + HR +
+     "<b>be worth + -ing / be worth it</b> = merecer la pena<br>• <i>Is it <b>worth moving</b> for the money?</i> · <i>It's <b>worth it</b> for the experience.</i><br>• <i>It's <b>not worth looking</b> for a flat yet.</i> ✘ <i>It's worth to move</i>" + HR +
+     "<b>there's no point + -ing</b> = no tiene sentido<br>• <i><b>There's no point worrying</b> now.</i> ✘ <i>no point to worry</i>" + HR +
+     "<b>Decidir</b><br>• <i>I <b>can't decide whether to</b> take it.</i> (whether + to + verbo)<br>• <i>I've <b>made up my mind</b>. · I've <b>decided to</b> accept. · <b>Go for it!</b></i>",
+  en="<i>pros and cons · the main advantage is… · one disadvantage is… · On the one hand… On the other hand…</i>" + HR +
+     "<b>be worth + -ing / worth it</b>: <i>Is it worth moving? It's worth it.</i> ✘ <i>worth to move</i>" + HR +
+     "<b>there's no point + -ing</b>: <i>There's no point worrying.</i>" + HR +
+     "<i>I can't decide whether to… · I've made up my mind · Go for it!</i>",
+ ),
+ leitura=dict(
+  tit="How to make a difficult decision",
+  texto="Should you change jobs, move to another city or go back to university? Big decisions can keep us awake at night. Here are some methods that experts recommend.\nWrite a list of pros and cons. It sounds simple, but writing things down helps you see them more clearly. Don't just count them, though — give each point a score from 1 to 10. One big advantage might be worth more than five small disadvantages.\nTry the \"10-10-10\" rule, created by journalist Suzy Welch. Ask yourself: how will I feel about this decision in ten minutes, ten months and ten years? Something that feels scary today might seem much less important in a year.\nImagine you're giving advice to a friend. We're often much wiser about other people's problems than our own. If your best friend had this choice, what would you tell her?\nFlip a coin. This sounds crazy, but it works. Decide that heads means \"yes\" and tails means \"no\". While the coin is in the air, you'll often realise which side you're hoping for — and that's your answer.\nFinally, remember that there's no point waiting for the perfect choice. Most decisions aren't permanent. If it doesn't work out, you can usually change direction again.",
+  perguntas=[
+   ["What should you do with your list of pros and cons?", "give each point a score", ["give each point a score", "just count the points", "throw it away"]],
+   ["What does the 10-10-10 rule ask?", "how you'll feel in ten minutes, months and years", ["how you'll feel in ten minutes, months and years", "how much money you'll have", "what ten friends think"]],
+   ["Why should you imagine giving advice to a friend?", "We're wiser about other people's problems.", ["We're wiser about other people's problems.", "Friends always know the answer.", "It's faster."]],
+   ["Why does flipping a coin work?", "You realise which side you're hoping for.", ["You realise which side you're hoping for.", "Coins are always right.", "It's a scientific method."]],
+   ["What does the writer say about most decisions?", "They aren't permanent.", ["They aren't permanent.", "They are always difficult.", "They should be made quickly."]],
+  ],
+  glossario=[["keep (someone) awake", "tirar o sono", "quitar el sueño", "stop someone from sleeping"], ["score", "pontuação, nota", "puntuación", "a number that shows how good something is"], ["flip a coin", "tirar cara ou coroa", "echar a cara o cruz", "throw a coin to decide"], ["heads / tails", "cara / coroa", "cara / cruz", "the two sides of a coin"], ["work out", "dar certo", "salir bien", "be successful"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Você está pensando numa decisão importante (mudar de emprego, de cidade, estudar algo novo, comprar um carro). Escreva (cerca de 100 palavras) os prós e contras e a sua decisão. Use advantage / disadvantage, on the one hand / on the other hand, worth + -ing e there's no point + -ing.",
+   es="Estás pensando en una decisión importante (cambiar de trabajo, de ciudad, estudiar algo nuevo, comprar un coche). Escribe (unas 100 palabras) los pros y contras y tu decisión. Usa advantage / disadvantage, on the one hand / on the other hand, worth + -ing y there's no point + -ing.",
+   en="You're thinking about an important decision (changing jobs, moving city, studying something new, buying a car). Write (about 100 words) the pros and cons and your decision. Use advantage / disadvantage, on the one hand / on the other hand, worth + -ing and there's no point + -ing."),
+  min=90, usar=["On the one hand", "On the other hand", "worth", "there's no point"],
+  modelo="I can't decide whether to buy a car or keep using public transport. On the one hand, a car would give me more freedom. The main advantage is that I could visit my parents every weekend, because there are no trains to their village. On the other hand, cars are expensive. One big disadvantage is the cost of insurance, petrol and parking in the city centre. Is it worth spending so much money? I've decided it isn't — at least not this year. There's no point buying a car that I'd only use twice a month. I'll rent one when I need it.",
+  dicas=dict(pt="I can't decide whether to… · On the one hand, … · The main advantage is that… · On the other hand, … · One big disadvantage is… · Is it worth + -ing…? · I've decided… · There's no point + -ing…", es="I can't decide whether to… · On the one hand, … · The main advantage is that… · On the other hand, … · One big disadvantage is… · Is it worth + -ing…? · I've decided… · There's no point + -ing…", en="I can't decide whether to… · On the one hand, … · The main advantage is that… · On the other hand, … · One big disadvantage is… · Is it worth + -ing…? · I've decided… · There's no point + -ing…"),
+ ),
+ ex=[
+  ["I've been ___ a job in Barcelona.", "offered", ["offered", "offering", "offer"]],
+  ["I can't decide ___ to take it.", "whether", ["whether", "weather", "if to"]],
+  ["Let's look at the pros and ___.", "cons", ["cons", "contras", "cones"]],
+  ["What are the ___?", "advantages", ["advantages", "advantage of", "vantages"]],
+  ["It's a big ___ in my career.", "step", ["step", "stop", "stair"]],
+  ["On the other ___, I'd be far from my family.", "hand", ["hand", "side of", "part"]],
+  ["Is it worth ___ for the money?", "moving", ["moving", "to move", "move"]],
+  ["It's ___ it for the experience too.", "worth", ["worth", "worthy", "worthwhile of"]],
+  ["I think you should go ___ it.", "for", ["for", "to", "with"]],
+  ["I've made ___ my mind.", "up", ["up", "out", "on"]],
+  ["It's not worth ___ for a flat yet.", "looking", ["looking", "to look", "look"]],
+  ["There's no point ___ now.", "worrying", ["worrying", "to worry", "worry"]],
+ ],
+ ex2=[
+  ["Is this film worth ___?", "watching", ["watching", "to watch", "watch"]],
+  ["There's no point ___ him. He never answers.", "calling", ["calling", "to call", "call"]],
+  ["I can't decide whether ___ a new phone.", "to buy", ["to buy", "buying", "buy"]],
+  ["The main ___ of living here is the beach.", "advantage", ["advantage", "advance", "advantaged"]],
+  ["One ___ is that it's very expensive.", "disadvantage", ["disadvantage", "advantage", "disadvance"]],
+  ["The museum is really ___ a visit.", "worth", ["worth", "worthy", "value"]],
+  ["Have you made up your ___ yet?", "mind", ["mind", "head", "decision"]],
+  ["It isn't worth ___ a taxi. The station is very close.", "taking", ["taking", "to take", "take"]],
+ ],
+ falar=[
+  ["I've been offered a job in Barcelona.", "Me ofereceram um emprego em Barcelona.", "Me han ofrecido un trabajo en Barcelona."],
+  ["I can't decide whether to take it.", "Não consigo decidir se aceito.", "No me decido a aceptarlo."],
+  ["Let's look at the pros and cons.", "Vamos ver os prós e os contras.", "Veamos los pros y los contras."],
+  ["The salary is much higher, and it's a big step in my career.", "O salário é bem maior, e é um grande passo na minha carreira.", "El sueldo es mucho más alto y es un gran paso en mi carrera."],
+  ["On the other hand, I'd be far from my family.", "Por outro lado, eu ficaria longe da minha família.", "Por otro lado, estaría lejos de mi familia."],
+  ["Is it worth moving for the money?", "Vale a pena se mudar pelo dinheiro?", "¿Merece la pena mudarse por el dinero?"],
+  ["It's worth it for the experience too.", "Vale a pena pela experiência também.", "Merece la pena también por la experiencia."],
+  ["I think you should go for it.", "Acho que você deveria arriscar.", "Creo que deberías lanzarte."],
+  ["OK, I've made up my mind. I'm going to accept!", "Tá, eu me decidi. Vou aceitar!", "Vale, ya me he decidido. ¡Voy a aceptar!"],
+  ["There's no point worrying now.", "Não adianta se preocupar agora.", "No tiene sentido preocuparse ahora."],
+ ],
+ trans=[
+  ["neg", "It's worth moving for the money.", ["It isn't worth moving for the money.", "It's not worth moving for the money."]],
+  ["perg", "It's worth moving.", ["Is it worth moving?"]],
+  ["sujeito", "I've made up my mind.", ["She's made up her mind.", "She has made up her mind."], "She"],
+  ["corrigir", "It's worth to visit the museum.", ["It's worth visiting the museum.", "The museum is worth visiting."]],
+  ["corrigir", "There's no point to worry.", ["There's no point worrying.", "There's no point in worrying."]],
+  ["corrigir", "I can't decide whether take the job.", ["I can't decide whether to take the job."]],
+  ["corrigir", "I've made my mind up yesterday.", ["I made up my mind yesterday.", "I made my mind up yesterday."]],
+  ["completar", "(Vale a pena se mudar?) ___", ["Is it worth moving?", "Is it worth it to move?"]],
+  ["completar", "(Não adianta reclamar) ___.", ["There's no point complaining.", "There's no point in complaining.", "There is no point complaining."]],
+  ["completar", "(Eu me decidi) ___.", ["I've made up my mind.", "I have made up my mind.", "I've decided."]],
+ ],
+))
+
+ES = {
+ "Se você mistura vermelho e azul, dá roxo": "Si mezclas rojo y azul, sale morado",
+ "Se a tinta seca, não sai": "Si la pintura se seca, no sale",
+ "Se você aquece gelo, ele derrete": "Si calientas hielo, se derrite",
+ "Contanto que você esteja em casa até a meia-noite": "Siempre que estés en casa a medianoche",
+ "Só se eu falar com os pais dela": "Solo si hablo con sus padres",
+ "Desde que você encha o tanque": "Siempre que llenes el depósito",
+ "Leva dinheiro caso o cartão não funcione": "Llévate efectivo por si no funciona la tarjeta",
+ "Só por precaução": "Por si acaso",
+ "Se chover, eu compro um guarda-chuva": "Si llueve, me compro un paraguas",
+ "Eu prefiro ficar em casa": "Prefiero quedarme en casa",
+ "Você prefere pizza ou massa?": "¿Prefieres pizza o pasta?",
+ "Prefiro não falar sobre isso": "Prefiero no hablar de eso",
+ "Vale a pena se mudar?": "¿Merece la pena mudarse?",
+ "Não adianta reclamar": "No tiene sentido quejarse",
+ "Eu me decidi": "Me he decidido",
+}

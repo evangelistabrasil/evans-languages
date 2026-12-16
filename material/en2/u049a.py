@@ -1,0 +1,630 @@
+# Evans Languages — inglês v2 · B1 · Unidade 49 "What if…? The second conditional" · lições 481–485
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=481, tit="If I won the lottery, I'd buy an island", pt="O segundo condicional: situações imaginárias", es="El segundo condicional: situaciones imaginarias", en="The second conditional: imaginary situations",
+ cenas=[dict(pt="Sonhando acordado", es="Soñando despierto", en="Daydreaming"), dict(pt="De volta à realidade", es="De vuelta a la realidad", en="Back to reality")],
+ dlg=[
+  ["Jay", "Have you bought a lottery ticket? The prize this week is fifty million.", "Você comprou bilhete da loteria? O prêmio desta semana é de cinquenta milhões.", "¿Has comprado lotería? El premio de esta semana es de cincuenta millones."],
+  ["Kit", "No, but if I won fifty million, I'd stop working immediately.", "Não, mas se eu ganhasse cinquenta milhões, eu parava de trabalhar na hora.", "No, pero si ganara cincuenta millones, dejaría de trabajar inmediatamente."],
+  ["Jay", "Really? I'd keep my job. I'd get bored at home.", "Sério? Eu continuaria no meu emprego. Eu ia ficar entediado em casa.", "¿En serio? Yo seguiría trabajando. Me aburriría en casa."],
+  ["Kit", "Bored? I'd buy a small island and build a house on the beach.", "Entediado? Eu compraria uma ilhazinha e construiria uma casa na praia.", "¿Aburrido? Me compraría una islita y me haría una casa en la playa."],
+  ["Jay", "And what would you do all day?", "E o que você faria o dia todo?", "¿Y qué harías todo el día?"],
+  ["Kit", "I'd swim, read and learn to cook properly. If I had more time, I'd learn the guitar too.", "Eu nadaria, leria e aprenderia a cozinhar direito. Se eu tivesse mais tempo, aprenderia violão também.", "Nadaría, leería y aprendería a cocinar bien. Si tuviera más tiempo, aprendería a tocar la guitarra también."],
+  ["Jay", "Would you invite me to your island?", "Você me convidaria para a sua ilha?", "¿Me invitarías a tu isla?"],
+  ["Kit", "Of course! If you came, you'd have your own room with a sea view.", "Claro! Se você viesse, teria o seu próprio quarto com vista para o mar.", "¡Claro! Si vinieras, tendrías tu propia habitación con vistas al mar."],
+ ],
+ cena2=[
+  ["Jay", "There's just one problem.", "Só tem um problema.", "Solo hay un problema."],
+  ["Kit", "What's that?", "Qual?", "¿Cuál?"],
+  ["Jay", "You'd have to buy a ticket first!", "Você teria que comprar um bilhete primeiro!", "¡Primero tendrías que comprar un décimo!"],
+  ["Kit", "Good point. If I didn't spend all my money on coffee, maybe I would!", "Bem lembrado. Se eu não gastasse todo o meu dinheiro com café, talvez comprasse!", "Buena observación. ¡Si no me gastara todo el dinero en café, a lo mejor lo compraría!"],
+ ],
+ voc=[
+  ["lottery ticket", "bilhete de loteria", "boleto, décimo de lotería", "a ticket that might win money"],
+  ["prize", "prêmio", "premio", "money or something you win"],
+  ["win (won)", "ganhar", "ganar", "get a prize"],
+  ["immediately", "imediatamente, na hora", "inmediatamente", "at once"],
+  ["keep (your job)", "manter (o emprego)", "conservar (el trabajo)", "continue to have"],
+  ["get bored", "ficar entediado", "aburrirse", "become bored"],
+  ["island", "ilha", "isla", "land with water all around"],
+  ["build (built)", "construir", "construir", "make a building"],
+  ["all day", "o dia todo", "todo el día", "during the whole day"],
+  ["properly", "direito, bem", "bien, como es debido", "in the correct way"],
+  ["invite", "convidar", "invitar", "ask someone to come"],
+  ["sea view", "vista para o mar", "vistas al mar", "you can see the sea from it"],
+  ["Good point.", "Bem lembrado.", "Buena observación.", "you're right"],
+  ["spend money on", "gastar dinheiro com", "gastar dinero en", "use money to buy"],
+  ["imaginary", "imaginário", "imaginario", "not real"],
+  ["dream", "sonho, sonhar", "sueño, soñar", "something you'd love to happen"],
+ ],
+ gram=dict(
+  pt="<b>Segundo condicional: if + passado simples, would + verbo</b><br>• Situação <b>imaginária</b> ou improvável, no presente ou futuro.<br>• <i><b>If</b> I <b>won</b> fifty million, I<b>'d stop</b> working.</i> (não ganhei e provavelmente não vou ganhar)<br>• <i><b>If</b> I <b>had</b> more time, I<b>'d learn</b> the guitar.</i> (mas não tenho)" + HR +
+     "<b>Forma</b><br>• <i>'d</i> = <i>would</i>: <i>I'd, you'd, she'd, we'd, they'd</i><br>• Negativa: <i>I <b>wouldn't</b> stop. · If I <b>didn't</b> spend…</i><br>• A ordem pode mudar: <i>I'd stop working <b>if</b> I won.</i> (sem vírgula)" + HR +
+     "<b>Atenção: o passado aqui não é passado!</b><br>• <i>If I won</i> = se eu ganhasse (agora / no futuro)<br>• ✘ <i>If I would win</i> → ✔ <i>If I <b>won</b></i> (nunca <i>would</i> depois de <i>if</i>)" + HR +
+     "<b>Compare com o português</b>: <i>\"Se eu <b>ganhasse</b>, eu <b>pararia</b> / <b>parava</b>.\"</i> = <i>If I <b>won</b>, I<b>'d stop</b>.</i><br>• O imperfeito do subjuntivo vira passado simples; o futuro do pretérito vira <i>would</i>.",
+  es="<b>Segundo condicional: if + pasado simple, would + verbo</b><br>• Situación <b>imaginaria</b> o improbable, en el presente o futuro.<br>• <i><b>If</b> I <b>won</b> fifty million, I<b>'d stop</b> working.</i> (no he ganado y seguramente no ganaré)<br>• <i><b>If</b> I <b>had</b> more time, I<b>'d learn</b> the guitar.</i> (pero no lo tengo)" + HR +
+     "<b>Forma</b><br>• <i>'d</i> = <i>would</i>: <i>I'd, you'd, she'd, we'd, they'd</i><br>• Negativa: <i>I <b>wouldn't</b> stop. · If I <b>didn't</b> spend…</i><br>• El orden puede cambiar: <i>I'd stop working <b>if</b> I won.</i> (sin coma)" + HR +
+     "<b>Ojo: ¡aquí el pasado no es pasado!</b><br>• <i>If I won</i> = si ganara (ahora / en el futuro)<br>• ✘ <i>If I would win</i> → ✔ <i>If I <b>won</b></i> (nunca <i>would</i> después de <i>if</i>)" + HR +
+     "<b>Compara con el español</b>: <i>\"Si <b>ganara</b>, <b>dejaría</b> de trabajar.\"</i> = <i>If I <b>won</b>, I<b>'d stop</b> working.</i><br>• El imperfecto de subjuntivo pasa a pasado simple; el condicional pasa a <i>would</i>.",
+  en="<b>if + past simple, would + base form</b> — imaginary or unlikely situations: <i>If I won fifty million, I'd stop working. If I had more time, I'd learn the guitar.</i>" + HR +
+     "<i>'d = would · wouldn't · I'd stop working if I won.</i>" + HR +
+     "The past form doesn't mean past time · ✘ <i>If I would win</i>",
+ ),
+ leitura=dict(
+  tit="What lottery winners really do",
+  texto="Most people have a dream about what they would do if they won the lottery. But what do real winners do?\nResearch in the UK and the USA shows some surprising results. First, most winners don't stop working. About 60% of British winners keep their jobs or start their own businesses. \"If I stopped working, I wouldn't know what to do with my days,\" says Mark, who won £3 million in 2015 and still works as an electrician.\nSecond, the most popular first purchase isn't a mansion or a sports car — it's a new kitchen or bathroom for their existing home. Many winners say that if they moved to a big house in a new area, they would lose their friends and neighbours.\nThird, many winners give a lot of money away. \"If my family needed something and I didn't help, I'd feel terrible,\" explains Susan, a nurse who won £1.2 million.\nOf course, not every story is happy. Some winners spend everything in a few years. Experts say the best thing to do is to wait. \"If I won tomorrow,\" says financial adviser Paul Rees, \"I wouldn't spend a penny for six months. I'd tell very few people, and I'd find a good adviser first.\"\nSo what would you do?",
+  perguntas=[
+   ["What do most British winners do about work?", "They keep their jobs or start businesses.", ["They keep their jobs or start businesses.", "They stop working immediately.", "They move abroad."]],
+   ["What is the most popular first purchase?", "a new kitchen or bathroom", ["a new kitchen or bathroom", "a sports car", "a mansion"]],
+   ["Why don't many winners move to a big house in a new area?", "They would lose their friends and neighbours.", ["They would lose their friends and neighbours.", "Big houses are too expensive.", "They don't like big houses."]],
+   ["How would Susan feel if she didn't help her family?", "terrible", ["terrible", "happy", "relieved"]],
+   ["What would Paul Rees do if he won?", "not spend anything for six months", ["not spend anything for six months", "buy a car", "tell everyone"]],
+  ],
+  glossario=[["research", "pesquisa", "investigación", "careful study"], ["purchase", "compra", "compra", "something you buy"], ["mansion", "mansão", "mansión", "a very large, expensive house"], ["existing", "atual, existente", "actual", "that you already have"], ["penny", "centavo (britânico)", "penique", "a small British coin"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="O que você faria se ganhasse na loteria? Escreva (cerca de 100 palavras) sobre o que você faria e o que não faria. Use o segundo condicional pelo menos 5 vezes, com uma negativa.",
+   es="¿Qué harías si te tocara la lotería? Escribe (unas 100 palabras) sobre lo que harías y lo que no harías. Usa el segundo condicional al menos 5 veces, con una negativa.",
+   en="What would you do if you won the lottery? Write (about 100 words) about what you would and wouldn't do. Use the second conditional at least 5 times, including a negative."),
+  min=90, usar=["If I won", "I'd", "I wouldn't", "If I had"],
+  modelo="If I won the lottery, the first thing I'd do is pay off my parents' mortgage. They've worked so hard all their lives. I wouldn't stop working, because I love my job as a nurse, but I'd probably work part-time. If I had more free time, I'd learn to surf and travel around South America for a year. I'd also give some money to the animal shelter in my town. I wouldn't buy an expensive car, because I don't even like driving! And if my friends needed help, I'd be happy to support them.",
+  dicas=dict(pt="If I won the lottery, the first thing I'd do is… · I wouldn't…, because… · If I had more…, I'd… · I'd also… · And if my friends needed…, I'd…", es="If I won the lottery, the first thing I'd do is… · I wouldn't…, because… · If I had more…, I'd… · I'd also… · And if my friends needed…, I'd…", en="If I won the lottery, the first thing I'd do is… · I wouldn't…, because… · If I had more…, I'd… · I'd also… · And if my friends needed…, I'd…"),
+ ),
+ ex=[
+  ["Have you bought a lottery ___?", "ticket", ["ticket", "bill", "card of"]],
+  ["If I ___ fifty million, I'd stop working.", "won", ["won", "would win", "win"]],
+  ["I'd keep my job. I'd get ___ at home.", "bored", ["bored", "boring", "bore"]],
+  ["I'd buy a small island and ___ a house.", "build", ["build", "built", "building"]],
+  ["What ___ you do all day?", "would", ["would", "will", "did"]],
+  ["If I ___ more time, I'd learn the guitar.", "had", ["had", "have", "would have"]],
+  ["___ you invite me to your island?", "Would", ["Would", "Will", "Did"]],
+  ["If you ___, you'd have your own room.", "came", ["came", "come", "would come"]],
+  ["You'd have your own room with a sea ___.", "view", ["view", "vision", "sight of"]],
+  ["You'd have to buy a ticket ___!", "first", ["first", "firstly of", "at first"]],
+  ["Good ___.", "point", ["point", "pointed", "idea of"]],
+  ["If I didn't ___ all my money on coffee…", "spend", ["spend", "spent", "spending"]],
+ ],
+ ex2=[
+  ["If I ___ rich, I'd travel around the world.", "were", ["were", "am", "would be"]],
+  ["She'd buy a dog if she ___ a garden.", "had", ["had", "has", "would have"]],
+  ["If we lived by the sea, we ___ swim every day.", "would", ["would", "will", "did"]],
+  ["I ___ do that if I were you.", "wouldn't", ["wouldn't", "won't", "didn't"]],
+  ["If he ___ harder, he'd pass the exam.", "studied", ["studied", "studies", "would study"]],
+  ["What would you do if you ___ a million euros?", "had", ["had", "have", "would have"]],
+  ["If it ___ so cold, we'd go to the beach.", "weren't", ["weren't", "isn't", "wouldn't be"]],
+  ["They'd come to the party if they ___ busy.", "weren't", ["weren't", "aren't", "wouldn't be"]],
+ ],
+ falar=[
+  ["Have you bought a lottery ticket?", "Você comprou bilhete da loteria?", "¿Has comprado lotería?"],
+  ["If I won fifty million, I'd stop working immediately.", "Se eu ganhasse cinquenta milhões, eu parava de trabalhar na hora.", "Si ganara cincuenta millones, dejaría de trabajar inmediatamente."],
+  ["I'd keep my job. I'd get bored at home.", "Eu continuaria no meu emprego. Eu ia ficar entediado em casa.", "Yo seguiría trabajando. Me aburriría en casa."],
+  ["I'd buy a small island and build a house on the beach.", "Eu compraria uma ilhazinha e construiria uma casa na praia.", "Me compraría una islita y me haría una casa en la playa."],
+  ["What would you do all day?", "O que você faria o dia todo?", "¿Qué harías todo el día?"],
+  ["If I had more time, I'd learn the guitar too.", "Se eu tivesse mais tempo, aprenderia violão também.", "Si tuviera más tiempo, aprendería a tocar la guitarra también."],
+  ["Would you invite me to your island?", "Você me convidaria para a sua ilha?", "¿Me invitarías a tu isla?"],
+  ["If you came, you'd have your own room with a sea view.", "Se você viesse, teria o seu próprio quarto com vista para o mar.", "Si vinieras, tendrías tu propia habitación con vistas al mar."],
+  ["You'd have to buy a ticket first!", "Você teria que comprar um bilhete primeiro!", "¡Primero tendrías que comprar un décimo!"],
+  ["If I didn't spend all my money on coffee, maybe I would!", "Se eu não gastasse todo o meu dinheiro com café, talvez comprasse!", "¡Si no me gastara todo el dinero en café, a lo mejor lo compraría!"],
+ ],
+ trans=[
+  ["neg", "If I won, I'd stop working.", ["If I won, I wouldn't stop working.", "If I won, I would not stop working."]],
+  ["perg", "You would invite me to your island.", ["Would you invite me to your island?"]],
+  ["sujeito", "If I had more time, I'd learn the guitar.", ["If she had more time, she'd learn the guitar.", "If she had more time, she would learn the guitar."], "she"],
+  ["corrigir", "If I would win, I'd stop working.", ["If I won, I'd stop working.", "If I won, I would stop working."]],
+  ["corrigir", "If I have more time, I'd learn the guitar.", ["If I had more time, I'd learn the guitar.", "If I had more time, I would learn the guitar."]],
+  ["corrigir", "If I won, I will buy an island.", ["If I won, I'd buy an island.", "If I won, I would buy an island."]],
+  ["corrigir", "What you would do if you won?", ["What would you do if you won?"]],
+  ["completar", "(Se eu ganhasse na loteria, compraria uma ilha) ___.", ["If I won the lottery, I'd buy an island.", "If I won the lottery, I would buy an island."]],
+  ["completar", "(O que você faria?) ___", ["What would you do?"]],
+  ["completar", "(Se eu tivesse mais tempo, aprenderia violão) ___.", ["If I had more time, I'd learn the guitar.", "If I had more time, I would learn the guitar.", "If I had more time, I'd learn to play the guitar."]],
+ ],
+))
+
+L.append(dict(
+ id=482, tit="What would you do if…?", pt="Perguntas e respostas curtas no segundo condicional", es="Preguntas y respuestas cortas en el segundo condicional", en="Questions and short answers with the second conditional",
+ cenas=[dict(pt="Jogo de perguntas", es="Juego de preguntas", en="A question game"), dict(pt="A pergunta difícil", es="La pregunta difícil", en="The difficult question")],
+ dlg=[
+  ["Luna", "Let's play a game. What would you do if you could live anywhere in the world?", "Vamos jogar um jogo. O que você faria se pudesse morar em qualquer lugar do mundo?", "Juguemos a algo. ¿Qué harías si pudieras vivir en cualquier parte del mundo?"],
+  ["Max", "I'd live in New Zealand. The nature's amazing.", "Eu moraria na Nova Zelândia. A natureza é incrível.", "Viviría en Nueva Zelanda. La naturaleza es increíble."],
+  ["Luna", "Would you miss your family?", "Você sentiria falta da sua família?", "¿Echarías de menos a tu familia?"],
+  ["Max", "Yes, I would. A lot. But they'd visit me!", "Sim, sentiria. Muita. Mas eles me visitariam!", "Sí. Mucho. ¡Pero vendrían a verme!"],
+  ["Luna", "OK. Next one. If you met a famous person, who would you want it to be?", "Tá. Próxima. Se você conhecesse uma pessoa famosa, quem você gostaria que fosse?", "Vale. La siguiente. Si conocieras a un famoso, ¿quién te gustaría que fuera?"],
+  ["Max", "Probably a famous scientist. I'd ask about the future.", "Provavelmente um cientista famoso. Eu perguntaria sobre o futuro.", "Probablemente un científico famoso. Le preguntaría por el futuro."],
+  ["Luna", "Would you go into space if someone offered you a free ticket?", "Você iria para o espaço se alguém te oferecesse uma passagem de graça?", "¿Irías al espacio si alguien te ofreciera un billete gratis?"],
+  ["Max", "No, I wouldn't! I'm scared of flying, never mind rockets.", "Não, não iria! Eu tenho medo de avião, imagina foguete.", "¡No! Me da miedo volar, imagínate un cohete."],
+ ],
+ cena2=[
+  ["Max", "My turn. If you could change one thing about yourself, what would it be?", "A minha vez. Se você pudesse mudar uma coisa em você, o que seria?", "Me toca. Si pudieras cambiar una cosa de ti, ¿cuál sería?"],
+  ["Luna", "Hmm. I'd be more patient. Would you change anything?", "Hum. Eu seria mais paciente. Você mudaria alguma coisa?", "Mmm. Sería más paciente. ¿Tú cambiarías algo?"],
+  ["Max", "I'd be taller. Then I could reach the top shelf!", "Eu seria mais alto. Aí eu conseguiria alcançar a prateleira de cima!", "Sería más alto. ¡Así llegaría a la estantería de arriba!"],
+  ["Luna", "That's not very deep, Max.", "Isso não é muito profundo, Max.", "No es muy profundo, Max."],
+ ],
+ voc=[
+  ["anywhere", "qualquer lugar", "cualquier parte", "any place"],
+  ["nature", "natureza", "naturaleza", "plants, animals and landscapes"],
+  ["miss (someone)", "sentir falta de", "echar de menos", "be sad because someone isn't with you"],
+  ["Next one.", "Próxima.", "La siguiente.", "let's continue"],
+  ["famous person", "pessoa famosa", "persona famosa", "someone many people know"],
+  ["scientist", "cientista", "científico", "a person who works in science"],
+  ["go into space", "ir para o espaço", "ir al espacio", "travel beyond the Earth"],
+  ["offer", "oferecer", "ofrecer", "say you'll give something"],
+  ["free ticket", "passagem de graça", "billete gratis", "a ticket you don't pay for"],
+  ["be scared of", "ter medo de", "tener miedo de", "be afraid of"],
+  ["never mind…", "imagina…, que dirá…", "imagínate…, ni hablar de…", "and certainly not"],
+  ["rocket", "foguete", "cohete", "a vehicle that goes into space"],
+  ["My turn.", "A minha vez.", "Me toca.", "it's my time to play"],
+  ["patient", "paciente", "paciente", "able to wait calmly"],
+  ["reach", "alcançar", "alcanzar, llegar a", "stretch your arm to touch"],
+  ["deep", "profundo", "profundo", "serious and thoughtful"],
+ ],
+ gram=dict(
+  pt="<b>Perguntas: What would you do if…?</b><br>• <i><b>What would</b> you <b>do if</b> you <b>could</b> live anywhere?</i><br>• <i><b>Would</b> you <b>go</b> into space <b>if</b> someone <b>offered</b> you a ticket?</i><br>• <i><b>Who would</b> you <b>want</b> to meet? · <b>Where would</b> you <b>live</b>?</i>" + HR +
+     "<b>Respostas curtas</b><br>• <i>Would you miss your family? — Yes, I <b>would</b>. / No, I <b>wouldn't</b>.</i><br>• ✘ <i>Yes, I'd</i> (não se usa contração na resposta curta afirmativa)" + HR +
+     "<b>could no segundo condicional</b> = poder / conseguir (imaginário)<br>• <i>If you <b>could</b> live anywhere… · Then I <b>could</b> reach the top shelf!</i><br>• <i>could</i> = <i>would be able to</i>" + HR +
+     "<b>Atenção</b>: ✘ <i>What you would do?</i> → ✔ <i>What <b>would you</b> do?</i> · ✘ <i>If you would meet…</i> → ✔ <i>If you <b>met</b>…</i>",
+  es="<b>Preguntas: What would you do if…?</b><br>• <i><b>What would</b> you <b>do if</b> you <b>could</b> live anywhere?</i><br>• <i><b>Would</b> you <b>go</b> into space <b>if</b> someone <b>offered</b> you a ticket?</i><br>• <i><b>Who would</b> you <b>want</b> to meet? · <b>Where would</b> you <b>live</b>?</i>" + HR +
+     "<b>Respuestas cortas</b><br>• <i>Would you miss your family? — Yes, I <b>would</b>. / No, I <b>wouldn't</b>.</i><br>• ✘ <i>Yes, I'd</i> (no se usa contracción en la respuesta corta afirmativa)" + HR +
+     "<b>could en el segundo condicional</b> = poder (imaginario)<br>• <i>If you <b>could</b> live anywhere… · Then I <b>could</b> reach the top shelf!</i><br>• <i>could</i> = <i>would be able to</i>" + HR +
+     "<b>Ojo</b>: ✘ <i>What you would do?</i> → ✔ <i>What <b>would you</b> do?</i> · ✘ <i>If you would meet…</i> → ✔ <i>If you <b>met</b>…</i>",
+  en="<i>What would you do if you could live anywhere? Would you go into space if someone offered you a ticket?</i>" + HR +
+     "Short answers: <i>Yes, I would. / No, I wouldn't.</i> ✘ <i>Yes, I'd.</i>" + HR +
+     "<i>could</i> = would be able to: <i>If you could live anywhere… Then I could reach the shelf.</i>" + HR +
+     "✘ <i>What you would do?</i> · ✘ <i>If you would meet</i>",
+ ),
+ leitura=dict(
+  tit="Ten questions to get to know someone",
+  texto="Psychologists say that \"what if\" questions are one of the best ways to really get to know someone. They're more interesting than \"What do you do?\" and they show how people think. Try these at your next party or on a first date.\n1. If you could have dinner with anyone, living or dead, who would it be?\n2. If you could speak any language perfectly, which one would you choose?\n3. Would you rather be famous or rich — and why?\n4. If you had a free day with no responsibilities, how would you spend it?\n5. If you could live in any period of history, when would it be?\n6. What would you do if you found €1,000 in the street?\n7. If you could change one thing about your city, what would it be?\n8. Would you take a job that you loved if it paid half your current salary?\n9. If you could have any animal as a pet, which would you have?\n10. What would you do if you knew you couldn't fail?\nThe last question is often the most powerful. \"When people answer it, they often realise what they really want in life,\" says psychologist Dr Sam Ortiz. \"And sometimes they realise that the only thing stopping them is fear.\"\nSo what would you do if you knew you couldn't fail?",
+  perguntas=[
+   ["Why do psychologists like \"what if\" questions?", "They show how people think.", ["They show how people think.", "They are easy to answer.", "They are about jobs."]],
+   ["Which question is about money in the street?", "number 6", ["number 6", "number 3", "number 8"]],
+   ["Which question asks about a lower salary?", "number 8", ["number 8", "number 1", "number 9"]],
+   ["Which question is often the most powerful?", "the last one", ["the last one", "the first one", "the pet question"]],
+   ["What do people sometimes realise when they answer it?", "Fear is the only thing stopping them.", ["Fear is the only thing stopping them.", "They want to be rich.", "They don't like their friends."]],
+  ],
+  glossario=[["get to know", "conhecer (melhor)", "llegar a conocer", "learn more about a person"], ["first date", "primeiro encontro", "primera cita", "the first romantic meeting"], ["responsibility", "responsabilidade", "responsabilidad", "something you must do"], ["period of history", "época da história", "época histórica", "a time in the past"], ["fail", "fracassar", "fracasar", "not succeed"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escolha três perguntas da leitura e responda (cerca de 100 palavras), explicando os seus motivos. Use o segundo condicional, could e uma resposta curta (Yes, I would / No, I wouldn't).",
+   es="Elige tres preguntas de la lectura y contéstalas (unas 100 palabras), explicando tus motivos. Usa el segundo condicional, could y una respuesta corta (Yes, I would / No, I wouldn't).",
+   en="Choose three questions from the reading and answer them (about 100 words), explaining your reasons. Use the second conditional, could and a short answer (Yes, I would / No, I wouldn't)."),
+  min=90, usar=["If I could", "I would", "I'd", "No, I wouldn't"],
+  modelo="If I could have dinner with anyone, I would choose my great-grandmother. She died before I was born, and I'd love to hear her stories about life on the farm. If I could speak any language perfectly, I'd choose Japanese, because I love Japanese films and food, and I'd like to travel around Japan one day. Would I take a job I loved for half my salary? No, I wouldn't, unfortunately — I have to pay rent! But if I didn't have any bills to pay, I'd work as a wildlife photographer in Africa.",
+  dicas=dict(pt="If I could have dinner with…, I would… because… · If I could speak…, I'd… · Would I…? No, I wouldn't / Yes, I would · But if I didn't…, I'd…", es="If I could have dinner with…, I would… because… · If I could speak…, I'd… · Would I…? No, I wouldn't / Yes, I would · But if I didn't…, I'd…", en="If I could have dinner with…, I would… because… · If I could speak…, I'd… · Would I…? No, I wouldn't / Yes, I would · But if I didn't…, I'd…"),
+ ),
+ ex=[
+  ["What would you do if you ___ live anywhere in the world?", "could", ["could", "can", "would can"]],
+  ["I'd ___ in New Zealand.", "live", ["live", "lived", "living"]],
+  ["Would you ___ your family?", "miss", ["miss", "lose", "lack"]],
+  ["Yes, I ___. A lot.", "would", ["would", "'d", "will"]],
+  ["If you ___ a famous person, who would you want it to be?", "met", ["met", "meet", "would meet"]],
+  ["I'd ___ about the future.", "ask", ["ask", "asked", "asking"]],
+  ["Would you go into space if someone ___ you a free ticket?", "offered", ["offered", "offers", "would offer"]],
+  ["No, I ___!", "wouldn't", ["wouldn't", "didn't", "won't"]],
+  ["I'm scared of flying, never ___ rockets.", "mind", ["mind", "matter", "minding"]],
+  ["If you could change one thing about yourself, what would it ___?", "be", ["be", "is", "been"]],
+  ["Then I could ___ the top shelf!", "reach", ["reach", "arrive", "achieve"]],
+  ["That's not very ___, Max.", "deep", ["deep", "depth", "deeply"]],
+ ],
+ ex2=[
+  ["What would you ___ if you lost your phone?", "do", ["do", "did", "done"]],
+  ["Would you help me if I ___ you?", "asked", ["asked", "ask", "would ask"]],
+  ["Would she accept the job? — Yes, she ___.", "would", ["would", "'d", "will"]],
+  ["Where ___ you go if you had a week off?", "would", ["would", "will", "did"]],
+  ["If you could ___ any car, which would you choose?", "have", ["have", "had", "having"]],
+  ["Would they move abroad? — No, they ___.", "wouldn't", ["wouldn't", "didn't", "won't"]],
+  ["Who would you call if you ___ in trouble?", "were", ["were", "are", "would be"]],
+  ["If I could fly, I ___ need a car!", "wouldn't", ["wouldn't", "won't", "don't"]],
+ ],
+ falar=[
+  ["What would you do if you could live anywhere in the world?", "O que você faria se pudesse morar em qualquer lugar do mundo?", "¿Qué harías si pudieras vivir en cualquier parte del mundo?"],
+  ["I'd live in New Zealand. The nature's amazing.", "Eu moraria na Nova Zelândia. A natureza é incrível.", "Viviría en Nueva Zelanda. La naturaleza es increíble."],
+  ["Would you miss your family? — Yes, I would.", "Você sentiria falta da sua família? — Sim, sentiria.", "¿Echarías de menos a tu familia? — Sí."],
+  ["If you met a famous person, who would you want it to be?", "Se você conhecesse uma pessoa famosa, quem você gostaria que fosse?", "Si conocieras a un famoso, ¿quién te gustaría que fuera?"],
+  ["I'd ask about the future.", "Eu perguntaria sobre o futuro.", "Le preguntaría por el futuro."],
+  ["Would you go into space if someone offered you a free ticket?", "Você iria para o espaço se alguém te oferecesse uma passagem de graça?", "¿Irías al espacio si alguien te ofreciera un billete gratis?"],
+  ["No, I wouldn't! I'm scared of flying.", "Não, não iria! Eu tenho medo de avião.", "¡No! Me da miedo volar."],
+  ["If you could change one thing about yourself, what would it be?", "Se você pudesse mudar uma coisa em você, o que seria?", "Si pudieras cambiar una cosa de ti, ¿cuál sería?"],
+  ["I'd be more patient.", "Eu seria mais paciente.", "Sería más paciente."],
+  ["Then I could reach the top shelf!", "Aí eu conseguiria alcançar a prateleira de cima!", "¡Así llegaría a la estantería de arriba!"],
+ ],
+ trans=[
+  ["neg", "I would go into space.", ["I wouldn't go into space.", "I would not go into space."]],
+  ["perg", "You would miss your family.", ["Would you miss your family?"]],
+  ["sujeito", "I'd live in New Zealand.", ["They'd live in New Zealand.", "They would live in New Zealand."], "They"],
+  ["corrigir", "What you would do if you could fly?", ["What would you do if you could fly?"]],
+  ["corrigir", "Would you miss them? — Yes, I'd.", ["Would you miss them? — Yes, I would."]],
+  ["corrigir", "If you would meet a famous person, who would it be?", ["If you met a famous person, who would it be?"]],
+  ["corrigir", "If I can live anywhere, I'd live in Rome.", ["If I could live anywhere, I'd live in Rome.", "If I could live anywhere, I would live in Rome."]],
+  ["completar", "(O que você faria se pudesse voar?) ___", ["What would you do if you could fly?"]],
+  ["completar", "(Você sentiria falta da sua família?) ___", ["Would you miss your family?"]],
+  ["completar", "(Não, não iria) ___.", ["No, I wouldn't.", "No, I would not."]],
+ ],
+))
+
+L.append(dict(
+ id=483, tit="If I were taller…", pt="If I were / If it were: were para todas as pessoas", es="If I were / If it were: were para todas las personas", en="If I were / If it were: were for all persons",
+ cenas=[dict(pt="Reclamando da vida", es="Quejándose de la vida", en="Complaining about life"), dict(pt="Pensando diferente", es="Pensando diferente", en="Thinking differently")],
+ dlg=[
+  ["Olly", "I hate being short. If I were taller, I'd be better at basketball.", "Odeio ser baixo. Se eu fosse mais alto, eu seria melhor no basquete.", "Odio ser bajo. Si fuera más alto, jugaría mejor al baloncesto."],
+  ["Gia", "And if you were better at basketball?", "E se você fosse melhor no basquete?", "¿Y si jugaras mejor al baloncesto?"],
+  ["Olly", "I'd be in the team, and if I were in the team, I'd be more popular.", "Eu estaria no time, e se eu estivesse no time, seria mais popular.", "Estaría en el equipo, y si estuviera en el equipo, sería más popular."],
+  ["Gia", "You're popular already! Everyone likes you.", "Você já é popular! Todo mundo gosta de você.", "¡Ya eres popular! Le caes bien a todo el mundo."],
+  ["Olly", "And if this flat were bigger, I could have a dog.", "E se este apartamento fosse maior, eu poderia ter um cachorro.", "Y si este piso fuera más grande, podría tener un perro."],
+  ["Gia", "If it were bigger, it would cost twice as much!", "Se fosse maior, custaria o dobro!", "¡Si fuera más grande, costaría el doble!"],
+  ["Olly", "True. And if the weather were better…", "Verdade. E se o tempo fosse melhor…", "Es verdad. Y si hiciera mejor tiempo…"],
+  ["Gia", "Stop! If I were you, I'd stop thinking about \"if\" and enjoy what I have.", "Para! Se eu fosse você, eu pararia de pensar em \"se\" e aproveitaria o que tenho.", "¡Para! Yo que tú dejaría de pensar en \"si…\" y disfrutaría de lo que tengo."],
+ ],
+ cena2=[
+  ["Olly", "OK. If it weren't raining, would you come for a walk?", "Tá. Se não estivesse chovendo, você viria dar uma volta?", "Vale. Si no estuviera lloviendo, ¿vendrías a dar un paseo?"],
+  ["Gia", "It's only drizzling. Let's go now!", "É só uma garoa. Vamos agora!", "Solo chispea. ¡Vamos ya!"],
+  ["Olly", "Really? I thought you hated the rain.", "Sério? Eu achava que você odiava chuva.", "¿En serio? Creía que odiabas la lluvia."],
+  ["Gia", "If I stayed in every time it rained, I'd never leave the house!", "Se eu ficasse em casa toda vez que chove, nunca sairia!", "¡Si me quedara en casa cada vez que llueve, no saldría nunca!"],
+ ],
+ voc=[
+  ["short / tall", "baixo / alto", "bajo / alto", "not tall / of great height"],
+  ["be better at", "ser melhor em", "ser mejor en", "do something better"],
+  ["team", "time, equipe", "equipo", "a group of players"],
+  ["popular", "popular", "popular", "liked by many people"],
+  ["already", "já", "ya", "before now"],
+  ["flat", "apartamento", "piso", "a home on one floor of a building"],
+  ["twice as much", "o dobro", "el doble", "two times the amount"],
+  ["the weather", "o tempo (clima)", "el tiempo", "rain, sun, wind, etc."],
+  ["If I were you…", "Se eu fosse você…", "Yo que tú…", "giving advice"],
+  ["enjoy what you have", "aproveitar o que você tem", "disfrutar de lo que tienes", "be happy with your life"],
+  ["go for a walk", "dar uma volta", "dar un paseo", "walk for pleasure"],
+  ["drizzle", "garoar", "chispear, lloviznar", "rain very lightly"],
+  ["stay in", "ficar em casa", "quedarse en casa", "not go out"],
+  ["every time", "toda vez que", "cada vez que", "whenever"],
+  ["leave the house", "sair de casa", "salir de casa", "go out"],
+  ["complain", "reclamar", "quejarse", "say you're not happy about something"],
+ ],
+ gram=dict(
+  pt="<b>were</b> para todas as pessoas no segundo condicional<br>• <i>If I <b>were</b> taller… · If it <b>were</b> bigger… · If the weather <b>were</b> better… · If she <b>were</b> here…</i><br>• Na conversa informal também se ouve <i>If I was…</i>, mas <i>were</i> é o padrão — e obrigatório em <i>If I were you</i>." + HR +
+     "<b>If I were you, I'd…</b> = conselho<br>• <i>If I were you, I'd stop worrying.</i>" + HR +
+     "<b>Com contínuo</b>: <i>If it <b>weren't raining</b>, would you come for a walk?</i> (agora está chovendo)" + HR +
+     "<b>Cadeia de condicionais</b><br>• <i>If I were taller, I'd be in the team. If I were in the team, I'd be more popular.</i><br>• <b>Atenção</b>: ✘ <i>If I would be taller</i> · ✘ <i>If it was bigger, it will cost</i> → ✔ <i>If it were bigger, it <b>would</b> cost</i>",
+  es="<b>were</b> para todas las personas en el segundo condicional<br>• <i>If I <b>were</b> taller… · If it <b>were</b> bigger… · If the weather <b>were</b> better… · If she <b>were</b> here…</i><br>• En la conversación informal también se oye <i>If I was…</i>, pero <i>were</i> es lo estándar — y obligatorio en <i>If I were you</i>." + HR +
+     "<b>If I were you, I'd…</b> = consejo (Yo que tú…)<br>• <i>If I were you, I'd stop worrying.</i>" + HR +
+     "<b>Con continuo</b>: <i>If it <b>weren't raining</b>, would you come for a walk?</i> (ahora está lloviendo)" + HR +
+     "<b>Cadena de condicionales</b><br>• <i>If I were taller, I'd be in the team. If I were in the team, I'd be more popular.</i><br>• <b>Ojo</b>: ✘ <i>If I would be taller</i> · ✘ <i>If it was bigger, it will cost</i> → ✔ <i>If it were bigger, it <b>would</b> cost</i>",
+  en="<b>were</b> for all persons: <i>If I were taller… If it were bigger… If the weather were better…</i> (<i>was</i> is informal; <i>If I were you</i> always)" + HR +
+     "<i>If I were you, I'd stop worrying.</i>" + HR +
+     "<i>If it weren't raining, would you come for a walk?</i>" + HR +
+     "✘ <i>If I would be</i> · ✘ <i>if it were…, it will</i>",
+ ),
+ leitura=dict(
+  tit="If the world were a village of 100 people",
+  texto="The world has more than eight billion people — a number that's impossible to imagine. But what if the world were a village of just 100 people? This simple idea helps us understand our planet much better.\nIf the world were a village of 100, about 59 people would come from Asia, 18 from Africa, 9 from Europe, 8 from Latin America and the Caribbean, 5 from North America and 1 from Oceania.\nAbout 25 of the villagers would be children under fifteen. Only about 10 would be over sixty-five.\nIf the village were a real place, 17 people would speak Chinese as their first language, 7 would speak Spanish and 5 would speak English. Many more would speak English as a second language.\nAround 9 people wouldn't have access to safe drinking water, and about 10 would live on less than two dollars a day. On the other hand, about 67 villagers would own a mobile phone.\nAnd education? About 86 of the adults would be able to read and write — a number that was much lower fifty years ago.\nIf we really lived in a village of 100, we would see our neighbours' problems every day. Perhaps then it would be easier to help each other.",
+  perguntas=[
+   ["How many villagers would come from Asia?", "about 59", ["about 59", "about 18", "about 9"]],
+   ["How many would be children under fifteen?", "about 25", ["about 25", "about 10", "about 59"]],
+   ["How many would speak English as their first language?", "5", ["5", "17", "7"]],
+   ["How many would own a mobile phone?", "about 67", ["about 67", "about 9", "about 86"]],
+   ["What would be easier, according to the writer?", "helping each other", ["helping each other", "learning languages", "getting rich"]],
+  ],
+  glossario=[["billion", "bilhão", "mil millones", "1,000,000,000"], ["villager", "morador do vilarejo", "aldeano, vecino", "a person who lives in a village"], ["first language", "língua materna", "lengua materna", "the language you learn first"], ["access to", "acesso a", "acceso a", "the possibility of using or getting"], ["safe drinking water", "água potável", "agua potable", "clean water you can drink"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva (cerca de 100 palavras) sobre coisas da sua vida que você mudaria: \"Se a minha casa fosse…\", \"Se o meu trabalho fosse…\", \"Se eu fosse…\". Use were para todas as pessoas, would / could e termine com um conselho (If I were you…).",
+   es="Escribe (unas 100 palabras) sobre cosas de tu vida que cambiarías: \"Si mi casa fuera…\", \"Si mi trabajo fuera…\", \"Si yo fuera…\". Usa were para todas las personas, would / could y termina con un consejo (If I were you…).",
+   en="Write (about 100 words) about things in your life you would change: \"If my home were…\", \"If my job were…\", \"If I were…\". Use were for all persons, would / could and finish with a piece of advice (If I were you…)."),
+  min=90, usar=["If I were", "If my", "were", "I could"],
+  modelo="Sometimes I imagine a different life. If my flat were bigger, I'd have a home office, and I could work without the noise of the TV. If my job were closer to home, I'd walk to work instead of spending two hours on the bus. If I were more organised, I'd have time to go to the gym, too. And if the weather in my city were warmer in winter, I'd be much happier! But my sister always tells me: \"If I were you, I'd stop dreaming and start changing the things you can change.\" She's probably right.",
+  dicas=dict(pt="Sometimes I imagine… · If my flat / job were…, I'd… · I could… · If I were more…, I'd… · And if the weather were…, I'd… · \"If I were you, I'd…\"", es="Sometimes I imagine… · If my flat / job were…, I'd… · I could… · If I were more…, I'd… · And if the weather were…, I'd… · \"If I were you, I'd…\"", en="Sometimes I imagine… · If my flat / job were…, I'd… · I could… · If I were more…, I'd… · And if the weather were…, I'd… · \"If I were you, I'd…\""),
+ ),
+ ex=[
+  ["I hate being ___.", "short", ["short", "shortly", "shortness"]],
+  ["If I ___ taller, I'd be better at basketball.", "were", ["were", "am", "would be"]],
+  ["I'd be ___ the team.", "in", ["in", "on of", "at"]],
+  ["You're popular ___!", "already", ["already", "yet", "still"]],
+  ["If this flat ___ bigger, I could have a dog.", "were", ["were", "is", "would be"]],
+  ["If it were bigger, it would cost twice ___ much!", "as", ["as", "so", "more"]],
+  ["If I were you, I'd stop ___ about \"if\".", "thinking", ["thinking", "to think", "think"]],
+  ["Enjoy what you ___.", "have", ["have", "had", "would have"]],
+  ["If it weren't ___, would you come for a walk?", "raining", ["raining", "rain", "rained"]],
+  ["It's only ___.", "drizzling", ["drizzling", "dripping of", "drowning"]],
+  ["I thought you ___ the rain.", "hated", ["hated", "hate", "would hate"]],
+  ["If I stayed in every time it rained, I'd never ___ the house!", "leave", ["leave", "left", "leaving"]],
+ ],
+ ex2=[
+  ["If she ___ here, she'd know what to do.", "were", ["were", "is", "would be"]],
+  ["If it ___ cheaper, I'd buy it.", "were", ["were", "is", "would be"]],
+  ["If I ___ you, I'd apologise.", "were", ["were", "am", "would be"]],
+  ["If he were more patient, he ___ a great teacher.", "would be", ["would be", "will be", "is"]],
+  ["If the restaurant ___ so expensive, we'd go there more often.", "weren't", ["weren't", "isn't", "wouldn't be"]],
+  ["If they ___ older, they could go to the concert alone.", "were", ["were", "are", "would be"]],
+  ["If it ___ so late, I'd call her now.", "weren't", ["weren't", "isn't", "wasn't be"]],
+  ["If my car ___ working, I'd drive you home.", "were", ["were", "is", "would be"]],
+ ],
+ falar=[
+  ["I hate being short.", "Odeio ser baixo.", "Odio ser bajo."],
+  ["If I were taller, I'd be better at basketball.", "Se eu fosse mais alto, eu seria melhor no basquete.", "Si fuera más alto, jugaría mejor al baloncesto."],
+  ["If I were in the team, I'd be more popular.", "Se eu estivesse no time, seria mais popular.", "Si estuviera en el equipo, sería más popular."],
+  ["You're popular already! Everyone likes you.", "Você já é popular! Todo mundo gosta de você.", "¡Ya eres popular! Le caes bien a todo el mundo."],
+  ["If this flat were bigger, I could have a dog.", "Se este apartamento fosse maior, eu poderia ter um cachorro.", "Si este piso fuera más grande, podría tener un perro."],
+  ["If it were bigger, it would cost twice as much!", "Se fosse maior, custaria o dobro!", "¡Si fuera más grande, costaría el doble!"],
+  ["If I were you, I'd enjoy what I have.", "Se eu fosse você, aproveitaria o que tenho.", "Yo que tú disfrutaría de lo que tengo."],
+  ["If it weren't raining, would you come for a walk?", "Se não estivesse chovendo, você viria dar uma volta?", "Si no estuviera lloviendo, ¿vendrías a dar un paseo?"],
+  ["It's only drizzling. Let's go now!", "É só uma garoa. Vamos agora!", "Solo chispea. ¡Vamos ya!"],
+  ["If I stayed in every time it rained, I'd never leave the house!", "Se eu ficasse em casa toda vez que chove, nunca sairia!", "¡Si me quedara en casa cada vez que llueve, no saldría nunca!"],
+ ],
+ trans=[
+  ["neg", "If I were taller, I'd play basketball.", ["If I were taller, I wouldn't play basketball.", "If I were taller, I would not play basketball."]],
+  ["perg", "You would come for a walk.", ["Would you come for a walk?"]],
+  ["sujeito", "If I were taller, I'd be in the team.", ["If he were taller, he'd be in the team.", "If he were taller, he would be in the team."], "he"],
+  ["corrigir", "If I would be taller, I'd play basketball.", ["If I were taller, I'd play basketball.", "If I were taller, I would play basketball."]],
+  ["corrigir", "If I am you, I'd stop worrying.", ["If I were you, I'd stop worrying.", "If I were you, I would stop worrying."]],
+  ["corrigir", "If the flat were bigger, I can have a dog.", ["If the flat were bigger, I could have a dog."]],
+  ["corrigir", "If it were cheaper, I will buy it.", ["If it were cheaper, I'd buy it.", "If it were cheaper, I would buy it."]],
+  ["completar", "(Se eu fosse mais alto…) ___, I'd play basketball.", ["If I were taller", "If I was taller"]],
+  ["completar", "(Se eu fosse você, eu pediria desculpas) ___.", ["If I were you, I'd apologise.", "If I were you, I would apologise.", "If I were you, I'd say sorry."]],
+  ["completar", "(Se não estivesse chovendo, a gente sairia) ___.", ["If it weren't raining, we'd go out.", "If it wasn't raining, we'd go out.", "If it weren't raining, we would go out."]],
+ ],
+))
+
+L.append(dict(
+ id=484, tit="If it rains… / If it snowed…", pt="Primeiro × segundo condicional", es="Primer × segundo condicional", en="First or second conditional?",
+ cenas=[dict(pt="Planos para o fim de semana", es="Planes para el fin de semana", en="Weekend plans"), dict(pt="Real ou imaginário?", es="¿Real o imaginario?", en="Real or imaginary?")],
+ dlg=[
+  ["Dad", "What are we doing on Saturday, kids?", "O que a gente vai fazer no sábado, crianças?", "¿Qué hacemos el sábado, chicos?"],
+  ["Ana", "If it's sunny on Saturday, we'll go to the beach!", "Se fizer sol no sábado, a gente vai para a praia!", "¡Si el sábado hace sol, iremos a la playa!"],
+  ["Dad", "And if it rains?", "E se chover?", "¿Y si llueve?"],
+  ["Ana", "If it rains, we'll go to the cinema.", "Se chover, a gente vai ao cinema.", "Si llueve, iremos al cine."],
+  ["Tom", "And if it snowed, we'd build a snowman!", "E se nevasse, a gente faria um boneco de neve!", "¡Y si nevara, haríamos un muñeco de nieve!"],
+  ["Dad", "Tom, it's July. It never snows in Lisbon in July!", "Tom, estamos em julho. Nunca neva em Lisboa em julho!", "Tom, estamos en julio. ¡En Lisboa nunca nieva en julio!"],
+  ["Tom", "I know. But if it did, it would be amazing.", "Eu sei. Mas se nevasse, ia ser incrível.", "Ya lo sé. Pero si nevara, sería increíble."],
+  ["Dad", "OK. If you tidy your rooms today, I'll buy ice creams at the beach.", "Tá. Se vocês arrumarem os quartos hoje, eu compro sorvete na praia.", "Vale. Si recogéis vuestras habitaciones hoy, os compro helados en la playa."],
+ ],
+ cena2=[
+  ["Ana", "If I had a million euros, I'd buy an ice cream shop.", "Se eu tivesse um milhão de euros, eu compraria uma sorveteria.", "Si tuviera un millón de euros, me compraría una heladería."],
+  ["Tom", "If you had an ice cream shop, would you give me free ice cream?", "Se você tivesse uma sorveteria, me daria sorvete de graça?", "Si tuvieras una heladería, ¿me darías helados gratis?"],
+  ["Ana", "Only if you were nice to me.", "Só se você fosse legal comigo.", "Solo si fueras amable conmigo."],
+  ["Tom", "Then I'll start being nice now — just in case!", "Então vou começar a ser legal agora — só por precaução!", "Entonces empiezo a ser amable ya, ¡por si acaso!"],
+ ],
+ voc=[
+  ["kids", "crianças", "chicos, niños", "children (informal)"],
+  ["sunny", "ensolarado", "soleado", "with a lot of sun"],
+  ["rain", "chover, chuva", "llover, lluvia", "water falling from clouds"],
+  ["snow", "nevar, neve", "nevar, nieve", "white frozen water from the sky"],
+  ["snowman", "boneco de neve", "muñeco de nieve", "a figure made of snow"],
+  ["never", "nunca", "nunca", "at no time"],
+  ["amazing", "incrível", "increíble", "very surprising and good"],
+  ["tidy (your room)", "arrumar (o quarto)", "recoger (la habitación)", "put things in order"],
+  ["ice cream", "sorvete", "helado", "a frozen sweet food"],
+  ["ice cream shop", "sorveteria", "heladería", "a shop that sells ice cream"],
+  ["free", "de graça", "gratis", "costing nothing"],
+  ["be nice to", "ser legal com", "ser amable con", "be kind to"],
+  ["just in case", "só por precaução", "por si acaso", "because something might happen"],
+  ["real", "real", "real", "actually existing"],
+  ["likely / unlikely", "provável / improvável", "probable / improbable", "will probably / probably won't happen"],
+  ["possibility", "possibilidade", "posibilidad", "something that might happen"],
+ ],
+ gram=dict(
+  pt="<b>Primeiro condicional</b> = situação <b>real / possível</b><br>• <i>If + presente, will + verbo</i><br>• <i>If it <b>rains</b>, we<b>'ll go</b> to the cinema.</i> (pode chover mesmo)<br>• <i>If you <b>tidy</b> your rooms, I<b>'ll buy</b> ice creams.</i>" + HR +
+     "<b>Segundo condicional</b> = situação <b>imaginária / improvável</b><br>• <i>If + passado, would + verbo</i><br>• <i>If it <b>snowed</b>, we<b>'d build</b> a snowman.</i> (nunca neva em julho em Lisboa)<br>• <i>If I <b>had</b> a million euros, I<b>'d buy</b> a shop.</i>" + HR +
+     "<b>O falante escolhe</b><br>• <i>If I <b>get</b> the job, I<b>'ll buy</b> a car.</i> (acho que é possível)<br>• <i>If I <b>got</b> the job, I<b>'d buy</b> a car.</i> (acho pouco provável)" + HR +
+     "<b>Não misture</b>: ✘ <i>If it rains, we would go</i> · ✘ <i>If it snowed, we will build</i>",
+  es="<b>Primer condicional</b> = situación <b>real / posible</b><br>• <i>If + presente, will + verbo</i><br>• <i>If it <b>rains</b>, we<b>'ll go</b> to the cinema.</i> (puede llover de verdad)<br>• <i>If you <b>tidy</b> your rooms, I<b>'ll buy</b> ice creams.</i>" + HR +
+     "<b>Segundo condicional</b> = situación <b>imaginaria / improbable</b><br>• <i>If + pasado, would + verbo</i><br>• <i>If it <b>snowed</b>, we<b>'d build</b> a snowman.</i> (en julio nunca nieva en Lisboa)<br>• <i>If I <b>had</b> a million euros, I<b>'d buy</b> a shop.</i>" + HR +
+     "<b>El hablante elige</b><br>• <i>If I <b>get</b> the job, I<b>'ll buy</b> a car.</i> (creo que es posible)<br>• <i>If I <b>got</b> the job, I<b>'d buy</b> a car.</i> (lo veo poco probable)" + HR +
+     "<b>No los mezcles</b>: ✘ <i>If it rains, we would go</i> · ✘ <i>If it snowed, we will build</i>",
+  en="<b>First</b>: real / possible — <i>if + present, will</i>: <i>If it rains, we'll go to the cinema.</i>" + HR +
+     "<b>Second</b>: imaginary / unlikely — <i>if + past, would</i>: <i>If it snowed, we'd build a snowman.</i>" + HR +
+     "<i>If I get the job, I'll…</i> (possible) × <i>If I got the job, I'd…</i> (unlikely)" + HR +
+     "✘ <i>If it rains, we would go</i> · ✘ <i>If it snowed, we will build</i>",
+ ),
+ leitura=dict(
+  tit="Real or imaginary? How we talk about the future",
+  texto="Linguists say that English speakers choose between the first and second conditional depending on how likely they think something is. The choice can tell you a lot about a person's attitude.\nImagine two students before an exam. The first says, \"If I pass, I'll celebrate with my friends.\" She believes passing is a real possibility. The second says, \"If I passed, I'd celebrate with my friends.\" He doesn't sound very confident!\nPoliticians use this difference carefully. During an election, a candidate will say, \"If I win, I'll lower taxes,\" never \"If I won…\" — because the second conditional would suggest she doesn't really expect to win.\nThe second conditional is also used to be polite or careful. Compare \"If you help me, I'll be grateful\" with \"If you helped me, I'd be very grateful.\" The second sounds softer, because it doesn't assume the other person will say yes.\nAnd sometimes we use it for things that are simply impossible: \"If I were a bird, I'd fly to Brazil for the winter.\"\nSo next time you hear \"if\", listen to the verb. It might tell you what the speaker really thinks.",
+  perguntas=[
+   ["What does the choice of conditional show?", "how likely the speaker thinks something is", ["how likely the speaker thinks something is", "how old the speaker is", "where the speaker comes from"]],
+   ["Which student sounds more confident?", "the one who says \"If I pass, I'll celebrate\"", ["the one who says \"If I pass, I'll celebrate\"", "the one who says \"If I passed, I'd celebrate\"", "they sound the same"]],
+   ["Why don't politicians say \"If I won…\"?", "It would suggest they don't expect to win.", ["It would suggest they don't expect to win.", "It's grammatically wrong.", "It sounds too polite."]],
+   ["Why does the second conditional sound softer in requests?", "It doesn't assume the other person will say yes.", ["It doesn't assume the other person will say yes.", "It's shorter.", "It uses the past."]],
+   ["What kind of situation is \"If I were a bird…\"?", "impossible", ["impossible", "very likely", "real"]],
+  ],
+  glossario=[["linguist", "linguista", "lingüista", "a person who studies languages"], ["attitude", "atitude", "actitud", "the way you think and feel about something"], ["election", "eleição", "elecciones", "when people vote for a leader"], ["lower taxes", "baixar impostos", "bajar impuestos", "make taxes smaller"], ["assume", "supor", "dar por hecho", "think something is true without checking"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva sobre os seus planos para o próximo ano (cerca de 100 palavras): o que você vai fazer se certas coisas reais acontecerem (primeiro condicional) e o que você faria em situações imaginárias (segundo condicional). Use os dois pelo menos 2 vezes cada.",
+   es="Escribe sobre tus planes para el año que viene (unas 100 palabras): qué harás si pasan ciertas cosas reales (primer condicional) y qué harías en situaciones imaginarias (segundo condicional). Usa cada uno al menos 2 veces.",
+   en="Write about your plans for next year (about 100 words): what you'll do if certain real things happen (first conditional) and what you would do in imaginary situations (second conditional). Use each at least twice."),
+  min=90, usar=["If I pass", "I'll", "If I had", "I'd"],
+  modelo="Next year could be very important for me. If I pass my driving test in March, I'll buy a second-hand car and drive to the mountains with my friends. If my boss gives me a pay rise, I'll start saving for a trip to Chile. Of course, some of my dreams are less realistic. If I had more money, I'd stop working and study photography full-time. And if I spoke Spanish perfectly, I'd apply for a job in Buenos Aires. But for now, if everything goes well, I'll be happy with a car and a holiday!",
+  dicas=dict(pt="If I pass…, I'll… · If my boss…, I'll start… · Some of my dreams are less realistic · If I had…, I'd… · If I spoke…, I'd… · If everything goes well, I'll…", es="If I pass…, I'll… · If my boss…, I'll start… · Some of my dreams are less realistic · If I had…, I'd… · If I spoke…, I'd… · If everything goes well, I'll…", en="If I pass…, I'll… · If my boss…, I'll start… · Some of my dreams are less realistic · If I had…, I'd… · If I spoke…, I'd… · If everything goes well, I'll…"),
+ ),
+ ex=[
+  ["If it's sunny, we'll ___ to the beach!", "go", ["go", "went", "going"]],
+  ["If it ___, we'll go to the cinema.", "rains", ["rains", "rained", "will rain"]],
+  ["If it snowed, we'd build a ___!", "snowman", ["snowman", "snow person of", "snowball"]],
+  ["It ___ snows in Lisbon in July!", "never", ["never", "ever", "always"]],
+  ["But if it ___, it would be amazing.", "did", ["did", "does", "would"]],
+  ["If you tidy your rooms today, I'll ___ ice creams.", "buy", ["buy", "bought", "buying"]],
+  ["If I ___ a million euros, I'd buy an ice cream shop.", "had", ["had", "have", "would have"]],
+  ["Would you give me ___ ice cream?", "free", ["free", "freely", "freedom"]],
+  ["Only if you ___ nice to me.", "were", ["were", "are", "would be"]],
+  ["Then I'll start being nice now — just in ___!", "case", ["case", "cause", "time"]],
+  ["If you help me, I'll ___ grateful.", "be", ["be", "being", "am"]],
+  ["If you helped me, I'd be very ___.", "grateful", ["grateful", "great", "gratitude"]],
+ ],
+ ex2=[
+  ["If I see Tom tomorrow, I ___ him.", "'ll tell", ["'ll tell", "'d told", "tell"]],
+  ["If I were a cat, I ___ all day.", "'d sleep", ["'d sleep", "'ll sleep", "sleep"]],
+  ["If she ___ the train, she'll be here at six.", "catches", ["catches", "caught", "would catch"]],
+  ["If dogs could talk, what ___ they say?", "would", ["would", "will", "do"]],
+  ["If you heat ice, it ___.", "melts", ["melts", "would melt", "melted"]],
+  ["If we ___ now, we'll catch the bus.", "leave", ["leave", "left", "would leave"]],
+  ["If I lived on the Moon, I ___ very lonely.", "'d be", ["'d be", "'ll be", "am"]],
+  ["I'll lend you my bike if you ___ careful.", "are", ["are", "were", "would be"]],
+ ],
+ falar=[
+  ["What are we doing on Saturday, kids?", "O que a gente vai fazer no sábado, crianças?", "¿Qué hacemos el sábado, chicos?"],
+  ["If it's sunny on Saturday, we'll go to the beach!", "Se fizer sol no sábado, a gente vai para a praia!", "¡Si el sábado hace sol, iremos a la playa!"],
+  ["If it rains, we'll go to the cinema.", "Se chover, a gente vai ao cinema.", "Si llueve, iremos al cine."],
+  ["And if it snowed, we'd build a snowman!", "E se nevasse, a gente faria um boneco de neve!", "¡Y si nevara, haríamos un muñeco de nieve!"],
+  ["It never snows in Lisbon in July!", "Nunca neva em Lisboa em julho!", "¡En Lisboa nunca nieva en julio!"],
+  ["But if it did, it would be amazing.", "Mas se nevasse, ia ser incrível.", "Pero si nevara, sería increíble."],
+  ["If you tidy your rooms today, I'll buy ice creams at the beach.", "Se vocês arrumarem os quartos hoje, eu compro sorvete na praia.", "Si recogéis vuestras habitaciones hoy, os compro helados en la playa."],
+  ["If I had a million euros, I'd buy an ice cream shop.", "Se eu tivesse um milhão de euros, eu compraria uma sorveteria.", "Si tuviera un millón de euros, me compraría una heladería."],
+  ["Only if you were nice to me.", "Só se você fosse legal comigo.", "Solo si fueras amable conmigo."],
+  ["Then I'll start being nice now — just in case!", "Então vou começar a ser legal agora — só por precaução!", "Entonces empiezo a ser amable ya, ¡por si acaso!"],
+ ],
+ trans=[
+  ["neg", "If it rains, we'll go to the beach.", ["If it rains, we won't go to the beach.", "If it rains, we will not go to the beach."]],
+  ["perg", "You would give me free ice cream.", ["Would you give me free ice cream?"]],
+  ["sujeito", "If I had a million euros, I'd buy a shop.", ["If we had a million euros, we'd buy a shop.", "If we had a million euros, we would buy a shop."], "we"],
+  ["corrigir", "If it rains tomorrow, we would go to the cinema.", ["If it rains tomorrow, we'll go to the cinema.", "If it rains tomorrow, we will go to the cinema."]],
+  ["corrigir", "If it snowed, we will build a snowman.", ["If it snowed, we'd build a snowman.", "If it snowed, we would build a snowman."]],
+  ["corrigir", "If you will tidy your room, I'll buy ice cream.", ["If you tidy your room, I'll buy ice cream."]],
+  ["corrigir", "If I have a million euros, I'd buy a shop.", ["If I had a million euros, I'd buy a shop."]],
+  ["completar", "(Se chover, a gente vai ao cinema) ___.", ["If it rains, we'll go to the cinema.", "If it rains, we will go to the cinema."]],
+  ["completar", "(Se nevasse, a gente faria um boneco de neve) ___.", ["If it snowed, we'd build a snowman.", "If it snowed, we would build a snowman.", "If it snowed, we'd make a snowman."]],
+  ["completar", "(Se eu passar, vou comemorar) ___.", ["If I pass, I'll celebrate.", "If I pass, I will celebrate."]],
+ ],
+))
+
+L.append(dict(
+ id=485, tit="I'd go if I could", pt="could e might no segundo condicional", es="could y might en el segundo condicional", en="could and might in the second conditional",
+ cenas=[dict(pt="O convite para o festival", es="La invitación al festival", en="The festival invitation"), dict(pt="Talvez…", es="Quizá…", en="Maybe…")],
+ dlg=[
+  ["Zoe", "We're going to the music festival in August. Why don't you come?", "A gente vai ao festival de música em agosto. Por que você não vem?", "Vamos al festival de música en agosto. ¿Por qué no vienes?"],
+  ["Leo", "I'd go if I could, but I have to work that week.", "Eu iria se pudesse, mas tenho que trabalhar naquela semana.", "Iría si pudiera, pero tengo que trabajar esa semana."],
+  ["Zoe", "Couldn't you ask for a few days off?", "Você não poderia pedir uns dias de folga?", "¿No podrías pedir unos días libres?"],
+  ["Leo", "If I asked now, my boss might say yes. But I've used all my holidays.", "Se eu pedisse agora, o meu chefe talvez dissesse sim. Mas já usei todas as minhas férias.", "Si lo pidiera ahora, puede que mi jefe dijera que sí. Pero he gastado todas mis vacaciones."],
+  ["Zoe", "What a shame. If you came, you could share our tent.", "Que pena. Se você viesse, poderia dividir a barraca com a gente.", "Qué pena. Si vinieras, podrías compartir nuestra tienda."],
+  ["Leo", "If I had more money, I could take unpaid leave.", "Se eu tivesse mais dinheiro, poderia tirar licença não remunerada.", "Si tuviera más dinero, podría pedir un permiso sin sueldo."],
+  ["Zoe", "Tickets are cheaper on Sunday. If you only came for one day, it might be possible.", "Os ingressos são mais baratos no domingo. Se você viesse só por um dia, talvez fosse possível.", "Las entradas son más baratas el domingo. Si vinieras solo un día, quizá sería posible."],
+  ["Leo", "Good idea! I'm free on Sundays. I could drive there in the morning.", "Boa ideia! Eu estou livre aos domingos. Eu poderia ir de carro de manhã.", "¡Buena idea! Los domingos estoy libre. Podría ir en coche por la mañana."],
+ ],
+ cena2=[
+  ["Zoe", "If you drove, could you give two of us a lift home?", "Se você fosse de carro, poderia dar carona para dois de nós na volta?", "Si fueras en coche, ¿podrías llevar a dos de nosotros a casa?"],
+  ["Leo", "Of course. If we left at midnight, we might be home by two.", "Claro. Se a gente saísse à meia-noite, talvez estivesse em casa às duas.", "Claro. Si saliéramos a medianoche, quizá estaríamos en casa a las dos."],
+  ["Zoe", "Perfect. You're a star!", "Perfeito. Você é demais!", "Perfecto. ¡Eres un sol!"],
+  ["Leo", "I know. Just don't play loud music in my car!", "Eu sei. Só não ponham música alta no meu carro!", "Lo sé. ¡Pero no pongáis música alta en mi coche!"],
+ ],
+ voc=[
+  ["music festival", "festival de música", "festival de música", "an event with many concerts"],
+  ["I'd go if I could", "eu iria se pudesse", "iría si pudiera", "I want to but it's impossible"],
+  ["ask for days off", "pedir dias de folga", "pedir días libres", "request time away from work"],
+  ["use (holidays)", "usar, gastar (férias)", "gastar (vacaciones)", "take all your holiday days"],
+  ["What a shame.", "Que pena.", "Qué pena.", "that's sad"],
+  ["share", "dividir, compartilhar", "compartir", "use something with others"],
+  ["tent", "barraca", "tienda de campaña", "a shelter made of cloth for camping"],
+  ["unpaid leave", "licença não remunerada", "permiso sin sueldo", "time off work without pay"],
+  ["possible", "possível", "posible", "that can happen"],
+  ["free (not busy)", "livre", "libre", "not busy"],
+  ["drive there", "ir de carro", "ir en coche", "go by car"],
+  ["give (someone) a lift", "dar carona", "llevar (en coche)", "take someone in your car"],
+  ["by two", "até as duas", "para las dos", "not later than two"],
+  ["You're a star!", "Você é demais!", "¡Eres un sol!", "you're wonderful"],
+  ["loud", "alto (som)", "alto", "making a lot of noise"],
+  ["might", "talvez", "quizá, podría", "it's possible"],
+ ],
+ gram=dict(
+  pt="<b>could</b> no segundo condicional = <b>poderia / conseguiria</b> (= <i>would be able to</i>)<br>• No resultado: <i>If you came, you <b>could</b> share our tent.</i><br>• Na condição: <i>I'd go <b>if I could</b>.</i> (se eu pudesse)" + HR +
+     "<b>might</b> no resultado = <b>talvez</b> (resultado menos certo que <i>would</i>)<br>• <i>If I asked now, my boss <b>might</b> say yes.</i> (talvez dissesse)<br>• <i>If we left at midnight, we <b>might</b> be home by two.</i>" + HR +
+     "<b>Escala do resultado</b><br>• <i>would</i> = certeza (imaginária) · <i>could</i> = possibilidade / capacidade · <i>might</i> = talvez" + HR +
+     "<b>Perguntas</b>: <i><b>Could</b> you give us a lift if you drove? · <b>Couldn't</b> you ask for a few days off?</i><br>• ✘ <i>If I could, I will go</i> → ✔ <i>If I could, I <b>would</b> go</i> · ✘ <i>I would can</i>",
+  es="<b>could</b> en el segundo condicional = <b>podría</b> (= <i>would be able to</i>)<br>• En el resultado: <i>If you came, you <b>could</b> share our tent.</i><br>• En la condición: <i>I'd go <b>if I could</b>.</i> (si pudiera)" + HR +
+     "<b>might</b> en el resultado = <b>quizá</b> (resultado menos seguro que con <i>would</i>)<br>• <i>If I asked now, my boss <b>might</b> say yes.</i> (puede que dijera que sí)<br>• <i>If we left at midnight, we <b>might</b> be home by two.</i>" + HR +
+     "<b>Escala del resultado</b><br>• <i>would</i> = seguro (imaginario) · <i>could</i> = posibilidad / capacidad · <i>might</i> = quizá" + HR +
+     "<b>Preguntas</b>: <i><b>Could</b> you give us a lift if you drove? · <b>Couldn't</b> you ask for a few days off?</i><br>• ✘ <i>If I could, I will go</i> → ✔ <i>If I could, I <b>would</b> go</i> · ✘ <i>I would can</i>",
+  en="<b>could</b> = would be able to: <i>If you came, you could share our tent. I'd go if I could.</i>" + HR +
+     "<b>might</b> = perhaps would: <i>If I asked now, my boss might say yes.</i>" + HR +
+     "<i>would</i> (certain) · <i>could</i> (possible / able) · <i>might</i> (perhaps)" + HR +
+     "✘ <i>If I could, I will go</i> · ✘ <i>would can</i>",
+ ),
+ leitura=dict(
+  tit="If we could talk to animals",
+  texto="For centuries, people have dreamed of talking to animals. Now scientists are trying to make it possible. Projects around the world are using artificial intelligence to study the sounds of whales, elephants, bats and even chickens.\nThe biggest project, called Project CETI, studies sperm whales in the Caribbean. The whales communicate using series of clicks, almost like Morse code. Scientists have recorded thousands of hours of these clicks. If they could understand them, it might be the first real conversation between humans and another species.\nBut what would we say? \"If we could talk to whales, we could ask them where they go and what dangers they face,\" says marine biologist Dr Ana Lopes. \"We might discover that they have names for each other, or even stories.\"\nSome experts think it could change how we treat animals. \"If a cow could tell us how it feels, people might eat less meat,\" says one researcher. Others are more cautious. \"Even if we understood the sounds, we might not understand the meaning,\" says philosopher Dr Ben Hart. \"A whale's world is very different from ours.\"\nWill it happen? Nobody knows yet. But if it did, it would be one of the greatest discoveries in human history.",
+  perguntas=[
+   ["What are scientists using to study animal sounds?", "artificial intelligence", ["artificial intelligence", "old books", "trained dogs"]],
+   ["How do sperm whales communicate?", "using series of clicks", ["using series of clicks", "by singing songs", "with colours"]],
+   ["What might scientists discover about whales?", "that they have names for each other", ["that they have names for each other", "that they can read", "that they speak English"]],
+   ["What might happen if a cow could tell us how it feels?", "People might eat less meat.", ["People might eat less meat.", "Cows would become pets.", "Farmers would earn more."]],
+   ["Why is Dr Hart cautious?", "We might not understand the meaning.", ["We might not understand the meaning.", "The project is too expensive.", "Whales are dangerous."]],
+  ],
+  glossario=[["whale", "baleia", "ballena", "a very large sea animal"], ["bat", "morcego", "murciélago", "a small flying animal that is active at night"], ["species", "espécie", "especie", "a type of animal or plant"], ["treat", "tratar", "tratar", "behave towards someone"], ["cautious", "cauteloso", "prudente", "careful, not wanting to take risks"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Um amigo te convidou para algo que você não pode fazer. Escreva uma resposta (cerca de 100 palavras) explicando que você iria se pudesse, o que você poderia fazer em outra situação e uma alternativa que talvez funcione. Use I'd… if I could, could, might e o segundo condicional.",
+   es="Un amigo te ha invitado a algo que no puedes hacer. Escribe una respuesta (unas 100 palabras) explicando que irías si pudieras, qué podrías hacer en otra situación y una alternativa que quizá funcione. Usa I'd… if I could, could, might y el segundo condicional.",
+   en="A friend has invited you to something you can't do. Write a reply (about 100 words) explaining that you'd go if you could, what you could do in a different situation and an alternative that might work. Use I'd… if I could, could, might and the second conditional."),
+  min=90, usar=["if I could", "I could", "might", "If I had"],
+  modelo="Hi Carla,\nThanks so much for inviting me to your birthday trip to Paraty! I'd go if I could, but I'm doing my final exams that week, and I really can't miss them. If I had more time, I could join you for the whole weekend, because I love Paraty. If the exams were in a different week, I'd be the first one in the car! But here's an idea: my last exam finishes on Friday at noon. If I took the bus that afternoon, I might arrive in time for dinner on Saturday. What do you think?\nLove,\nMariana",
+  dicas=dict(pt="Thanks so much for inviting me… · I'd go if I could, but… · If I had more…, I could… · If…were…, I'd… · Here's an idea: if I…, I might… · What do you think?", es="Thanks so much for inviting me… · I'd go if I could, but… · If I had more…, I could… · If…were…, I'd… · Here's an idea: if I…, I might… · What do you think?", en="Thanks so much for inviting me… · I'd go if I could, but… · If I had more…, I could… · If…were…, I'd… · Here's an idea: if I…, I might… · What do you think?"),
+ ),
+ ex=[
+  ["We're going to the music ___ in August.", "festival", ["festival", "festivity", "feast"]],
+  ["I'd go if I ___, but I have to work.", "could", ["could", "can", "would can"]],
+  ["Couldn't you ask ___ a few days off?", "for", ["for", "to", "of"]],
+  ["If I asked now, my boss ___ say yes.", "might", ["might", "will", "can"]],
+  ["What a ___.", "shame", ["shame", "pity of", "sorry"]],
+  ["If you came, you could ___ our tent.", "share", ["share", "divide", "part"]],
+  ["If I had more money, I ___ take unpaid leave.", "could", ["could", "can", "will"]],
+  ["If you only came for one day, it might be ___.", "possible", ["possible", "possibly", "possibility"]],
+  ["I'm ___ on Sundays.", "free", ["free", "freely", "freedom"]],
+  ["Could you give two of us a ___ home?", "lift", ["lift", "ride of", "carry"]],
+  ["If we left at midnight, we might be home ___ two.", "by", ["by", "until", "since"]],
+  ["You're a ___!", "star", ["star", "stare", "start"]],
+ ],
+ ex2=[
+  ["If I could speak Chinese, I ___ work in Beijing.", "could", ["could", "can", "will"]],
+  ["She'd help you if she ___.", "could", ["could", "can", "would"]],
+  ["If you trained harder, you ___ win the race.", "might", ["might", "will", "may to"]],
+  ["If we had a car, we ___ visit my grandmother more often.", "could", ["could", "can", "will"]],
+  ["___ you lend me some money if I really needed it?", "Could", ["Could", "Can't", "Will"]],
+  ["If he asked her nicely, she might ___ yes.", "say", ["say", "says", "said"]],
+  ["If I ___ swim, I'd go diving.", "could", ["could", "can", "would"]],
+  ["If they left now, they ___ catch the last train.", "might", ["might", "will", "can to"]],
+ ],
+ falar=[
+  ["We're going to the music festival in August. Why don't you come?", "A gente vai ao festival de música em agosto. Por que você não vem?", "Vamos al festival de música en agosto. ¿Por qué no vienes?"],
+  ["I'd go if I could, but I have to work that week.", "Eu iria se pudesse, mas tenho que trabalhar naquela semana.", "Iría si pudiera, pero tengo que trabajar esa semana."],
+  ["Couldn't you ask for a few days off?", "Você não poderia pedir uns dias de folga?", "¿No podrías pedir unos días libres?"],
+  ["If I asked now, my boss might say yes.", "Se eu pedisse agora, o meu chefe talvez dissesse sim.", "Si lo pidiera ahora, puede que mi jefe dijera que sí."],
+  ["If you came, you could share our tent.", "Se você viesse, poderia dividir a barraca com a gente.", "Si vinieras, podrías compartir nuestra tienda."],
+  ["If I had more money, I could take unpaid leave.", "Se eu tivesse mais dinheiro, poderia tirar licença não remunerada.", "Si tuviera más dinero, podría pedir un permiso sin sueldo."],
+  ["If you only came for one day, it might be possible.", "Se você viesse só por um dia, talvez fosse possível.", "Si vinieras solo un día, quizá sería posible."],
+  ["I could drive there in the morning.", "Eu poderia ir de carro de manhã.", "Podría ir en coche por la mañana."],
+  ["If you drove, could you give two of us a lift home?", "Se você fosse de carro, poderia dar carona para dois de nós na volta?", "Si fueras en coche, ¿podrías llevar a dos de nosotros a casa?"],
+  ["If we left at midnight, we might be home by two.", "Se a gente saísse à meia-noite, talvez estivesse em casa às duas.", "Si saliéramos a medianoche, quizá estaríamos en casa a las dos."],
+ ],
+ trans=[
+  ["neg", "If I asked, my boss might say yes.", ["If I asked, my boss might not say yes.", "If I asked, my boss might say no."]],
+  ["perg", "You could give us a lift home.", ["Could you give us a lift home?"]],
+  ["sujeito", "I'd go if I could.", ["She'd go if she could.", "She would go if she could."], "She"],
+  ["corrigir", "I would go if I can.", ["I would go if I could.", "I'd go if I could."]],
+  ["corrigir", "If you came, you can share our tent.", ["If you came, you could share our tent."]],
+  ["corrigir", "If I had money, I would can travel.", ["If I had money, I could travel.", "If I had money, I would be able to travel."]],
+  ["corrigir", "If we left now, we might to catch the train.", ["If we left now, we might catch the train."]],
+  ["completar", "(Eu iria se pudesse) ___.", ["I'd go if I could.", "I would go if I could."]],
+  ["completar", "(Se você viesse, poderia dividir a barraca) ___.", ["If you came, you could share the tent.", "If you came, you could share our tent."]],
+  ["completar", "(Talvez ele dissesse sim) He ___.", ["might say yes"]],
+ ],
+))
+
+ES = {
+ "Se eu ganhasse na loteria, compraria uma ilha": "Si me tocara la lotería, me compraría una isla",
+ "O que você faria?": "¿Qué harías?",
+ "Se eu tivesse mais tempo, aprenderia violão": "Si tuviera más tiempo, aprendería a tocar la guitarra",
+ "O que você faria se pudesse voar?": "¿Qué harías si pudieras volar?",
+ "Você sentiria falta da sua família?": "¿Echarías de menos a tu familia?",
+ "Não, não iria": "No, no iría",
+ "Se eu fosse mais alto…": "Si fuera más alto…",
+ "Se eu fosse você, eu pediria desculpas": "Yo que tú pediría perdón",
+ "Se não estivesse chovendo, a gente sairia": "Si no estuviera lloviendo, saldríamos",
+ "Se chover, a gente vai ao cinema": "Si llueve, iremos al cine",
+ "Se nevasse, a gente faria um boneco de neve": "Si nevara, haríamos un muñeco de nieve",
+ "Se eu passar, vou comemorar": "Si apruebo, lo celebraré",
+ "Eu iria se pudesse": "Iría si pudiera",
+ "Se você viesse, poderia dividir a barraca": "Si vinieras, podrías compartir la tienda",
+ "Talvez ele dissesse sim": "Puede que dijera que sí",
+}

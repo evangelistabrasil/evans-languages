@@ -1,0 +1,630 @@
+# Evans Languages — inglês v2 · B1 · Unidade 47 "Rules and advice at work" · lições 466–470
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=466, tit="I had to stay until ten", pt="Obrigação e permissão no passado", es="Obligación y permiso en el pasado", en="Obligation and permission in the past",
+ cenas=[dict(pt="Um dia longo", es="Un día largo", en="A long day"), dict(pt="O antigo emprego", es="El antiguo trabajo", en="The old job")],
+ dlg=[
+  ["Pia", "You look exhausted. Long day?", "Você está exausto. Dia longo?", "Pareces agotado. ¿Día largo?"],
+  ["Sam", "The longest! We had to finish the presentation for tomorrow, so I had to stay until ten.", "O mais longo! A gente teve que terminar a apresentação para amanhã, então eu tive que ficar até as dez.", "¡El más largo! Teníamos que terminar la presentación para mañana, así que tuve que quedarme hasta las diez."],
+  ["Pia", "Did you have to do it all alone?", "Você teve que fazer tudo sozinho?", "¿Tuviste que hacerlo todo solo?"],
+  ["Sam", "No, luckily I didn't have to. Two colleagues stayed too.", "Não, por sorte não precisei. Dois colegas ficaram também.", "No, por suerte no hizo falta. Dos compañeros se quedaron también."],
+  ["Pia", "Did you get a break at least?", "Você teve pelo menos um intervalo?", "¿Al menos tuviste un descanso?"],
+  ["Sam", "We couldn't leave the office, so we ordered pizza.", "A gente não podia sair do escritório, então pedimos pizza.", "No podíamos salir de la oficina, así que pedimos pizza."],
+  ["Pia", "And tomorrow?", "E amanhã?", "¿Y mañana?"],
+  ["Sam", "Tomorrow the boss said I don't have to come in until eleven. I'm going to sleep!", "Amanhã o chefe disse que eu não preciso chegar antes das onze. Vou dormir!", "Mañana el jefe ha dicho que no tengo que entrar hasta las once. ¡Voy a dormir!"],
+ ],
+ cena2=[
+  ["Pia", "Was it like this at your old job?", "Era assim no seu antigo emprego?", "¿Era así en tu antiguo trabajo?"],
+  ["Sam", "Worse. We weren't allowed to leave before the manager, and he never left before eight.", "Pior. A gente não podia sair antes do gerente, e ele nunca saía antes das oito.", "Peor. No nos dejaban salir antes que el jefe, y él nunca se iba antes de las ocho."],
+  ["Pia", "Did you have to work at weekends too?", "Você tinha que trabalhar nos fins de semana também?", "¿También tenías que trabajar los fines de semana?"],
+  ["Sam", "Every other Saturday. That's why I left!", "Um sábado sim, outro não. Foi por isso que eu saí!", "Un sábado sí y otro no. ¡Por eso me fui!"],
+ ],
+ voc=[
+  ["exhausted", "exausto", "agotado", "extremely tired"],
+  ["had to", "teve que, tinha que", "tuve que, tenía que", "past of have to and must"],
+  ["didn't have to", "não precisou", "no hizo falta, no tuve que", "it wasn't necessary in the past"],
+  ["presentation", "apresentação", "presentación", "a talk with information for a group"],
+  ["stay until", "ficar até", "quedarse hasta", "remain somewhere up to a time"],
+  ["alone", "sozinho", "solo", "without other people"],
+  ["luckily", "por sorte", "por suerte", "fortunately"],
+  ["get a break", "ter um intervalo", "tener un descanso", "have time to rest"],
+  ["at least", "pelo menos", "al menos", "the minimum"],
+  ["couldn't", "não podia, não conseguiu", "no podía, no pudo", "past of can't"],
+  ["order (food)", "pedir (comida)", "pedir (comida)", "ask a restaurant to send food"],
+  ["come in (to work)", "chegar ao trabalho", "entrar (a trabajar)", "arrive at work"],
+  ["weren't allowed to", "não podiam (por regra)", "no les dejaban", "it was forbidden in the past"],
+  ["at weekends", "nos fins de semana", "los fines de semana", "on Saturdays and Sundays"],
+  ["every other Saturday", "um sábado sim, outro não", "un sábado sí y otro no", "on alternate Saturdays"],
+  ["That's why…", "Foi por isso que…", "Por eso…", "that's the reason"],
+ ],
+ gram=dict(
+  pt="<b>Obrigação no passado: had to / didn't have to</b><br>• <i>I <b>had to</b> stay until ten.</i> (<i>must</i> não tem passado!)<br>• <i>Luckily I <b>didn't have to</b> do it alone.</i> (não foi necessário)<br>• Pergunta: <i><b>Did</b> you <b>have to</b> work at weekends?</i>" + HR +
+     "<b>Permissão / proibição no passado</b><br>• <i>We <b>couldn't</b> leave the office.</i> · <i>We <b>could</b> wear jeans on Fridays.</i><br>• <i>We <b>weren't allowed to</b> leave before the manager.</i> · <i>We <b>were allowed to</b> work from home.</i>" + HR +
+     "<b>Resumo presente → passado</b><br>• <i>have to / must</i> → <b>had to</b><br>• <i>don't have to</i> → <b>didn't have to</b><br>• <i>can / can't</i> → <b>could / couldn't</b><br>• <i>am allowed to</i> → <b>was allowed to</b><br>• <i>mustn't</i> → <b>wasn't allowed to / couldn't</b>" + HR +
+     "<b>Atenção</b>: ✘ <i>I musted</i> · ✘ <i>I must stay yesterday</i> · ✘ <i>Did you had to…?</i> → ✔ <i>Did you have to…?</i>",
+  es="<b>Obligación en pasado: had to / didn't have to</b><br>• <i>I <b>had to</b> stay until ten.</i> (¡<i>must</i> no tiene pasado!)<br>• <i>Luckily I <b>didn't have to</b> do it alone.</i> (no fue necesario)<br>• Pregunta: <i><b>Did</b> you <b>have to</b> work at weekends?</i>" + HR +
+     "<b>Permiso / prohibición en pasado</b><br>• <i>We <b>couldn't</b> leave the office.</i> · <i>We <b>could</b> wear jeans on Fridays.</i><br>• <i>We <b>weren't allowed to</b> leave before the manager.</i> · <i>We <b>were allowed to</b> work from home.</i>" + HR +
+     "<b>Resumen presente → pasado</b><br>• <i>have to / must</i> → <b>had to</b><br>• <i>don't have to</i> → <b>didn't have to</b><br>• <i>can / can't</i> → <b>could / couldn't</b><br>• <i>am allowed to</i> → <b>was allowed to</b><br>• <i>mustn't</i> → <b>wasn't allowed to / couldn't</b>" + HR +
+     "<b>Ojo</b>: ✘ <i>I musted</i> · ✘ <i>I must stay yesterday</i> · ✘ <i>Did you had to…?</i> → ✔ <i>Did you have to…?</i>",
+  en="<b>had to / didn't have to</b>: <i>I had to stay until ten. I didn't have to do it alone. Did you have to…?</i>" + HR +
+     "<b>could / couldn't · was / wasn't allowed to</b>: <i>We couldn't leave. We weren't allowed to leave before the manager.</i>" + HR +
+     "<i>must / have to → had to · can → could · mustn't → wasn't allowed to</i>" + HR +
+     "✘ <i>musted</i> · ✘ <i>Did you had to</i>",
+ ),
+ leitura=dict(
+  tit="Working life in the 1960s",
+  texto="Margaret Hill, 82, started work as a secretary in a London bank in 1962. We asked her what the job was like.\n\"Everything was different. We had to arrive at half past eight exactly, and we had to sign a book at the door. If you were late three times, you had to see the manager.\n\"Women had to wear skirts — we weren't allowed to wear trousers until the 1970s. And we couldn't wear our hair loose; it had to be tidy. The men had to wear a suit and tie every day, even in summer.\n\"We didn't have computers, of course. I had to type every letter on a typewriter, and if I made a mistake, I often had to start again. We were allowed to use a special white liquid to correct small mistakes, but my boss didn't like it.\n\"In some ways it was easier, though. We didn't have to answer emails at night, because there weren't any! When you left the office at half past five, you could forget about work completely.\n\"And when I got married in 1966, I had to leave my job. That was the rule for married women at the bank. Can you imagine? Thank goodness things have changed.\"",
+  perguntas=[
+   ["What did Margaret have to do at the door?", "sign a book", ["sign a book", "show her ID card", "change her clothes"]],
+   ["What weren't women allowed to wear until the 1970s?", "trousers", ["trousers", "skirts", "suits"]],
+   ["What did she have to do if she made a typing mistake?", "often start again", ["often start again", "tell the manager", "pay for the paper"]],
+   ["Why was work easier in some ways?", "They didn't have to answer emails at night.", ["They didn't have to answer emails at night.", "They worked fewer hours.", "They were paid more."]],
+   ["Why did Margaret have to leave her job in 1966?", "She got married.", ["She got married.", "She was always late.", "The bank closed."]],
+  ],
+  glossario=[["secretary", "secretária", "secretaria", "a person who types letters and organises an office"], ["loose (hair)", "solto", "suelto", "not tied"], ["tidy", "arrumado", "ordenado, arreglado", "neat"], ["typewriter", "máquina de escrever", "máquina de escribir", "a machine for typing on paper"], ["Thank goodness", "Graças a Deus", "Menos mal", "I'm glad"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva sobre um emprego, escola ou casa do seu passado (cerca de 100 palavras): o que você tinha que fazer, o que não precisava fazer e o que era permitido ou proibido. Use had to, didn't have to, could / couldn't e was / wasn't allowed to.",
+   es="Escribe sobre un trabajo, colegio o casa de tu pasado (unas 100 palabras): qué tenías que hacer, qué no hacía falta hacer y qué estaba permitido o prohibido. Usa had to, didn't have to, could / couldn't y was / wasn't allowed to.",
+   en="Write about a job, school or home in your past (about 100 words): what you had to do, what you didn't have to do and what was allowed or forbidden. Use had to, didn't have to, could / couldn't and was / wasn't allowed to."),
+  min=90, usar=["I had to", "I didn't have to", "we weren't allowed to", "could"],
+  modelo="My first job was in a fast-food restaurant when I was seventeen. I had to wear a red cap and a horrible yellow T-shirt, and I had to smile all the time, even when customers were rude. We weren't allowed to eat anything during our shift, but we could take home the food that was left at the end of the night. The good thing was that I didn't have to work at weekends, because I was still at school. I also didn't have to clean the toilets — that was the manager's job! I only stayed there for six months.",
+  dicas=dict(pt="My first job was… · I had to wear / do… · We weren't allowed to… · but we could… · The good thing was that I didn't have to… · I only stayed there for…", es="My first job was… · I had to wear / do… · We weren't allowed to… · but we could… · The good thing was that I didn't have to… · I only stayed there for…", en="My first job was… · I had to wear / do… · We weren't allowed to… · but we could… · The good thing was that I didn't have to… · I only stayed there for…"),
+ ),
+ ex=[
+  ["You look ___. Long day?", "exhausted", ["exhausted", "exhausting", "exhaust"]],
+  ["We ___ to finish the presentation for tomorrow.", "had", ["had", "must", "musted"]],
+  ["I had to stay ___ ten.", "until", ["until", "by", "since"]],
+  ["Did you have to do it all ___?", "alone", ["alone", "lonely", "only"]],
+  ["Luckily I didn't ___ to.", "have", ["have", "had", "must"]],
+  ["Did you get a break at ___?", "least", ["least", "last", "less"]],
+  ["We ___ leave the office, so we ordered pizza.", "couldn't", ["couldn't", "mustn't", "can't"]],
+  ["I don't have to come ___ until eleven.", "in", ["in", "on", "at"]],
+  ["Was it ___ this at your old job?", "like", ["like", "as", "how"]],
+  ["We weren't ___ to leave before the manager.", "allowed", ["allowed", "let", "can"]],
+  ["Did you have to work ___ weekends too?", "at", ["at", "in the", "by"]],
+  ["Every ___ Saturday.", "other", ["other", "another", "second of"]],
+ ],
+ ex2=[
+  ["Yesterday I ___ get up at five.", "had to", ["had to", "must", "have to"]],
+  ["___ you have to work on Saturdays at your old job?", "Did", ["Did", "Had", "Were"]],
+  ["We ___ use phones in class when I was a student.", "weren't allowed to", ["weren't allowed to", "didn't allow to", "mustn't"]],
+  ["It was Sunday, so I ___ go to work.", "didn't have to", ["didn't have to", "mustn't", "hadn't"]],
+  ["When I was a child, I ___ stay up late at weekends.", "could", ["could", "can", "must"]],
+  ["She ___ to take a taxi because there were no buses.", "had", ["had", "must", "has"]],
+  ["Were you ___ to leave early?", "allowed", ["allowed", "let", "able of"]],
+  ["We ___ to pay. It was free.", "didn't have", ["didn't have", "hadn't", "mustn't"]],
+ ],
+ falar=[
+  ["You look exhausted. Long day?", "Você está exausto. Dia longo?", "Pareces agotado. ¿Día largo?"],
+  ["We had to finish the presentation for tomorrow.", "A gente teve que terminar a apresentação para amanhã.", "Teníamos que terminar la presentación para mañana."],
+  ["I had to stay until ten.", "Eu tive que ficar até as dez.", "Tuve que quedarme hasta las diez."],
+  ["Did you have to do it all alone?", "Você teve que fazer tudo sozinho?", "¿Tuviste que hacerlo todo solo?"],
+  ["No, luckily I didn't have to.", "Não, por sorte não precisei.", "No, por suerte no hizo falta."],
+  ["We couldn't leave the office, so we ordered pizza.", "A gente não podia sair do escritório, então pedimos pizza.", "No podíamos salir de la oficina, así que pedimos pizza."],
+  ["The boss said I don't have to come in until eleven.", "O chefe disse que eu não preciso chegar antes das onze.", "El jefe ha dicho que no tengo que entrar hasta las once."],
+  ["We weren't allowed to leave before the manager.", "A gente não podia sair antes do gerente.", "No nos dejaban salir antes que el jefe."],
+  ["Did you have to work at weekends too?", "Você tinha que trabalhar nos fins de semana também?", "¿También tenías que trabajar los fines de semana?"],
+  ["Every other Saturday. That's why I left!", "Um sábado sim, outro não. Foi por isso que eu saí!", "Un sábado sí y otro no. ¡Por eso me fui!"],
+ ],
+ trans=[
+  ["neg", "I had to do it alone.", ["I didn't have to do it alone.", "I did not have to do it alone."]],
+  ["perg", "You had to work at weekends.", ["Did you have to work at weekends?"]],
+  ["sujeito", "I had to stay until ten.", ["They had to stay until ten."], "They"],
+  ["corrigir", "Yesterday I must stay until ten.", ["Yesterday I had to stay until ten."]],
+  ["corrigir", "Did you had to work late?", ["Did you have to work late?"]],
+  ["corrigir", "We didn't allowed to leave early.", ["We weren't allowed to leave early.", "We were not allowed to leave early."]],
+  ["corrigir", "I hadn't to pay for the course.", ["I didn't have to pay for the course."]],
+  ["completar", "(Eu tive que ficar até as dez) ___.", ["I had to stay until ten.", "I had to stay till ten."]],
+  ["completar", "(A gente não podia sair do escritório) ___.", ["We couldn't leave the office.", "We weren't allowed to leave the office.", "We could not leave the office."]],
+  ["completar", "(Por sorte, eu não precisei) ___.", ["Luckily, I didn't have to.", "Fortunately, I didn't have to.", "Luckily I didn't have to."]],
+ ],
+))
+
+L.append(dict(
+ id=467, tit="What's the dress code?", pt="Vocabulário do trabalho: horários, folgas e prazos", es="Vocabulario del trabajo: horarios, permisos y plazos", en="Work vocabulary: hours, leave and deadlines",
+ cenas=[dict(pt="Perguntas para a colega", es="Preguntas a la compañera", en="Questions for a colleague"), dict(pt="Um prazo apertado", es="Un plazo ajustado", en="A tight deadline")],
+ dlg=[
+  ["Theo", "Can I ask you a few things? It's only my second day.", "Posso te perguntar algumas coisas? É só o meu segundo dia.", "¿Puedo preguntarte algunas cosas? Es solo mi segundo día."],
+  ["Mona", "Sure. Go ahead.", "Claro. Pode perguntar.", "Claro. Adelante."],
+  ["Theo", "What's the dress code? Everyone's so smart today.", "Qual é o código de vestimenta? Todo mundo está tão arrumado hoje.", "¿Cuál es el código de vestimenta? Todo el mundo va muy elegante hoy."],
+  ["Mona", "Smart casual, but there's a client visit today. On Fridays you can wear jeans.", "Esporte fino, mas hoje tem visita de cliente. Às sextas você pode usar jeans.", "Arreglado pero informal, pero hoy viene un cliente. Los viernes puedes llevar vaqueros."],
+  ["Theo", "And do we have flexible hours?", "E a gente tem horário flexível?", "¿Y tenemos horario flexible?"],
+  ["Mona", "Yes, you can start between eight and ten, but you have to clock in on the app.", "Sim, você pode começar entre oito e dez, mas tem que bater o ponto no app.", "Sí, puedes empezar entre las ocho y las diez, pero tienes que fichar en la app."],
+  ["Theo", "How many days' annual leave do we get?", "Quantos dias de férias a gente tem por ano?", "¿Cuántos días de vacaciones tenemos al año?"],
+  ["Mona", "Twenty-five, plus bank holidays. And if you're ill, you have to phone your manager before nine to take sick leave.", "Vinte e cinco, mais os feriados. E se você ficar doente, tem que ligar para o seu gerente antes das nove para tirar licença médica.", "Veinticinco, más los festivos. Y si estás enfermo, tienes que llamar a tu jefe antes de las nueve para coger la baja."],
+ ],
+ cena2=[
+  ["Boss", "Theo, the deadline for the report is Thursday.", "Theo, o prazo do relatório é quinta.", "Theo, el plazo del informe es el jueves."],
+  ["Theo", "This Thursday? Will I have to work overtime?", "Esta quinta? Vou ter que fazer hora extra?", "¿Este jueves? ¿Tendré que hacer horas extra?"],
+  ["Boss", "Maybe a bit. But you can take a day off next week to make up for it.", "Talvez um pouco. Mas você pode tirar uma folga semana que vem para compensar.", "Quizá un poco. Pero puedes cogerte un día libre la semana que viene para compensar."],
+  ["Theo", "Deal!", "Fechado!", "¡Trato hecho!"],
+ ],
+ voc=[
+  ["Go ahead.", "Pode falar. / Vá em frente.", "Adelante.", "you can start"],
+  ["dress code", "código de vestimenta", "código de vestimenta", "rules about what to wear"],
+  ["smart", "arrumado, elegante", "elegante, arreglado", "well dressed"],
+  ["smart casual", "esporte fino", "arreglado pero informal", "nice clothes, but not a suit"],
+  ["flexible hours", "horário flexível", "horario flexible", "you can choose when you start and finish"],
+  ["clock in / out", "bater o ponto (entrada / saída)", "fichar (entrada / salida)", "record the time you start / finish work"],
+  ["annual leave", "férias anuais", "vacaciones anuales", "paid holiday from work"],
+  ["bank holiday", "feriado", "festivo", "a public holiday"],
+  ["sick leave", "licença médica", "baja por enfermedad", "time off work because you are ill"],
+  ["deadline", "prazo", "plazo, fecha límite", "the time by which something must be finished"],
+  ["report", "relatório", "informe", "a document with information"],
+  ["work overtime", "fazer hora extra", "hacer horas extra", "work more than your normal hours"],
+  ["take a day off", "tirar uma folga", "cogerse un día libre", "not go to work for one day"],
+  ["make up for", "compensar", "compensar", "do something good to balance something bad"],
+  ["full-time / part-time", "tempo integral / meio período", "jornada completa / media jornada", "working all / some of the normal hours"],
+  ["salary", "salário", "sueldo", "money you earn every month"],
+ ],
+ gram=dict(
+  pt="<b>Falar das condições de trabalho</b><br>• <i>What's the <b>dress code</b>? · Do we have <b>flexible hours</b>? · How many days' <b>annual leave</b> do we get?</i><br>• <i>Is it <b>full-time</b> or <b>part-time</b>?</i> · <i>Do we get paid for <b>overtime</b>?</i>" + HR +
+     "<b>Colocações importantes</b><br>• <i><b>take</b> a day off / sick leave / annual leave</i> (✘ <i>do a day off</i>)<br>• <i><b>work</b> overtime · <b>clock</b> in / out · <b>meet</b> a deadline · <b>miss</b> a deadline</i><br>• <i>be <b>on</b> leave · be <b>off</b> sick · be <b>on</b> holiday</i>" + HR +
+     "<b>Revisão das regras</b><br>• <i>You <b>have to</b> clock in on the app. · You <b>can</b> start between eight and ten.</i><br>• <i>You <b>don't have to</b> wear a suit. · You <b>mustn't</b> miss the deadline.</i>" + HR +
+     "<b>Atenção ao possessivo</b>: <i>twenty-five days' leave · a week's holiday · two hours' overtime</i>",
+  es="<b>Hablar de las condiciones de trabajo</b><br>• <i>What's the <b>dress code</b>? · Do we have <b>flexible hours</b>? · How many days' <b>annual leave</b> do we get?</i><br>• <i>Is it <b>full-time</b> or <b>part-time</b>?</i> · <i>Do we get paid for <b>overtime</b>?</i>" + HR +
+     "<b>Colocaciones importantes</b><br>• <i><b>take</b> a day off / sick leave / annual leave</i> (✘ <i>do a day off</i>)<br>• <i><b>work</b> overtime · <b>clock</b> in / out · <b>meet</b> a deadline · <b>miss</b> a deadline</i><br>• <i>be <b>on</b> leave · be <b>off</b> sick · be <b>on</b> holiday</i>" + HR +
+     "<b>Repaso de las normas</b><br>• <i>You <b>have to</b> clock in on the app. · You <b>can</b> start between eight and ten.</i><br>• <i>You <b>don't have to</b> wear a suit. · You <b>mustn't</b> miss the deadline.</i>" + HR +
+     "<b>Ojo con el posesivo</b>: <i>twenty-five days' leave · a week's holiday · two hours' overtime</i>",
+  en="<i>dress code, flexible hours, annual leave, bank holiday, sick leave, deadline, overtime, full-time / part-time</i>" + HR +
+     "<i>take a day off / sick leave · work overtime · clock in / out · meet / miss a deadline · be off sick · be on leave</i>" + HR +
+     "<i>You have to clock in. You can start at eight. You don't have to wear a suit.</i>" + HR +
+     "<i>twenty-five days' leave · a week's holiday</i>",
+ ),
+ leitura=dict(
+  tit="The four-day week: a success?",
+  texto="In 2022, more than sixty companies in the UK took part in an experiment: for six months, their employees worked four days a week instead of five, for the same salary. They didn't have to work longer hours on the other days, either. The only rule was that they had to do the same amount of work.\nThe results surprised many people. Most companies said that productivity stayed the same or even improved. Employees took fewer days of sick leave — about two thirds fewer than before. Fewer people left their jobs, and many said they felt less stressed and slept better.\n\"I used to spend my weekends doing housework and errands,\" said Claire, an accountant. \"Now I do those on Fridays, and my weekend is really free. I'm much happier.\"\nOf course, it wasn't easy for everyone. Some managers had to change the way they organised meetings, and a few companies found it hard to meet deadlines. \"We had to stop having so many meetings,\" said one director. \"Honestly, that was a good thing.\"\nAt the end of the experiment, more than ninety per cent of the companies decided to continue with the four-day week. Other countries, including Spain, Portugal and Japan, have been testing similar ideas since then.",
+  perguntas=[
+   ["How long did the experiment last?", "six months", ["six months", "one year", "four weeks"]],
+   ["What was the only rule?", "Employees had to do the same amount of work.", ["Employees had to do the same amount of work.", "Employees had to work longer hours.", "Employees had to work at weekends."]],
+   ["What happened to sick leave?", "Employees took far fewer sick days.", ["Employees took far fewer sick days.", "It stayed the same.", "It increased."]],
+   ["What did Claire start doing on Fridays?", "housework and errands", ["housework and errands", "overtime", "sport"]],
+   ["What did one director say was a good thing?", "having fewer meetings", ["having fewer meetings", "working on Saturdays", "missing deadlines"]],
+  ],
+  glossario=[["take part in", "participar de", "participar en", "be involved in an activity"], ["productivity", "produtividade", "productividad", "how much work is done"], ["errands", "afazeres, tarefas na rua", "recados", "small jobs like shopping or going to the bank"], ["accountant", "contador", "contable", "a person who manages money records"], ["director", "diretor", "director", "a senior manager"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Descreva as condições de trabalho do seu emprego ideal ou atual (cerca de 100 palavras): horário, código de vestimenta, férias, hora extra e prazos. Use o vocabulário da lição e have to / can / don't have to.",
+   es="Describe las condiciones de trabajo de tu empleo ideal o actual (unas 100 palabras): horario, código de vestimenta, vacaciones, horas extra y plazos. Usa el vocabulario de la lección y have to / can / don't have to.",
+   en="Describe the working conditions in your ideal or current job (about 100 words): hours, dress code, holidays, overtime and deadlines. Use the vocabulary from the lesson and have to / can / don't have to."),
+  min=90, usar=["flexible hours", "dress code", "annual leave", "overtime"],
+  modelo="In my ideal job, I would have flexible hours, so I could start at ten and avoid the traffic. There wouldn't be a strict dress code — I'd like to wear jeans and trainers every day. I'd get thirty days' annual leave, plus bank holidays, and I'd be able to take a day off whenever I needed it. I'd never have to work overtime at weekends. Of course, I'd still have to meet deadlines, but my manager would be understanding. My current job is very different: I have to clock in at eight, wear a suit and work overtime almost every week!",
+  dicas=dict(pt="In my ideal job, I would have… · There wouldn't be… · I'd get… days' annual leave · I'd never have to… · I'd still have to meet deadlines · My current job is very different: I have to…", es="In my ideal job, I would have… · There wouldn't be… · I'd get… days' annual leave · I'd never have to… · I'd still have to meet deadlines · My current job is very different: I have to…", en="In my ideal job, I would have… · There wouldn't be… · I'd get… days' annual leave · I'd never have to… · I'd still have to meet deadlines · My current job is very different: I have to…"),
+ ),
+ ex=[
+  ["Can I ask you a few things? — Sure. Go ___.", "ahead", ["ahead", "front", "forward of"]],
+  ["What's the dress ___?", "code", ["code", "cod", "rule of"]],
+  ["Everyone's so ___ today.", "smart", ["smart", "smartly", "elegance"]],
+  ["On Fridays you can wear ___.", "jeans", ["jeans", "jean", "genes"]],
+  ["Do we have ___ hours?", "flexible", ["flexible", "flexibility", "flexing"]],
+  ["You have to clock ___ on the app.", "in", ["in", "on", "at"]],
+  ["How many days' annual ___ do we get?", "leave", ["leave", "holidays of", "left"]],
+  ["Twenty-five, plus bank ___.", "holidays", ["holidays", "days off of", "feasts"]],
+  ["You have to phone your manager to take sick ___.", "leave", ["leave", "license", "holiday of"]],
+  ["The ___ for the report is Thursday.", "deadline", ["deadline", "dead line of", "headline"]],
+  ["Will I have to work ___?", "overtime", ["overtime", "extra hours of", "over time of"]],
+  ["You can take a day ___ next week.", "off", ["off", "of", "out"]],
+ ],
+ ex2=[
+  ["She's ___ sick today, so she won't be at the meeting.", "off", ["off", "of", "out of"]],
+  ["We have to ___ the deadline, or we'll lose the client.", "meet", ["meet", "do", "make of"]],
+  ["Is the job full-time or ___?", "part-time", ["part-time", "half-time", "middle-time"]],
+  ["I need to ___ a day off next Friday.", "take", ["take", "do", "make"]],
+  ["Do you get paid ___ overtime?", "for", ["for", "by", "of"]],
+  ["He forgot to clock ___ when he left.", "out", ["out", "off", "away"]],
+  ["Can I take a ___ holiday in August?", "week's", ["week's", "weeks", "week"]],
+  ["I'm sorry, I missed the ___. The report is late.", "deadline", ["deadline", "dateline", "headline"]],
+ ],
+ falar=[
+  ["Can I ask you a few things? It's only my second day.", "Posso te perguntar algumas coisas? É só o meu segundo dia.", "¿Puedo preguntarte algunas cosas? Es solo mi segundo día."],
+  ["What's the dress code?", "Qual é o código de vestimenta?", "¿Cuál es el código de vestimenta?"],
+  ["On Fridays you can wear jeans.", "Às sextas você pode usar jeans.", "Los viernes puedes llevar vaqueros."],
+  ["Do we have flexible hours?", "A gente tem horário flexível?", "¿Tenemos horario flexible?"],
+  ["You have to clock in on the app.", "Você tem que bater o ponto no app.", "Tienes que fichar en la app."],
+  ["How many days' annual leave do we get?", "Quantos dias de férias a gente tem por ano?", "¿Cuántos días de vacaciones tenemos al año?"],
+  ["Twenty-five, plus bank holidays.", "Vinte e cinco, mais os feriados.", "Veinticinco, más los festivos."],
+  ["The deadline for the report is Thursday.", "O prazo do relatório é quinta.", "El plazo del informe es el jueves."],
+  ["Will I have to work overtime?", "Vou ter que fazer hora extra?", "¿Tendré que hacer horas extra?"],
+  ["You can take a day off next week to make up for it.", "Você pode tirar uma folga semana que vem para compensar.", "Puedes cogerte un día libre la semana que viene para compensar."],
+ ],
+ trans=[
+  ["neg", "We have flexible hours.", ["We don't have flexible hours.", "We do not have flexible hours."]],
+  ["perg", "I'll have to work overtime.", ["Will I have to work overtime?"]],
+  ["sujeito", "I'm off sick today.", ["He's off sick today.", "He is off sick today."], "He"],
+  ["corrigir", "Can I do a day off on Friday?", ["Can I take a day off on Friday?"]],
+  ["corrigir", "We get twenty-five days leave.", ["We get twenty-five days' leave."]],
+  ["corrigir", "I have to clock on the app every morning.", ["I have to clock in on the app every morning."]],
+  ["corrigir", "I have to finish the report until Thursday.", ["I have to finish the report by Thursday."]],
+  ["completar", "(Qual é o código de vestimenta?) ___", ["What's the dress code?", "What is the dress code?"]],
+  ["completar", "(Vou tirar uma folga na sexta) ___.", ["I'm going to take a day off on Friday.", "I'm taking a day off on Friday.", "I'll take a day off on Friday."]],
+  ["completar", "(O prazo é quinta) ___.", ["The deadline is Thursday.", "The deadline is on Thursday."]],
+ ],
+))
+
+L.append(dict(
+ id=468, tit="If I were you, I'd talk to her", pt="Dar e receber conselhos", es="Dar y recibir consejos", en="Giving and responding to advice",
+ cenas=[dict(pt="Um colega difícil", es="Un compañero difícil", en="A difficult colleague"), dict(pt="Seguindo o conselho", es="Siguiendo el consejo", en="Taking the advice")],
+ dlg=[
+  ["Nadia", "Can I ask your advice about something? It's about my new colleague, Greg.", "Posso pedir o seu conselho sobre uma coisa? É sobre o meu colega novo, o Greg.", "¿Puedo pedirte consejo sobre algo? Es sobre mi nuevo compañero, Greg."],
+  ["Owen", "Of course. What's the problem?", "Claro. Qual é o problema?", "Claro. ¿Cuál es el problema?"],
+  ["Nadia", "He keeps taking credit for my ideas in meetings. It's driving me mad.", "Ele vive levando o crédito pelas minhas ideias nas reuniões. Está me deixando louca.", "No para de atribuirse mis ideas en las reuniones. Me está volviendo loca."],
+  ["Owen", "If I were you, I'd talk to him privately first.", "Se eu fosse você, conversaria com ele em particular primeiro.", "Yo que tú hablaría con él en privado primero."],
+  ["Nadia", "I'm not sure he'll listen.", "Não sei se ele vai ouvir.", "No sé si me escuchará."],
+  ["Owen", "Then why don't you send your ideas to the team by email before the meetings? That way everyone knows they're yours.", "Então por que você não manda as suas ideias para a equipe por e-mail antes das reuniões? Assim todo mundo sabe que são suas.", "Entonces, ¿por qué no envías tus ideas al equipo por correo antes de las reuniones? Así todos saben que son tuyas."],
+  ["Nadia", "That's a great idea! I hadn't thought of that.", "Que ótima ideia! Eu não tinha pensado nisso.", "¡Qué buena idea! No se me había ocurrido."],
+  ["Owen", "And make sure you speak first in the meeting. It's a good idea to be confident.", "E não deixe de falar primeiro na reunião. É uma boa ideia mostrar confiança.", "Y asegúrate de hablar la primera en la reunión. Es buena idea mostrarse segura."],
+ ],
+ cena2=[
+  ["Nadia", "I took your advice. I sent the email and presented my idea first.", "Segui o seu conselho. Mandei o e-mail e apresentei a minha ideia primeiro.", "Seguí tu consejo. Envié el correo y presenté mi idea la primera."],
+  ["Owen", "And?", "E aí?", "¿Y?"],
+  ["Nadia", "The boss loved it. And Greg was very quiet!", "A chefe adorou. E o Greg ficou bem quietinho!", "A la jefa le encantó. ¡Y Greg se quedó muy calladito!"],
+  ["Owen", "Have you thought about asking for a promotion now?", "Já pensou em pedir uma promoção agora?", "¿Has pensado en pedir un ascenso ahora?"],
+ ],
+ voc=[
+  ["ask (someone's) advice", "pedir conselho a alguém", "pedir consejo a alguien", "ask what someone thinks you should do"],
+  ["take credit for", "levar o crédito por", "atribuirse el mérito de", "say you did something good that someone else did"],
+  ["drive (someone) mad", "deixar alguém louco", "volver loco a alguien", "annoy someone very much"],
+  ["If I were you, I'd…", "Se eu fosse você, eu…", "Yo que tú…", "giving advice"],
+  ["privately", "em particular", "en privado", "with no other people present"],
+  ["Why don't you…?", "Por que você não…?", "¿Por qué no…?", "making a suggestion"],
+  ["That way…", "Assim…", "Así…", "by doing this"],
+  ["I hadn't thought of that.", "Eu não tinha pensado nisso.", "No se me había ocurrido.", "that's a new idea for me"],
+  ["make sure (you)", "não deixe de, certifique-se de", "asegúrate de", "check that you do something"],
+  ["It's a good idea to…", "É uma boa ideia…", "Es buena idea…", "giving advice"],
+  ["confident", "confiante", "seguro de sí mismo", "sure of your abilities"],
+  ["take (someone's) advice", "seguir o conselho de alguém", "seguir el consejo de alguien", "do what someone suggested"],
+  ["present an idea", "apresentar uma ideia", "presentar una idea", "explain an idea to a group"],
+  ["Have you thought about + -ing?", "Já pensou em…?", "¿Has pensado en…?", "making a suggestion"],
+  ["quiet", "quieto, calado", "callado", "not speaking much"],
+  ["advice (uncountable)", "conselho(s)", "consejo(s)", "suggestions about what to do"],
+ ],
+ gram=dict(
+  pt="<b>Dar conselhos</b><br>• <i><b>If I were you, I'd</b> talk to him.</i> (Se eu fosse você…)<br>• <i><b>Why don't you</b> send your ideas by email?</i><br>• <i><b>It's a good idea to</b> be confident.</i> · <i><b>Make sure you</b> speak first.</i><br>• <i><b>Have you thought about</b> + -ing?</i> · <i><b>You could</b> try…</i> · <i><b>You should</b>…</i>" + HR +
+     "<b>Responder a conselhos</b><br>• Aceitar: <i>That's a great idea! · I hadn't thought of that. · Thanks, I'll try that.</i><br>• Hesitar: <i>I'm not sure… · Maybe, but… · I've tried that, but…</i>" + HR +
+     "<b>advice</b> é incontável!<br>• ✘ <i>an advice / advices</i> → ✔ <i>some advice, a piece of advice</i><br>• <b>advise</b> (verbo, com <i>s</i>): <i>The doctor <b>advised</b> me to rest.</i>" + HR +
+     "<b>Atenção</b>: <i>If I were you</i> (não <i>If I was you</i> na escrita formal) · <i>Why don't you <b>send</b></i> (✘ <i>to send</i>) · <i>thought about <b>asking</b></i> (✘ <i>to ask</i>)",
+  es="<b>Dar consejos</b><br>• <i><b>If I were you, I'd</b> talk to him.</i> (Yo que tú… / Si yo fuera tú…)<br>• <i><b>Why don't you</b> send your ideas by email?</i><br>• <i><b>It's a good idea to</b> be confident.</i> · <i><b>Make sure you</b> speak first.</i><br>• <i><b>Have you thought about</b> + -ing?</i> · <i><b>You could</b> try…</i> · <i><b>You should</b>…</i>" + HR +
+     "<b>Responder a los consejos</b><br>• Aceptar: <i>That's a great idea! · I hadn't thought of that. · Thanks, I'll try that.</i><br>• Dudar: <i>I'm not sure… · Maybe, but… · I've tried that, but…</i>" + HR +
+     "<b>advice</b> es incontable<br>• ✘ <i>an advice / advices</i> → ✔ <i>some advice, a piece of advice</i><br>• <b>advise</b> (verbo, con <i>s</i>): <i>The doctor <b>advised</b> me to rest.</i>" + HR +
+     "<b>Ojo</b>: <i>If I were you</i> (no <i>If I was you</i> en lo escrito formal) · <i>Why don't you <b>send</b></i> (✘ <i>to send</i>) · <i>thought about <b>asking</b></i> (✘ <i>to ask</i>)",
+  en="<i>If I were you, I'd… · Why don't you…? · It's a good idea to… · Make sure you… · Have you thought about + -ing? · You could…</i>" + HR +
+     "Responding: <i>That's a great idea! I hadn't thought of that. I'm not sure… I've tried that, but…</i>" + HR +
+     "<b>advice</b> (uncountable noun) · <b>advise</b> (verb): <i>some advice, a piece of advice</i> ✘ <i>an advice</i>" + HR +
+     "✘ <i>Why don't you to send</i> · ✘ <i>thought about to ask</i>",
+ ),
+ leitura=dict(
+  tit="Ask Annie: \"My boss emails me at midnight\"",
+  texto="Dear Annie,\nI love my job in a marketing company, but my boss sends me emails at all hours — at midnight, at weekends, even when I'm on holiday. She doesn't say I have to answer immediately, but I feel I should. I'm exhausted and I've stopped enjoying my free time. What should I do? — Always Online\n\nDear Always Online,\nYou're definitely not alone. A lot of people feel they have to be available 24 hours a day. But you don't have to live like this. Here's my advice.\nFirst, if I were you, I'd turn off email notifications on your phone after 7 p.m. It's a good idea to check your inbox only once in the evening, if at all.\nSecond, why don't you talk to your boss? Many bosses send emails at night simply because that's when they have time, and they don't expect a reply until the morning. Ask her directly: \"When you email me late, do you need an answer that night?\"\nThird, make sure you use your annual leave properly. Before you go on holiday, set an automatic reply and give your colleagues the information they'll need.\nFinally, have you thought about talking to HR? Some companies have rules about contacting employees outside working hours.\nRemember: rest isn't a luxury. You'll work better when you're not exhausted.\nGood luck! Annie",
+  perguntas=[
+   ["What is Always Online's problem?", "Her boss emails her at all hours.", ["Her boss emails her at all hours.", "She hates her job.", "Her boss shouts at her."]],
+   ["What does Annie suggest doing after 7 p.m.?", "turning off email notifications", ["turning off email notifications", "answering all emails", "working from home"]],
+   ["According to Annie, why do many bosses send emails at night?", "That's when they have time.", ["That's when they have time.", "They want to test their staff.", "They don't sleep."]],
+   ["What should you do before you go on holiday?", "set an automatic reply", ["set an automatic reply", "give your boss your phone number", "check your inbox every day"]],
+   ["What does Annie say about rest?", "It isn't a luxury.", ["It isn't a luxury.", "It's a waste of time.", "It's only for holidays."]],
+  ],
+  glossario=[["available", "disponível", "disponible", "free to talk or work"], ["notification", "notificação", "notificación", "a message that appears on your phone"], ["inbox", "caixa de entrada", "bandeja de entrada", "where new emails arrive"], ["automatic reply", "resposta automática", "respuesta automática", "an email that is sent without you writing it"], ["luxury", "luxo", "lujo", "something nice but not necessary"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Responda a esta mensagem de um amigo (cerca de 100 palavras): \"Sempre chego atrasado ao trabalho e o meu chefe já reclamou duas vezes. O que eu faço?\" Use If I were you, Why don't you, It's a good idea to, Make sure e Have you thought about + -ing.",
+   es="Responde a este mensaje de un amigo (unas 100 palabras): \"Siempre llego tarde al trabajo y mi jefe ya se ha quejado dos veces. ¿Qué hago?\" Usa If I were you, Why don't you, It's a good idea to, Make sure y Have you thought about + -ing.",
+   en="Reply to this message from a friend (about 100 words): \"I'm always late for work and my boss has complained twice. What should I do?\" Use If I were you, Why don't you, It's a good idea to, Make sure and Have you thought about + -ing."),
+  min=90, usar=["If I were you", "Why don't you", "Make sure", "Have you thought about"],
+  modelo="Hi Rafa,\nDon't worry, it can be fixed! If I were you, I'd apologise to your boss and tell him you're going to change. Why don't you prepare your clothes and your bag the night before? That way you won't waste time in the morning. It's a good idea to put your alarm on the other side of the room, so you have to get up to turn it off. Make sure you leave home ten minutes earlier than you think you need to. And have you thought about cycling? There's no traffic for bikes!\nGood luck,\nDiogo",
+  dicas=dict(pt="Don't worry… · If I were you, I'd… · Why don't you…? · That way… · It's a good idea to… · Make sure you… · Have you thought about + -ing?", es="Don't worry… · If I were you, I'd… · Why don't you…? · That way… · It's a good idea to… · Make sure you… · Have you thought about + -ing?", en="Don't worry… · If I were you, I'd… · Why don't you…? · That way… · It's a good idea to… · Make sure you… · Have you thought about + -ing?"),
+ ),
+ ex=[
+  ["Can I ask your ___ about something?", "advice", ["advice", "advise", "advices"]],
+  ["He keeps taking ___ for my ideas.", "credit", ["credit", "credits of", "believe"]],
+  ["It's driving me ___.", "mad", ["mad", "mud", "made"]],
+  ["If I ___ you, I'd talk to him privately.", "were", ["were", "am", "would be"]],
+  ["I'd talk to him ___ first.", "privately", ["privately", "private", "privacy"]],
+  ["Why don't you ___ your ideas by email?", "send", ["send", "to send", "sending"]],
+  ["That ___ everyone knows they're yours.", "way", ["way", "road", "form"]],
+  ["I hadn't thought ___ that.", "of", ["of", "in", "on of"]],
+  ["Make ___ you speak first in the meeting.", "sure", ["sure", "certain of", "secure"]],
+  ["It's a good idea ___ be confident.", "to", ["to", "—", "for"]],
+  ["I ___ your advice.", "took", ["took", "made", "did"]],
+  ["Have you thought about ___ for a promotion?", "asking", ["asking", "to ask", "ask"]],
+ ],
+ ex2=[
+  ["Let me give you a piece of ___.", "advice", ["advice", "advise", "advices"]],
+  ["My doctor ___ me to rest.", "advised", ["advised", "adviced", "advice"]],
+  ["If I were you, I ___ buy that car.", "wouldn't", ["wouldn't", "won't", "don't"]],
+  ["Why don't you ___ to the manager?", "talk", ["talk", "to talk", "talking"]],
+  ["Have you thought about ___ a new job?", "looking for", ["looking for", "to look for", "look for"]],
+  ["Make sure you ___ your passport!", "take", ["take", "to take", "taking"]],
+  ["It's a good idea ___ book early.", "to", ["to", "for", "—"]],
+  ["That's a great idea! I'll ___ that.", "try", ["try", "to try", "trying"]],
+ ],
+ falar=[
+  ["Can I ask your advice about something?", "Posso pedir o seu conselho sobre uma coisa?", "¿Puedo pedirte consejo sobre algo?"],
+  ["He keeps taking credit for my ideas.", "Ele vive levando o crédito pelas minhas ideias.", "No para de atribuirse mis ideas."],
+  ["If I were you, I'd talk to him privately first.", "Se eu fosse você, conversaria com ele em particular primeiro.", "Yo que tú hablaría con él en privado primero."],
+  ["Why don't you send your ideas to the team by email?", "Por que você não manda as suas ideias para a equipe por e-mail?", "¿Por qué no envías tus ideas al equipo por correo?"],
+  ["That's a great idea! I hadn't thought of that.", "Que ótima ideia! Eu não tinha pensado nisso.", "¡Qué buena idea! No se me había ocurrido."],
+  ["Make sure you speak first in the meeting.", "Não deixe de falar primeiro na reunião.", "Asegúrate de hablar la primera en la reunión."],
+  ["It's a good idea to be confident.", "É uma boa ideia mostrar confiança.", "Es buena idea mostrarse segura."],
+  ["I took your advice.", "Segui o seu conselho.", "Seguí tu consejo."],
+  ["The boss loved it.", "A chefe adorou.", "A la jefa le encantó."],
+  ["Have you thought about asking for a promotion?", "Já pensou em pedir uma promoção?", "¿Has pensado en pedir un ascenso?"],
+ ],
+ trans=[
+  ["neg", "If I were you, I'd talk to him.", ["If I were you, I wouldn't talk to him.", "If I were you, I would not talk to him."]],
+  ["perg", "You've thought about asking for a promotion.", ["Have you thought about asking for a promotion?"]],
+  ["sujeito", "I took your advice.", ["She took your advice."], "She"],
+  ["corrigir", "Can you give me an advice?", ["Can you give me some advice?", "Can you give me a piece of advice?"]],
+  ["corrigir", "If I am you, I'd talk to him.", ["If I were you, I'd talk to him.", "If I were you, I would talk to him."]],
+  ["corrigir", "Why don't you to call her?", ["Why don't you call her?"]],
+  ["corrigir", "Have you thought about to change jobs?", ["Have you thought about changing jobs?"]],
+  ["completar", "(Se eu fosse você, conversaria com ele) ___.", ["If I were you, I'd talk to him.", "If I were you, I would talk to him.", "If I were you, I'd speak to him."]],
+  ["completar", "(Por que você não manda um e-mail?) ___", ["Why don't you send an email?"]],
+  ["completar", "(Eu não tinha pensado nisso) ___.", ["I hadn't thought of that.", "I hadn't thought about that.", "I had not thought of that."]],
+ ],
+))
+
+L.append(dict(
+ id=469, tit="Reading and writing: welcome to the team", pt="Leitura e escrita: e-mail de boas-vindas com regras e dicas", es="Lectura y escritura: correo de bienvenida con normas y consejos", en="Reading and writing: a welcome email with rules and tips",
+ cenas=[dict(pt="O novo estagiário", es="El nuevo becario", en="The new intern"), dict(pt="Revisando o tom", es="Revisando el tono", en="Checking the tone")],
+ dlg=[
+  ["Boss", "Ivy, our new intern starts on Monday. Could you write him a welcome email?", "Ivy, o nosso novo estagiário começa na segunda. Você poderia escrever um e-mail de boas-vindas para ele?", "Ivy, nuestro nuevo becario empieza el lunes. ¿Podrías escribirle un correo de bienvenida?"],
+  ["Ivy", "Sure. What should I include?", "Claro. O que eu devo incluir?", "Claro. ¿Qué debería incluir?"],
+  ["Boss", "The practical things: what time he has to arrive, what to wear, who to ask for.", "As coisas práticas: que horas ele tem que chegar, o que vestir, por quem perguntar.", "Las cosas prácticas: a qué hora tiene que llegar, qué ponerse, por quién preguntar."],
+  ["Ivy", "Should I mention the rules about phones and lunch breaks?", "Devo mencionar as regras sobre celular e horário de almoço?", "¿Menciono las normas sobre los móviles y la pausa para comer?"],
+  ["Boss", "Yes, but keep it friendly. We don't want to scare him on his first day!", "Sim, mas de um jeito simpático. A gente não quer assustar ele no primeiro dia!", "Sí, pero en tono amable. ¡No queremos asustarlo el primer día!"],
+  ["Ivy", "And maybe some tips? I remember how nervous I was.", "E talvez algumas dicas? Eu lembro como eu estava nervosa.", "¿Y quizá algunos consejos? Recuerdo lo nerviosa que estaba yo."],
+  ["Boss", "Great idea. Just don't tell him about the coffee machine.", "Ótima ideia. Só não conte para ele sobre a máquina de café.", "Buena idea. Pero no le cuentes lo de la máquina de café."],
+  ["Ivy", "That it's been broken since 2019? He'll find out soon enough!", "Que ela está quebrada desde 2019? Ele vai descobrir logo, logo!", "¿Que lleva rota desde 2019? ¡Ya se enterará pronto!"],
+ ],
+ cena2=[
+  ["Ivy", "Can you read my draft? Is it too formal?", "Pode ler o meu rascunho? Está formal demais?", "¿Puedes leer mi borrador? ¿Es demasiado formal?"],
+  ["Colleague", "It's perfect — friendly but clear. Maybe add a short list of the rules.", "Está perfeito — simpático, mas claro. Talvez acrescente uma listinha das regras.", "Está perfecto: amable pero claro. Quizá añade una lista corta de las normas."],
+  ["Ivy", "Good idea. Lists are easier to read.", "Boa ideia. Listas são mais fáceis de ler.", "Buena idea. Las listas se leen mejor."],
+  ["Colleague", "And finish with something encouraging.", "E termine com algo encorajador.", "Y termina con algo alentador."],
+ ],
+ voc=[
+  ["intern", "estagiário", "becario", "a student working to get experience"],
+  ["welcome email", "e-mail de boas-vindas", "correo de bienvenida", "a message to welcome someone new"],
+  ["include", "incluir", "incluir", "put in"],
+  ["practical", "prático", "práctico", "useful in real situations"],
+  ["ask for (someone)", "perguntar por (alguém)", "preguntar por (alguien)", "say you want to see a person"],
+  ["mention", "mencionar", "mencionar", "talk about briefly"],
+  ["lunch break", "horário de almoço", "pausa para comer", "time to eat in the middle of the day"],
+  ["keep it friendly", "manter um tom simpático", "mantener un tono amable", "be kind and warm"],
+  ["scare", "assustar", "asustar", "make someone afraid"],
+  ["nervous", "nervoso", "nervioso", "a bit worried"],
+  ["find out", "descobrir", "enterarse", "discover"],
+  ["soon enough", "logo, logo", "pronto", "quite soon"],
+  ["draft", "rascunho", "borrador", "a first version of a text"],
+  ["formal", "formal", "formal", "serious and correct in style"],
+  ["clear", "claro", "claro", "easy to understand"],
+  ["encouraging", "encorajador", "alentador", "giving confidence and hope"],
+ ],
+ gram=dict(
+  pt="<b>E-mail de boas-vindas (informações + regras + conselhos)</b><br>• <b>Abertura calorosa</b>: <i>Hi Leo, Welcome to the team! We're all really looking forward to meeting you.</i><br>• <b>Informações práticas</b>: <i>On Monday, please <b>ask for</b> me at reception at 9.</i>" + HR +
+     "<b>Regras com o verbo certo</b><br>• Obrigatório: <i>You'll <b>have to</b> clock in… · You <b>need to</b> wear your ID card.</i><br>• Proibido: <i>You <b>aren't allowed to</b>… · You <b>mustn't</b>…</i><br>• Opcional: <i>You <b>don't have to</b> wear a suit.</i><br>• Esperado: <i>We're <b>supposed to</b> keep the kitchen clean.</i>" + HR +
+     "<b>Conselhos amigáveis</b>: <i>My advice: · It's a good idea to… · Make sure you… · Don't worry if… · If I were you, I'd…</i>" + HR +
+     "<b>Fechamento encorajador</b>: <i>Don't hesitate to ask if you have any questions. · See you on Monday! · Best wishes,</i><br>• Listas curtas deixam as regras mais fáceis de ler.",
+  es="<b>Correo de bienvenida (información + normas + consejos)</b><br>• <b>Saludo cálido</b>: <i>Hi Leo, Welcome to the team! We're all really looking forward to meeting you.</i><br>• <b>Información práctica</b>: <i>On Monday, please <b>ask for</b> me at reception at 9.</i>" + HR +
+     "<b>Normas con el verbo adecuado</b><br>• Obligatorio: <i>You'll <b>have to</b> clock in… · You <b>need to</b> wear your ID card.</i><br>• Prohibido: <i>You <b>aren't allowed to</b>… · You <b>mustn't</b>…</i><br>• Opcional: <i>You <b>don't have to</b> wear a suit.</i><br>• Lo esperado: <i>We're <b>supposed to</b> keep the kitchen clean.</i>" + HR +
+     "<b>Consejos amables</b>: <i>My advice: · It's a good idea to… · Make sure you… · Don't worry if… · If I were you, I'd…</i>" + HR +
+     "<b>Cierre alentador</b>: <i>Don't hesitate to ask if you have any questions. · See you on Monday! · Best wishes,</i><br>• Las listas cortas hacen las normas más fáciles de leer.",
+  en="<b>Welcome email</b>: warm opening · practical information · rules with the right verb (<i>have to, need to, aren't allowed to, mustn't, don't have to, be supposed to</i>) · friendly advice · encouraging ending" + HR +
+     "<i>Welcome to the team! Please ask for me at reception. My advice: … Don't hesitate to ask. See you on Monday! Best wishes,</i>" + HR +
+     "Short lists make rules easier to read.",
+ ),
+ leitura=dict(
+  tit="Ivy's welcome email",
+  texto="Hi Leo,\nWelcome to the team! We're all really looking forward to meeting you on Monday.\nHere's some practical information for your first day. Please arrive at 9 a.m. and ask for me at reception. I'll give you your ID card, and then I'll show you around the office. You'll have your own desk next to the window — lucky you!\nThere isn't a strict dress code here. You don't have to wear a suit, but most people dress smart casual from Monday to Thursday. On Fridays, jeans are fine.\nA few rules you need to know:\n• You have to clock in and out on the app every day.\n• You aren't allowed to eat at your desk — we have a lovely kitchen on the third floor.\n• We're supposed to keep the kitchen clean, so please wash your cup!\n• You mustn't share any client information outside the company.\nAnd some advice from someone who was an intern here two years ago: don't be afraid to ask questions. Nobody expects you to know everything. It's a good idea to carry a notebook for the first few weeks, and make sure you come to the Friday lunch — it's the best way to get to know everyone.\nIf you have any questions before Monday, don't hesitate to email me.\nSee you soon!\nIvy",
+  perguntas=[
+   ["Who should Leo ask for at reception?", "Ivy", ["Ivy", "the boss", "the security guard"]],
+   ["What does Leo have to do every day?", "clock in and out on the app", ["clock in and out on the app", "wear a suit", "eat at his desk"]],
+   ["Where is Leo not allowed to eat?", "at his desk", ["at his desk", "in the kitchen", "outside"]],
+   ["What mustn't Leo do?", "share client information outside the company", ["share client information outside the company", "wash his cup", "ask questions"]],
+   ["Why should Leo go to the Friday lunch?", "It's the best way to get to know everyone.", ["It's the best way to get to know everyone.", "It's compulsory.", "The food is free."]],
+  ],
+  glossario=[["show (someone) around", "mostrar o lugar", "enseñar (un lugar)", "take someone on a tour of a place"], ["lucky you", "sortudo", "qué suerte", "you are lucky"], ["share", "compartilhar", "compartir", "give information to others"], ["get to know", "conhecer (aos poucos)", "llegar a conocer", "become familiar with people"], ["don't hesitate to", "não hesite em", "no dudes en", "feel free to"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um e-mail de boas-vindas (cerca de 110 palavras) para alguém que vai começar no seu trabalho, escola ou clube. Inclua informações práticas, pelo menos três regras com verbos diferentes e dois conselhos.",
+   es="Escribe un correo de bienvenida (unas 110 palabras) para alguien que va a empezar en tu trabajo, colegio o club. Incluye información práctica, al menos tres normas con verbos diferentes y dos consejos.",
+   en="Write a welcome email (about 110 words) to someone who is starting at your workplace, school or club. Include practical information, at least three rules with different verbs and two pieces of advice."),
+  min=100, usar=["Welcome to", "You have to", "You don't have to", "Make sure"],
+  modelo="Hi Lara,\nWelcome to the volunteer team at the animal shelter! We're so happy you're joining us.\nPlease come on Saturday at 8.30 and ask for Paulo at the front desk. He'll show you around and introduce you to the dogs.\nA few rules: you have to wear closed shoes, because the floor can be wet. You aren't allowed to give the animals any food from home. You don't have to stay all day — even two hours is a big help.\nMy advice? Bring old clothes, because you'll get dirty! And make sure you take lots of photos; the dogs love the attention.\nSee you on Saturday,\nGuto",
+  dicas=dict(pt="Welcome to…! · We're so happy you're joining us · Please come… and ask for… · A few rules: you have to… / you aren't allowed to… / you don't have to… · My advice? … · Make sure you… · See you…", es="Welcome to…! · We're so happy you're joining us · Please come… and ask for… · A few rules: you have to… / you aren't allowed to… / you don't have to… · My advice? … · Make sure you… · See you…", en="Welcome to…! · We're so happy you're joining us · Please come… and ask for… · A few rules: you have to… / you aren't allowed to… / you don't have to… · My advice? … · Make sure you… · See you…"),
+ ),
+ ex=[
+  ["Could you write him a ___ email?", "welcome", ["welcome", "welcoming of", "well come"]],
+  ["What should I ___ in the email?", "include", ["include", "inclose", "including"]],
+  ["What time he has to arrive, what to wear, who to ask ___.", "for", ["for", "to", "about of"]],
+  ["Should I ___ the rules about phones?", "mention", ["mention", "mention about", "mentioning"]],
+  ["Keep it ___.", "friendly", ["friendly", "friend", "friendship"]],
+  ["We don't want to ___ him on his first day!", "scare", ["scare", "scared", "scary"]],
+  ["I remember how ___ I was.", "nervous", ["nervous", "nerve", "nervously"]],
+  ["Just don't tell him ___ the coffee machine.", "about", ["about", "of", "on"]],
+  ["He'll find out soon ___!", "enough", ["enough", "enought", "as well"]],
+  ["Can you read my ___?", "draft", ["draft", "drift", "draw"]],
+  ["Lists are easier ___ read.", "to", ["to", "for", "of"]],
+  ["Finish with something ___.", "encouraging", ["encouraging", "encouraged", "courage"]],
+ ],
+ ex2=[
+  ["Please ask ___ me at reception.", "for", ["for", "to", "by"]],
+  ["I'll show you ___ the office.", "around", ["around", "about of", "across"]],
+  ["You ___ have to wear a suit.", "don't", ["don't", "mustn't", "aren't"]],
+  ["You aren't allowed ___ at your desk.", "to eat", ["to eat", "eat", "eating"]],
+  ["We're supposed ___ keep the kitchen clean.", "to", ["to", "—", "for"]],
+  ["You ___ share client information. It's forbidden.", "mustn't", ["mustn't", "don't have to", "needn't"]],
+  ["Make sure you ___ to the Friday lunch.", "come", ["come", "to come", "coming"]],
+  ["Don't hesitate ___ me if you have questions.", "to email", ["to email", "emailing", "email"]],
+ ],
+ falar=[
+  ["Our new intern starts on Monday.", "O nosso novo estagiário começa na segunda.", "Nuestro nuevo becario empieza el lunes."],
+  ["Could you write him a welcome email?", "Você poderia escrever um e-mail de boas-vindas para ele?", "¿Podrías escribirle un correo de bienvenida?"],
+  ["What should I include?", "O que eu devo incluir?", "¿Qué debería incluir?"],
+  ["Should I mention the rules about phones and lunch breaks?", "Devo mencionar as regras sobre celular e horário de almoço?", "¿Menciono las normas sobre los móviles y la pausa para comer?"],
+  ["Keep it friendly. We don't want to scare him!", "De um jeito simpático. A gente não quer assustar ele!", "En tono amable. ¡No queremos asustarlo!"],
+  ["I remember how nervous I was.", "Eu lembro como eu estava nervosa.", "Recuerdo lo nerviosa que estaba yo."],
+  ["He'll find out soon enough!", "Ele vai descobrir logo, logo!", "¡Ya se enterará pronto!"],
+  ["Can you read my draft? Is it too formal?", "Pode ler o meu rascunho? Está formal demais?", "¿Puedes leer mi borrador? ¿Es demasiado formal?"],
+  ["Lists are easier to read.", "Listas são mais fáceis de ler.", "Las listas se leen mejor."],
+  ["Finish with something encouraging.", "Termine com algo encorajador.", "Termina con algo alentador."],
+ ],
+ trans=[
+  ["neg", "You have to wear a suit.", ["You don't have to wear a suit.", "You do not have to wear a suit."]],
+  ["perg", "I should mention the rules.", ["Should I mention the rules?"]],
+  ["sujeito", "I remember how nervous I was.", ["She remembers how nervous she was."], "She"],
+  ["corrigir", "Please ask me at reception.", ["Please ask for me at reception."]],
+  ["corrigir", "Should I mention about the rules?", ["Should I mention the rules?"]],
+  ["corrigir", "Don't hesitate to emailing me.", ["Don't hesitate to email me."]],
+  ["corrigir", "I'll show you the office around.", ["I'll show you around the office."]],
+  ["completar", "(Bem-vindo à equipe!) ___", ["Welcome to the team!"]],
+  ["completar", "(Por favor, pergunte por mim na recepção) ___.", ["Please ask for me at reception.", "Please ask for me at the reception."]],
+  ["completar", "(Não hesite em me mandar um e-mail) ___.", ["Don't hesitate to email me.", "Do not hesitate to email me.", "Don't hesitate to send me an email."]],
+ ],
+))
+
+L.append(dict(
+ id=470, tit="Unit 47 review", pt="Revisão da Unidade 47", es="Repaso de la Unidad 47", en="Unit 47 review",
+ cenas=[dict(pt="O primeiro dia na cozinha", es="El primer día en la cocina", en="First day in the kitchen"), dict(pt="No fim do turno", es="Al final del turno", en="At the end of the shift")],
+ dlg=[
+  ["Chef", "Welcome to the kitchen, Joel. First rule: you have to wash your hands every time you come in.", "Bem-vindo à cozinha, Joel. Primeira regra: você tem que lavar as mãos toda vez que entrar.", "Bienvenido a la cocina, Joel. Primera norma: tienes que lavarte las manos cada vez que entres."],
+  ["Joel", "Of course. Am I allowed to wear my own trainers?", "Claro. Eu posso usar o meu próprio tênis?", "Claro. ¿Puedo llevar mis propias zapatillas?"],
+  ["Chef", "No, you aren't. You must wear the safety shoes — the floor gets slippery.", "Não, não pode. Você tem que usar o sapato de segurança — o chão fica escorregadio.", "No. Tienes que llevar el calzado de seguridad: el suelo resbala."],
+  ["Joel", "Do I have to wear a hat too?", "Tenho que usar touca também?", "¿Tengo que llevar gorro también?"],
+  ["Chef", "Yes. But you don't have to bring anything else — we give you everything.", "Sim. Mas você não precisa trazer mais nada — a gente te dá tudo.", "Sí. Pero no hace falta que traigas nada más: te damos todo."],
+  ["Joel", "What about breaks?", "E os intervalos?", "¿Y los descansos?"],
+  ["Chef", "You're supposed to have thirty minutes, but on busy nights we sometimes can't. And you mustn't use your phone near the food.", "Era para ter trinta minutos, mas nas noites cheias às vezes não dá. E você não pode usar o celular perto da comida.", "Se supone que tienes treinta minutos, pero las noches con mucho trabajo a veces no se puede. Y no puedes usar el móvil cerca de la comida."],
+  ["Joel", "Understood. Any advice for my first night?", "Entendido. Algum conselho para a minha primeira noite?", "Entendido. ¿Algún consejo para mi primera noche?"],
+ ],
+ cena2=[
+  ["Chef", "If I were you, I'd watch Marta. She's the best cook here.", "Se eu fosse você, observaria a Marta. Ela é a melhor cozinheira daqui.", "Yo que tú observaría a Marta. Es la mejor cocinera de aquí."],
+  ["Joel", "Thanks. I had to work in a café before, but this is very different.", "Obrigado. Eu tive que trabalhar num café antes, mas isso é muito diferente.", "Gracias. Antes tuve que trabajar en una cafetería, pero esto es muy distinto."],
+  ["Chef", "You'll be fine. But you'd better not burn the rice!", "Você vai se sair bem. Mas é melhor não queimar o arroz!", "Te irá bien. ¡Pero más vale que no se te queme el arroz!"],
+  ["Joel", "I'll do my best, chef!", "Vou fazer o meu melhor, chef!", "¡Haré lo que pueda, chef!"],
+ ],
+ voc=[
+  ["kitchen", "cozinha", "cocina", "the room where food is prepared"],
+  ["wash your hands", "lavar as mãos", "lavarse las manos", "clean your hands with soap"],
+  ["trainers", "tênis", "zapatillas de deporte", "sports shoes"],
+  ["safety shoes", "sapato de segurança", "calzado de seguridad", "strong shoes that protect your feet"],
+  ["slippery", "escorregadio", "resbaladizo", "easy to slip on"],
+  ["hat", "touca, chapéu", "gorro, sombrero", "something you wear on your head"],
+  ["break", "intervalo, pausa", "descanso", "a short rest"],
+  ["busy night", "noite cheia, movimentada", "noche con mucho trabajo", "a night with many customers"],
+  ["near", "perto de", "cerca de", "not far from"],
+  ["Understood.", "Entendido.", "Entendido.", "I understand"],
+  ["watch", "observar", "observar", "look at carefully"],
+  ["cook", "cozinheiro", "cocinero", "a person who cooks"],
+  ["burn", "queimar", "quemar", "damage with heat"],
+  ["do your best", "fazer o seu melhor", "hacer lo que puedas", "try as hard as you can"],
+  ["chef", "chef de cozinha", "chef, jefe de cocina", "the main cook in a restaurant"],
+  ["rule", "regra", "norma", "what you must or mustn't do"],
+ ],
+ gram=dict(
+  pt="<b>Revisão da Unidade 47</b><br>• <b>have to</b> (regra externa) · <b>must</b> (forte, pessoal, escrita) · <b>had to</b> (passado)<br>• <b>mustn't</b> (proibido) × <b>don't have to</b> (não precisa)<br>• <b>be allowed to / can / let</b>: <i>Am I allowed to…? · They let us leave early.</i>" + HR +
+     "• <b>be supposed to</b> (esperado, nem sempre cumprido): <i>You're supposed to have thirty minutes.</i><br>• <b>should / ought to / had better</b>: <i>You'd better not burn the rice!</i><br>• <b>Passado</b>: <i>had to, didn't have to, could, wasn't allowed to</i>" + HR +
+     "• <b>Trabalho</b>: <i>dress code, flexible hours, annual leave, sick leave, deadline, overtime, take a day off</i><br>• <b>Conselhos</b>: <i>If I were you, I'd… · Why don't you…? · Make sure you… · Have you thought about + -ing?</i>" + HR +
+     "<b>Erros que você não comete mais</b>: ✘ <i>must to</i> · ✘ <i>I musted / must yesterday</i> · ✘ <i>You mustn't come</i> (quando é opcional) · ✘ <i>let me to</i> · ✘ <i>'d better to</i> · ✘ <i>an advice</i> · ✘ <i>do a day off</i>",
+  es="<b>Repaso de la Unidad 47</b><br>• <b>have to</b> (norma externa) · <b>must</b> (fuerte, personal, escrita) · <b>had to</b> (pasado)<br>• <b>mustn't</b> (prohibido) × <b>don't have to</b> (no hace falta)<br>• <b>be allowed to / can / let</b>: <i>Am I allowed to…? · They let us leave early.</i>" + HR +
+     "• <b>be supposed to</b> (lo esperado, no siempre se cumple): <i>You're supposed to have thirty minutes.</i><br>• <b>should / ought to / had better</b>: <i>You'd better not burn the rice!</i><br>• <b>Pasado</b>: <i>had to, didn't have to, could, wasn't allowed to</i>" + HR +
+     "• <b>Trabajo</b>: <i>dress code, flexible hours, annual leave, sick leave, deadline, overtime, take a day off</i><br>• <b>Consejos</b>: <i>If I were you, I'd… · Why don't you…? · Make sure you… · Have you thought about + -ing?</i>" + HR +
+     "<b>Errores que ya no cometes</b>: ✘ <i>must to</i> · ✘ <i>I musted / must yesterday</i> · ✘ <i>You mustn't come</i> (cuando es opcional) · ✘ <i>let me to</i> · ✘ <i>'d better to</i> · ✘ <i>an advice</i> · ✘ <i>do a day off</i>",
+  en="<b>Unit 47 review</b>: have to · must · had to · mustn't × don't have to · be allowed to / can / let · be supposed to · should / ought to / had better" + HR +
+     "Past: <i>had to, didn't have to, could, wasn't allowed to</i>" + HR +
+     "Work: <i>dress code, flexible hours, annual leave, sick leave, deadline, overtime</i> · advice: <i>If I were you… Why don't you… Make sure…</i>" + HR +
+     "✘ <i>must to</i> · ✘ <i>let me to</i> · ✘ <i>'d better to</i> · ✘ <i>an advice</i>",
+ ),
+ leitura=dict(
+  tit="Rules of the road around the world",
+  texto="If you're planning to drive abroad, you'd better learn the local rules first. Some of them might surprise you.\nIn Germany, you're allowed to drive as fast as you like on some parts of the motorway — there's no speed limit. But you mustn't run out of petrol there. It's illegal, because stopping on the motorway is dangerous.\nIn Spain, drivers who wear glasses have to carry a spare pair in the car. And in France, you're supposed to have a breathalyser kit in your car, although the police rarely check.\nIn Japan, you mustn't splash people with water when you drive through a puddle. If you do, you might have to pay a fine.\nIn Cyprus, you aren't allowed to eat or drink anything while you're driving — not even water.\nIn the UK, of course, you have to drive on the left. Visitors from other countries often find roundabouts the most difficult part. \"If I were you, I'd practise in a quiet area first,\" says driving instructor Paul Evans. \"And make sure you look right, not left, before you cross the road as a pedestrian!\"\nIn the past, the rules were sometimes stranger. In early 20th-century Britain, a person had to walk in front of some cars with a red flag. Thankfully, modern drivers don't have to do that any more.",
+  perguntas=[
+   ["What mustn't you do on the German motorway?", "run out of petrol", ["run out of petrol", "drive fast", "wear glasses"]],
+   ["What do drivers with glasses have to carry in Spain?", "a spare pair of glasses", ["a spare pair of glasses", "a red flag", "a breathalyser"]],
+   ["What can happen if you splash people in Japan?", "You might have to pay a fine.", ["You might have to pay a fine.", "You lose your licence.", "Nothing."]],
+   ["What aren't you allowed to do while driving in Cyprus?", "eat or drink", ["eat or drink", "listen to music", "use the motorway"]],
+   ["What did a person have to do in early 20th-century Britain?", "walk in front of some cars with a red flag", ["walk in front of some cars with a red flag", "drive on the right", "wear a helmet"]],
+  ],
+  glossario=[["speed limit", "limite de velocidade", "límite de velocidad", "the fastest you are allowed to drive"], ["illegal", "ilegal", "ilegal", "against the law"], ["spare", "reserva, extra", "de repuesto", "an extra one"], ["puddle", "poça", "charco", "a small pool of water on the ground"], ["fine", "multa", "multa", "money you pay as a punishment"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Um amigo estrangeiro vai trabalhar ou estudar no seu país. Escreva uma mensagem (cerca de 110 palavras) explicando regras importantes e dando conselhos. Use pelo menos cinco estruturas da unidade (have to, mustn't, don't have to, be allowed to, be supposed to, should, had better, If I were you…).",
+   es="Un amigo extranjero va a trabajar o estudiar en tu país. Escribe un mensaje (unas 110 palabras) explicando normas importantes y dando consejos. Usa al menos cinco estructuras de la unidad (have to, mustn't, don't have to, be allowed to, be supposed to, should, had better, If I were you…).",
+   en="A friend from abroad is going to work or study in your country. Write a message (about 110 words) explaining important rules and giving advice. Use at least five structures from the unit (have to, mustn't, don't have to, be allowed to, be supposed to, should, had better, If I were you…)."),
+  min=100, usar=["you have to", "you mustn't", "you're supposed to", "If I were you"],
+  modelo="Hi Ethan,\nI'm so glad you're coming to Brazil! Here are some things you should know. First, you have to carry your passport or a copy of it at all times. On buses, you're supposed to give your seat to older people, and most people do. You don't have to tip in restaurants, because 10% is usually included in the bill. You mustn't drink tap water in some cities — buy bottled water. When you meet people, you'd better be ready for a kiss on the cheek; we're very friendly! And if I were you, I'd learn some basic Portuguese before you come.\nSee you soon,\nLuísa",
+  dicas=dict(pt="Here are some things you should know · You have to… · You're supposed to… · You don't have to… because… · You mustn't… · You'd better… · If I were you, I'd…", es="Here are some things you should know · You have to… · You're supposed to… · You don't have to… because… · You mustn't… · You'd better… · If I were you, I'd…", en="Here are some things you should know · You have to… · You're supposed to… · You don't have to… because… · You mustn't… · You'd better… · If I were you, I'd…"),
+ ),
+ ex=[
+  ["You have to ___ your hands every time you come in.", "wash", ["wash", "to wash", "washing"]],
+  ["Am I ___ to wear my own trainers?", "allowed", ["allowed", "let", "can"]],
+  ["You must wear the safety ___.", "shoes", ["shoes", "shoe of", "sheets"]],
+  ["The floor gets ___.", "slippery", ["slippery", "sleepy", "slipped"]],
+  ["___ I have to wear a hat too?", "Do", ["Do", "Must", "Am"]],
+  ["You don't have to ___ anything else.", "bring", ["bring", "to bring", "bringing"]],
+  ["You're ___ to have thirty minutes.", "supposed", ["supposed", "suppose", "supposing"]],
+  ["You ___ use your phone near the food.", "mustn't", ["mustn't", "don't have to", "needn't"]],
+  ["If I ___ you, I'd watch Marta.", "were", ["were", "am", "would be"]],
+  ["I ___ to work in a café before.", "had", ["had", "must", "musted"]],
+  ["You'd better ___ burn the rice!", "not", ["not", "don't", "no"]],
+  ["I'll do my ___, chef!", "best", ["best", "better", "good"]],
+ ],
+ ex2=[
+  ["It's optional. You ___ come if you don't want to.", "don't have to", ["don't have to", "mustn't", "can't"]],
+  ["Yesterday we ___ stay late.", "had to", ["had to", "must", "have to"]],
+  ["My parents didn't ___ me go to the concert.", "let", ["let", "allow", "permit"]],
+  ["We ___ allowed to leave early on Friday.", "were", ["were", "did", "had"]],
+  ["You ___ eat so much fast food.", "shouldn't", ["shouldn't", "'d better", "ought"]],
+  ["The meeting was supposed ___ at ten.", "to start", ["to start", "starting", "start"]],
+  ["I need to ___ a day off next week.", "take", ["take", "do", "make"]],
+  ["Why don't you ___ to your manager?", "talk", ["talk", "to talk", "talking"]],
+ ],
+ falar=[
+  ["You have to wash your hands every time you come in.", "Você tem que lavar as mãos toda vez que entrar.", "Tienes que lavarte las manos cada vez que entres."],
+  ["Am I allowed to wear my own trainers?", "Eu posso usar o meu próprio tênis?", "¿Puedo llevar mis propias zapatillas?"],
+  ["You must wear the safety shoes — the floor gets slippery.", "Você tem que usar o sapato de segurança — o chão fica escorregadio.", "Tienes que llevar el calzado de seguridad: el suelo resbala."],
+  ["Do I have to wear a hat too?", "Tenho que usar touca também?", "¿Tengo que llevar gorro también?"],
+  ["You don't have to bring anything else.", "Você não precisa trazer mais nada.", "No hace falta que traigas nada más."],
+  ["You're supposed to have thirty minutes.", "Era para ter trinta minutos.", "Se supone que tienes treinta minutos."],
+  ["You mustn't use your phone near the food.", "Você não pode usar o celular perto da comida.", "No puedes usar el móvil cerca de la comida."],
+  ["If I were you, I'd watch Marta.", "Se eu fosse você, observaria a Marta.", "Yo que tú observaría a Marta."],
+  ["You'd better not burn the rice!", "É melhor não queimar o arroz!", "¡Más vale que no se te queme el arroz!"],
+  ["I'll do my best, chef!", "Vou fazer o meu melhor, chef!", "¡Haré lo que pueda, chef!"],
+ ],
+ trans=[
+  ["neg", "You have to bring your own knives.", ["You don't have to bring your own knives.", "You do not have to bring your own knives."]],
+  ["perg", "I'm allowed to wear my own trainers.", ["Am I allowed to wear my own trainers?"]],
+  ["sujeito", "I had to work in a café.", ["She had to work in a café."], "She"],
+  ["corrigir", "You must to wear safety shoes.", ["You must wear safety shoes."]],
+  ["corrigir", "It's dangerous, so you don't have to touch it.", ["It's dangerous, so you mustn't touch it.", "It's dangerous, so you can't touch it."]],
+  ["corrigir", "You'd better to wash your hands.", ["You'd better wash your hands."]],
+  ["corrigir", "Am I allow to use my phone?", ["Am I allowed to use my phone?"]],
+  ["completar", "(Você tem que lavar as mãos) ___.", ["You have to wash your hands.", "You must wash your hands."]],
+  ["completar", "(Você não precisa trazer nada) ___.", ["You don't have to bring anything.", "You don't need to bring anything.", "You do not have to bring anything."]],
+  ["completar", "(É melhor não queimar o arroz!) ___", ["You'd better not burn the rice!", "You had better not burn the rice!"]],
+ ],
+))
+
+ES = {
+ "Eu tive que ficar até as dez": "Tuve que quedarme hasta las diez",
+ "A gente não podia sair do escritório": "No podíamos salir de la oficina",
+ "Por sorte, eu não precisei": "Por suerte, no hizo falta",
+ "Qual é o código de vestimenta?": "¿Cuál es el código de vestimenta?",
+ "Vou tirar uma folga na sexta": "Me voy a coger un día libre el viernes",
+ "O prazo é quinta": "El plazo es el jueves",
+ "Se eu fosse você, conversaria com ele": "Yo que tú hablaría con él",
+ "Por que você não manda um e-mail?": "¿Por qué no mandas un correo?",
+ "Eu não tinha pensado nisso": "No se me había ocurrido",
+ "Bem-vindo à equipe!": "¡Bienvenido al equipo!",
+ "Por favor, pergunte por mim na recepção": "Por favor, pregunta por mí en recepción",
+ "Não hesite em me mandar um e-mail": "No dudes en escribirme un correo",
+ "Você tem que lavar as mãos": "Tienes que lavarte las manos",
+ "Você não precisa trazer nada": "No hace falta que traigas nada",
+ "É melhor não queimar o arroz!": "¡Más vale que no se te queme el arroz!",
+}

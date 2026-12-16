@@ -1,0 +1,630 @@
+# Evans Languages — inglês v2 · B1 · Unidade 44 "Plans and arrangements: the future" · lições 431–435
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=431, tit="I'm meeting Lucy at eight", pt="Presente contínuo para compromissos marcados", es="Presente continuo para planes fijados", en="Present continuous for arrangements",
+ cenas=[dict(pt="Uma semana cheia", es="Una semana llena", en="A busy week"), dict(pt="Achando um horário", es="Buscando un hueco", en="Finding a time")],
+ dlg=[
+  ["Ella", "Are you free on Thursday evening? There's a new Thai restaurant in town.", "Você está livre na quinta à noite? Abriu um restaurante tailandês novo na cidade.", "¿Estás libre el jueves por la noche? Hay un restaurante tailandés nuevo en la ciudad."],
+  ["Ben", "Sorry, I'm meeting Lucy at eight. We're going to the theatre.", "Desculpa, vou me encontrar com a Lucy às oito. A gente vai ao teatro.", "Lo siento, he quedado con Lucy a las ocho. Vamos al teatro."],
+  ["Ella", "What about Friday?", "E na sexta?", "¿Y el viernes?"],
+  ["Ben", "I'm working late on Friday. My boss is coming back from Berlin.", "Vou trabalhar até tarde na sexta. O meu chefe está voltando de Berlim.", "El viernes trabajo hasta tarde. Mi jefe vuelve de Berlín."],
+  ["Ella", "You're so busy! Are you doing anything on Saturday?", "Você está tão ocupado! Vai fazer alguma coisa no sábado?", "¡Qué ocupado estás! ¿Haces algo el sábado?"],
+  ["Ben", "In the morning I'm playing tennis with my brother, but the evening's free.", "De manhã vou jogar tênis com o meu irmão, mas a noite está livre.", "Por la mañana juego al tenis con mi hermano, pero la noche la tengo libre."],
+  ["Ella", "Great. I'm going to book a table for seven, then.", "Ótimo. Então vou reservar uma mesa para as sete.", "Genial. Entonces voy a reservar una mesa para las siete."],
+  ["Ben", "Perfect. I'll put it in my diary.", "Perfeito. Vou anotar na agenda.", "Perfecto. Lo apunto en la agenda."],
+ ],
+ cena2=[
+  ["Ella", "Oh, wait — are your parents still visiting next weekend?", "Ah, espera — os seus pais ainda vêm no próximo fim de semana?", "Ah, espera, ¿tus padres siguen viniendo el fin de semana que viene?"],
+  ["Ben", "No, they've changed their plans. They're coming in March now.", "Não, eles mudaram os planos. Agora eles vêm em março.", "No, han cambiado de planes. Ahora vienen en marzo."],
+  ["Ella", "So Saturday is definitely OK?", "Então o sábado está confirmado?", "¿Entonces el sábado seguro que te va bien?"],
+  ["Ben", "Definitely. See you at seven!", "Com certeza. Até às sete!", "Seguro. ¡Nos vemos a las siete!"],
+ ],
+ voc=[
+  ["Are you free on…?", "Você está livre no/na…?", "¿Estás libre el…?", "asking if someone has time"],
+  ["I'm meeting…", "vou me encontrar com…", "he quedado con…", "I have arranged to see someone"],
+  ["theatre", "teatro", "teatro", "a building where you watch plays"],
+  ["What about…?", "E…? Que tal…?", "¿Y…? ¿Qué tal…?", "asking about another option"],
+  ["work late", "trabalhar até tarde", "trabajar hasta tarde", "stay at work after the usual time"],
+  ["boss", "chefe", "jefe", "the person in charge of you at work"],
+  ["come back", "voltar", "volver", "return"],
+  ["busy", "ocupado", "ocupado", "with a lot to do"],
+  ["Are you doing anything…?", "Vai fazer alguma coisa…?", "¿Haces algo…?", "asking about plans"],
+  ["book a table", "reservar uma mesa", "reservar una mesa", "arrange a table at a restaurant in advance"],
+  ["diary", "agenda", "agenda", "a book or app where you write your appointments"],
+  ["arrangement", "compromisso combinado", "plan fijado", "a plan with a time and other people"],
+  ["change your plans", "mudar os planos", "cambiar de planes", "decide to do something different"],
+  ["definitely", "com certeza", "seguro, sin duda", "certainly"],
+  ["evening", "noite (início)", "tarde-noche", "the time between afternoon and night"],
+  ["next weekend", "no próximo fim de semana", "el fin de semana que viene", "the weekend after this one"],
+ ],
+ gram=dict(
+  pt="<b>Presente contínuo para o futuro</b> = compromisso já <b>combinado</b> (com hora, lugar, outras pessoas)<br>• <i>I<b>'m meeting</b> Lucy at eight.</i> · <i>I<b>'m working</b> late on Friday.</i> · <i>They<b>'re coming</b> in March.</i><br>• Quase sempre com uma expressão de tempo: <i>on Friday, at eight, next weekend</i>." + HR +
+     "<b>going to</b> = intenção, decisão já tomada (mas talvez ainda não marcada)<br>• <i>I<b>'m going to book</b> a table.</i> (decidi; ainda vou ligar)<br>• Com compromissos, os dois funcionam: <i>We're going to the theatre / We're going to go to the theatre.</i>" + HR +
+     "<b>will</b> = decisão na hora, promessa: <i>Perfect. I<b>'ll put</b> it in my diary.</i>" + HR +
+     "<b>Perguntas sobre planos</b>: <i>Are you doing anything on Saturday? · What are you doing tonight? · Are you free on Thursday?</i><br>• Em português dizemos \"vou me encontrar\", \"vou trabalhar\": em inglês, para compromissos, prefira o <b>presente contínuo</b>.",
+  es="<b>Presente continuo para el futuro</b> = plan ya <b>fijado</b> (con hora, lugar, otras personas)<br>• <i>I<b>'m meeting</b> Lucy at eight.</i> · <i>I<b>'m working</b> late on Friday.</i> · <i>They<b>'re coming</b> in March.</i><br>• Casi siempre con una expresión de tiempo: <i>on Friday, at eight, next weekend</i>." + HR +
+     "<b>going to</b> = intención, decisión ya tomada (pero quizá aún no fijada)<br>• <i>I<b>'m going to book</b> a table.</i> (lo he decidido; todavía tengo que llamar)<br>• Con planes fijados, valen los dos: <i>We're going to the theatre / We're going to go to the theatre.</i>" + HR +
+     "<b>will</b> = decisión en el momento, promesa: <i>Perfect. I<b>'ll put</b> it in my diary.</i>" + HR +
+     "<b>Preguntas sobre planes</b>: <i>Are you doing anything on Saturday? · What are you doing tonight? · Are you free on Thursday?</i><br>• En español a menudo usamos el presente (\"he quedado\", \"trabajo hasta tarde\"): en inglés, para planes fijados, usa el <b>presente continuo</b>.",
+  en="<b>Present continuous</b> for fixed arrangements (time, place, other people): <i>I'm meeting Lucy at eight. They're coming in March.</i>" + HR +
+     "<b>going to</b> for intentions: <i>I'm going to book a table.</i>" + HR +
+     "<b>will</b> for instant decisions and promises: <i>I'll put it in my diary.</i>" + HR +
+     "<i>Are you doing anything on Saturday? · What are you doing tonight? · Are you free on…?</i>",
+ ),
+ leitura=dict(
+  tit="A week in the life of a wedding planner",
+  texto="Sofia Reyes organises weddings for a living, and her diary is always full. We asked her what she's doing this week.\n\"On Monday morning I'm meeting a couple who are getting married in June. They want a wedding on a boat, so in the afternoon I'm visiting a company that rents out boats on the river.\n\"Tuesday is a bit quieter. I'm working from home and I'm calling about twenty suppliers — flowers, cakes, photographers, musicians. Everything has to be booked months in advance.\n\"On Wednesday I'm flying to Madeira, because I'm organising a wedding there on Saturday. The bride and groom are arriving on Thursday, and their 120 guests are coming on Friday. I'm checking every detail with the hotel on Thursday evening.\n\"On Saturday, of course, I'm working from seven in the morning until about two at night. I'm not dancing, though — I'm usually running around with a phone in one hand and an emergency sewing kit in the other!\n\"And Sunday? I'm not doing anything. I'm going to switch off my phone, sit on the beach and read a book. That's the plan, anyway. Last time I tried, a bride called me because she had lost her shoes.\"",
+  perguntas=[
+   ["Why is Sofia visiting a boat company on Monday?", "A couple want a wedding on a boat.", ["A couple want a wedding on a boat.", "She is getting married on a boat.", "She wants to buy a boat."]],
+   ["What is she doing on Tuesday?", "working from home and calling suppliers", ["working from home and calling suppliers", "flying to Madeira", "meeting a couple"]],
+   ["When are the guests arriving in Madeira?", "on Friday", ["on Friday", "on Thursday", "on Wednesday"]],
+   ["What does she usually carry at weddings?", "a phone and an emergency sewing kit", ["a phone and an emergency sewing kit", "flowers and a cake", "a camera"]],
+   ["What happened the last time she tried to relax?", "A bride called her about her lost shoes.", ["A bride called her about her lost shoes.", "Her phone broke.", "It rained on the beach."]],
+  ],
+  glossario=[["for a living", "como profissão", "para ganarse la vida", "as your job"], ["supplier", "fornecedor", "proveedor", "a company that provides something"], ["bride and groom", "noiva e noivo", "los novios", "the woman and man getting married"], ["sewing kit", "kit de costura", "costurero", "needles and thread to repair clothes"], ["switch off", "desligar", "apagar", "turn off"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Descreva a sua agenda da próxima semana (cerca de 100 palavras): compromissos marcados, intenções e algo que você ainda não decidiu. Use o presente contínuo para compromissos e going to para intenções.",
+   es="Describe tu agenda de la semana que viene (unas 100 palabras): planes fijados, intenciones y algo que todavía no has decidido. Usa el presente continuo para los planes fijados y going to para las intenciones.",
+   en="Describe your diary for next week (about 100 words): arrangements, intentions and something you haven't decided yet. Use the present continuous for arrangements and going to for intentions."),
+  min=90, usar=["I'm meeting", "On Monday", "I'm going to", "I'm not doing"],
+  modelo="Next week is going to be busy. On Monday I'm starting a new English course after work, and on Tuesday I'm meeting my cousin for lunch because she's moving to Lisbon. On Wednesday evening I'm playing five-a-side football with some friends from the office. Thursday is my mother's birthday, so we're having dinner at her favourite restaurant. I'm going to buy her a present this weekend — maybe a scarf. On Friday I'm not doing anything special. I'm going to stay at home, order a pizza and watch a film. I haven't decided about Saturday yet.",
+  dicas=dict(pt="On Monday I'm… · I'm meeting… for lunch · We're having dinner… · I'm going to buy… · On Friday I'm not doing anything · I haven't decided… yet", es="On Monday I'm… · I'm meeting… for lunch · We're having dinner… · I'm going to buy… · On Friday I'm not doing anything · I haven't decided… yet", en="On Monday I'm… · I'm meeting… for lunch · We're having dinner… · I'm going to buy… · On Friday I'm not doing anything · I haven't decided… yet"),
+ ),
+ ex=[
+  ["Are you ___ on Thursday evening?", "free", ["free", "freedom", "freely"]],
+  ["Sorry, I'm ___ Lucy at eight.", "meeting", ["meeting", "meet", "met"]],
+  ["We're going ___ the theatre.", "to", ["to", "at", "in"]],
+  ["I'm working ___ on Friday.", "late", ["late", "lately", "later of"]],
+  ["My boss is ___ back from Berlin.", "coming", ["coming", "come", "came"]],
+  ["You're so ___!", "busy", ["busy", "business", "busily"]],
+  ["Are you ___ anything on Saturday?", "doing", ["doing", "do", "done"]],
+  ["In the morning I'm playing tennis ___ my brother.", "with", ["with", "to", "against of"]],
+  ["I'm going to ___ a table for seven.", "book", ["book", "booking", "booked"]],
+  ["Perfect. I'll put it in my ___.", "diary", ["diary", "daily", "dairy"]],
+  ["They've changed their ___.", "plans", ["plans", "plants", "planes"]],
+  ["They're coming ___ March now.", "in", ["in", "on", "at"]],
+ ],
+ ex2=[
+  ["What ___ you doing tonight?", "are", ["are", "do", "will"]],
+  ["We're ___ a party on Saturday. Can you come?", "having", ["having", "have", "had"]],
+  ["She ___ her grandparents next weekend. It's all arranged.", "is visiting", ["is visiting", "visits", "visited"]],
+  ["I'm not ___ anything tomorrow.", "doing", ["doing", "do", "done"]],
+  ["Is Tom ___ to the meeting on Monday?", "coming", ["coming", "come", "comes"]],
+  ["Somebody's at the door. — I'll ___ it.", "get", ["get", "getting", "got"]],
+  ["They're ___ married in June.", "getting", ["getting", "get", "got"]],
+  ["___ you free on Sunday?", "Are", ["Are", "Do", "Have"]],
+ ],
+ falar=[
+  ["Are you free on Thursday evening?", "Você está livre na quinta à noite?", "¿Estás libre el jueves por la noche?"],
+  ["Sorry, I'm meeting Lucy at eight.", "Desculpa, vou me encontrar com a Lucy às oito.", "Lo siento, he quedado con Lucy a las ocho."],
+  ["We're going to the theatre.", "A gente vai ao teatro.", "Vamos al teatro."],
+  ["I'm working late on Friday.", "Vou trabalhar até tarde na sexta.", "El viernes trabajo hasta tarde."],
+  ["Are you doing anything on Saturday?", "Vai fazer alguma coisa no sábado?", "¿Haces algo el sábado?"],
+  ["In the morning I'm playing tennis with my brother.", "De manhã vou jogar tênis com o meu irmão.", "Por la mañana juego al tenis con mi hermano."],
+  ["I'm going to book a table for seven.", "Vou reservar uma mesa para as sete.", "Voy a reservar una mesa para las siete."],
+  ["Perfect. I'll put it in my diary.", "Perfeito. Vou anotar na agenda.", "Perfecto. Lo apunto en la agenda."],
+  ["They've changed their plans. They're coming in March now.", "Eles mudaram os planos. Agora eles vêm em março.", "Han cambiado de planes. Ahora vienen en marzo."],
+  ["Definitely. See you at seven!", "Com certeza. Até às sete!", "Seguro. ¡Nos vemos a las siete!"],
+ ],
+ trans=[
+  ["neg", "I'm working late on Friday.", ["I'm not working late on Friday.", "I am not working late on Friday."]],
+  ["perg", "You're doing something on Saturday.", ["Are you doing anything on Saturday?", "Are you doing something on Saturday?"]],
+  ["sujeito", "I'm meeting Lucy at eight.", ["He's meeting Lucy at eight.", "He is meeting Lucy at eight."], "He"],
+  ["corrigir", "I meet Lucy tomorrow at eight. It's arranged.", ["I'm meeting Lucy tomorrow at eight. It's arranged."]],
+  ["corrigir", "What do you do this weekend?", ["What are you doing this weekend?"]],
+  ["corrigir", "They coming in March.", ["They're coming in March.", "They are coming in March."]],
+  ["corrigir", "Are you free in Thursday?", ["Are you free on Thursday?"]],
+  ["completar", "(Vou me encontrar com a Lucy às oito) ___.", ["I'm meeting Lucy at eight.", "I am meeting Lucy at eight."]],
+  ["completar", "(Você vai fazer alguma coisa no sábado?) ___", ["Are you doing anything on Saturday?"]],
+  ["completar", "(Vou trabalhar até tarde na sexta) ___.", ["I'm working late on Friday.", "I'm going to work late on Friday.", "I am working late on Friday."]],
+ ],
+))
+
+L.append(dict(
+ id=432, tit="The train leaves at 7.15", pt="Presente simples para horários fixos", es="Presente simple para horarios fijos", en="Present simple for timetables",
+ cenas=[dict(pt="Planejando a viagem", es="Planeando el viaje", en="Planning the trip"), dict(pt="Na estação", es="En la estación", en="At the station")],
+ dlg=[
+  ["Nadia", "So, what time does our train leave tomorrow?", "E aí, que horas sai o nosso trem amanhã?", "Bueno, ¿a qué hora sale nuestro tren mañana?"],
+  ["Omar", "It leaves at 7.15 and gets into Edinburgh at 11.40.", "Ele sai às 7h15 e chega em Edimburgo às 11h40.", "Sale a las 7:15 y llega a Edimburgo a las 11:40."],
+  ["Nadia", "That early? I'm going to need three alarms.", "Tão cedo? Vou precisar de três despertadores.", "¿Tan pronto? Voy a necesitar tres alarmas."],
+  ["Omar", "The museum opens at ten, so we can't take a later one.", "O museu abre às dez, então não dá para pegar um mais tarde.", "El museo abre a las diez, así que no podemos coger uno más tarde."],
+  ["Nadia", "Fair enough. When does the castle tour start?", "Justo. A que horas começa a visita ao castelo?", "Vale. ¿A qué hora empieza la visita al castillo?"],
+  ["Omar", "At half past two. It lasts about ninety minutes.", "Às duas e meia. Dura uns noventa minutos.", "A las dos y media. Dura unos noventa minutos."],
+  ["Nadia", "And the last train back?", "E o último trem de volta?", "¿Y el último tren de vuelta?"],
+  ["Omar", "It departs at 21.05, so we have time for dinner.", "Ele parte às 21h05, então dá tempo de jantar.", "Sale a las 21:05, así que tenemos tiempo para cenar."],
+ ],
+ cena2=[
+  ["Announcer", "The 7.15 to Edinburgh is delayed by twenty minutes.", "O trem das 7h15 para Edimburgo está com vinte minutos de atraso.", "El tren de las 7:15 a Edimburgo tiene un retraso de veinte minutos."],
+  ["Nadia", "Twenty minutes! Does that mean we miss the museum?", "Vinte minutos! Isso quer dizer que a gente perde o museu?", "¡Veinte minutos! ¿Eso significa que nos perdemos el museo?"],
+  ["Omar", "No, it doesn't close until five. Let's get a coffee.", "Não, ele só fecha às cinco. Vamos tomar um café.", "No, no cierra hasta las cinco. Vamos a tomar un café."],
+  ["Nadia", "Good idea. I'll get two croissants as well.", "Boa ideia. Vou pegar dois croissants também.", "Buena idea. Cojo también dos cruasanes."],
+ ],
+ voc=[
+  ["timetable", "horário (de trem, aulas)", "horario", "a list of times when trains, buses or classes happen"],
+  ["leave", "sair, partir", "salir", "go away from a place"],
+  ["get into (a city)", "chegar a", "llegar a", "arrive at a place by train or bus"],
+  ["alarm", "despertador, alarme", "alarma, despertador", "a sound that wakes you up"],
+  ["open / close", "abrir / fechar", "abrir / cerrar", "start / stop being available to the public"],
+  ["a later one", "um mais tarde", "uno más tarde", "another one at a later time"],
+  ["castle", "castelo", "castillo", "a large old building with strong walls"],
+  ["tour", "visita guiada, passeio", "visita guiada", "a visit with a guide"],
+  ["start", "começar", "empezar", "begin"],
+  ["last (verb)", "durar", "durar", "continue for a period of time"],
+  ["the last train back", "o último trem de volta", "el último tren de vuelta", "the final train to return"],
+  ["depart", "partir", "salir, partir", "leave (formal)"],
+  ["delayed", "atrasado", "con retraso", "later than planned"],
+  ["not… until five", "só… às cinco", "no… hasta las cinco", "not before five"],
+  ["as well", "também", "también", "too"],
+  ["platform", "plataforma", "andén", "the place where you get on the train"],
+ ],
+ gram=dict(
+  pt="<b>Presente simples para o futuro</b> = horários e programações fixas (trens, aviões, aulas, museus, filmes)<br>• <i>The train <b>leaves</b> at 7.15. · The museum <b>opens</b> at ten. · The tour <b>starts</b> at half past two.</i>" + HR +
+     "<b>Perguntas</b><br>• <i>What time <b>does</b> the train <b>leave</b>? · When <b>does</b> the tour <b>start</b>?</i><br>• Negativa: <i>The museum <b>doesn't close</b> until five.</i>" + HR +
+     "<b>Verbos típicos</b>: <i>leave, arrive, get in(to), depart, open, close, start, begin, finish, end, last</i>" + HR +
+     "<b>Compare</b><br>• Horário oficial: <i>The train <b>leaves</b> at 7.15.</i><br>• Compromisso pessoal: <i>We<b>'re taking</b> the 7.15 train.</i><br>• Intenção: <i>I<b>'m going to need</b> three alarms.</i>",
+  es="<b>Presente simple para el futuro</b> = horarios y programas fijos (trenes, aviones, clases, museos, películas)<br>• <i>The train <b>leaves</b> at 7.15. · The museum <b>opens</b> at ten. · The tour <b>starts</b> at half past two.</i>" + HR +
+     "<b>Preguntas</b><br>• <i>What time <b>does</b> the train <b>leave</b>? · When <b>does</b> the tour <b>start</b>?</i><br>• Negativa: <i>The museum <b>doesn't close</b> until five.</i>" + HR +
+     "<b>Verbos típicos</b>: <i>leave, arrive, get in(to), depart, open, close, start, begin, finish, end, last</i>" + HR +
+     "<b>Compara</b><br>• Horario oficial: <i>The train <b>leaves</b> at 7.15.</i><br>• Plan personal: <i>We<b>'re taking</b> the 7.15 train.</i><br>• Intención: <i>I<b>'m going to need</b> three alarms.</i>",
+  en="<b>Present simple</b> for timetables and schedules: <i>The train leaves at 7.15. The museum opens at ten.</i>" + HR +
+     "<i>What time does the train leave? · It doesn't close until five.</i>" + HR +
+     "<i>leave, arrive, get in, depart, open, close, start, finish, last</i>" + HR +
+     "Timetable: <i>The train leaves at 7.15.</i> · Arrangement: <i>We're taking the 7.15.</i> · Intention: <i>I'm going to need…</i>",
+ ),
+ leitura=dict(
+  tit="Your festival weekend: the programme",
+  texto="Welcome to the Riverside Music Festival! Here's everything you need to know about this weekend.\nFriday. The gates open at 4 p.m. The first band starts on the Main Stage at 5.30, and the headliners, The Blue Hours, come on at 10 p.m. Their concert lasts two hours. The food village stays open until midnight.\nSaturday. The day begins with free yoga by the river at 9 a.m. — bring your own mat. Children's workshops run from 11 to 3 in the Family Tent. The famous silent disco begins at 11 p.m. and doesn't finish until 3 in the morning, so don't forget your headphones are included in the ticket!\nSunday. This is the quieter day. The acoustic stage opens at noon, and the festival closes with a firework display at 9.45 p.m.\nTransport. Free shuttle buses leave the train station every twenty minutes. The last bus to the station departs at 12.30 a.m. on Friday and Saturday, and at 11 p.m. on Sunday. If you miss it, it's a long walk!\nImportant. The festival doesn't allow glass bottles or large umbrellas. If it rains — and it usually does — ponchos are on sale at the information point.\nHave a great weekend!",
+  perguntas=[
+   ["What time do the gates open on Friday?", "at 4 p.m.", ["at 4 p.m.", "at 5.30 p.m.", "at 10 p.m."]],
+   ["How long does The Blue Hours' concert last?", "two hours", ["two hours", "ninety minutes", "until 3 a.m."]],
+   ["When does the silent disco finish?", "at 3 a.m.", ["at 3 a.m.", "at 11 p.m.", "at midnight"]],
+   ["What happens at the end of the festival?", "a firework display", ["a firework display", "a silent disco", "free yoga"]],
+   ["How often do the shuttle buses leave the station?", "every twenty minutes", ["every twenty minutes", "every hour", "only at 12.30 a.m."]],
+  ],
+  glossario=[["headliner", "atração principal", "cabeza de cartel", "the most important band at a festival"], ["mat", "tapete (de ioga)", "esterilla", "a small piece of thick material for the floor"], ["workshop", "oficina", "taller", "a session where people learn by doing"], ["shuttle bus", "ônibus de traslado", "autobús lanzadera", "a bus that goes between two places again and again"], ["firework display", "queima de fogos", "espectáculo de fuegos artificiales", "a show of fireworks in the sky"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva uma mensagem (cerca de 100 palavras) para um amigo que vai com você a um evento ou viagem. Diga os horários (transporte, abertura, começo e fim) com o presente simples e os seus planos com going to ou o presente contínuo.",
+   es="Escribe un mensaje (unas 100 palabras) a un amigo que va contigo a un evento o viaje. Indica los horarios (transporte, apertura, inicio y fin) con el presente simple y tus planes con going to o el presente continuo.",
+   en="Write a message (about 100 words) to a friend who is going with you to an event or on a trip. Give the times (transport, opening, start and finish) with the present simple and your plans with going to or the present continuous."),
+  min=90, usar=["leaves at", "starts at", "doesn't finish until", "We're meeting"],
+  modelo="Hi Paulo,\nHere are the details for Saturday. Our bus leaves at 8.30 from the main bus station, so we're meeting at the café next to the ticket office at eight. The trip takes about two hours. The football stadium tour starts at 11, and it lasts about an hour and a half. After that, I'm going to show you the old town — there's a great market there. The match starts at 4.30 and doesn't finish until about 6.30, so we're going to take the last bus at 7.45. Don't forget your ticket and an umbrella!\nSee you soon,\nMarcos",
+  dicas=dict(pt="Our bus / train leaves at… · We're meeting at… · The tour starts at… and lasts… · It doesn't finish until… · I'm going to… · Don't forget…", es="Our bus / train leaves at… · We're meeting at… · The tour starts at… and lasts… · It doesn't finish until… · I'm going to… · Don't forget…", en="Our bus / train leaves at… · We're meeting at… · The tour starts at… and lasts… · It doesn't finish until… · I'm going to… · Don't forget…"),
+ ),
+ ex=[
+  ["What time ___ our train leave tomorrow?", "does", ["does", "is", "will be"]],
+  ["It ___ at 7.15.", "leaves", ["leaves", "is leave", "leaving"]],
+  ["It gets ___ Edinburgh at 11.40.", "into", ["into", "at", "on"]],
+  ["I'm going to need three ___.", "alarms", ["alarms", "alarm clock of", "alerts of"]],
+  ["The museum ___ at ten.", "opens", ["opens", "open", "is open of"]],
+  ["We can't take a ___ one.", "later", ["later", "latter", "lately"]],
+  ["When does the castle tour ___?", "start", ["start", "starts", "started"]],
+  ["It ___ about ninety minutes.", "lasts", ["lasts", "takes of", "durates"]],
+  ["And the last train ___?", "back", ["back", "return", "again"]],
+  ["The 7.15 is ___ by twenty minutes.", "delayed", ["delayed", "late of", "delaying"]],
+  ["It doesn't close ___ five.", "until", ["until", "by", "since"]],
+  ["I'll get two croissants as ___.", "well", ["well", "also", "too much"]],
+ ],
+ ex2=[
+  ["The film ___ at 8.30, so let's meet at eight.", "starts", ["starts", "is start", "starting"]],
+  ["What time ___ the shop close on Sundays?", "does", ["does", "is", "do"]],
+  ["My flight ___ in Rome at 6 p.m.", "arrives", ["arrives", "arrive", "is arrive"]],
+  ["The concert doesn't ___ until midnight.", "finish", ["finish", "finishes", "finished"]],
+  ["Classes ___ on 3rd February.", "begin", ["begin", "begins", "beginning"]],
+  ["The bus ___ every twenty minutes.", "leaves", ["leaves", "is leave", "leave"]],
+  ["The match ___ ninety minutes.", "lasts", ["lasts", "longs", "durates"]],
+  ["What time ___ the next bus?", "is", ["is", "does", "do"]],
+ ],
+ falar=[
+  ["What time does our train leave tomorrow?", "Que horas sai o nosso trem amanhã?", "¿A qué hora sale nuestro tren mañana?"],
+  ["It leaves at 7.15 and gets into Edinburgh at 11.40.", "Ele sai às 7h15 e chega em Edimburgo às 11h40.", "Sale a las 7:15 y llega a Edimburgo a las 11:40."],
+  ["That early? I'm going to need three alarms.", "Tão cedo? Vou precisar de três despertadores.", "¿Tan pronto? Voy a necesitar tres alarmas."],
+  ["The museum opens at ten.", "O museu abre às dez.", "El museo abre a las diez."],
+  ["When does the castle tour start?", "A que horas começa a visita ao castelo?", "¿A qué hora empieza la visita al castillo?"],
+  ["It lasts about ninety minutes.", "Dura uns noventa minutos.", "Dura unos noventa minutos."],
+  ["The last train back departs at 21.05.", "O último trem de volta parte às 21h05.", "El último tren de vuelta sale a las 21:05."],
+  ["The 7.15 to Edinburgh is delayed by twenty minutes.", "O trem das 7h15 para Edimburgo está com vinte minutos de atraso.", "El tren de las 7:15 a Edimburgo tiene un retraso de veinte minutos."],
+  ["It doesn't close until five.", "Ele só fecha às cinco.", "No cierra hasta las cinco."],
+  ["Let's get a coffee.", "Vamos tomar um café.", "Vamos a tomar un café."],
+ ],
+ trans=[
+  ["neg", "The museum opens on Mondays.", ["The museum doesn't open on Mondays.", "The museum does not open on Mondays."]],
+  ["perg", "The tour starts at half past two.", ["Does the tour start at half past two?"]],
+  ["perg", "The train leaves at 7.15.", ["Does the train leave at 7.15?"]],
+  ["corrigir", "What time the museum opens?", ["What time does the museum open?"]],
+  ["corrigir", "The museum open at ten.", ["The museum opens at ten."]],
+  ["corrigir", "The film is finishing at eleven every night.", ["The film finishes at eleven every night."]],
+  ["corrigir", "It doesn't close since five.", ["It doesn't close until five."]],
+  ["completar", "(O trem sai às 7h15) ___.", ["The train leaves at 7.15.", "The train departs at 7.15."]],
+  ["completar", "(Que horas começa a visita?) ___", ["What time does the tour start?", "When does the tour start?", "What time does the tour begin?"]],
+  ["completar", "(Dura uns noventa minutos) ___.", ["It lasts about ninety minutes.", "It takes about ninety minutes.", "It lasts around ninety minutes."]],
+ ],
+))
+
+L.append(dict(
+ id=433, tit="Look at those clouds — it's going to rain", pt="Previsões: going to (com evidência) × will (opinião)", es="Predicciones: going to (con evidencia) × will (opinión)", en="Predictions: going to (evidence) or will (opinion)",
+ cenas=[dict(pt="O piquenique", es="El pícnic", en="The picnic"), dict(pt="Quem vai ganhar?", es="¿Quién va a ganar?", en="Who's going to win?")],
+ dlg=[
+  ["Iris", "Hurry up! Look at those clouds — it's going to rain any minute.", "Anda logo! Olha essas nuvens — vai chover a qualquer momento.", "¡Date prisa! Mira esas nubes, va a llover en cualquier momento."],
+  ["Kai", "Don't worry. I think it'll clear up later.", "Não se preocupe. Acho que vai abrir mais tarde.", "No te preocupes. Creo que despejará más tarde."],
+  ["Iris", "Kai, it's already starting. I felt a drop!", "Kai, já está começando. Senti uma gota!", "Kai, ya está empezando. ¡He notado una gota!"],
+  ["Kai", "OK, OK. Pass me the basket. Careful — that bottle's going to fall!", "Tá, tá. Me passa a cesta. Cuidado — essa garrafa vai cair!", "Vale, vale. Pásame la cesta. ¡Cuidado, que esa botella se va a caer!"],
+  ["Iris", "Got it. Where shall we go?", "Peguei. Para onde a gente vai?", "La tengo. ¿Adónde vamos?"],
+  ["Kai", "Let's try the café by the lake. I'm sure they'll have a free table.", "Vamos tentar o café do lago. Tenho certeza que vai ter uma mesa livre.", "Probemos la cafetería del lago. Seguro que tienen una mesa libre."],
+  ["Iris", "On a Sunday? I doubt it. Everyone's going to have the same idea.", "Num domingo? Duvido. Todo mundo vai ter a mesma ideia.", "¿Un domingo? Lo dudo. Todo el mundo va a tener la misma idea."],
+  ["Kai", "Then we'll eat our sandwiches in the car. It'll be an adventure!", "Então a gente come os sanduíches no carro. Vai ser uma aventura!", "Pues nos comemos los bocadillos en el coche. ¡Será una aventura!"],
+ ],
+ cena2=[
+  ["Kai", "Who do you think will win the match tonight?", "Quem você acha que vai ganhar o jogo hoje à noite?", "¿Quién crees que ganará el partido esta noche?"],
+  ["Iris", "Probably Brazil. They've won their last six games.", "Provavelmente o Brasil. Eles ganharam os últimos seis jogos.", "Probablemente Brasil. Han ganado sus últimos seis partidos."],
+  ["Kai", "Look at the score! It's 3–0 at half-time.", "Olha o placar! Está 3 a 0 no intervalo.", "¡Mira el marcador! Van 3 a 0 al descanso."],
+  ["Iris", "Then they're definitely going to win.", "Então eles com certeza vão ganhar.", "Entonces seguro que van a ganar."],
+ ],
+ voc=[
+  ["Hurry up!", "Anda logo! Depressa!", "¡Date prisa!", "be quick"],
+  ["cloud", "nuvem", "nube", "a white or grey mass in the sky"],
+  ["any minute", "a qualquer momento", "en cualquier momento", "very soon"],
+  ["clear up", "abrir (o tempo)", "despejar", "become sunny after clouds or rain"],
+  ["drop", "gota", "gota", "a very small amount of liquid"],
+  ["basket", "cesta", "cesta", "a container for carrying food or things"],
+  ["Careful!", "Cuidado!", "¡Cuidado!", "pay attention"],
+  ["fall", "cair", "caer(se)", "go down to the ground"],
+  ["Got it.", "Peguei. / Entendi.", "Lo tengo. / Entendido.", "I have it / I understand"],
+  ["lake", "lago", "lago", "a large area of water with land around it"],
+  ["I'm sure…", "Tenho certeza…", "Seguro que…", "I'm certain"],
+  ["I doubt it.", "Duvido.", "Lo dudo.", "I don't think so"],
+  ["adventure", "aventura", "aventura", "an exciting experience"],
+  ["probably", "provavelmente", "probablemente", "very likely"],
+  ["score", "placar", "marcador", "the number of points or goals"],
+  ["half-time", "intervalo (do jogo)", "descanso", "the break in the middle of a match"],
+ ],
+ gram=dict(
+  pt="<b>going to</b> = previsão com <b>evidência</b> (estou vendo agora)<br>• <i>Look at those clouds — it<b>'s going to rain</b>.</i><br>• <i>Careful — that bottle<b>'s going to fall</b>!</i> · <i>It's 3–0. They<b>'re going to win</b>.</i>" + HR +
+     "<b>will</b> = previsão baseada em <b>opinião</b>, crença ou experiência<br>• <i>I think it<b>'ll clear up</b> later.</i> · <i>I'm sure they<b>'ll have</b> a table.</i> · <i>Who do you think <b>will win</b>?</i><br>• Muito comum com: <i>I think, I'm sure, I expect, probably, definitely, I doubt</i>" + HR +
+     "<b>Posição de probably / definitely</b><br>• Depois de <i>will</i>: <i>They'll <b>probably</b> win.</i><br>• Antes de <i>won't</i>: <i>They <b>probably</b> won't win.</i><br>• Com going to: <i>They're <b>definitely</b> going to win.</i>" + HR +
+     "<b>Atenção</b>: ✘ <i>I think it's raining later</i> → ✔ <i>I think it<b>'ll rain</b> later.</i><br>• <i>I don't think it'll rain</i> é mais natural que <i>I think it won't rain</i>.",
+  es="<b>going to</b> = predicción con <b>evidencia</b> (lo estoy viendo)<br>• <i>Look at those clouds — it<b>'s going to rain</b>.</i><br>• <i>Careful — that bottle<b>'s going to fall</b>!</i> · <i>It's 3–0. They<b>'re going to win</b>.</i>" + HR +
+     "<b>will</b> = predicción basada en una <b>opinión</b>, creencia o experiencia<br>• <i>I think it<b>'ll clear up</b> later.</i> · <i>I'm sure they<b>'ll have</b> a table.</i> · <i>Who do you think <b>will win</b>?</i><br>• Muy común con: <i>I think, I'm sure, I expect, probably, definitely, I doubt</i>" + HR +
+     "<b>Posición de probably / definitely</b><br>• Después de <i>will</i>: <i>They'll <b>probably</b> win.</i><br>• Antes de <i>won't</i>: <i>They <b>probably</b> won't win.</i><br>• Con going to: <i>They're <b>definitely</b> going to win.</i>" + HR +
+     "<b>Ojo</b>: ✘ <i>I think it's raining later</i> → ✔ <i>I think it<b>'ll rain</b> later.</i><br>• <i>I don't think it'll rain</i> es más natural que <i>I think it won't rain</i>.",
+  en="<b>going to</b> — prediction from present evidence: <i>Look at those clouds — it's going to rain. That bottle's going to fall!</i>" + HR +
+     "<b>will</b> — prediction from opinion or belief: <i>I think it'll clear up. I'm sure they'll have a table.</i>" + HR +
+     "<i>They'll probably win. · They probably won't win. · They're definitely going to win.</i>" + HR +
+     "<i>I don't think it'll rain</i> (more natural than <i>I think it won't rain</i>)",
+ ),
+ leitura=dict(
+  tit="Can animals predict the weather?",
+  texto="Long before weather apps, farmers and sailors used animals to predict the weather. Some of their old sayings are just stories, but scientists believe a few of them might be true.\n\"When cows lie down, it's going to rain,\" says an old British saying. Unfortunately, there's no real evidence for this. Cows lie down for many reasons — usually because they're tired!\nBirds are more reliable. Before a storm, the air pressure drops, and many birds feel it in their ears. If you see swallows flying very low, it's probably going to rain soon, because the insects they eat also fly lower when the pressure falls.\nFrogs are another good sign. They often get much louder just before rain, because wet weather is perfect for them to lay their eggs.\nAnd what about cats? Some people say that if a cat washes behind its ears, bad weather is coming. Scientists aren't sure, but cats are certainly very sensitive to changes in humidity.\nSo will animals ever replace weather forecasts? Probably not. Modern computers can predict the weather a week in advance, and they'll only get better. But next time you're planning a picnic and the frogs start singing, you might want to take an umbrella.",
+  perguntas=[
+   ["What do scientists think of the old saying about cows?", "There's no real evidence for it.", ["There's no real evidence for it.", "It's always true.", "It works only in Britain."]],
+   ["Why do swallows fly low before rain?", "The insects they eat fly lower.", ["The insects they eat fly lower.", "They are tired.", "They want to find water."]],
+   ["Why do frogs get louder before rain?", "Wet weather is perfect for laying eggs.", ["Wet weather is perfect for laying eggs.", "They are afraid of storms.", "They feel cold."]],
+   ["What are cats very sensitive to?", "changes in humidity", ["changes in humidity", "loud noises", "the wind"]],
+   ["What does the writer think about weather forecasts?", "Computers will get better at predicting.", ["Computers will get better at predicting.", "Animals will replace them.", "They are less reliable than frogs."]],
+  ],
+  glossario=[["saying", "ditado", "refrán", "a well-known short phrase with advice"], ["evidence", "evidência, prova", "evidencia, prueba", "facts that show something is true"], ["reliable", "confiável", "fiable", "you can trust it"], ["air pressure", "pressão atmosférica", "presión atmosférica", "the weight of the air"], ["forecast", "previsão", "pronóstico, previsión", "a statement about what the weather will be"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um post (cerca de 100 palavras) sobre o fim de semana que vem: o que você vê agora que indica o que vai acontecer (going to) e o que você acha que vai acontecer (will, probably, I'm sure, I doubt).",
+   es="Escribe una publicación (unas 100 palabras) sobre el fin de semana que viene: lo que ves ahora que indica lo que va a pasar (going to) y lo que crees que pasará (will, probably, I'm sure, I doubt).",
+   en="Write a post (about 100 words) about next weekend: what you can see now that shows what is going to happen (going to) and what you think will happen (will, probably, I'm sure, I doubt)."),
+  min=90, usar=["It's going to", "I think", "will probably", "I doubt"],
+  modelo="Look at the sky this evening — it's completely clear, and there isn't a cloud anywhere. It's going to be a beautiful weekend! The forecast says it'll be 30 degrees on Saturday, so I think the beaches will be really crowded. We're going to leave very early to find a good place. My brother has invited twelve friends, so it's going to be a noisy day. I'm sure we'll have a great time, but I doubt we'll get home before midnight. On Sunday I will probably stay in bed until lunchtime. I definitely won't go to the gym!",
+  dicas=dict(pt="Look at… — it's going to… · The forecast says it'll… · I think… will… · I'm sure… · I doubt… · I'll probably… · I definitely won't…", es="Look at… — it's going to… · The forecast says it'll… · I think… will… · I'm sure… · I doubt… · I'll probably… · I definitely won't…", en="Look at… — it's going to… · The forecast says it'll… · I think… will… · I'm sure… · I doubt… · I'll probably… · I definitely won't…"),
+ ),
+ ex=[
+  ["___ up! It's going to rain.", "Hurry", ["Hurry", "Quick of", "Rush of"]],
+  ["Look at those clouds — it's going to rain any ___.", "minute", ["minute", "time of", "moment of"]],
+  ["I think it'll clear ___ later.", "up", ["up", "out", "off"]],
+  ["It's already starting. I felt a ___!", "drop", ["drop", "drip of", "drown"]],
+  ["Pass me the ___.", "basket", ["basket", "basketball", "bask"]],
+  ["Careful — that bottle's ___ to fall!", "going", ["going", "will", "go"]],
+  ["Let's try the café ___ the lake.", "by", ["by", "of", "at the"]],
+  ["I'm ___ they'll have a free table.", "sure", ["sure", "secure", "certainly"]],
+  ["On a Sunday? I ___ it.", "doubt", ["doubt", "doubtful", "don't doubt"]],
+  ["It'll ___ an adventure!", "be", ["be", "is", "being"]],
+  ["Who do you think will ___ the match tonight?", "win", ["win", "won", "winning"]],
+  ["It's 3–0 at half-time. They're ___ going to win.", "definitely", ["definitely", "definite", "define"]],
+ ],
+ ex2=[
+  ["Look out! You're ___ to hit that car!", "going", ["going", "will", "go"]],
+  ["I think Ana ___ get the job. She's very good.", "will", ["will", "is", "does"]],
+  ["They'll ___ be late. The traffic is terrible.", "probably", ["probably", "probable", "probability"]],
+  ["She ___ won't come. She's very busy.", "probably", ["probably", "will probably", "probable"]],
+  ["I don't think it ___ snow tomorrow.", "will", ["will", "is", "won't"]],
+  ["She's pregnant. She's going to ___ a baby in May.", "have", ["have", "having", "has"]],
+  ["Do you think prices ___ go up next year?", "will", ["will", "are", "do"]],
+  ["I ___ we'll win. The other team is much better.", "doubt", ["doubt", "think", "sure"]],
+ ],
+ falar=[
+  ["Look at those clouds — it's going to rain any minute.", "Olha essas nuvens — vai chover a qualquer momento.", "Mira esas nubes, va a llover en cualquier momento."],
+  ["Don't worry. I think it'll clear up later.", "Não se preocupe. Acho que vai abrir mais tarde.", "No te preocupes. Creo que despejará más tarde."],
+  ["Careful — that bottle's going to fall!", "Cuidado — essa garrafa vai cair!", "¡Cuidado, que esa botella se va a caer!"],
+  ["I'm sure they'll have a free table.", "Tenho certeza que vai ter uma mesa livre.", "Seguro que tienen una mesa libre."],
+  ["On a Sunday? I doubt it.", "Num domingo? Duvido.", "¿Un domingo? Lo dudo."],
+  ["Everyone's going to have the same idea.", "Todo mundo vai ter a mesma ideia.", "Todo el mundo va a tener la misma idea."],
+  ["It'll be an adventure!", "Vai ser uma aventura!", "¡Será una aventura!"],
+  ["Who do you think will win the match tonight?", "Quem você acha que vai ganhar o jogo hoje à noite?", "¿Quién crees que ganará el partido esta noche?"],
+  ["They've won their last six games.", "Eles ganharam os últimos seis jogos.", "Han ganado sus últimos seis partidos."],
+  ["Then they're definitely going to win.", "Então eles com certeza vão ganhar.", "Entonces seguro que van a ganar."],
+ ],
+ trans=[
+  ["neg", "I think it'll rain later.", ["I don't think it'll rain later.", "I don't think it will rain later."]],
+  ["perg", "Brazil will win the match.", ["Will Brazil win the match?"]],
+  ["sujeito", "I'm going to need an umbrella.", ["We're going to need an umbrella.", "We are going to need an umbrella."], "We"],
+  ["corrigir", "Look at those clouds! It will rain.", ["Look at those clouds! It's going to rain.", "Look at those clouds! It is going to rain."]],
+  ["corrigir", "I think it's raining later.", ["I think it'll rain later.", "I think it will rain later."]],
+  ["corrigir", "They will win probably.", ["They'll probably win.", "They will probably win."]],
+  ["corrigir", "They won't probably come.", ["They probably won't come."]],
+  ["completar", "(Vai chover a qualquer momento) ___.", ["It's going to rain any minute.", "It is going to rain any minute.", "It's going to rain any moment."]],
+  ["completar", "(Acho que vai abrir mais tarde) ___.", ["I think it'll clear up later.", "I think it will clear up later."]],
+  ["completar", "(Quem você acha que vai ganhar?) ___", ["Who do you think will win?", "Who do you think is going to win?"]],
+ ],
+))
+
+L.append(dict(
+ id=434, tit="I'll text you as soon as I arrive", pt="Orações de tempo no futuro: when, as soon as, until", es="Oraciones de tiempo en futuro: when, as soon as, until", en="Future time clauses: when, as soon as, until",
+ cenas=[dict(pt="No aeroporto", es="En el aeropuerto", en="At the airport"), dict(pt="Na chegada", es="A la llegada", en="On arrival")],
+ dlg=[
+  ["Mum", "Have you got your passport and your boarding pass?", "Você está com o passaporte e o cartão de embarque?", "¿Llevas el pasaporte y la tarjeta de embarque?"],
+  ["Theo", "Yes, Mum. Don't worry. I'll text you as soon as I arrive.", "Sim, mãe. Não se preocupe. Eu te mando mensagem assim que chegar.", "Sí, mamá. No te preocupes. Te escribo en cuanto llegue."],
+  ["Mum", "And call me when you get to the university, OK?", "E me liga quando chegar na universidade, tá?", "Y llámame cuando llegues a la universidad, ¿vale?"],
+  ["Theo", "I will. But I won't have a Spanish SIM card until I go to the shop.", "Ligo. Mas só vou ter um chip espanhol quando eu for na loja.", "Te llamo. Pero no tendré tarjeta SIM española hasta que vaya a la tienda."],
+  ["Mum", "Then use the airport Wi-Fi before you leave the terminal.", "Então use o Wi-Fi do aeroporto antes de sair do terminal.", "Pues usa el wifi del aeropuerto antes de salir de la terminal."],
+  ["Theo", "Good idea. And after I unpack, I'll send you photos of my room.", "Boa ideia. E depois de desfazer a mala, te mando fotos do meu quarto.", "Buena idea. Y después de deshacer la maleta, te mando fotos de mi habitación."],
+  ["Mum", "I'm going to miss you so much.", "Vou sentir tanto a sua falta.", "Te voy a echar mucho de menos."],
+  ["Theo", "Me too. I'll come home when the term finishes in December.", "Eu também. Eu volto para casa quando o semestre acabar, em dezembro.", "Yo también. Volveré a casa cuando termine el trimestre en diciembre."],
+ ],
+ cena2=[
+  ["Theo", "Hi, Mum! I've just landed. Everything's fine.", "Oi, mãe! Acabei de pousar. Tudo bem.", "¡Hola, mamá! Acabo de aterrizar. Todo bien."],
+  ["Mum", "Oh, thank goodness. Text me again once you're in the taxi.", "Ah, graças a Deus. Me manda mensagem de novo quando estiver no táxi.", "Ay, menos mal. Escríbeme otra vez cuando estés en el taxi."],
+  ["Theo", "I will. I'm waiting until my suitcase comes out.", "Mando. Estou esperando a minha mala sair.", "Vale. Estoy esperando a que salga mi maleta."],
+  ["Mum", "Don't leave without it! Love you.", "Não saia sem ela! Te amo.", "¡No te vayas sin ella! Te quiero."],
+ ],
+ voc=[
+  ["passport", "passaporte", "pasaporte", "an official document for travelling abroad"],
+  ["boarding pass", "cartão de embarque", "tarjeta de embarque", "the ticket you show to get on a plane"],
+  ["text (someone)", "mandar mensagem", "escribir, mandar un mensaje", "send a message by phone"],
+  ["as soon as", "assim que", "en cuanto", "immediately when"],
+  ["get to", "chegar a", "llegar a", "arrive at"],
+  ["SIM card", "chip (de celular)", "tarjeta SIM", "the small card that connects your phone"],
+  ["until", "até (que)", "hasta (que)", "up to the time when"],
+  ["terminal", "terminal", "terminal", "a building at an airport"],
+  ["unpack", "desfazer a mala", "deshacer la maleta", "take things out of a suitcase"],
+  ["miss (someone)", "sentir falta de", "echar de menos", "feel sad because someone isn't with you"],
+  ["term", "semestre, período letivo", "trimestre", "a part of the school or university year"],
+  ["land", "pousar", "aterrizar", "arrive on the ground (a plane)"],
+  ["thank goodness", "graças a Deus", "menos mal", "I'm very relieved"],
+  ["once", "quando, assim que", "cuando, una vez que", "as soon as"],
+  ["suitcase", "mala", "maleta", "a bag for clothes when you travel"],
+  ["without", "sem", "sin", "not having"],
+ ],
+ gram=dict(
+  pt="<b>Depois de when, as soon as, before, after, until, once → presente</b> (mesmo falando do futuro)<br>• <i>I'll text you <b>as soon as</b> I <b>arrive</b>.</i> ✘ <i>as soon as I will arrive</i><br>• <i>Call me <b>when</b> you <b>get</b> to the university.</i><br>• <i>I'll come home <b>when</b> the term <b>finishes</b>.</i>" + HR +
+     "<b>A outra parte da frase</b> fica no futuro (ou é uma ordem)<br>• <i><b>After</b> I <b>unpack</b>, I<b>'ll send</b> you photos.</i><br>• <i>Use the Wi-Fi <b>before</b> you <b>leave</b>.</i><br>• A vírgula aparece quando a oração de tempo vem primeiro." + HR +
+     "<b>until</b> = até (que)<br>• <i>I won't have a SIM card <b>until</b> I <b>go</b> to the shop.</i> (só vou ter quando eu for)<br>• <i>I'm waiting <b>until</b> my suitcase <b>comes</b> out.</i>" + HR +
+     "<b>Compare com o português</b>: <i>\"quando eu <b>chegar</b>\"</i> (futuro do subjuntivo) = <i>when I <b>arrive</b></i> (presente simples). O mesmo vale para <i>if</i>: <i>If I have time, I'll call you.</i>",
+  es="<b>Después de when, as soon as, before, after, until, once → presente</b> (aunque hablemos del futuro)<br>• <i>I'll text you <b>as soon as</b> I <b>arrive</b>.</i> ✘ <i>as soon as I will arrive</i><br>• <i>Call me <b>when</b> you <b>get</b> to the university.</i><br>• <i>I'll come home <b>when</b> the term <b>finishes</b>.</i>" + HR +
+     "<b>La otra parte de la frase</b> va en futuro (o es una orden)<br>• <i><b>After</b> I <b>unpack</b>, I<b>'ll send</b> you photos.</i><br>• <i>Use the Wi-Fi <b>before</b> you <b>leave</b>.</i><br>• Se pone coma cuando la oración de tiempo va primero." + HR +
+     "<b>until</b> = hasta (que)<br>• <i>I won't have a SIM card <b>until</b> I <b>go</b> to the shop.</i> (no la tendré hasta que vaya)<br>• <i>I'm waiting <b>until</b> my suitcase <b>comes</b> out.</i>" + HR +
+     "<b>Compara con el español</b>: <i>\"cuando <b>llegue</b>\"</i> (subjuntivo) = <i>when I <b>arrive</b></i> (presente simple). Lo mismo con <i>if</i>: <i>If I have time, I'll call you.</i>",
+  en="After <b>when, as soon as, before, after, until, once</b> → present tense for the future: <i>I'll text you as soon as I arrive.</i> ✘ <i>as soon as I will arrive</i>" + HR +
+     "Main clause: future or imperative — <i>After I unpack, I'll send you photos. Use the Wi-Fi before you leave.</i>" + HR +
+     "<i>I won't have a SIM card until I go to the shop.</i>",
+ ),
+ leitura=dict(
+  tit="Your first week at university: a survival guide",
+  texto="Starting university is exciting, but the first week can be confusing. Here's what to do — and when to do it.\nAs soon as you arrive, find your accommodation office and collect your keys. Don't leave until you have a map of the campus, because the buildings all look the same at first.\nWhen you get to your room, unpack the essentials before you do anything else: sheets, a towel and your phone charger. Trust us — at midnight you won't want to look for them in a suitcase.\nBefore lectures begin, there's usually a Welcome Fair. Go! You'll find dozens of clubs, from rock climbing to chess, and most of them give away free pizza. Once you join a club, you'll meet people with the same interests much more quickly.\nAfter you register for your courses, check your timetable carefully. Many students miss their first class because they go to the wrong building.\nFinally, call home — but not too often. Your family will feel better when they hear your voice, and you'll feel better when you see that life goes on without you!\nAnd remember: everyone feels a little lost at first. By the time the second week starts, you'll know where everything is, and you'll wonder why you were ever worried.",
+  perguntas=[
+   ["What should you do as soon as you arrive?", "collect your keys from the accommodation office", ["collect your keys from the accommodation office", "call your family", "go to the Welcome Fair"]],
+   ["Why should you get a map of the campus?", "The buildings all look the same at first.", ["The buildings all look the same at first.", "There are no signs.", "You need it to register."]],
+   ["What should you unpack first?", "sheets, a towel and your phone charger", ["sheets, a towel and your phone charger", "your books", "your clothes"]],
+   ["What do most clubs give away at the Welcome Fair?", "free pizza", ["free pizza", "free books", "free T-shirts"]],
+   ["Why do many students miss their first class?", "They go to the wrong building.", ["They go to the wrong building.", "They oversleep.", "They forget to register."]],
+  ],
+  glossario=[["accommodation", "moradia, alojamento", "alojamiento", "a place to live"], ["essentials", "o essencial", "lo imprescindible", "the most necessary things"], ["lecture", "aula (expositiva)", "clase magistral", "a talk given to students at university"], ["give away", "dar de graça", "regalar", "give something for free"], ["register", "matricular-se", "matricularse", "put your name on an official list"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Um amigo vai ficar no seu apartamento enquanto você viaja. Escreva instruções (cerca de 100 palavras) usando when, as soon as, before, after e until + presente.",
+   es="Un amigo se va a quedar en tu piso mientras viajas. Escribe instrucciones (unas 100 palabras) usando when, as soon as, before, after y until + presente.",
+   en="A friend is staying in your flat while you're travelling. Write instructions (about 100 words) using when, as soon as, before, after and until + present."),
+  min=90, usar=["As soon as you arrive", "before you", "until", "When you"],
+  modelo="Hi Lia,\nThanks again for looking after the flat! As soon as you arrive, please open the windows, because it gets very hot. The keys for the bike are in the kitchen drawer. When you go out, always lock the door twice — it's a bit old. Please water the plants every two days until I come back on the 20th. After you use the washing machine, leave the door open so it doesn't smell. The cat eats twice a day; give her food before you leave in the morning. If you have any problems, text me and I'll reply when I can.\nThanks!\nDiego",
+  dicas=dict(pt="As soon as you arrive, please… · When you go out, … · Before you leave, … · After you…, … · … until I come back · If you have any problems, …", es="As soon as you arrive, please… · When you go out, … · Before you leave, … · After you…, … · … until I come back · If you have any problems, …", en="As soon as you arrive, please… · When you go out, … · Before you leave, … · After you…, … · … until I come back · If you have any problems, …"),
+ ),
+ ex=[
+  ["Have you got your passport and your boarding ___?", "pass", ["pass", "card of", "ticket of"]],
+  ["I'll text you as soon as I ___.", "arrive", ["arrive", "will arrive", "arrived"]],
+  ["Call me when you ___ to the university.", "get", ["get", "will get", "got"]],
+  ["I won't have a SIM card ___ I go to the shop.", "until", ["until", "when", "while"]],
+  ["Use the airport Wi-Fi before you ___ the terminal.", "leave", ["leave", "will leave", "left"]],
+  ["After I ___, I'll send you photos.", "unpack", ["unpack", "will unpack", "unpacked"]],
+  ["I'm going to ___ you so much.", "miss", ["miss", "lose", "lack"]],
+  ["I'll come home when the term ___.", "finishes", ["finishes", "will finish", "finish"]],
+  ["I've just ___. Everything's fine.", "landed", ["landed", "land", "landing"]],
+  ["Oh, thank ___.", "goodness", ["goodness", "good", "goods"]],
+  ["Text me again ___ you're in the taxi.", "once", ["once", "one time", "since"]],
+  ["Don't leave ___ it!", "without", ["without", "with no of", "unless"]],
+ ],
+ ex2=[
+  ["We'll start the meeting when everyone ___.", "arrives", ["arrives", "will arrive", "arrive"]],
+  ["Don't start eating until your dad ___ home.", "gets", ["gets", "will get", "got"]],
+  ["As soon as I ___ the results, I'll call you.", "get", ["get", "will get", "got"]],
+  ["Before you ___ the house, turn off the lights.", "leave", ["leave", "will leave", "leaving"]],
+  ["What will you do after you ___ university?", "finish", ["finish", "will finish", "finished"]],
+  ["She won't go to bed until she ___ her homework.", "finishes", ["finishes", "will finish", "finish"]],
+  ["When I see Tom, I ___ give him your message.", "'ll", ["'ll", "'m", "'d"]],
+  ["Once you ___ the form, send it to this address.", "complete", ["complete", "will complete", "completing"]],
+ ],
+ falar=[
+  ["Have you got your passport and your boarding pass?", "Você está com o passaporte e o cartão de embarque?", "¿Llevas el pasaporte y la tarjeta de embarque?"],
+  ["I'll text you as soon as I arrive.", "Eu te mando mensagem assim que chegar.", "Te escribo en cuanto llegue."],
+  ["Call me when you get to the university.", "Me liga quando chegar na universidade.", "Llámame cuando llegues a la universidad."],
+  ["I won't have a Spanish SIM card until I go to the shop.", "Só vou ter um chip espanhol quando eu for na loja.", "No tendré tarjeta SIM española hasta que vaya a la tienda."],
+  ["Use the airport Wi-Fi before you leave the terminal.", "Use o Wi-Fi do aeroporto antes de sair do terminal.", "Usa el wifi del aeropuerto antes de salir de la terminal."],
+  ["After I unpack, I'll send you photos of my room.", "Depois de desfazer a mala, te mando fotos do meu quarto.", "Después de deshacer la maleta, te mando fotos de mi habitación."],
+  ["I'm going to miss you so much.", "Vou sentir tanto a sua falta.", "Te voy a echar mucho de menos."],
+  ["I'll come home when the term finishes.", "Eu volto para casa quando o semestre acabar.", "Volveré a casa cuando termine el trimestre."],
+  ["Hi, Mum! I've just landed.", "Oi, mãe! Acabei de pousar.", "¡Hola, mamá! Acabo de aterrizar."],
+  ["Text me again once you're in the taxi.", "Me manda mensagem de novo quando estiver no táxi.", "Escríbeme otra vez cuando estés en el taxi."],
+ ],
+ trans=[
+  ["neg", "I'll have a SIM card tomorrow.", ["I won't have a SIM card tomorrow.", "I will not have a SIM card tomorrow."]],
+  ["perg", "You'll call me when you arrive.", ["Will you call me when you arrive?"]],
+  ["sujeito", "I'll text you as soon as I arrive.", ["She'll text you as soon as she arrives.", "She will text you as soon as she arrives."], "She"],
+  ["corrigir", "I'll text you as soon as I will arrive.", ["I'll text you as soon as I arrive."]],
+  ["corrigir", "Call me when you will get there.", ["Call me when you get there."]],
+  ["corrigir", "I'll come home when the term finish.", ["I'll come home when the term finishes."]],
+  ["corrigir", "Wait here until I will come back.", ["Wait here until I come back."]],
+  ["completar", "(Te mando mensagem assim que chegar) ___.", ["I'll text you as soon as I arrive.", "I'll text you as soon as I get there.", "I will text you as soon as I arrive."]],
+  ["completar", "(Me liga quando chegar) ___.", ["Call me when you arrive.", "Call me when you get there.", "Ring me when you arrive."]],
+  ["completar", "(Vou esperar até você voltar) ___.", ["I'll wait until you come back.", "I'll wait until you get back.", "I will wait until you come back."]],
+ ],
+))
+
+L.append(dict(
+ id=435, tit="The film is about to start", pt="be about to, be due to, be likely to", es="be about to, be due to, be likely to", en="be about to, be due to, be likely to",
+ cenas=[dict(pt="Atrasados de novo", es="Tarde otra vez", en="Late again"), dict(pt="O bebê vai chegar", es="Llega el bebé", en="The baby is coming")],
+ dlg=[
+  ["Rita", "Where are you? The film is about to start!", "Cadê você? O filme está para começar!", "¿Dónde estás? ¡La película está a punto de empezar!"],
+  ["Pete", "I'm about to get on the bus. Five minutes, I promise.", "Estou quase entrando no ônibus. Cinco minutos, prometo.", "Estoy a punto de subir al autobús. Cinco minutos, te lo prometo."],
+  ["Rita", "You said that twenty minutes ago!", "Você disse isso vinte minutos atrás!", "¡Eso dijiste hace veinte minutos!"],
+  ["Pete", "I know, but the bus was due to leave at six and it didn't come.", "Eu sei, mas o ônibus era para sair às seis e não veio.", "Lo sé, pero el autobús tenía que salir a las seis y no vino."],
+  ["Rita", "The traffic's terrible tonight. You're likely to be late again.", "O trânsito está horrível hoje. É provável que você se atrase de novo.", "El tráfico está fatal esta noche. Es probable que llegues tarde otra vez."],
+  ["Pete", "Then go in without me. I'll find you.", "Então entra sem mim. Eu te acho.", "Pues entra sin mí. Ya te encontraré."],
+  ["Rita", "In the dark? You're bound to sit on someone!", "No escuro? Com certeza você vai sentar em cima de alguém!", "¿A oscuras? ¡Seguro que te sientas encima de alguien!"],
+  ["Pete", "Text me your seat number. I'm about to lose my signal.", "Me manda o número da sua poltrona. Estou quase perdendo o sinal.", "Mándame tu número de asiento. Estoy a punto de quedarme sin cobertura."],
+ ],
+ cena2=[
+  ["Pete", "Did you hear? Laura's baby is due next week!", "Você soube? O bebê da Laura está previsto para a semana que vem!", "¿Te has enterado? ¡El bebé de Laura nace la semana que viene!"],
+  ["Rita", "Already? She's likely to stop working soon, then.", "Já? Então é provável que ela pare de trabalhar logo.", "¿Ya? Entonces es probable que deje de trabajar pronto."],
+  ["Pete", "She stopped yesterday. Her husband's about to start paternity leave.", "Ela parou ontem. O marido dela está para começar a licença-paternidade.", "Lo dejó ayer. Su marido está a punto de empezar el permiso de paternidad."],
+  ["Rita", "Let's send them a card before the baby arrives.", "Vamos mandar um cartão antes de o bebê chegar.", "Mandémosles una tarjeta antes de que llegue el bebé."],
+ ],
+ voc=[
+  ["be about to", "estar para, estar prestes a", "estar a punto de", "be going to do something very soon"],
+  ["be due to", "estar previsto para", "estar previsto, tener que", "be expected or planned to happen at a certain time"],
+  ["be due (baby)", "estar previsto para nascer", "salir de cuentas", "the baby is expected to be born then"],
+  ["be likely to", "ser provável que", "ser probable que", "will probably happen"],
+  ["be bound to", "com certeza vai", "seguro que", "be certain to happen"],
+  ["get on (the bus)", "entrar (no ônibus)", "subir (al autobús)", "enter a bus, train or plane"],
+  ["I promise", "prometo", "te lo prometo", "I say that I will really do it"],
+  ["traffic", "trânsito", "tráfico", "cars and buses on the road"],
+  ["terrible", "horrível", "fatal, terrible", "very bad"],
+  ["go in", "entrar", "entrar", "enter"],
+  ["in the dark", "no escuro", "a oscuras", "without light"],
+  ["seat number", "número da poltrona", "número de asiento", "the number of your seat"],
+  ["lose your signal", "perder o sinal", "quedarse sin cobertura", "your phone stops connecting"],
+  ["paternity leave", "licença-paternidade", "permiso de paternidad", "time off work for a new father"],
+  ["card", "cartão", "tarjeta", "a folded piece of paper with a picture and a message"],
+  ["soon", "logo, em breve", "pronto", "in a short time"],
+ ],
+ gram=dict(
+  pt="<b>be about to + verbo</b> = vai acontecer <b>agora mesmo</b><br>• <i>The film <b>is about to start</b>. · I<b>'m about to get on</b> the bus.</i><br>• Não use expressões de tempo: ✘ <i>I'm about to leave tomorrow</i>." + HR +
+     "<b>be due to + verbo / be due</b> = está <b>previsto</b> (horário, plano oficial)<br>• <i>The bus <b>was due to leave</b> at six.</i> (era para sair) · <i>The baby <b>is due</b> next week.</i><br>• <i>The new law <b>is due to</b> start in January.</i>" + HR +
+     "<b>be likely to + verbo</b> = é <b>provável</b><br>• <i>You<b>'re likely to be</b> late. · She<b>'s likely to stop</b> working soon.</i><br>• Negativa: <i>It<b>'s unlikely to</b> rain.</i> / <i>It <b>isn't likely to</b> rain.</i>" + HR +
+     "<b>be bound to + verbo</b> = é <b>certo</b> que vai acontecer (informal)<br>• <i>You<b>'re bound to sit</b> on someone!</i><br>• Escala: <i>bound to</i> (certeza) → <i>likely to</i> (provável) → <i>unlikely to</i> (improvável)",
+  es="<b>be about to + verbo</b> = va a pasar <b>ahora mismo</b><br>• <i>The film <b>is about to start</b>. · I<b>'m about to get on</b> the bus.</i><br>• No uses expresiones de tiempo: ✘ <i>I'm about to leave tomorrow</i>." + HR +
+     "<b>be due to + verbo / be due</b> = está <b>previsto</b> (horario, plan oficial)<br>• <i>The bus <b>was due to leave</b> at six.</i> (tenía que salir) · <i>The baby <b>is due</b> next week.</i><br>• <i>The new law <b>is due to</b> start in January.</i>" + HR +
+     "<b>be likely to + verbo</b> = es <b>probable</b><br>• <i>You<b>'re likely to be</b> late. · She<b>'s likely to stop</b> working soon.</i><br>• Negativa: <i>It<b>'s unlikely to</b> rain.</i> / <i>It <b>isn't likely to</b> rain.</i>" + HR +
+     "<b>be bound to + verbo</b> = es <b>seguro</b> que va a pasar (informal)<br>• <i>You<b>'re bound to sit</b> on someone!</i><br>• Escala: <i>bound to</i> (seguro) → <i>likely to</i> (probable) → <i>unlikely to</i> (improbable)",
+  en="<b>be about to</b> — very soon, now: <i>The film is about to start.</i> (no time expressions)" + HR +
+     "<b>be due to / be due</b> — planned or expected: <i>The bus was due to leave at six. The baby is due next week.</i>" + HR +
+     "<b>be likely / unlikely to</b> — probable / improbable: <i>You're likely to be late. It's unlikely to rain.</i>" + HR +
+     "<b>be bound to</b> — certain: <i>You're bound to sit on someone!</i>",
+ ),
+ leitura=dict(
+  tit="Big changes are on the way for Greenfield",
+  texto="Life in the small town of Greenfield is about to change. After years of discussion, several big projects are finally due to begin this year.\nThe most important is the new railway station. Work is due to start in March, and the first trains are due to run in two years' time. At the moment, it takes almost an hour to drive to the city. With the train, the journey is likely to take just twenty minutes.\nHouse prices are bound to rise. \"People from the city are likely to move here, because houses are much cheaper,\" says estate agent Mark Fowler. \"That's good news for owners, but young people who want to buy are unlikely to find anything they can afford.\"\nThe town's old cinema is also about to open again after six years. It's due to reopen on 1st May with a free film for children.\nNot everyone is happy. A group of residents says the town is likely to lose its quiet, friendly character. \"Greenfield is going to become just another busy suburb,\" says Janet Hill, 70.\nThe mayor disagrees. \"Our young people leave because there's nothing here for them,\" she says. \"With these projects, they're likely to stay.\"\nOne thing is certain: in a few years, Greenfield won't look the same.",
+  perguntas=[
+   ["When is work on the railway station due to start?", "in March", ["in March", "in May", "in two years"]],
+   ["How long is the train journey to the city likely to take?", "twenty minutes", ["twenty minutes", "almost an hour", "two hours"]],
+   ["Who is unlikely to find an affordable house?", "young people who want to buy", ["young people who want to buy", "people from the city", "house owners"]],
+   ["When is the cinema due to reopen?", "on 1st May", ["on 1st May", "in March", "in six years"]],
+   ["What does the mayor think?", "Young people are likely to stay.", ["Young people are likely to stay.", "The town will lose its character.", "House prices will fall."]],
+  ],
+  glossario=[["railway", "ferrovia", "ferrocarril", "the system of trains and tracks"], ["estate agent", "corretor de imóveis", "agente inmobiliario", "a person who sells houses"], ["afford", "ter dinheiro para", "permitirse", "have enough money for"], ["suburb", "subúrbio, bairro residencial", "barrio residencial", "an area where people live outside the centre of a city"], ["mayor", "prefeito", "alcalde", "the leader of a town"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva uma notícia curta (cerca de 100 palavras) sobre mudanças que vão acontecer na sua cidade, escola ou trabalho. Use be about to, be due to, be likely to / unlikely to e be bound to.",
+   es="Escribe una noticia corta (unas 100 palabras) sobre cambios que van a pasar en tu ciudad, colegio o trabajo. Usa be about to, be due to, be likely to / unlikely to y be bound to.",
+   en="Write a short news report (about 100 words) about changes that are going to happen in your town, school or workplace. Use be about to, be due to, be likely to / unlikely to and be bound to."),
+  min=90, usar=["is about to", "is due to", "likely to", "bound to"],
+  modelo="Our office is about to move to a new building in the city centre. The move is due to happen on 15th June, and the new office is due to open the following Monday. It has a gym, a rooftop garden and a much bigger kitchen, so most people are likely to be happy. However, parking is going to be a problem: there are only twenty spaces for two hundred workers, so many of us are likely to take the metro instead. The first week is bound to be chaotic, but the managers say the change is unlikely to affect our customers.",
+  dicas=dict(pt="… is about to… · The… is due to happen / open on… · Most people are likely to… · … is unlikely to… · The first week is bound to be…", es="… is about to… · The… is due to happen / open on… · Most people are likely to… · … is unlikely to… · The first week is bound to be…", en="… is about to… · The… is due to happen / open on… · Most people are likely to… · … is unlikely to… · The first week is bound to be…"),
+ ),
+ ex=[
+  ["Where are you? The film is ___ to start!", "about", ["about", "around", "almost"]],
+  ["I'm about to get ___ the bus.", "on", ["on", "in of", "up"]],
+  ["You said that twenty minutes ___!", "ago", ["ago", "before of", "since"]],
+  ["The bus was ___ to leave at six.", "due", ["due", "dew", "duty"]],
+  ["The traffic's terrible. You're ___ to be late again.", "likely", ["likely", "like", "likeable"]],
+  ["Then go ___ without me.", "in", ["in", "inside of", "into"]],
+  ["In the dark? You're ___ to sit on someone!", "bound", ["bound", "bond", "bounce"]],
+  ["Text me your ___ number.", "seat", ["seat", "sit", "chair of"]],
+  ["I'm about to lose my ___.", "signal", ["signal", "sign", "signature"]],
+  ["Laura's baby is ___ next week!", "due", ["due", "about", "likely"]],
+  ["Her husband's about to start paternity ___.", "leave", ["leave", "holiday of", "license"]],
+  ["Let's send them a card ___ the baby arrives.", "before", ["before", "until", "since"]],
+ ],
+ ex2=[
+  ["Hurry! The train is about to ___.", "leave", ["leave", "leaving", "left"]],
+  ["The new hospital is due ___ open in 2027.", "to", ["to", "for", "at"]],
+  ["It's ___ to rain today. The sky is completely blue.", "unlikely", ["unlikely", "likely", "bound"]],
+  ["Don't worry. She's ___ to call you back. She always does.", "bound", ["bound", "unlikely", "about"]],
+  ["I was about to ___ you! What a coincidence.", "call", ["call", "calling", "called"]],
+  ["The plane was ___ to land at nine, but it was late.", "due", ["due", "likely", "about"]],
+  ["Prices are likely ___ go up next year.", "to", ["to", "that", "of"]],
+  ["Shh! The concert is ___ to begin.", "about", ["about", "due of", "likely of"]],
+ ],
+ falar=[
+  ["Where are you? The film is about to start!", "Cadê você? O filme está para começar!", "¿Dónde estás? ¡La película está a punto de empezar!"],
+  ["I'm about to get on the bus. Five minutes, I promise.", "Estou quase entrando no ônibus. Cinco minutos, prometo.", "Estoy a punto de subir al autobús. Cinco minutos, te lo prometo."],
+  ["The bus was due to leave at six and it didn't come.", "O ônibus era para sair às seis e não veio.", "El autobús tenía que salir a las seis y no vino."],
+  ["You're likely to be late again.", "É provável que você se atrase de novo.", "Es probable que llegues tarde otra vez."],
+  ["Then go in without me. I'll find you.", "Então entra sem mim. Eu te acho.", "Pues entra sin mí. Ya te encontraré."],
+  ["You're bound to sit on someone!", "Com certeza você vai sentar em cima de alguém!", "¡Seguro que te sientas encima de alguien!"],
+  ["I'm about to lose my signal.", "Estou quase perdendo o sinal.", "Estoy a punto de quedarme sin cobertura."],
+  ["Laura's baby is due next week!", "O bebê da Laura está previsto para a semana que vem!", "¡El bebé de Laura nace la semana que viene!"],
+  ["She's likely to stop working soon.", "É provável que ela pare de trabalhar logo.", "Es probable que deje de trabajar pronto."],
+  ["Let's send them a card before the baby arrives.", "Vamos mandar um cartão antes de o bebê chegar.", "Mandémosles una tarjeta antes de que llegue el bebé."],
+ ],
+ trans=[
+  ["neg", "You're likely to be late.", ["You aren't likely to be late.", "You're not likely to be late.", "You're unlikely to be late."]],
+  ["perg", "The film is about to start.", ["Is the film about to start?"]],
+  ["sujeito", "I'm about to get on the bus.", ["They're about to get on the bus.", "They are about to get on the bus."], "They"],
+  ["corrigir", "I'm about to leave tomorrow.", ["I'm leaving tomorrow.", "I'm going to leave tomorrow."]],
+  ["corrigir", "The film is about starting.", ["The film is about to start."]],
+  ["corrigir", "It's likely that rain tonight.", ["It's likely to rain tonight."]],
+  ["corrigir", "The bus was due leave at six.", ["The bus was due to leave at six."]],
+  ["completar", "(O filme está para começar) ___.", ["The film is about to start.", "The film's about to start.", "The movie is about to start."]],
+  ["completar", "(É provável que você se atrase) ___.", ["You're likely to be late.", "You are likely to be late."]],
+  ["completar", "(O trem estava previsto para sair às seis) ___.", ["The train was due to leave at six.", "The train was due to depart at six."]],
+ ],
+))
+
+ES = {
+ "Vou me encontrar com a Lucy às oito": "He quedado con Lucy a las ocho",
+ "Você vai fazer alguma coisa no sábado?": "¿Haces algo el sábado?",
+ "Vou trabalhar até tarde na sexta": "El viernes trabajo hasta tarde",
+ "O trem sai às 7h15": "El tren sale a las 7:15",
+ "Que horas começa a visita?": "¿A qué hora empieza la visita?",
+ "Dura uns noventa minutos": "Dura unos noventa minutos",
+ "Vai chover a qualquer momento": "Va a llover en cualquier momento",
+ "Acho que vai abrir mais tarde": "Creo que despejará más tarde",
+ "Quem você acha que vai ganhar?": "¿Quién crees que ganará?",
+ "Te mando mensagem assim que chegar": "Te escribo en cuanto llegue",
+ "Me liga quando chegar": "Llámame cuando llegues",
+ "Vou esperar até você voltar": "Esperaré hasta que vuelvas",
+ "O filme está para começar": "La película está a punto de empezar",
+ "É provável que você se atrase": "Es probable que llegues tarde",
+ "O trem estava previsto para sair às seis": "El tren tenía que salir a las seis",
+}

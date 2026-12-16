@@ -1,0 +1,630 @@
+# Evans Languages — inglês v2 · B1 · Unidade 46 "How long have you been…? present perfect continuous" · lições 451–455
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=451, tit="I've been waiting for an hour!", pt="Present perfect contínuo: have been + -ing", es="Present perfect continuo: have been + -ing", en="Present perfect continuous: have been + -ing",
+ cenas=[dict(pt="O encontro atrasado", es="La cita con retraso", en="The late date"), dict(pt="A explicação", es="La explicación", en="The explanation")],
+ dlg=[
+  ["Lucas", "There you are! I've been waiting for an hour!", "Até que enfim! Estou esperando há uma hora!", "¡Por fin! ¡Llevo una hora esperando!"],
+  ["Amy", "I'm so sorry. I've been trying to call you, but your phone's off.", "Desculpa mesmo. Estou tentando te ligar, mas o seu celular está desligado.", "Lo siento mucho. Llevo un rato intentando llamarte, pero tienes el móvil apagado."],
+  ["Lucas", "The battery died. What happened?", "A bateria acabou. O que aconteceu?", "Se me ha acabado la batería. ¿Qué ha pasado?"],
+  ["Amy", "The trains have been running late all day. There's been a problem with the signals since this morning.", "Os trens estão atrasados o dia todo. Tem um problema com a sinalização desde hoje de manhã.", "Los trenes llevan todo el día con retraso. Hay un problema con las señales desde esta mañana."],
+  ["Lucas", "Typical! And it's been raining since I got here.", "Típico! E está chovendo desde que eu cheguei.", "¡Típico! Y está lloviendo desde que llegué."],
+  ["Amy", "You're soaked! Have you been standing outside all this time?", "Você está encharcado! Ficou do lado de fora esse tempo todo?", "¡Estás empapado! ¿Has estado fuera todo este tiempo?"],
+  ["Lucas", "No, I've been sitting in that café, but I came out to look for you.", "Não, fiquei sentado naquele café, mas saí para te procurar.", "No, he estado sentado en esa cafetería, pero he salido a buscarte."],
+  ["Amy", "Let's go inside. The coffee's on me.", "Vamos entrar. O café é por minha conta.", "Entremos. El café corre de mi cuenta."],
+ ],
+ cena2=[
+  ["Lucas", "So, you said you've been working on a big project?", "E aí, você disse que está trabalhando num projeto grande?", "Bueno, ¿dijiste que llevas tiempo con un proyecto grande?"],
+  ["Amy", "Yes, we've been designing a new app for three months.", "Sim, a gente está desenvolvendo um app novo há três meses.", "Sí, llevamos tres meses diseñando una aplicación nueva."],
+  ["Lucas", "That explains why you've been so busy lately.", "Isso explica por que você anda tão ocupada ultimamente.", "Eso explica por qué has estado tan ocupada últimamente."],
+  ["Amy", "Exactly. But we finish next week. Then I'm all yours!", "Exatamente. Mas a gente termina semana que vem. Aí eu sou toda sua!", "Exacto. Pero terminamos la semana que viene. ¡Luego soy toda tuya!"],
+ ],
+ voc=[
+  ["There you are!", "Até que enfim! Aí está você!", "¡Por fin! ¡Ahí estás!", "said when you finally see someone"],
+  ["I've been waiting", "estou esperando (há…)", "llevo… esperando", "the waiting started in the past and continues"],
+  ["for an hour", "há uma hora", "desde hace una hora", "during a period of one hour"],
+  ["try to call", "tentar ligar", "intentar llamar", "make an effort to phone"],
+  ["the battery died", "a bateria acabou", "se acabó la batería", "the phone has no power"],
+  ["run late", "estar atrasado", "ir con retraso", "be behind schedule"],
+  ["all day", "o dia todo", "todo el día", "during the whole day"],
+  ["signal", "sinal (de trânsito, ferroviário)", "señal", "a light that tells trains to stop or go"],
+  ["since this morning", "desde hoje de manhã", "desde esta mañana", "from this morning until now"],
+  ["Typical!", "Típico!", "¡Típico!", "this always happens"],
+  ["soaked", "encharcado", "empapado", "completely wet"],
+  ["all this time", "esse tempo todo", "todo este tiempo", "during the whole period"],
+  ["look for", "procurar", "buscar", "try to find"],
+  ["work on a project", "trabalhar num projeto", "trabajar en un proyecto", "spend time doing a piece of work"],
+  ["lately", "ultimamente", "últimamente", "recently"],
+  ["I'm all yours.", "Sou todo seu.", "Soy todo tuyo.", "I have time for you now"],
+ ],
+ gram=dict(
+  pt="<b>Present perfect contínuo: have / has been + -ing</b><br>• Ação que <b>começou no passado e continua até agora</b> (ou acabou de parar).<br>• <i>I<b>'ve been waiting</b> for an hour.</i> (comecei a esperar há uma hora e ainda estou esperando)<br>• <i>It<b>'s been raining</b> since I got here.</i>" + HR +
+     "<b>Formas</b><br>• <i>I / you / we / they <b>have ('ve) been working</b></i> · <i>he / she / it <b>has ('s) been working</b></i><br>• <i>'s</i> pode ser <i>is</i> ou <i>has</i>: <i>It<b>'s</b> raining</i> (is) × <i>It<b>'s been</b> raining</i> (has)" + HR +
+     "<b>for × since</b><br>• <b>for</b> + período: <i>for an hour, for three months, for ages</i><br>• <b>since</b> + ponto de partida: <i>since this morning, since 2020, since I got here</i><br>• Também: <i>all day, all morning, lately, recently</i>" + HR +
+     "<b>Compare com o português</b>: <i>\"<b>Estou esperando há</b> uma hora\"</i> = <i>I<b>'ve been waiting</b> for an hour.</i> ✘ <i>I'm waiting for an hour</i> · ✘ <i>I wait since…</i>",
+  es="<b>Present perfect continuo: have / has been + -ing</b><br>• Acción que <b>empezó en el pasado y sigue hasta ahora</b> (o acaba de terminar).<br>• <i>I<b>'ve been waiting</b> for an hour.</i> (empecé a esperar hace una hora y sigo esperando)<br>• <i>It<b>'s been raining</b> since I got here.</i>" + HR +
+     "<b>Formas</b><br>• <i>I / you / we / they <b>have ('ve) been working</b></i> · <i>he / she / it <b>has ('s) been working</b></i><br>• <i>'s</i> puede ser <i>is</i> o <i>has</i>: <i>It<b>'s</b> raining</i> (is) × <i>It<b>'s been</b> raining</i> (has)" + HR +
+     "<b>for × since</b><br>• <b>for</b> + período: <i>for an hour, for three months, for ages</i><br>• <b>since</b> + punto de partida: <i>since this morning, since 2020, since I got here</i><br>• También: <i>all day, all morning, lately, recently</i>" + HR +
+     "<b>Compara con el español</b>: <i>\"<b>Llevo</b> una hora <b>esperando</b>\"</i> / <i>\"Estoy esperando desde hace una hora\"</i> = <i>I<b>'ve been waiting</b> for an hour.</i> ✘ <i>I'm waiting for an hour</i>",
+  en="<b>have / has been + -ing</b> — started in the past and continuing now (or just stopped): <i>I've been waiting for an hour. It's been raining since I got here.</i>" + HR +
+     "<i>'s</i> = is or has: <i>It's raining</i> × <i>It's been raining</i>" + HR +
+     "<b>for</b> + period · <b>since</b> + starting point · <i>all day, lately, recently</i>" + HR +
+     "✘ <i>I'm waiting for an hour</i> · ✘ <i>I wait since…</i>",
+ ),
+ leitura=dict(
+  tit="The man who has been planting trees for 40 years",
+  texto="Every morning at six, Jadav Payeng gets on his bicycle and rides to a sandy island in the middle of the Brahmaputra River in India. He has been doing the same thing since 1979.\nWhen Jadav was sixteen, a terrible flood left hundreds of dead snakes on the island. There were no trees to protect them from the heat. Jadav was shocked, and he decided to do something about it. He started planting bamboo, one plant at a time.\nFor more than forty years, he has been planting trees on the island, almost every day. The result is incredible: a forest of more than 550 hectares — bigger than Central Park in New York. Elephants, tigers, deer and hundreds of species of birds have been living there for years.\nFor a long time, nobody knew about Jadav's work. Then, in 2007, a journalist who had been taking photos of birds in the area discovered the forest by accident. Since then, Jadav has been receiving visitors and awards from all over the world. People call him \"the Forest Man of India\".\n\"I've been working on this all my life,\" he says, \"and I'm not going to stop. If everyone planted one tree, the world would be a different place.\"",
+  perguntas=[
+   ["How long has Jadav been planting trees on the island?", "since 1979", ["since 1979", "since 2007", "for sixteen years"]],
+   ["Why did Jadav start planting trees?", "A flood left many dead snakes and there were no trees.", ["A flood left many dead snakes and there were no trees.", "The government asked him to.", "He wanted to sell the wood."]],
+   ["How big is the forest now?", "more than 550 hectares", ["more than 550 hectares", "the size of a small garden", "smaller than Central Park"]],
+   ["How did the world find out about the forest?", "A journalist discovered it by accident.", ["A journalist discovered it by accident.", "Jadav wrote a book.", "Tourists posted photos online."]],
+   ["What does Jadav plan to do?", "continue working", ["continue working", "retire", "sell the forest"]],
+  ],
+  glossario=[["sandy", "arenoso", "arenoso", "covered with sand"], ["flood", "enchente", "inundación", "a lot of water covering land"], ["species", "espécie", "especie", "a type of animal or plant"], ["by accident", "por acaso", "por casualidad", "without planning it"], ["award", "prêmio", "premio", "a prize for doing something well"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva uma mensagem (cerca de 100 palavras) para um amigo contando o que você anda fazendo ultimamente: algo que você está fazendo há um tempo, algo desde uma data e como você está se sentindo. Use have been + -ing pelo menos 4 vezes, com for e since.",
+   es="Escribe un mensaje (unas 100 palabras) a un amigo contándole qué has estado haciendo últimamente: algo que llevas tiempo haciendo, algo desde una fecha y cómo te sientes. Usa have been + -ing al menos 4 veces, con for y since.",
+   en="Write a message (about 100 words) to a friend about what you've been doing lately: something you've been doing for a while, something since a date and how you feel. Use have been + -ing at least 4 times, with for and since."),
+  min=90, usar=["I've been", "for", "since", "lately"],
+  modelo="Hi Gabi,\nSorry I haven't written for so long! I've been working really hard lately. Since March I've been doing a night course in graphic design, so I've been getting home at eleven every night. It's tiring, but I love it. I've also been learning to play the ukulele for two months — my neighbours have been complaining a bit! And my brother has been staying with me since the summer, because he's looking for a flat. It's been fun, but the flat feels very small. What have you been doing? Let's meet soon!\nBig hug,\nNina",
+  dicas=dict(pt="Sorry I haven't written for so long! · I've been… lately · Since…, I've been… · I've been + -ing for… · … has been staying with me since… · What have you been doing?", es="Sorry I haven't written for so long! · I've been… lately · Since…, I've been… · I've been + -ing for… · … has been staying with me since… · What have you been doing?", en="Sorry I haven't written for so long! · I've been… lately · Since…, I've been… · I've been + -ing for… · … has been staying with me since… · What have you been doing?"),
+ ),
+ ex=[
+  ["There you ___! I've been waiting for an hour!", "are", ["are", "is", "go"]],
+  ["I've been waiting ___ an hour!", "for", ["for", "since", "during"]],
+  ["I've been ___ to call you.", "trying", ["trying", "try", "tried"]],
+  ["The trains have been running ___ all day.", "late", ["late", "lately", "later"]],
+  ["There's been a problem ___ this morning.", "since", ["since", "for", "from of"]],
+  ["It's ___ raining since I got here.", "been", ["been", "being", "be"]],
+  ["You're ___! Have you been standing outside?", "soaked", ["soaked", "soaking of", "soak"]],
+  ["Have you been ___ outside all this time?", "standing", ["standing", "stand", "stood"]],
+  ["I came out to look ___ you.", "for", ["for", "at", "after"]],
+  ["We've been ___ a new app for three months.", "designing", ["designing", "design", "designed"]],
+  ["That explains why you've been so busy ___.", "lately", ["lately", "late", "later"]],
+  ["Then I'm all ___!", "yours", ["yours", "your", "you"]],
+ ],
+ ex2=[
+  ["She's been ___ here since 2019.", "working", ["working", "work", "worked"]],
+  ["How long ___ you been living in Lisbon?", "have", ["have", "are", "do"]],
+  ["It has been snowing ___ Monday.", "since", ["since", "for", "from"]],
+  ["They've been ___ for two hours.", "talking", ["talking", "talk", "talked"]],
+  ["He ___ been feeling well lately.", "hasn't", ["hasn't", "isn't", "doesn't"]],
+  ["We've been learning Spanish ___ ages.", "for", ["for", "since", "during"]],
+  ["Our neighbours have ___ making noise all night.", "been", ["been", "being", "be"]],
+  ["I've been ___ for my keys all morning!", "looking", ["looking", "searching of", "look"]],
+ ],
+ falar=[
+  ["There you are! I've been waiting for an hour!", "Até que enfim! Estou esperando há uma hora!", "¡Por fin! ¡Llevo una hora esperando!"],
+  ["I've been trying to call you, but your phone's off.", "Estou tentando te ligar, mas o seu celular está desligado.", "Llevo un rato intentando llamarte, pero tienes el móvil apagado."],
+  ["The trains have been running late all day.", "Os trens estão atrasados o dia todo.", "Los trenes llevan todo el día con retraso."],
+  ["It's been raining since I got here.", "Está chovendo desde que eu cheguei.", "Está lloviendo desde que llegué."],
+  ["Have you been standing outside all this time?", "Você ficou do lado de fora esse tempo todo?", "¿Has estado fuera todo este tiempo?"],
+  ["I've been sitting in that café.", "Fiquei sentado naquele café.", "He estado sentado en esa cafetería."],
+  ["Let's go inside. The coffee's on me.", "Vamos entrar. O café é por minha conta.", "Entremos. El café corre de mi cuenta."],
+  ["We've been designing a new app for three months.", "A gente está desenvolvendo um app novo há três meses.", "Llevamos tres meses diseñando una aplicación nueva."],
+  ["That explains why you've been so busy lately.", "Isso explica por que você anda tão ocupada ultimamente.", "Eso explica por qué has estado tan ocupada últimamente."],
+  ["We finish next week. Then I'm all yours!", "A gente termina semana que vem. Aí eu sou toda sua!", "Terminamos la semana que viene. ¡Luego soy toda tuya!"],
+ ],
+ trans=[
+  ["neg", "I've been waiting for an hour.", ["I haven't been waiting for an hour.", "I have not been waiting for an hour."]],
+  ["perg", "You've been standing outside all this time.", ["Have you been standing outside all this time?"]],
+  ["sujeito", "I've been trying to call you.", ["She's been trying to call you.", "She has been trying to call you."], "She"],
+  ["corrigir", "I'm waiting for an hour!", ["I've been waiting for an hour!", "I have been waiting for an hour!"]],
+  ["corrigir", "It's raining since I got here.", ["It's been raining since I got here.", "It has been raining since I got here."]],
+  ["corrigir", "We've been designing the app since three months.", ["We've been designing the app for three months."]],
+  ["corrigir", "She have been working here since 2019.", ["She has been working here since 2019.", "She's been working here since 2019."]],
+  ["completar", "(Estou esperando há uma hora) ___.", ["I've been waiting for an hour.", "I have been waiting for an hour."]],
+  ["completar", "(Está chovendo desde hoje de manhã) ___.", ["It's been raining since this morning.", "It has been raining since this morning."]],
+  ["completar", "(Estamos trabalhando nisso há três meses) ___.", ["We've been working on it for three months.", "We have been working on it for three months.", "We've been working on this for three months."]],
+ ],
+))
+
+L.append(dict(
+ id=452, tit="How long have you been learning English?", pt="Perguntas e negativas com How long…?", es="Preguntas y negativas con How long…?", en="How long…? questions and negatives",
+ cenas=[dict(pt="Conhecendo alguém na festa", es="Conociendo a alguien en una fiesta", en="Meeting someone at a party"), dict(pt="Faz tempo que…", es="Hace tiempo que…", en="It's been a while")],
+ dlg=[
+  ["Hugo", "Your English is really good. How long have you been learning it?", "O seu inglês é muito bom. Há quanto tempo você está aprendendo?", "Tu inglés es muy bueno. ¿Cuánto tiempo llevas aprendiéndolo?"],
+  ["Yuki", "Thanks! I've been studying for about four years, but only seriously since last year.", "Obrigada! Estou estudando há uns quatro anos, mas a sério só desde o ano passado.", "¡Gracias! Llevo unos cuatro años estudiando, pero en serio solo desde el año pasado."],
+  ["Hugo", "Have you been taking classes?", "Você está fazendo aulas?", "¿Estás yendo a clases?"],
+  ["Yuki", "No, I haven't been going to a school. I've been using an app and watching series.", "Não, não estou indo a nenhuma escola. Estou usando um app e assistindo séries.", "No, no he ido a ninguna academia. He estado usando una app y viendo series."],
+  ["Hugo", "Impressive! And how long have you been living here in Bristol?", "Impressionante! E há quanto tempo você mora aqui em Bristol?", "¡Impresionante! ¿Y cuánto tiempo llevas viviendo aquí en Bristol?"],
+  ["Yuki", "Only since September. I've been working at the university hospital.", "Só desde setembro. Estou trabalhando no hospital universitário.", "Solo desde septiembre. Trabajo en el hospital universitario."],
+  ["Hugo", "Have you been enjoying it?", "Está gostando?", "¿Te está gustando?"],
+  ["Yuki", "Mostly, yes. But it hasn't stopped raining since I arrived!", "Na maior parte, sim. Mas não parou de chover desde que eu cheguei!", "Casi siempre, sí. ¡Pero no ha parado de llover desde que llegué!"],
+ ],
+ cena2=[
+  ["Hugo", "Have you been sleeping OK? Night shifts must be hard.", "Você tem dormido bem? Plantão noturno deve ser difícil.", "¿Duermes bien? Los turnos de noche deben de ser duros."],
+  ["Yuki", "Not really. I haven't been sleeping well for weeks.", "Não muito. Faz semanas que eu não durmo bem.", "No mucho. Hace semanas que no duermo bien."],
+  ["Hugo", "Have you tried earplugs?", "Já tentou tampão de ouvido?", "¿Has probado los tapones para los oídos?"],
+  ["Yuki", "Good idea. My neighbours have been playing the drums every afternoon!", "Boa ideia. Os meus vizinhos estão tocando bateria toda tarde!", "Buena idea. ¡Mis vecinos llevan tocando la batería todas las tardes!"],
+ ],
+ voc=[
+  ["How long have you been…?", "Há quanto tempo você está…?", "¿Cuánto tiempo llevas…?", "asking about the duration of an activity"],
+  ["seriously", "a sério", "en serio", "in a serious way"],
+  ["take classes", "fazer aulas", "ir a clases", "attend lessons"],
+  ["series", "série", "serie", "a TV show with many episodes"],
+  ["impressive", "impressionante", "impresionante", "very good, admirable"],
+  ["university hospital", "hospital universitário", "hospital universitario", "a hospital connected to a university"],
+  ["enjoy", "gostar, curtir", "disfrutar, gustar", "like doing something"],
+  ["mostly", "na maior parte", "casi siempre, sobre todo", "mainly"],
+  ["night shift", "plantão noturno", "turno de noche", "work during the night"],
+  ["must be hard", "deve ser difícil", "debe de ser duro", "I think it's difficult"],
+  ["not really", "não muito", "no mucho", "not very much"],
+  ["earplugs", "tampão de ouvido", "tapones para los oídos", "small things you put in your ears to block noise"],
+  ["play the drums", "tocar bateria", "tocar la batería", "play a percussion instrument"],
+  ["for weeks", "há semanas", "desde hace semanas", "during several weeks"],
+  ["neighbour", "vizinho", "vecino", "a person who lives near you"],
+  ["since September", "desde setembro", "desde septiembre", "from September until now"],
+ ],
+ gram=dict(
+  pt="<b>Perguntas</b><br>• <i><b>How long have</b> you <b>been learning</b> English?</i> — <i>For four years. / Since 2022.</i><br>• Sim/não: <i><b>Have</b> you <b>been taking</b> classes? — Yes, I <b>have</b>. / No, I <b>haven't</b>.</i><br>• Com he/she: <i>How long <b>has</b> she <b>been working</b> there?</i>" + HR +
+     "<b>Negativa</b><br>• <i>I <b>haven't been going</b> to a school.</i> · <i>She <b>hasn't been sleeping</b> well.</i><br>• <i>It <b>hasn't stopped</b> raining since I arrived.</i> (present perfect simples é comum com <i>stop</i>)" + HR +
+     "<b>Em português</b>: <i>\"Há quanto tempo você <b>estuda</b>?\" / \"Faz semanas que eu não <b>durmo</b> bem.\"</i><br>• Em inglês, <b>nunca</b> use o presente simples aqui: ✘ <i>How long do you learn English?</i> · ✘ <i>I don't sleep well for weeks.</i>" + HR +
+     "<b>Atenção</b>: <i>How long are you here?</i> = Quanto tempo você <b>vai ficar</b>? (futuro) × <i>How long have you been here?</i> = Há quanto tempo você <b>está</b> aqui?",
+  es="<b>Preguntas</b><br>• <i><b>How long have</b> you <b>been learning</b> English?</i> — <i>For four years. / Since 2022.</i><br>• Sí/no: <i><b>Have</b> you <b>been taking</b> classes? — Yes, I <b>have</b>. / No, I <b>haven't</b>.</i><br>• Con he/she: <i>How long <b>has</b> she <b>been working</b> there?</i>" + HR +
+     "<b>Negativa</b><br>• <i>I <b>haven't been going</b> to a school.</i> · <i>She <b>hasn't been sleeping</b> well.</i><br>• <i>It <b>hasn't stopped</b> raining since I arrived.</i> (con <i>stop</i> es común el present perfect simple)" + HR +
+     "<b>En español</b>: <i>\"¿Cuánto tiempo <b>llevas</b> estudiando?\" / \"Hace semanas que no <b>duermo</b> bien.\"</i><br>• En inglés, <b>nunca</b> uses el presente simple aquí: ✘ <i>How long do you learn English?</i> · ✘ <i>I don't sleep well for weeks.</i>" + HR +
+     "<b>Ojo</b>: <i>How long are you here?</i> = ¿Cuánto tiempo <b>te vas a quedar</b>? (futuro) × <i>How long have you been here?</i> = ¿Cuánto tiempo <b>llevas</b> aquí?",
+  en="<i>How long have you been learning English? — For four years. / Since 2022.</i> · <i>Have you been taking classes? — Yes, I have. / No, I haven't.</i>" + HR +
+     "<i>I haven't been going to a school. She hasn't been sleeping well. It hasn't stopped raining.</i>" + HR +
+     "✘ <i>How long do you learn English?</i> · ✘ <i>I don't sleep well for weeks.</i>" + HR +
+     "<i>How long are you here?</i> (future stay) × <i>How long have you been here?</i>",
+ ),
+ leitura=dict(
+  tit="Learners' corner: how long have you been studying?",
+  texto="This month, we asked four readers how long they've been learning a language — and what's been working for them.\nCarlos, 29, Mexico — Japanese. \"I've been learning Japanese for six years. At first I was only watching anime, but for the last two years I've been having a conversation class online every Tuesday. I haven't been to Japan yet, but I'm going next spring!\"\nFatima, 45, Morocco — Spanish. \"I've been studying Spanish since my daughter moved to Valencia. I've been practising with her on the phone, and she corrects my mistakes. Sometimes she laughs, but she's very patient.\"\nTom, 63, England — Portuguese. \"How long have I been learning? Too long! I started ten years ago, but I haven't been studying regularly. Lately, though, I've been listening to Brazilian podcasts on my morning walks, and my listening has really improved.\"\nLin, 19, China — English. \"I've been keeping a diary in English since January. I write five sentences every night before bed. It doesn't take long, but it's been helping me a lot with grammar and vocabulary.\"\nTheir advice? \"Do a little every day,\" says Lin. \"Ten minutes every day is better than three hours once a month.\"",
+  perguntas=[
+   ["What has Carlos been doing for the last two years?", "having a conversation class online", ["having a conversation class online", "living in Japan", "only watching anime"]],
+   ["Who has Fatima been practising with?", "her daughter", ["her daughter", "a teacher", "her neighbours"]],
+   ["Why hasn't Tom improved much in ten years?", "He hasn't been studying regularly.", ["He hasn't been studying regularly.", "He's too old.", "He doesn't like Portuguese."]],
+   ["What has Lin been doing since January?", "keeping a diary in English", ["keeping a diary in English", "listening to podcasts", "watching series"]],
+   ["What is Lin's advice?", "Do a little every day.", ["Do a little every day.", "Study for three hours once a month.", "Live in the country."]],
+  ],
+  glossario=[["what's been working", "o que tem funcionado", "lo que está funcionando", "what has been effective"], ["patient", "paciente", "paciente", "calm when waiting or teaching"], ["regularly", "regularmente", "con regularidad", "often and at regular times"], ["though", "mas, porém", "sin embargo", "however"], ["keep a diary", "manter um diário", "llevar un diario", "write about your day regularly"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Responda à pergunta da revista: \"How long have you been learning English, and what's been working for you?\" (cerca de 100 palavras). Use How long, have been + -ing, uma negativa e for / since.",
+   es="Responde a la pregunta de la revista: \"How long have you been learning English, and what's been working for you?\" (unas 100 palabras). Usa How long, have been + -ing, una negativa y for / since.",
+   en="Answer the magazine's question: \"How long have you been learning English, and what's been working for you?\" (about 100 words). Use How long, have been + -ing, a negative and for / since."),
+  min=90, usar=["I've been learning", "since", "I haven't been", "for"],
+  modelo="I've been learning English since I was twelve, but I only started enjoying it about two years ago. At school we used to study grammar rules for hours, and I hated it. Since 2024, I've been using this app every day on the bus to work, and I've been watching series with English subtitles. I haven't been taking any classes, but I've been talking to a Canadian friend online for six months, and that has helped a lot. My speaking is still a bit slow, but I'm not afraid any more. What's my advice? Find something you love and do it in English.",
+  dicas=dict(pt="I've been learning English since… · At first… · Since…, I've been… · I haven't been… · For six months I've been… · What's my advice?", es="I've been learning English since… · At first… · Since…, I've been… · I haven't been… · For six months I've been… · What's my advice?", en="I've been learning English since… · At first… · Since…, I've been… · I haven't been… · For six months I've been… · What's my advice?"),
+ ),
+ ex=[
+  ["How long have you been ___ English?", "learning", ["learning", "learn", "learned"]],
+  ["I've been studying ___ about four years.", "for", ["for", "since", "during"]],
+  ["Only seriously ___ last year.", "since", ["since", "for", "from of"]],
+  ["Have you been ___ classes?", "taking", ["taking", "take", "took"]],
+  ["No, I ___ been going to a school.", "haven't", ["haven't", "didn't", "don't"]],
+  ["I've been using an app and ___ series.", "watching", ["watching", "watch", "watched"]],
+  ["How long have you been ___ here in Bristol?", "living", ["living", "live", "lived"]],
+  ["Have you been ___ it? — Mostly, yes.", "enjoying", ["enjoying", "enjoy", "enjoyed"]],
+  ["It hasn't stopped ___ since I arrived!", "raining", ["raining", "to rain", "rain"]],
+  ["Night shifts ___ be hard.", "must", ["must", "have", "should of"]],
+  ["I haven't been sleeping well ___ weeks.", "for", ["for", "since", "during"]],
+  ["My neighbours have been playing the ___ every afternoon!", "drums", ["drums", "battery", "drum set of"]],
+ ],
+ ex2=[
+  ["How long ___ she been working there?", "has", ["has", "have", "is"]],
+  ["Have you been waiting long? — No, I ___.", "haven't", ["haven't", "don't", "wasn't"]],
+  ["He hasn't been ___ much lately.", "eating", ["eating", "eat", "eaten"]],
+  ["How long have they ___ going out together?", "been", ["been", "being", "be"]],
+  ["___ you been feeling better since you saw the doctor?", "Have", ["Have", "Are", "Do"]],
+  ["We haven't been ___ to the gym for months.", "going", ["going", "go", "gone of"]],
+  ["Has it been snowing all night? — Yes, it ___.", "has", ["has", "is", "was"]],
+  ["How long have you been ___ the guitar?", "playing", ["playing", "play", "played"]],
+ ],
+ falar=[
+  ["Your English is really good. How long have you been learning it?", "O seu inglês é muito bom. Há quanto tempo você está aprendendo?", "Tu inglés es muy bueno. ¿Cuánto tiempo llevas aprendiéndolo?"],
+  ["I've been studying for about four years.", "Estou estudando há uns quatro anos.", "Llevo unos cuatro años estudiando."],
+  ["Have you been taking classes?", "Você está fazendo aulas?", "¿Estás yendo a clases?"],
+  ["I haven't been going to a school.", "Não estou indo a nenhuma escola.", "No he ido a ninguna academia."],
+  ["How long have you been living here in Bristol?", "Há quanto tempo você mora aqui em Bristol?", "¿Cuánto tiempo llevas viviendo aquí en Bristol?"],
+  ["I've been working at the university hospital.", "Estou trabalhando no hospital universitário.", "Trabajo en el hospital universitario."],
+  ["It hasn't stopped raining since I arrived!", "Não parou de chover desde que eu cheguei!", "¡No ha parado de llover desde que llegué!"],
+  ["Have you been sleeping OK?", "Você tem dormido bem?", "¿Duermes bien?"],
+  ["I haven't been sleeping well for weeks.", "Faz semanas que eu não durmo bem.", "Hace semanas que no duermo bien."],
+  ["My neighbours have been playing the drums every afternoon!", "Os meus vizinhos estão tocando bateria toda tarde!", "¡Mis vecinos llevan tocando la batería todas las tardes!"],
+ ],
+ trans=[
+  ["neg", "I've been taking classes.", ["I haven't been taking classes.", "I have not been taking classes."]],
+  ["perg", "She's been living in Bristol since September.", ["Has she been living in Bristol since September?"]],
+  ["sujeito", "I haven't been sleeping well.", ["He hasn't been sleeping well.", "He has not been sleeping well."], "He"],
+  ["corrigir", "How long do you learn English?", ["How long have you been learning English?"]],
+  ["corrigir", "I don't sleep well for weeks.", ["I haven't been sleeping well for weeks.", "I haven't slept well for weeks."]],
+  ["corrigir", "How long are you living here?", ["How long have you been living here?", "How long have you lived here?"]],
+  ["corrigir", "How long has she been work there?", ["How long has she been working there?"]],
+  ["completar", "(Há quanto tempo você está aprendendo inglês?) ___", ["How long have you been learning English?", "How long have you been studying English?"]],
+  ["completar", "(Faz semanas que eu não durmo bem) ___.", ["I haven't been sleeping well for weeks.", "I haven't slept well for weeks.", "I have not been sleeping well for weeks."]],
+  ["completar", "(Ela mora aqui desde setembro) ___.", ["She's been living here since September.", "She has been living here since September.", "She's lived here since September."]],
+ ],
+))
+
+L.append(dict(
+ id=453, tit="You look tired. What have you been doing?", pt="Evidências de uma atividade recente", es="Evidencias de una actividad reciente", en="Evidence of recent activity",
+ cenas=[dict(pt="Que bagunça!", es="¡Qué desastre!", en="What a mess!"), dict(pt="Olhos vermelhos", es="Ojos rojos", en="Red eyes")],
+ dlg=[
+  ["Dad", "Why is the kitchen floor covered in flour? What have you been doing?", "Por que o chão da cozinha está coberto de farinha? O que vocês andaram fazendo?", "¿Por qué está el suelo de la cocina lleno de harina? ¿Qué habéis estado haciendo?"],
+  ["Sofi", "We've been baking a cake for Mum's birthday!", "A gente estava fazendo um bolo para o aniversário da mãe!", "¡Hemos estado haciendo una tarta para el cumpleaños de mamá!"],
+  ["Dad", "And why is Leo's face red?", "E por que o rosto do Leo está vermelho?", "¿Y por qué tiene Leo la cara roja?"],
+  ["Sofi", "He's been running around the garden with the dog.", "Ele estava correndo pelo jardim com o cachorro.", "Ha estado corriendo por el jardín con el perro."],
+  ["Dad", "That explains the mud on the sofa too. Has the dog been sitting on it again?", "Isso explica a lama no sofá também. O cachorro andou sentando nele de novo?", "Eso explica también el barro del sofá. ¿Ha estado el perro sentado en él otra vez?"],
+  ["Sofi", "Maybe… But look at the cake! We've been decorating it for an hour.", "Talvez… Mas olha o bolo! A gente passou uma hora decorando.", "Puede… ¡Pero mira la tarta! Llevamos una hora decorándola."],
+  ["Dad", "Wow, it looks amazing. Is that chocolate on your nose?", "Nossa, está lindo. Isso é chocolate no seu nariz?", "Vaya, está increíble. ¿Eso que tienes en la nariz es chocolate?"],
+  ["Sofi", "Oops. I've been tasting the icing. Just a little!", "Opa. Eu estava provando a cobertura. Só um pouquinho!", "Uy. He estado probando el glaseado. ¡Solo un poquito!"],
+ ],
+ cena2=[
+  ["Mum", "Your eyes are red. Have you been crying?", "Os seus olhos estão vermelhos. Você estava chorando?", "Tienes los ojos rojos. ¿Has estado llorando?"],
+  ["Dad", "No, I've been chopping onions for the soup.", "Não, eu estava picando cebola para a sopa.", "No, he estado picando cebolla para la sopa."],
+  ["Mum", "And why are your hands so cold?", "E por que as suas mãos estão tão geladas?", "¿Y por qué tienes las manos tan frías?"],
+  ["Dad", "I've been washing the dog in the garden. Don't ask!", "Eu estava dando banho no cachorro no jardim. Nem pergunta!", "He estado lavando al perro en el jardín. ¡Ni preguntes!"],
+ ],
+ voc=[
+  ["What a mess!", "Que bagunça!", "¡Qué desastre!", "the place is very untidy"],
+  ["covered in", "coberto de", "lleno de, cubierto de", "with something all over it"],
+  ["flour", "farinha", "harina", "white powder used for baking"],
+  ["bake", "assar (bolo, pão)", "hornear", "cook in an oven"],
+  ["run around", "correr por aí", "corretear", "run in different directions"],
+  ["mud", "lama", "barro", "wet earth"],
+  ["That explains…", "Isso explica…", "Eso explica…", "now I understand the reason"],
+  ["decorate", "decorar", "decorar", "make something look pretty"],
+  ["nose", "nariz", "nariz", "the part of your face you smell with"],
+  ["taste", "provar, experimentar (comida)", "probar", "try a little food"],
+  ["icing", "cobertura (de bolo)", "glaseado", "sweet covering on a cake"],
+  ["cry", "chorar", "llorar", "have tears because you're sad"],
+  ["chop onions", "picar cebola", "picar cebolla", "cut onions into small pieces"],
+  ["out of breath", "sem fôlego", "sin aliento", "breathing fast after exercise"],
+  ["Don't ask!", "Nem pergunta!", "¡Ni preguntes!", "it's a long or bad story"],
+  ["evidence", "evidência", "evidencia, prueba", "something that shows what happened"],
+ ],
+ gram=dict(
+  pt="<b>Present perfect contínuo para explicar o que estamos vendo agora</b><br>• Vemos um <b>resultado</b> no presente (rosto vermelho, chão sujo, olhos vermelhos) e explicamos com a <b>atividade recente</b>.<br>• <i>Your face is red. — I<b>'ve been running</b>.</i><br>• <i>The floor is covered in flour. — We<b>'ve been baking</b> a cake.</i>" + HR +
+     "<b>Perguntas típicas</b><br>• <i>What <b>have</b> you <b>been doing</b>?</i> (= o que você andou fazendo?)<br>• <i><b>Have</b> you <b>been crying</b>?</i> · <i><b>Has</b> the dog <b>been sitting</b> on the sofa?</i>" + HR +
+     "<b>A atividade pode ter acabado agora</b><br>• <i>I<b>'ve been chopping</b> onions.</i> (já parei, mas os olhos ainda estão vermelhos)<br>• Em português costumamos usar <i>\"estava fazendo\"</i> ou <i>\"andei fazendo\"</i> nesses casos." + HR +
+     "<b>Atenção</b>: ✘ <i>What did you do?</i> soa como pergunta sobre um fato terminado e distante; <i>What have you been doing?</i> liga ao que vemos <b>agora</b>.",
+  es="<b>Present perfect continuo para explicar lo que vemos ahora</b><br>• Vemos un <b>resultado</b> en el presente (cara roja, suelo sucio, ojos rojos) y lo explicamos con la <b>actividad reciente</b>.<br>• <i>Your face is red. — I<b>'ve been running</b>.</i><br>• <i>The floor is covered in flour. — We<b>'ve been baking</b> a cake.</i>" + HR +
+     "<b>Preguntas típicas</b><br>• <i>What <b>have</b> you <b>been doing</b>?</i> (= ¿qué has estado haciendo?)<br>• <i><b>Have</b> you <b>been crying</b>?</i> · <i><b>Has</b> the dog <b>been sitting</b> on the sofa?</i>" + HR +
+     "<b>La actividad puede haber terminado hace un momento</b><br>• <i>I<b>'ve been chopping</b> onions.</i> (ya he parado, pero sigo con los ojos rojos)<br>• En español solemos decir <i>\"he estado haciendo\"</i>." + HR +
+     "<b>Ojo</b>: <i>What did you do?</i> suena a pregunta sobre un hecho terminado; <i>What have you been doing?</i> se relaciona con lo que vemos <b>ahora</b>.",
+  en="Explaining present evidence with a recent activity: <i>Your face is red. — I've been running. The floor is covered in flour. — We've been baking.</i>" + HR +
+     "<i>What have you been doing? Have you been crying? Has the dog been sitting on the sofa?</i>" + HR +
+     "The activity may have just stopped: <i>I've been chopping onions.</i>",
+ ),
+ leitura=dict(
+  tit="Detective for a day: what has been happening here?",
+  texto="Imagine you come home after a weekend away and find your flat like this. Can you work out what your flatmate, Josh, has been doing?\nClue 1: There are six empty pizza boxes on the kitchen table and a mountain of dirty glasses in the sink. Josh has obviously been having friends round — quite a lot of friends.\nClue 2: The sofa has been moved to the other side of the room, and there's a small hole in the wall. Someone has been dancing, and someone has probably been dancing badly.\nClue 3: Your laptop is warm, and the battery is almost empty. Somebody has been using it for hours. You check the history: Josh has been watching football highlights and searching for \"how to repair a hole in a wall\".\nClue 4: Your favourite plant is looking very wet and sad. Josh, who never waters anything, has clearly been trying to look after it — maybe a bit too much.\nClue 5: Josh is asleep on the floor, still wearing a party hat. His phone has been ringing non-stop. The screen says \"Mum — 14 missed calls\".\nConclusion? Josh has been celebrating something. You check the calendar on the fridge. Of course — it was his birthday on Saturday. Maybe you'll forgive him… after he repairs the wall.",
+  perguntas=[
+   ["What do the pizza boxes and glasses show?", "Josh has been having friends round.", ["Josh has been having friends round.", "Josh has been cooking.", "Josh has been cleaning."]],
+   ["Why is the laptop warm?", "Someone has been using it for hours.", ["Someone has been using it for hours.", "It was in the sun.", "It's broken."]],
+   ["What has Josh been searching for online?", "how to repair a hole in a wall", ["how to repair a hole in a wall", "pizza restaurants", "new plants"]],
+   ["What has Josh's mum been doing?", "calling him", ["calling him", "visiting him", "sending him presents"]],
+   ["Why has Josh been celebrating?", "It was his birthday.", ["It was his birthday.", "His team won.", "He passed an exam."]],
+  ],
+  glossario=[["work out", "descobrir, deduzir", "averiguar, deducir", "find the answer by thinking"], ["clue", "pista", "pista", "something that helps solve a mystery"], ["sink", "pia", "fregadero", "the basin in a kitchen for washing"], ["highlights", "melhores momentos", "resumen, mejores jugadas", "the most important moments of a game"], ["forgive", "perdoar", "perdonar", "stop being angry with someone"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Imagine que você chega em casa e encontra pistas estranhas (cerca de 100 palavras). Descreva o que você vê e deduza o que alguém (um colega, um animal, uma criança) andou fazendo. Use has been + -ing pelo menos 5 vezes.",
+   es="Imagina que llegas a casa y encuentras pistas extrañas (unas 100 palabras). Describe lo que ves y deduce qué ha estado haciendo alguien (un compañero, un animal, un niño). Usa has been + -ing al menos 5 veces.",
+   en="Imagine you come home and find some strange clues (about 100 words). Describe what you see and work out what someone (a flatmate, a pet, a child) has been doing. Use has been + -ing at least 5 times."),
+  min=90, usar=["has been", "have been", "What have you been doing", "obviously"],
+  modelo="My parents have been away all week, and when I got home yesterday, the living room was a disaster. There were feathers all over the floor, so my cat, Mingau, had obviously been fighting with a cushion. My little brother was sitting on the sofa with red cheeks and paint on his hands. \"What have you been doing?\" I asked. He has been painting a picture for our grandmother, and he has been running after the cat, too. The TV was on, so he has also been watching cartoons instead of doing his homework. And my phone? It was hot — he has been playing games on it all afternoon!",
+  dicas=dict(pt="When I got home… · There were… so… had obviously been… · … has been + -ing · \"What have you been doing?\" I asked · It was hot / wet, so…", es="When I got home… · There were… so… had obviously been… · … has been + -ing · \"What have you been doing?\" I asked · It was hot / wet, so…", en="When I got home… · There were… so… had obviously been… · … has been + -ing · \"What have you been doing?\" I asked · It was hot / wet, so…"),
+ ),
+ ex=[
+  ["The kitchen floor is covered ___ flour.", "in", ["in", "of", "with of"]],
+  ["So, what have you two been ___?", "doing", ["doing", "do", "done"]],
+  ["We've been ___ a cake for Mum's birthday!", "baking", ["baking", "bake", "baked"]],
+  ["He's been ___ around the garden with the dog.", "running", ["running", "run", "ran"]],
+  ["That ___ the mud on the sofa too.", "explains", ["explains", "explain", "explaining"]],
+  ["Has the dog been sitting ___ it again?", "on", ["on", "in", "at"]],
+  ["We've been decorating it ___ an hour.", "for", ["for", "since", "during"]],
+  ["Is that chocolate on your ___?", "nose", ["nose", "noise", "knows"]],
+  ["I've been ___ the icing. Just a little!", "tasting", ["tasting", "tasted", "taste"]],
+  ["Your eyes are red. Have you been ___?", "crying", ["crying", "cry", "cried"]],
+  ["No, I've been ___ onions for the soup.", "chopping", ["chopping", "chop", "chopped"]],
+  ["I've been washing the dog. Don't ___!", "ask", ["ask", "asking", "asked"]],
+ ],
+ ex2=[
+  ["You're out of breath! Have you been ___?", "running", ["running", "run", "ran"]],
+  ["Your hands are dirty. What have you ___ doing?", "been", ["been", "being", "be"]],
+  ["The road is wet. It ___ been raining.", "has", ["has", "is", "have"]],
+  ["She's tired because she's been ___ all night.", "studying", ["studying", "study", "studied"]],
+  ["Why are you so red? — I've been ___ in the sun.", "lying", ["lying", "lie", "laying of"]],
+  ["Something smells good! Have you ___ cooking?", "been", ["been", "being", "be"]],
+  ["The children are very quiet. What have they ___ doing?", "been", ["been", "being", "be"]],
+  ["His clothes are covered in paint. He's been ___ the bedroom.", "painting", ["painting", "paint", "painted"]],
+ ],
+ falar=[
+  ["Why is the kitchen floor covered in flour?", "Por que o chão da cozinha está coberto de farinha?", "¿Por qué está el suelo de la cocina lleno de harina?"],
+  ["What have you been doing?", "O que vocês andaram fazendo?", "¿Qué habéis estado haciendo?"],
+  ["We've been baking a cake for Mum's birthday!", "A gente estava fazendo um bolo para o aniversário da mãe!", "¡Hemos estado haciendo una tarta para el cumpleaños de mamá!"],
+  ["He's been running around the garden with the dog.", "Ele estava correndo pelo jardim com o cachorro.", "Ha estado corriendo por el jardín con el perro."],
+  ["Has the dog been sitting on the sofa again?", "O cachorro andou sentando no sofá de novo?", "¿Ha estado el perro sentado en el sofá otra vez?"],
+  ["We've been decorating it for an hour.", "A gente passou uma hora decorando.", "Llevamos una hora decorándola."],
+  ["I've been tasting the icing. Just a little!", "Eu estava provando a cobertura. Só um pouquinho!", "He estado probando el glaseado. ¡Solo un poquito!"],
+  ["Your eyes are red. Have you been crying?", "Os seus olhos estão vermelhos. Você estava chorando?", "Tienes los ojos rojos. ¿Has estado llorando?"],
+  ["No, I've been chopping onions for the soup.", "Não, eu estava picando cebola para a sopa.", "No, he estado picando cebolla para la sopa."],
+  ["I've been washing the dog in the garden. Don't ask!", "Eu estava dando banho no cachorro no jardim. Nem pergunta!", "He estado lavando al perro en el jardín. ¡Ni preguntes!"],
+ ],
+ trans=[
+  ["neg", "I've been crying.", ["I haven't been crying.", "I have not been crying."]],
+  ["perg", "The dog has been sitting on the sofa.", ["Has the dog been sitting on the sofa?"]],
+  ["sujeito", "We've been baking a cake.", ["They've been baking a cake.", "They have been baking a cake."], "They"],
+  ["corrigir", "Your face is red. What did you do just now?", ["Your face is red. What have you been doing?"]],
+  ["corrigir", "I've been chop onions.", ["I've been chopping onions."]],
+  ["corrigir", "He has been run in the garden.", ["He has been running in the garden.", "He's been running in the garden."]],
+  ["corrigir", "Have you crying?", ["Have you been crying?"]],
+  ["completar", "(O que você andou fazendo?) ___", ["What have you been doing?"]],
+  ["completar", "(Eu estava correndo) ___.", ["I've been running.", "I have been running."]],
+  ["completar", "(Você estava chorando?) ___", ["Have you been crying?"]],
+ ],
+))
+
+L.append(dict(
+ id=454, tit="I've been reading — I've read three chapters", pt="Present perfect contínuo × simples", es="Present perfect continuo × simple", en="Present perfect continuous or simple?",
+ cenas=[dict(pt="Estudando para a prova", es="Estudiando para el examen", en="Studying for the exam"), dict(pt="Quantos?", es="¿Cuántos?", en="How many?")],
+ dlg=[
+  ["Ian", "How's the studying going? You've been sitting there all afternoon.", "Como está o estudo? Você está sentada aí a tarde toda.", "¿Qué tal el estudio? Llevas toda la tarde sentada ahí."],
+  ["Eva", "I've been reading this history book since lunch.", "Estou lendo este livro de história desde o almoço.", "Llevo leyendo este libro de historia desde la comida."],
+  ["Ian", "How much have you read?", "Quanto você já leu?", "¿Cuánto has leído?"],
+  ["Eva", "I've read three chapters. There are twelve!", "Já li três capítulos. São doze!", "He leído tres capítulos. ¡Hay doce!"],
+  ["Ian", "And have you been making notes?", "E você está fazendo anotações?", "¿Y has estado tomando apuntes?"],
+  ["Eva", "Yes, I've written ten pages of notes. My hand hurts!", "Sim, já escrevi dez páginas de anotações. A minha mão está doendo!", "Sí, he escrito diez páginas de apuntes. ¡Me duele la mano!"],
+  ["Ian", "Have you finished the essay for Thursday?", "Você já terminou a redação para quinta?", "¿Has terminado la redacción para el jueves?"],
+  ["Eva", "Not yet. I've been writing it for a week, but I haven't finished it.", "Ainda não. Estou escrevendo há uma semana, mas não terminei.", "Todavía no. Llevo una semana escribiéndola, pero no la he terminado."],
+ ],
+ cena2=[
+  ["Ian", "You need a break. I've made some tea.", "Você precisa de uma pausa. Eu fiz chá.", "Necesitas un descanso. He hecho té."],
+  ["Eva", "Thanks. Have you been cooking? Something smells good.", "Obrigada. Você estava cozinhando? Está um cheiro bom.", "Gracias. ¿Has estado cocinando? Algo huele bien."],
+  ["Ian", "Yes, I've been cooking for two hours. I've made lasagne and a chocolate cake.", "Sim, estou cozinhando há duas horas. Fiz lasanha e um bolo de chocolate.", "Sí, llevo dos horas cocinando. He hecho lasaña y una tarta de chocolate."],
+  ["Eva", "Then I've definitely studied enough for today!", "Então eu com certeza já estudei o suficiente por hoje!", "¡Entonces seguro que ya he estudiado bastante por hoy!"],
+ ],
+ voc=[
+  ["How's… going?", "Como está indo…?", "¿Qué tal va…?", "asking about progress"],
+  ["all afternoon", "a tarde toda", "toda la tarde", "during the whole afternoon"],
+  ["chapter", "capítulo", "capítulo", "a part of a book"],
+  ["How much / How many…?", "Quanto / Quantos…?", "¿Cuánto / Cuántos…?", "asking about quantity"],
+  ["make notes", "fazer anotações", "tomar apuntes", "write down important points"],
+  ["page", "página", "página", "one side of a sheet of paper"],
+  ["hurt", "doer", "doler", "feel pain"],
+  ["essay", "redação, ensaio", "redacción, ensayo", "a piece of writing for school"],
+  ["not yet", "ainda não", "todavía no", "not until now"],
+  ["break", "pausa, intervalo", "descanso", "a short rest"],
+  ["smell good", "ter cheiro bom", "oler bien", "have a nice smell"],
+  ["lasagne", "lasanha", "lasaña", "an Italian dish with layers of pasta"],
+  ["enough", "suficiente", "suficiente, bastante", "as much as necessary"],
+  ["activity", "atividade", "actividad", "something you spend time doing"],
+  ["result", "resultado", "resultado", "what you get at the end"],
+  ["finish", "terminar", "terminar", "complete"],
+ ],
+ gram=dict(
+  pt="<b>Contínuo = a atividade (quanto tempo) · Simples = o resultado (quanto / quantos)</b><br>• <i>I<b>'ve been reading</b> this book since lunch.</i> (a atividade, a duração)<br>• <i>I<b>'ve read</b> three chapters.</i> (o resultado, a quantidade)" + HR +
+     "<b>Pergunta com How long → contínuo · com How much / How many → simples</b><br>• <i>How long have you been cooking? — For two hours.</i><br>• <i>How many dishes have you made? — I've made two.</i>" + HR +
+     "<b>Terminado × não terminado</b><br>• <i>I<b>'ve been writing</b> the essay for a week.</i> (ainda não terminei)<br>• <i>I<b>'ve written</b> the essay.</i> (está pronta)" + HR +
+     "<b>Atenção</b><br>• Com números e quantidades use o simples: ✘ <i>I've been reading three chapters</i> → ✔ <i>I've read three chapters</i>.<br>• Muitas vezes os dois aparecem juntos: <i>I<b>'ve been cooking</b> for two hours. I<b>'ve made</b> lasagne and a cake.</i>",
+  es="<b>Continuo = la actividad (cuánto tiempo) · Simple = el resultado (cuánto / cuántos)</b><br>• <i>I<b>'ve been reading</b> this book since lunch.</i> (la actividad, la duración)<br>• <i>I<b>'ve read</b> three chapters.</i> (el resultado, la cantidad)" + HR +
+     "<b>Pregunta con How long → continuo · con How much / How many → simple</b><br>• <i>How long have you been cooking? — For two hours.</i><br>• <i>How many dishes have you made? — I've made two.</i>" + HR +
+     "<b>Terminado × no terminado</b><br>• <i>I<b>'ve been writing</b> the essay for a week.</i> (todavía no he terminado)<br>• <i>I<b>'ve written</b> the essay.</i> (está lista)" + HR +
+     "<b>Ojo</b><br>• Con números y cantidades usa el simple: ✘ <i>I've been reading three chapters</i> → ✔ <i>I've read three chapters</i>.<br>• A menudo aparecen los dos juntos: <i>I<b>'ve been cooking</b> for two hours. I<b>'ve made</b> lasagne and a cake.</i>",
+  en="<b>Continuous</b> = the activity, how long: <i>I've been reading since lunch.</i> · <b>Simple</b> = the result, how much / many: <i>I've read three chapters.</i>" + HR +
+     "<i>How long have you been cooking?</i> × <i>How many dishes have you made?</i>" + HR +
+     "Unfinished: <i>I've been writing the essay for a week.</i> × Finished: <i>I've written the essay.</i>" + HR +
+     "✘ <i>I've been reading three chapters</i> → <i>I've read three chapters.</i>",
+ ),
+ leitura=dict(
+  tit="The world's most patient puzzle fan",
+  texto="For the last eighteen months, Bernard Hayes, a 71-year-old retired engineer from Cork, has been working on the biggest jigsaw puzzle he has ever bought. It has 40,000 pieces, and when it's finished it will be almost seven metres long.\n\"I've been doing jigsaws since I was a boy,\" Bernard explains. \"I've done hundreds of them, but nothing like this. My wife says I've been living in the dining room for a year and a half — and she's right.\"\nSo far, Bernard has completed about two thirds of the picture, which shows famous paintings from around the world. \"I've finished the Mona Lisa and Van Gogh's sunflowers, but I've been trying to do the sky in The Starry Night for three weeks. Every piece is blue!\"\nHis grandchildren have been helping at weekends. \"They've found some pieces I'd been looking for for months,\" he laughs. \"Young eyes are very useful.\"\nBernard has been keeping a diary of his progress, and he has already filled two notebooks. He's also been posting photos online, and his account now has more than 20,000 followers.\nWhen does he expect to finish? \"Before Christmas, I hope. Then I'm going to need a bigger table — or a bigger house!\"",
+  perguntas=[
+   ["How long has Bernard been working on the puzzle?", "for eighteen months", ["for eighteen months", "for three weeks", "since he was a boy"]],
+   ["How many pieces does the puzzle have?", "40,000", ["40,000", "20,000", "seven"]],
+   ["Which part has he been trying to do for three weeks?", "the sky in The Starry Night", ["the sky in The Starry Night", "the Mona Lisa", "the sunflowers"]],
+   ["How have his grandchildren helped?", "They've found pieces he was looking for.", ["They've found pieces he was looking for.", "They've bought him a table.", "They've posted photos."]],
+   ["How many notebooks has he filled?", "two", ["two", "twenty", "seven"]],
+  ],
+  glossario=[["jigsaw puzzle", "quebra-cabeça", "puzle, rompecabezas", "a picture cut into pieces that you put together"], ["so far", "até agora", "hasta ahora", "until now"], ["two thirds", "dois terços", "dos tercios", "2/3"], ["progress", "progresso", "progreso", "how much you have done"], ["follower", "seguidor", "seguidor", "a person who follows an account online"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva sobre um projeto ou hobby em que você está trabalhando (cerca de 100 palavras). Diga há quanto tempo você está fazendo isso (contínuo) e o que já conseguiu, com números (simples). Use os dois tempos pelo menos 3 vezes cada.",
+   es="Escribe sobre un proyecto o afición en el que estés trabajando (unas 100 palabras). Di cuánto tiempo llevas haciéndolo (continuo) y qué has conseguido ya, con números (simple). Usa los dos tiempos al menos 3 veces cada uno.",
+   en="Write about a project or hobby you're working on (about 100 words). Say how long you've been doing it (continuous) and what you've achieved so far, with numbers (simple). Use each tense at least 3 times."),
+  min=90, usar=["I've been", "for", "So far, I've", "I haven't"],
+  modelo="For the last six months, I've been learning to cook Japanese food. It started when my cousin gave me a cookbook for my birthday. Since then, I've been cooking a new recipe every Sunday. So far, I've made twenty-two dishes, and I've burnt only three of them! I've also been watching videos of a chef from Osaka, and I've learned how to make proper sushi rice. My family have been very patient — they've eaten everything I've cooked. I haven't tried making ramen yet, because it takes two days, but I'm planning to do it next month.",
+  dicas=dict(pt="For the last six months, I've been… · Since then, I've been… · So far, I've made / read / written… · I've also been… · I haven't… yet", es="For the last six months, I've been… · Since then, I've been… · So far, I've made / read / written… · I've also been… · I haven't… yet", en="For the last six months, I've been… · Since then, I've been… · So far, I've made / read / written… · I've also been… · I haven't… yet"),
+ ),
+ ex=[
+  ["How's the studying ___?", "going", ["going", "go", "gone"]],
+  ["You've been sitting there all ___.", "afternoon", ["afternoon", "the afternoon of", "afternoons"]],
+  ["I've been ___ this history book since lunch.", "reading", ["reading", "read", "reads"]],
+  ["How much ___ you read?", "have", ["have", "are", "do"]],
+  ["I've ___ three chapters.", "read", ["read", "been reading", "reading"]],
+  ["Have you been making ___?", "notes", ["notes", "notices", "nots"]],
+  ["I've written ten pages of notes. My hand ___!", "hurts", ["hurts", "hurt", "is hurt of"]],
+  ["Have you finished the essay? — Not ___.", "yet", ["yet", "still", "already"]],
+  ["I've been ___ it for a week, but I haven't finished it.", "writing", ["writing", "written", "write"]],
+  ["You need a ___.", "break", ["break", "brake", "broke"]],
+  ["Something ___ good.", "smells", ["smells", "smell", "is smell"]],
+  ["I've been cooking for two hours. I've ___ lasagne.", "made", ["made", "been making", "make"]],
+ ],
+ ex2=[
+  ["I've ___ five emails this morning.", "written", ["written", "been writing", "write"]],
+  ["She's been ___ the same book for months.", "reading", ["reading", "read", "reads"]],
+  ["How many cups of coffee have you ___ today?", "had", ["had", "been having", "have"]],
+  ["How long have you been ___ for the bus?", "waiting", ["waiting", "waited", "wait"]],
+  ["They've ___ the house. It looks great now!", "painted", ["painted", "been painting", "paint"]],
+  ["I've been painting the bedroom, but I ___ finished yet.", "haven't", ["haven't", "didn't", "don't"]],
+  ["We've ___ three games this season.", "won", ["won", "been winning", "win"]],
+  ["He's tired because he's been ___ all day.", "working", ["working", "worked", "work"]],
+ ],
+ falar=[
+  ["How's the studying going?", "Como está o estudo?", "¿Qué tal el estudio?"],
+  ["I've been reading this history book since lunch.", "Estou lendo este livro de história desde o almoço.", "Llevo leyendo este libro de historia desde la comida."],
+  ["How much have you read?", "Quanto você já leu?", "¿Cuánto has leído?"],
+  ["I've read three chapters. There are twelve!", "Já li três capítulos. São doze!", "He leído tres capítulos. ¡Hay doce!"],
+  ["I've written ten pages of notes.", "Já escrevi dez páginas de anotações.", "He escrito diez páginas de apuntes."],
+  ["I've been writing it for a week, but I haven't finished it.", "Estou escrevendo há uma semana, mas não terminei.", "Llevo una semana escribiéndola, pero no la he terminado."],
+  ["You need a break. I've made some tea.", "Você precisa de uma pausa. Eu fiz chá.", "Necesitas un descanso. He hecho té."],
+  ["Have you been cooking? Something smells good.", "Você estava cozinhando? Está um cheiro bom.", "¿Has estado cocinando? Algo huele bien."],
+  ["I've been cooking for two hours.", "Estou cozinhando há duas horas.", "Llevo dos horas cocinando."],
+  ["I've made lasagne and a chocolate cake.", "Fiz lasanha e um bolo de chocolate.", "He hecho lasaña y una tarta de chocolate."],
+ ],
+ trans=[
+  ["neg", "I've finished the essay.", ["I haven't finished the essay.", "I have not finished the essay."]],
+  ["perg", "You've been making notes.", ["Have you been making notes?"]],
+  ["sujeito", "I've read three chapters.", ["She's read three chapters.", "She has read three chapters."], "She"],
+  ["corrigir", "I've been reading three chapters today.", ["I've read three chapters today.", "I have read three chapters today."]],
+  ["corrigir", "How long have you cooked? — For two hours, and I'm still cooking.", ["How long have you been cooking? — For two hours, and I'm still cooking."]],
+  ["corrigir", "How many pages have you been writing?", ["How many pages have you written?"]],
+  ["corrigir", "I've written the essay for a week, but it isn't finished.", ["I've been writing the essay for a week, but it isn't finished."]],
+  ["completar", "(Já li três capítulos) ___.", ["I've read three chapters.", "I have read three chapters.", "I've already read three chapters."]],
+  ["completar", "(Estou lendo desde o almoço) ___.", ["I've been reading since lunch.", "I have been reading since lunch."]],
+  ["completar", "(Quantas páginas você já escreveu?) ___", ["How many pages have you written?"]],
+ ],
+))
+
+L.append(dict(
+ id=455, tit="I've known her for years", pt="Verbos de estado: sem forma contínua", es="Verbos de estado: sin forma continua", en="State verbs: no continuous form",
+ cenas=[dict(pt="Velhos amigos", es="Viejos amigos", en="Old friends"), dict(pt="O carro antigo", es="El coche viejo", en="The old car")],
+ dlg=[
+  ["Ruth", "Who's that woman you were talking to?", "Quem é aquela mulher com quem você estava conversando?", "¿Quién es esa mujer con la que hablabas?"],
+  ["Nate", "That's Carla. I've known her since primary school.", "É a Carla. Eu conheço ela desde o primário.", "Es Carla. La conozco desde primaria."],
+  ["Ruth", "Wow. You've been friends for a long time!", "Nossa. Vocês são amigos há muito tempo!", "¡Vaya! ¡Sois amigos desde hace mucho!"],
+  ["Nate", "Almost thirty years. She's been living in Brazil for the last ten, so I don't see her much.", "Quase trinta anos. Ela mora no Brasil há dez, então não vejo ela muito.", "Casi treinta años. Lleva los últimos diez viviendo en Brasil, así que no la veo mucho."],
+  ["Ruth", "Has she always liked travelling?", "Ela sempre gostou de viajar?", "¿Siempre le ha gustado viajar?"],
+  ["Nate", "Always. She's wanted to live abroad since she was a child.", "Sempre. Ela queria morar fora desde criança.", "Siempre. Desde niña ha querido vivir en el extranjero."],
+  ["Ruth", "And you've had that same jacket since school too, haven't you?", "E você tem essa mesma jaqueta desde a escola também, né?", "Y tú tienes esa misma chaqueta desde el colegio, ¿no?"],
+  ["Nate", "Hey! I've had it for fifteen years, and I love it.", "Ei! Tenho ela há quinze anos, e eu adoro.", "¡Oye! La tengo desde hace quince años y me encanta."],
+ ],
+ cena2=[
+  ["Ruth", "How long have you had this car?", "Há quanto tempo você tem este carro?", "¿Cuánto tiempo hace que tienes este coche?"],
+  ["Nate", "Since 2010. It's been making a strange noise for a week, though.", "Desde 2010. Mas faz uma semana que ele está fazendo um barulho estranho.", "Desde 2010. Aunque lleva una semana haciendo un ruido raro."],
+  ["Ruth", "Maybe it's time for a new one?", "Talvez seja hora de um novo?", "¿Quizá es hora de uno nuevo?"],
+  ["Nate", "Never! I've owned it longer than I've known you!", "Nunca! Eu tenho ele há mais tempo do que conheço você!", "¡Jamás! ¡Lo tengo desde antes de conocerte!"],
+ ],
+ voc=[
+  ["primary school", "escola primária, primário", "primaria", "school for children aged about 5–11"],
+  ["know (known)", "conhecer, saber", "conocer, saber", "be familiar with a person or fact"],
+  ["for a long time", "há muito tempo", "desde hace mucho", "during a long period"],
+  ["almost", "quase", "casi", "nearly"],
+  ["for the last ten years", "nos últimos dez anos", "los últimos diez años", "from ten years ago until now"],
+  ["abroad", "no exterior", "en el extranjero", "in another country"],
+  ["since she was a child", "desde criança", "desde niña", "from her childhood until now"],
+  ["jacket", "jaqueta", "chaqueta", "a short coat"],
+  ["have (had) something", "ter algo", "tener algo", "own or possess"],
+  ["make a noise", "fazer barulho", "hacer ruido", "produce a sound"],
+  ["strange", "estranho", "raro, extraño", "unusual"],
+  ["own", "possuir, ser dono de", "poseer, ser dueño de", "have something as your property"],
+  ["belong to", "pertencer a", "pertenecer a", "be the property of"],
+  ["state verb", "verbo de estado", "verbo de estado", "a verb for a situation, not an action"],
+  ["though", "mas, porém", "aunque, pero", "however"],
+  ["It's time for…", "É hora de…", "Es hora de…", "now is the right moment for"],
+ ],
+ gram=dict(
+  pt="<b>Verbos de estado não ficam no contínuo</b> → use o <b>present perfect simples</b> com for / since<br>• <i>I<b>'ve known</b> her since primary school.</i> ✘ <i>I've been knowing</i><br>• <i>I<b>'ve had</b> this jacket for fifteen years.</i> ✘ <i>I've been having this jacket</i><br>• <i>She<b>'s wanted</b> to live abroad since she was a child.</i>" + HR +
+     "<b>Verbos de estado comuns</b><br>• Posse: <i>have (= possuir), own, belong</i><br>• Mente: <i>know, believe, understand, remember, mean</i><br>• Sentimentos: <i>like, love, hate, want, prefer</i><br>• Existência: <i>be, seem, exist</i>" + HR +
+     "<b>be → have been</b><br>• <i>We<b>'ve been</b> friends for thirty years.</i> (não <i>been being</i>)" + HR +
+     "<b>have</b> como ação pode ficar no contínuo<br>• <i>I've <b>been having</b> problems with my car.</i> · <i>We've been having lunch.</i> (ação)<br>• × <i>I've <b>had</b> this car since 2010.</i> (posse)",
+  es="<b>Los verbos de estado no van en continuo</b> → usa el <b>present perfect simple</b> con for / since<br>• <i>I<b>'ve known</b> her since primary school.</i> ✘ <i>I've been knowing</i><br>• <i>I<b>'ve had</b> this jacket for fifteen years.</i> ✘ <i>I've been having this jacket</i><br>• <i>She<b>'s wanted</b> to live abroad since she was a child.</i>" + HR +
+     "<b>Verbos de estado comunes</b><br>• Posesión: <i>have (= tener), own, belong</i><br>• Mente: <i>know, believe, understand, remember, mean</i><br>• Sentimientos: <i>like, love, hate, want, prefer</i><br>• Existencia: <i>be, seem, exist</i>" + HR +
+     "<b>be → have been</b><br>• <i>We<b>'ve been</b> friends for thirty years.</i> (no <i>been being</i>)" + HR +
+     "<b>have</b> como acción sí puede ir en continuo<br>• <i>I've <b>been having</b> problems with my car.</i> · <i>We've been having lunch.</i> (acción)<br>• × <i>I've <b>had</b> this car since 2010.</i> (posesión)",
+  en="State verbs use the <b>present perfect simple</b> with for / since: <i>I've known her since primary school. I've had this jacket for fifteen years.</i> ✘ <i>I've been knowing</i>" + HR +
+     "<i>have (possess), own, belong · know, believe, understand, remember · like, love, hate, want, prefer · be, seem</i>" + HR +
+     "<i>We've been friends for thirty years.</i>" + HR +
+     "Action <i>have</i>: <i>I've been having problems.</i> × possession: <i>I've had this car since 2010.</i>",
+ ),
+ leitura=dict(
+  tit="Friends for 80 years",
+  texto="Dorothy Evans and Margaret Lloyd have known each other for eighty years. They met on their first day at school in a small Welsh village in 1944, when they were five, and they have been best friends ever since.\n\"I've known Margaret longer than I've known anyone else alive,\" says Dorothy, now 85. \"She remembers things about my life that I've forgotten.\"\nThe two women have lived in the same street for most of their lives. They've had their ups and downs — \"We didn't speak for a whole week in 1958 because of a boy,\" laughs Margaret — but they've never stopped caring about each other.\nFor the last forty years, they have been meeting every Thursday afternoon for tea and cake at the same café. The owner has known them since he was a child, and he always keeps their favourite table by the window.\nRecently, the friends have been teaching younger people in the village how to make traditional Welsh cakes. \"We've loved cooking together since we were girls,\" says Dorothy. \"Now we want to pass it on.\"\nWhat's the secret of such a long friendship? Margaret thinks for a moment. \"We've always believed in each other. And we've always laughed at the same silly jokes.\"",
+  perguntas=[
+   ["When did Dorothy and Margaret meet?", "in 1944, at school", ["in 1944, at school", "in 1958", "forty years ago"]],
+   ["Why didn't they speak for a week in 1958?", "because of a boy", ["because of a boy", "because of a cake", "because Dorothy moved away"]],
+   ["What have they been doing every Thursday for forty years?", "meeting for tea and cake", ["meeting for tea and cake", "cooking at home", "teaching at school"]],
+   ["What have they been teaching younger people recently?", "how to make traditional Welsh cakes", ["how to make traditional Welsh cakes", "how to speak Welsh", "how to write letters"]],
+   ["What does Margaret say is the secret of their friendship?", "They believe in each other and laugh at the same jokes.", ["They believe in each other and laugh at the same jokes.", "They never argue.", "They live in different towns."]],
+  ],
+  glossario=[["ever since", "desde então", "desde entonces", "from then until now"], ["ups and downs", "altos e baixos", "altibajos", "good and bad times"], ["care about", "importar-se com", "preocuparse por", "think someone is important"], ["pass on", "passar adiante, transmitir", "transmitir", "give knowledge to younger people"], ["silly", "bobo", "tonto", "funny in a childish way"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva sobre um amigo antigo ou um objeto que você tem há muito tempo (cerca de 100 palavras). Use verbos de estado com o present perfect simples (I've known, I've had, I've always liked) e pelo menos uma ação com have been + -ing.",
+   es="Escribe sobre un viejo amigo o un objeto que tienes desde hace mucho (unas 100 palabras). Usa verbos de estado con el present perfect simple (I've known, I've had, I've always liked) y al menos una acción con have been + -ing.",
+   en="Write about an old friend or an object you've had for a long time (about 100 words). Use state verbs with the present perfect simple (I've known, I've had, I've always liked) and at least one action with have been + -ing."),
+  min=90, usar=["I've known", "I've had", "since", "have been"],
+  modelo="I've known my best friend, Thiago, since we were six. We've been friends for over twenty years, and he's the person who understands me best. We've always liked the same music, and we've had the same terrible haircut at least twice! He moved to Porto Alegre in 2019, so we don't see each other very often. For the last year, we have been playing online games together every Friday night, and that has kept our friendship alive. I've had a photo of us on my desk since our school trip. It's old and a bit damaged, but I love it.",
+  dicas=dict(pt="I've known… since… · We've been friends for… · We've always liked… · I've had… since… · For the last year, we have been + -ing…", es="I've known… since… · We've been friends for… · We've always liked… · I've had… since… · For the last year, we have been + -ing…", en="I've known… since… · We've been friends for… · We've always liked… · I've had… since… · For the last year, we have been + -ing…"),
+ ),
+ ex=[
+  ["Who's that woman you were talking ___?", "to", ["to", "with of", "at"]],
+  ["I've ___ her since primary school.", "known", ["known", "been knowing", "knew"]],
+  ["You've ___ friends for a long time!", "been", ["been", "being", "had"]],
+  ["She's been living in Brazil for the ___ ten years.", "last", ["last", "latest", "past of"]],
+  ["Has she always ___ travelling?", "liked", ["liked", "been liking", "like"]],
+  ["She's wanted to live ___ since she was a child.", "abroad", ["abroad", "in abroad", "to abroad"]],
+  ["You've ___ that same jacket since school.", "had", ["had", "been having", "have"]],
+  ["I've had it ___ fifteen years.", "for", ["for", "since", "during"]],
+  ["How long have you ___ this car?", "had", ["had", "been having", "have"]],
+  ["It's been ___ a strange noise for a week.", "making", ["making", "doing", "make"]],
+  ["Maybe it's ___ for a new one?", "time", ["time", "hour", "moment of"]],
+  ["I've ___ it longer than I've known you!", "owned", ["owned", "been owning", "own"]],
+ ],
+ ex2=[
+  ["I've ___ the answer all along!", "known", ["known", "been knowing", "know"]],
+  ["How long have you ___ your dog?", "had", ["had", "been having", "have"]],
+  ["We've been ___ lunch, so we're not hungry.", "having", ["having", "had", "have"]],
+  ["She's always ___ chocolate.", "loved", ["loved", "been loving", "love"]],
+  ["This house has ___ to my family for a century.", "belonged", ["belonged", "been belonging", "belong"]],
+  ["I've never ___ in ghosts.", "believed", ["believed", "been believing", "believe"]],
+  ["They've been ___ problems with their internet for days.", "having", ["having", "had", "have"]],
+  ["He's ___ a teacher since 2015.", "been", ["been", "being", "had"]],
+ ],
+ falar=[
+  ["Who's that woman you were talking to?", "Quem é aquela mulher com quem você estava conversando?", "¿Quién es esa mujer con la que hablabas?"],
+  ["I've known her since primary school.", "Eu conheço ela desde o primário.", "La conozco desde primaria."],
+  ["You've been friends for a long time!", "Vocês são amigos há muito tempo!", "¡Sois amigos desde hace mucho!"],
+  ["She's been living in Brazil for the last ten years.", "Ela mora no Brasil há dez anos.", "Lleva los últimos diez años viviendo en Brasil."],
+  ["Has she always liked travelling?", "Ela sempre gostou de viajar?", "¿Siempre le ha gustado viajar?"],
+  ["She's wanted to live abroad since she was a child.", "Ela queria morar fora desde criança.", "Desde niña ha querido vivir en el extranjero."],
+  ["I've had it for fifteen years, and I love it.", "Tenho ela há quinze anos, e eu adoro.", "La tengo desde hace quince años y me encanta."],
+  ["How long have you had this car?", "Há quanto tempo você tem este carro?", "¿Cuánto tiempo hace que tienes este coche?"],
+  ["It's been making a strange noise for a week.", "Faz uma semana que ele está fazendo um barulho estranho.", "Lleva una semana haciendo un ruido raro."],
+  ["I've owned it longer than I've known you!", "Eu tenho ele há mais tempo do que conheço você!", "¡Lo tengo desde antes de conocerte!"],
+ ],
+ trans=[
+  ["neg", "I've known her for a long time.", ["I haven't known her for a long time.", "I have not known her for a long time."]],
+  ["perg", "You've had this car since 2010.", ["Have you had this car since 2010?"]],
+  ["sujeito", "I've known Carla since primary school.", ["He's known Carla since primary school.", "He has known Carla since primary school."], "He"],
+  ["corrigir", "I've been knowing her since school.", ["I've known her since school.", "I have known her since school."]],
+  ["corrigir", "I've been having this jacket for fifteen years.", ["I've had this jacket for fifteen years.", "I have had this jacket for fifteen years."]],
+  ["corrigir", "She's been wanting to live abroad since she was a child.", ["She's wanted to live abroad since she was a child.", "She has wanted to live abroad since she was a child."]],
+  ["corrigir", "We are friends since thirty years.", ["We've been friends for thirty years.", "We have been friends for thirty years."]],
+  ["completar", "(Eu conheço ela desde o primário) ___.", ["I've known her since primary school.", "I have known her since primary school."]],
+  ["completar", "(Há quanto tempo você tem este carro?) ___", ["How long have you had this car?"]],
+  ["completar", "(Somos amigos há trinta anos) ___.", ["We've been friends for thirty years.", "We have been friends for thirty years."]],
+ ],
+))
+
+ES = {
+ "Estou esperando há uma hora": "Llevo una hora esperando",
+ "Está chovendo desde hoje de manhã": "Está lloviendo desde esta mañana",
+ "Estamos trabalhando nisso há três meses": "Llevamos tres meses trabajando en esto",
+ "Há quanto tempo você está aprendendo inglês?": "¿Cuánto tiempo llevas aprendiendo inglés?",
+ "Faz semanas que eu não durmo bem": "Hace semanas que no duermo bien",
+ "Ela mora aqui desde setembro": "Vive aquí desde septiembre",
+ "O que você andou fazendo?": "¿Qué has estado haciendo?",
+ "Eu estava correndo": "He estado corriendo",
+ "Você estava chorando?": "¿Has estado llorando?",
+ "Já li três capítulos": "He leído tres capítulos",
+ "Estou lendo desde o almoço": "Llevo leyendo desde la comida",
+ "Quantas páginas você já escreveu?": "¿Cuántas páginas has escrito?",
+ "Eu conheço ela desde o primário": "La conozco desde primaria",
+ "Há quanto tempo você tem este carro?": "¿Cuánto tiempo hace que tienes este coche?",
+ "Somos amigos há trinta anos": "Somos amigos desde hace treinta años",
+}

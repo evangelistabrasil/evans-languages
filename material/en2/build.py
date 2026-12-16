@@ -45,12 +45,55 @@ UNIDADES = {
  38: dict(pt="Meio ambiente: might e will", es="Medio ambiente: might y will", en="The environment: might and will"),
  39: dict(pt="No trabalho: e-mails e telefonemas", es="En el trabajo: correos y llamadas", en="At work: emails and phone calls"),
  40: dict(pt="Revisão e prova do A2", es="Repaso y examen del A2", en="Review and A2 test"),
+ # B1
+ 41: dict(pt="Quem somos: os tempos presentes", es="Quiénes somos: los tiempos presentes", en="Who we are: present tenses"),
+ 42: dict(pt="Histórias: o passado perfeito", es="Historias: el pasado perfecto", en="Stories: the past perfect"),
+ 43: dict(pt="Memórias: used to e would", es="Recuerdos: used to y would", en="Memories: used to and would"),
+ 44: dict(pt="Planos e compromissos: o futuro", es="Planes y compromisos: el futuro", en="Plans and arrangements: the future"),
+ 45: dict(pt="Daqui a dez anos: o futuro contínuo e perfeito", es="Dentro de diez años: el futuro continuo y perfecto", en="In ten years' time: future continuous and perfect"),
+ 46: dict(pt="Há quanto tempo? present perfect contínuo", es="¿Cuánto tiempo llevas? present perfect continuo", en="How long have you been…? present perfect continuous"),
+ 47: dict(pt="Regras e conselhos no trabalho", es="Normas y consejos en el trabajo", en="Rules and advice at work"),
+ 48: dict(pt="Mistérios: must, might, can't", es="Misterios: must, might, can't", en="Mysteries: must, might, can't"),
+ 49: dict(pt="E se…? O segundo condicional", es="¿Y si…? El segundo condicional", en="What if…? The second conditional"),
+ 50: dict(pt="Decisões: condicionais, unless e in case", es="Decisiones: condicionales, unless e in case", en="Decisions: conditionals, unless and in case"),
+ 51: dict(pt="Mídia e produção: a voz passiva", es="Medios y producción: la voz pasiva", en="Media and production: the passive"),
+ 52: dict(pt="Serviços: have something done", es="Servicios: have something done", en="Services: have something done"),
+ 53: dict(pt="O que disseram? Discurso indireto", es="¿Qué dijeron? Estilo indirecto", en="What did they say? Reported speech"),
+ 54: dict(pt="Perguntas e pedidos indiretos", es="Preguntas y peticiones indirectas", en="Reported questions and requests"),
+ 55: dict(pt="Pessoas e lugares: orações relativas", es="Personas y lugares: oraciones de relativo", en="People and places: relative clauses"),
+ 56: dict(pt="Hábitos e mudanças: -ing e to", es="Hábitos y cambios: -ing y to", en="Habits and changes: -ing and to"),
+ 57: dict(pt="Escolhas: comparações", es="Elecciones: comparaciones", en="Choices: comparisons"),
+ 58: dict(pt="Trabalho em equipe: both, either, neither", es="Trabajo en equipo: both, either, neither", en="Teamwork: both, either, neither"),
+ 59: dict(pt="Desejos: I wish e If only", es="Deseos: I wish e If only", en="Wishes: I wish and If only"),
+ 60: dict(pt="Revisão e simulado do meio do B1", es="Repaso y simulacro de mitad del B1", en="Review and B1 mid-level test"),
+ 61: dict(pt="Sorte e azar: o terceiro condicional", es="Suerte y mala suerte: el tercer condicional", en="Luck: the third conditional"),
+ 62: dict(pt="Erros: should have, could have", es="Errores: should have, could have", en="Mistakes: should have, could have"),
+ 63: dict(pt="Relacionamentos: phrasal verbs", es="Relaciones: phrasal verbs", en="Relationships: phrasal verbs"),
+ 64: dict(pt="Comida e consumo: artigos e quantidades", es="Comida y consumo: artículos y cantidades", en="Food and consumption: articles and quantities"),
+ 65: dict(pt="Sentimentos: palavras com preposição", es="Sentimientos: palabras con preposición", en="Feelings: dependent prepositions"),
+ 66: dict(pt="Argumentos: although, however, despite", es="Argumentos: although, however, despite", en="Arguments: although, however, despite"),
+ 67: dict(pt="Tecnologia: finalidade e resultado", es="Tecnología: finalidad y resultado", en="Technology: purpose and result"),
+ 68: dict(pt="Viagens: perguntas indiretas e question tags", es="Viajes: preguntas indirectas y question tags", en="Travel: indirect questions and question tags"),
+ 69: dict(pt="Conversa: concordar e discordar", es="Conversación: estar de acuerdo o no", en="Conversation: agreeing and disagreeing"),
+ 70: dict(pt="Vida nova: be used to e get used to", es="Vida nueva: be used to y get used to", en="A new life: be used to and get used to"),
+ 71: dict(pt="Mudança de planos: was going to", es="Cambio de planes: was going to", en="Change of plans: was going to"),
+ 72: dict(pt="Liberdade: make, let, allow", es="Libertad: make, let, allow", en="Freedom: make, let, allow"),
+ 73: dict(pt="Contar histórias", es="Contar historias", en="Telling stories"),
+ 74: dict(pt="E-mails formais e informais", es="Correos formales e informales", en="Formal and informal emails"),
+ 75: dict(pt="Resenhas e relatórios", es="Reseñas e informes", en="Reviews and reports"),
+ 76: dict(pt="Saúde e estilo de vida", es="Salud y estilo de vida", en="Health and lifestyle"),
+ 77: dict(pt="Dinheiro e consumo", es="Dinero y consumo", en="Money and shopping"),
+ 78: dict(pt="Meio ambiente e sociedade", es="Medio ambiente y sociedad", en="The environment and society"),
+ 79: dict(pt="Estratégias para a prova B1", es="Estrategias para el examen B1", en="B1 exam strategies"),
+ 80: dict(pt="Revisão e prova do B1", es="Repaso y examen del B1", en="Review and B1 test"),
 }
 lic = {}
+ES_UNID = {}
 for f in sorted(glob.glob(os.path.join(AQUI, 'u[0-9][0-9][0-9][ab].py'))):
     sp = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
     u = int(os.path.basename(f)[1:4])
     for l in m.L: l['u'] = u; lic[l['id']] = l
+    ES_UNID.update(getattr(m, 'ES', {}))   # traduções para o espanhol das dicas da unidade
 # extras escritos na própria lição (unidades 2 em diante): cena2 = lista de falas
 for l in lic.values():
     if isinstance(l.get('cena2'), list):
@@ -97,6 +140,7 @@ for i in ids:
 # app em espanhol: versão em espanhol das dicas e frases em português dos exercícios (trad_es.py) → exEs / trEs
 sys.path.insert(0, AQUI)
 import trad_es
+trad_es.ES.update({k: v for k, v in ES_UNID.items() if k != v})
 for i in ids:
     exEs, trEs = trad_es.lesson_es(lic[i], trad_es.ES, trad_es.FRASES)
     for e in exEs.values(): assert e[1] in e[2] and len(set(e[2])) == len(e[2]), (i, e)

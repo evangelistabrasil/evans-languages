@@ -1,0 +1,630 @@
+# Evans Languages — inglês v2 · B1 · Unidade 43 "Memories: used to and would" · lições 421–425
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=421, tit="I used to have long hair", pt="used to: hábitos e estados do passado", es="used to: hábitos y estados del pasado", en="used to: past habits and states",
+ cenas=[dict(pt="Fotos antigas", es="Fotos antiguas", en="Old photos"), dict(pt="Tímido na escola", es="Tímido en el colegio", en="Shy at school")],
+ dlg=[
+  ["Leo", "Look at this old photo! Is that you?", "Olha esta foto antiga! É você?", "¡Mira esta foto antigua! ¿Eres tú?"],
+  ["Ana", "Yes, that's me at fifteen. I used to have really long hair.", "Sim, sou eu aos quinze. Eu tinha o cabelo bem comprido.", "Sí, soy yo con quince años. Antes tenía el pelo muy largo."],
+  ["Leo", "Wow! And you used to wear glasses too.", "Nossa! E você usava óculos também.", "¡Vaya! Y también llevabas gafas."],
+  ["Ana", "Yes, until I got contact lenses at eighteen.", "Sim, até colocar lentes de contato aos dezoito.", "Sí, hasta que me puse lentillas a los dieciocho."],
+  ["Leo", "Who's the boy next to you?", "Quem é o menino do seu lado?", "¿Quién es el chico que está a tu lado?"],
+  ["Ana", "That's Tom. He used to live next door, and we used to walk to school together.", "É o Tom. Ele morava na casa ao lado e a gente ia a pé junto para a escola.", "Es Tom. Vivía en la casa de al lado e íbamos andando juntos al colegio."],
+  ["Leo", "Are you still friends?", "Vocês ainda são amigos?", "¿Seguís siendo amigos?"],
+  ["Ana", "Yes! He moved to Canada, but we still talk every month.", "Sim! Ele se mudou para o Canadá, mas a gente ainda conversa todo mês.", "¡Sí! Se mudó a Canadá, pero seguimos hablando cada mes."],
+ ],
+ cena2=[
+  ["Leo", "I used to be really shy at school.", "Eu era muito tímido na escola.", "Yo era muy tímido en el colegio."],
+  ["Ana", "You? I can't believe it! You talk to everyone now.", "Você? Não acredito! Agora você fala com todo mundo.", "¿Tú? ¡No me lo creo! Ahora hablas con todo el mundo."],
+  ["Leo", "It's true. I used to hide in the library at break time.", "É verdade. Eu me escondia na biblioteca na hora do recreio.", "Es verdad. Me escondía en la biblioteca a la hora del recreo."],
+  ["Ana", "People change a lot, don't they?", "As pessoas mudam muito, né?", "La gente cambia mucho, ¿verdad?"],
+ ],
+ voc=[
+  ["used to", "costumava, (antes) + imperfeito", "solía, antes + imperfecto", "something was true or happened regularly in the past, but not now"],
+  ["old photo", "foto antiga", "foto antigua", "a picture taken a long time ago"],
+  ["long hair", "cabelo comprido", "pelo largo", "hair that is not short"],
+  ["wear glasses", "usar óculos", "llevar gafas", "have glasses on your eyes"],
+  ["contact lenses", "lentes de contato", "lentillas", "small plastic lenses you put on your eyes"],
+  ["at fifteen", "aos quinze anos", "con quince años", "when you were fifteen years old"],
+  ["next door", "na casa ao lado", "en la casa de al lado", "in the house next to yours"],
+  ["walk to school", "ir a pé para a escola", "ir andando al colegio", "go to school on foot"],
+  ["still", "ainda", "todavía, seguir + gerundio", "continuing until now"],
+  ["move (to)", "mudar-se (para)", "mudarse (a)", "go to live in a different place"],
+  ["shy", "tímido", "tímido", "nervous about talking to people"],
+  ["hide (hid)", "esconder-se", "esconderse", "go where people can't see you"],
+  ["break time", "recreio, intervalo", "recreo", "the short free time between classes"],
+  ["I can't believe it!", "Não acredito!", "¡No me lo creo!", "that's very surprising"],
+  ["change", "mudar", "cambiar", "become different"],
+  ["talk to everyone", "falar com todo mundo", "hablar con todo el mundo", "be very sociable"],
+ ],
+ gram=dict(
+  pt="<b>used to + verbo na forma base</b><br>• Fala de hábitos e estados do passado que <b>não são mais verdade</b>.<br>• <i>I <b>used to have</b> long hair.</i> (agora o cabelo é curto)<br>• <i>We <b>used to walk</b> to school together.</i> (não fazemos mais isso)" + HR +
+     "<b>Forma</b>: igual para todas as pessoas: <i>I / you / he / she / we / they <b>used to</b> live…</i><br>• Pronúncia: /ˈjuːstə/ — o <i>d</i> quase não se ouve.<br>• Em português, quase sempre usamos o <b>pretérito imperfeito</b>: <i>eu tinha, ele morava, a gente ia</i>." + HR +
+     "<b>Hábitos (ações repetidas)</b>: <i>I used to hide in the library.</i><br><b>Estados</b>: <i>I used to be shy. · He used to live next door. · I used to love cartoons.</i>" + HR +
+     "<b>Atenção</b><br>• <i>used to</i> só existe no passado: ✘ <i>I use to get up early</i> → ✔ <i>I <b>usually</b> get up early.</i><br>• Depois de <i>used to</i> vem a forma base: ✘ <i>used to living</i> · ✘ <i>used to lived</i> → ✔ <i>used to <b>live</b></i><br>• <i>be used to + -ing</i> (estar acostumado) é outra coisa — vamos ver na Unidade 70.",
+  es="<b>used to + verbo en forma base</b><br>• Habla de hábitos y estados del pasado que <b>ya no son verdad</b>.<br>• <i>I <b>used to have</b> long hair.</i> (ahora lo tengo corto)<br>• <i>We <b>used to walk</b> to school together.</i> (ya no lo hacemos)" + HR +
+     "<b>Forma</b>: igual para todas las personas: <i>I / you / he / she / we / they <b>used to</b> live…</i><br>• Pronunciación: /ˈjuːstə/ — la <i>d</i> casi no se oye.<br>• En español solemos usar el <b>pretérito imperfecto</b> o <b>soler</b>: <i>tenía, vivía, solíamos ir</i>." + HR +
+     "<b>Hábitos (acciones repetidas)</b>: <i>I used to hide in the library.</i><br><b>Estados</b>: <i>I used to be shy. · He used to live next door. · I used to love cartoons.</i>" + HR +
+     "<b>Ojo</b><br>• <i>used to</i> solo existe en pasado: ✘ <i>I use to get up early</i> → ✔ <i>I <b>usually</b> get up early.</i><br>• Después de <i>used to</i> va la forma base: ✘ <i>used to living</i> · ✘ <i>used to lived</i> → ✔ <i>used to <b>live</b></i><br>• <i>be used to + -ing</i> (estar acostumbrado) es otra cosa — lo veremos en la Unidad 70.",
+  en="<b>used to + base form</b> — past habits and states that are not true now: <i>I used to have long hair. We used to walk to school.</i>" + HR +
+     "Same form for all persons · pronounced /ˈjuːstə/" + HR +
+     "Habits: <i>I used to hide in the library.</i> · States: <i>I used to be shy. He used to live next door.</i>" + HR +
+     "✘ <i>I use to get up early</i> (present) → <i>I usually get up early.</i> · ✘ <i>used to living / used to lived</i>",
+ ),
+ leitura=dict(
+  tit="Life before smartphones",
+  texto="Not so long ago, life without a smartphone was completely normal. So how did people manage?\nFirst of all, people used to remember phone numbers. Most teenagers knew the numbers of all their friends by heart, and families used to keep a small book with everyone's addresses next to the phone in the hall.\nWhen people travelled, they used to carry paper maps. Drivers often got lost, and passengers used to argue about which way to go. If you wanted to meet friends, you had to agree on a time and a place in advance. Then you used to wait — sometimes for half an hour — without knowing if they were coming at all.\nPhotos were different too. People used to take a film with only 24 or 36 pictures on holiday, and they had to wait a week to see the results. Half of the photos were usually blurry!\nAnd music? Teenagers used to record their favourite songs from the radio onto cassettes. They used to sit next to the radio for hours, ready to press the button at exactly the right moment.\n\"I don't miss the maps,\" says Carol, 58. \"But I miss the surprise of opening an envelope of holiday photos. Everything used to be slower, and that wasn't always a bad thing.\"",
+  perguntas=[
+   ["Where did families use to keep their book of addresses?", "next to the phone in the hall", ["next to the phone in the hall", "in the car", "in the kitchen drawer"]],
+   ["What did passengers use to argue about?", "which way to go", ["which way to go", "the music in the car", "where to eat"]],
+   ["How long did people have to wait to see their holiday photos?", "a week", ["a week", "a day", "a month"]],
+   ["How did teenagers use to get their favourite songs?", "They recorded them from the radio.", ["They recorded them from the radio.", "They bought them online.", "They borrowed them from friends."]],
+   ["What does Carol miss?", "the surprise of opening holiday photos", ["the surprise of opening holiday photos", "paper maps", "waiting for her friends"]],
+  ],
+  glossario=[["manage", "dar um jeito, conseguir", "arreglárselas", "succeed in doing something difficult"], ["by heart", "de cor", "de memoria", "from memory"], ["in advance", "com antecedência", "con antelación", "before the time"], ["blurry", "borrado, tremido", "borroso", "not clear"], ["envelope", "envelope", "sobre", "a paper cover for letters or photos"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Descreva como você era há dez anos (cerca de 100 palavras): aparência, hábitos, gostos e amigos. Use used to pelo menos 4 vezes e compare com hoje.",
+   es="Describe cómo eras hace diez años (unas 100 palabras): aspecto, hábitos, gustos y amigos. Usa used to al menos 4 veces y compáralo con ahora.",
+   en="Describe yourself ten years ago (about 100 words): your appearance, habits, likes and friends. Use used to at least 4 times and compare with today."),
+  min=90, usar=["I used to be", "We used to", "used to have", "but now"],
+  modelo="Ten years ago, my life was very different. I used to be a very quiet child, and I used to spend hours drawing in my bedroom. I used to have short hair and big glasses, and I loved cartoons. My best friend was my neighbour, Rafael. We used to ride our bikes in the street after school, and on Saturdays we used to play football in the park until it got dark. I also used to hate vegetables, especially broccoli, but now I eat them every day. Today I'm more confident and I work in an office, but I still draw when I have time.",
+  dicas=dict(pt="Ten years ago, … · I used to be… · I used to have… · We used to… · I used to love / hate…, but now… · Today I…", es="Ten years ago, … · I used to be… · I used to have… · We used to… · I used to love / hate…, but now… · Today I…", en="Ten years ago, … · I used to be… · I used to have… · We used to… · I used to love / hate…, but now… · Today I…"),
+ ),
+ ex=[
+  ["I ___ to have really long hair.", "used", ["used", "use", "using"]],
+  ["You used to ___ glasses too.", "wear", ["wear", "wearing", "wore"]],
+  ["I got contact lenses ___ eighteen.", "at", ["at", "in", "with"]],
+  ["Who's the boy ___ to you?", "next", ["next", "by", "along"]],
+  ["He used to live next ___.", "door", ["door", "house", "home"]],
+  ["We used to walk ___ school together.", "to", ["to", "at", "in"]],
+  ["Are you ___ friends? — Yes, we are!", "still", ["still", "yet", "already"]],
+  ["He ___ to Canada two years ago.", "moved", ["moved", "used to move", "moves"]],
+  ["We still talk every ___.", "month", ["month", "monthly", "months"]],
+  ["I used to be really ___ at school.", "shy", ["shy", "shyness", "shily"]],
+  ["I used to ___ in the library at break time.", "hide", ["hide", "hid", "hiding"]],
+  ["People change a lot, ___ they?", "don't", ["don't", "aren't", "doesn't"]],
+ ],
+ ex2=[
+  ["When I was a child, I ___ to love cartoons.", "used", ["used", "use", "was used"]],
+  ["My grandfather used to ___ a farmer.", "be", ["be", "being", "was"]],
+  ["They used to ___ in a small flat.", "live", ["live", "living", "lived"]],
+  ["These days I ___ get up at seven.", "usually", ["usually", "use to", "used to"]],
+  ["She used to ___ the piano, but she stopped.", "play", ["play", "playing", "played"]],
+  ["We used ___ on holiday to the same beach every year.", "to go", ["to go", "going", "go"]],
+  ["Before GPS, drivers ___ to carry paper maps.", "used", ["used", "use", "were used"]],
+  ["My hair ___ to be black. Now it's grey.", "used", ["used", "uses", "was used"]],
+ ],
+ falar=[
+  ["Look at this old photo! Is that you?", "Olha esta foto antiga! É você?", "¡Mira esta foto antigua! ¿Eres tú?"],
+  ["I used to have really long hair.", "Eu tinha o cabelo bem comprido.", "Antes tenía el pelo muy largo."],
+  ["And you used to wear glasses too.", "E você usava óculos também.", "Y también llevabas gafas."],
+  ["He used to live next door.", "Ele morava na casa ao lado.", "Vivía en la casa de al lado."],
+  ["We used to walk to school together.", "A gente ia a pé junto para a escola.", "Íbamos andando juntos al colegio."],
+  ["He moved to Canada, but we still talk every month.", "Ele se mudou para o Canadá, mas a gente ainda conversa todo mês.", "Se mudó a Canadá, pero seguimos hablando cada mes."],
+  ["I used to be really shy at school.", "Eu era muito tímido na escola.", "Yo era muy tímido en el colegio."],
+  ["You talk to everyone now.", "Agora você fala com todo mundo.", "Ahora hablas con todo el mundo."],
+  ["I used to hide in the library at break time.", "Eu me escondia na biblioteca na hora do recreio.", "Me escondía en la biblioteca a la hora del recreo."],
+  ["People change a lot, don't they?", "As pessoas mudam muito, né?", "La gente cambia mucho, ¿verdad?"],
+ ],
+ trans=[
+  ["sujeito", "I used to have long hair.", ["She used to have long hair."], "She"],
+  ["sujeito", "We used to walk to school together.", ["They used to walk to school together."], "They"],
+  ["corrigir", "I use to have long hair when I was fifteen.", ["I used to have long hair when I was fifteen."]],
+  ["corrigir", "He used to living next door.", ["He used to live next door."]],
+  ["corrigir", "I use to get up at seven every day now.", ["I usually get up at seven every day now."]],
+  ["corrigir", "She used to wore glasses.", ["She used to wear glasses."]],
+  ["corrigir", "They used to lives in Canada.", ["They used to live in Canada."]],
+  ["completar", "(Eu era muito tímido na escola) ___.", ["I used to be very shy at school.", "I used to be really shy at school.", "I was very shy at school."]],
+  ["completar", "(Ele morava na casa ao lado) ___.", ["He used to live next door.", "He lived next door."]],
+  ["completar", "(A gente ia junto para a escola) ___.", ["We used to go to school together.", "We used to walk to school together.", "We went to school together."]],
+ ],
+))
+
+L.append(dict(
+ id=422, tit="Did you use to play basketball?", pt="didn't use to e Did you use to…?", es="didn't use to y Did you use to…?", en="Negatives and questions with used to",
+ cenas=[dict(pt="O reencontro da turma", es="La reunión de antiguos alumnos", en="The school reunion"), dict(pt="Na saída", es="A la salida", en="On the way out")],
+ dlg=[
+  ["Paula", "Rob! I haven't seen you since we left school! You look so different.", "Rob! Não te vejo desde que a gente saiu da escola! Você está tão diferente.", "¡Rob! ¡No te veo desde que salimos del colegio! Estás muy cambiado."],
+  ["Rob", "Paula! Well, I didn't use to have a beard.", "Paula! Bom, eu não tinha barba.", "¡Paula! Bueno, antes no tenía barba."],
+  ["Paula", "Did you use to play basketball? I remember you were always in the gym.", "Você jogava basquete? Eu lembro que você vivia no ginásio.", "¿Jugabas al baloncesto? Recuerdo que siempre estabas en el gimnasio."],
+  ["Rob", "No, I didn't. I used to play volleyball. I was terrible at basketball!", "Não. Eu jogava vôlei. Eu era péssimo no basquete!", "No. Jugaba al voleibol. ¡Era malísimo al baloncesto!"],
+  ["Paula", "And did you use to like Mr Harris, the maths teacher?", "E você gostava do Sr. Harris, o professor de matemática?", "¿Y te caía bien el señor Harris, el profe de mates?"],
+  ["Rob", "Not at first. He never used to smile! But he was a good teacher.", "No começo não. Ele nunca sorria! Mas era um bom professor.", "Al principio no. ¡Nunca sonreía! Pero era un buen profesor."],
+  ["Paula", "Where did you use to sit? At the back, I think.", "Onde você sentava? No fundo, eu acho.", "¿Dónde te sentabas? Al fondo, creo."],
+  ["Rob", "Of course. And you used to sit at the front and answer every question.", "Claro. E você sentava na frente e respondia todas as perguntas.", "Claro. Y tú te sentabas delante y contestabas todas las preguntas."],
+ ],
+ cena2=[
+  ["Paula", "Did we use to have this much fun at school?", "A gente se divertia assim na escola?", "¿Nos divertíamos tanto en el colegio?"],
+  ["Rob", "I don't think so. We didn't use to talk much.", "Acho que não. A gente não conversava muito.", "Creo que no. No solíamos hablar mucho."],
+  ["Paula", "Let's not wait another twenty years, then.", "Então não vamos esperar mais vinte anos.", "Pues no esperemos otros veinte años."],
+  ["Rob", "Deal. Let's meet for coffee next week.", "Combinado. Vamos tomar um café semana que vem.", "Trato hecho. Quedemos para un café la semana que viene."],
+ ],
+ voc=[
+  ["didn't use to", "não costumava, não + imperfeito", "no solía", "it wasn't true or didn't happen in the past"],
+  ["Did you use to…?", "Você costumava…?", "¿Solías…?", "asking about past habits"],
+  ["never used to", "nunca (costumava)", "nunca solía", "didn't ever do it in the past"],
+  ["look different", "estar diferente", "estar cambiado", "have a changed appearance"],
+  ["beard", "barba", "barba", "hair that grows on a man's chin"],
+  ["gym", "ginásio, academia", "gimnasio", "a room or building for sport"],
+  ["be terrible at", "ser péssimo em", "ser malísimo en", "do something very badly"],
+  ["maths teacher", "professor de matemática", "profesor de matemáticas", "a person who teaches maths"],
+  ["smile", "sorrir", "sonreír", "make a happy face"],
+  ["at the back", "no fundo", "al fondo", "in the last rows"],
+  ["at the front", "na frente", "delante", "in the first rows"],
+  ["answer a question", "responder uma pergunta", "contestar una pregunta", "say or write a reply"],
+  ["have fun", "divertir-se", "divertirse", "enjoy yourself"],
+  ["this much", "tanto assim", "tanto", "so much, as much as now"],
+  ["Deal.", "Combinado.", "Trato hecho.", "I agree"],
+  ["reunion", "reencontro", "reencuentro", "a meeting of people who haven't met for a long time"],
+ ],
+ gram=dict(
+  pt="<b>Negativa: didn't use to</b><br>• <i>I <b>didn't use to</b> have a beard.</i> (sem <i>d</i>: depois de <i>did</i> o verbo volta à forma base)<br>• Também é muito comum: <i>He <b>never used to</b> smile.</i>" + HR +
+     "<b>Pergunta: Did … use to …?</b><br>• <i><b>Did</b> you <b>use to</b> play basketball?</i> — <i>Yes, I <b>did</b>. / No, I <b>didn't</b>.</i><br>• Com palavra interrogativa: <i><b>Where did</b> you <b>use to</b> sit? · <b>What did</b> you <b>use to</b> do after school?</i>" + HR +
+     "<b>Resumo</b><br>• ✔ <i>I used to…</i> · ✔ <i>I didn't use to…</i> · ✔ <i>Did you use to…?</i><br>• Na prova, evite <i>didn't used to</i> e <i>Did you used to</i> — são considerados erro." + HR +
+     "<b>Dica</b>: em português dizemos <i>\"você jogava…?\"</i> ou <i>\"você costumava…?\"</i>. Em inglês, <i>Did you use to…?</i> soa natural na conversa.",
+  es="<b>Negativa: didn't use to</b><br>• <i>I <b>didn't use to</b> have a beard.</i> (sin <i>d</i>: después de <i>did</i> el verbo vuelve a la forma base)<br>• También es muy común: <i>He <b>never used to</b> smile.</i>" + HR +
+     "<b>Pregunta: Did … use to …?</b><br>• <i><b>Did</b> you <b>use to</b> play basketball?</i> — <i>Yes, I <b>did</b>. / No, I <b>didn't</b>.</i><br>• Con palabra interrogativa: <i><b>Where did</b> you <b>use to</b> sit? · <b>What did</b> you <b>use to</b> do after school?</i>" + HR +
+     "<b>Resumen</b><br>• ✔ <i>I used to…</i> · ✔ <i>I didn't use to…</i> · ✔ <i>Did you use to…?</i><br>• En el examen, evita <i>didn't used to</i> y <i>Did you used to</i> — se consideran error." + HR +
+     "<b>Consejo</b>: en español decimos <i>\"¿jugabas…?\"</i> o <i>\"¿solías…?\"</i>. En inglés, <i>Did you use to…?</i> suena natural en la conversación.",
+  en="<b>Negative</b>: <i>I didn't use to have a beard.</i> · <i>He never used to smile.</i>" + HR +
+     "<b>Question</b>: <i>Did you use to play basketball? — Yes, I did. / No, I didn't.</i> · <i>Where did you use to sit?</i>" + HR +
+     "After <i>did / didn't</i> → <b>use to</b> (no <i>d</i>). Avoid <i>didn't used to</i> in exams.",
+ ),
+ leitura=dict(
+  tit="Were schools stricter in the past?",
+  texto="Margaret Lowe, 74, taught at the same primary school for forty years. We asked her how school life has changed.\nDid children use to behave better?\n\"Not really. Children are children! But we didn't use to have so many distractions. There were no phones, so pupils used to pay attention for longer.\"\nWere teachers stricter?\n\"Much stricter. When I started, pupils used to stand up when a teacher came into the room, and they never used to call us by our first names. Some of my colleagues used to shout a lot. I didn't use to shout — I just used to look at the class in silence until they were quiet. It always worked!\"\nWhat did children use to do at break time?\n\"They used to play outside in all weathers. We didn't use to worry about a bit of rain or a few cuts on their knees. Now there are more rules about safety, which is probably a good thing.\"\nDid you use to give a lot of homework?\n\"A little every day. I used to say that ten minutes of reading at home was worth more than an hour of copying from the board.\"\nWhat do you miss most?\n\"The children's faces when they finally understood something difficult. You never forget that.\"",
+  perguntas=[
+   ["How long did Margaret teach at the same school?", "forty years", ["forty years", "seventy-four years", "ten years"]],
+   ["Why did pupils use to pay attention for longer?", "There were no phones.", ["There were no phones.", "The teachers shouted.", "The lessons were shorter."]],
+   ["What did Margaret use to do when the class was noisy?", "She looked at them in silence.", ["She looked at them in silence.", "She shouted at them.", "She gave them more homework."]],
+   ["What did children use to do at break time?", "play outside in all weathers", ["play outside in all weathers", "stay in the classroom when it rained", "read in the library"]],
+   ["What does Margaret miss most?", "the children's faces when they understood something", ["the children's faces when they understood something", "the quiet classrooms", "giving homework"]],
+  ],
+  glossario=[["behave", "comportar-se", "portarse", "act in a good or bad way"], ["distraction", "distração", "distracción", "something that takes your attention away"], ["pupil", "aluno (de escola)", "alumno", "a child at school"], ["in all weathers", "faça chuva ou faça sol", "con cualquier tiempo", "when it's hot, cold, wet or dry"], ["be worth", "valer", "valer", "have a certain value"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um e-mail (cerca de 100 palavras) para um colega da escola que você não vê há anos. Faça perguntas sobre o passado e conte coisas que vocês faziam ou não faziam. Use didn't use to, Did you use to… e never used to.",
+   es="Escribe un correo (unas 100 palabras) a un compañero del colegio al que no ves desde hace años. Haz preguntas sobre el pasado y cuenta cosas que hacíais o no hacíais. Usa didn't use to, Did you use to… y never used to.",
+   en="Write an email (about 100 words) to an old school friend you haven't seen for years. Ask about the past and mention things you did or didn't use to do. Use didn't use to, Did you use to… and never used to."),
+  min=90, usar=["Did you use to", "didn't use to", "never used to", "Do you remember"],
+  modelo="Hi Lucas,\nI found your name online and I wanted to say hello! Do you remember our class with Mrs Pereira? We used to sit together at the back, and we never used to do our homework on time. Did you use to get into trouble at home because of it? I certainly did! I didn't use to like school much, but now I'm a teacher myself, which is funny. Did you use to play the guitar? I'm sure you had one in your bedroom. I'd love to hear what you're doing now. Are you still living in Recife?\nWrite soon,\nMarina",
+  dicas=dict(pt="Do you remember…? · We used to… · We never used to… · Did you use to…? · I didn't use to…, but now… · Write soon,", es="Do you remember…? · We used to… · We never used to… · Did you use to…? · I didn't use to…, but now… · Write soon,", en="Do you remember…? · We used to… · We never used to… · Did you use to…? · I didn't use to…, but now… · Write soon,"),
+ ),
+ ex=[
+  ["I haven't seen you ___ we left school!", "since", ["since", "for", "from"]],
+  ["You look so ___.", "different", ["different", "differently", "difference"]],
+  ["I didn't ___ to have a beard.", "use", ["use", "used", "using"]],
+  ["___ you use to play basketball?", "Did", ["Did", "Do", "Were"]],
+  ["No, I ___. I used to play volleyball.", "didn't", ["didn't", "don't", "wasn't"]],
+  ["I was terrible ___ basketball!", "at", ["at", "in", "on"]],
+  ["He never ___ to smile!", "used", ["used", "use", "uses"]],
+  ["Where did you use to ___?", "sit", ["sit", "sat", "sitting"]],
+  ["You used to sit at the ___ and answer every question.", "front", ["front", "first", "forward"]],
+  ["Did we use to have this ___ fun at school?", "much", ["much", "many", "lot"]],
+  ["We didn't use to ___ much.", "talk", ["talk", "talked", "talking"]],
+  ["Let's meet ___ coffee next week.", "for", ["for", "to", "at"]],
+ ],
+ ex2=[
+  ["My parents ___ use to let me go out at night.", "didn't", ["didn't", "weren't", "don't"]],
+  ["Did your school ___ to have a uniform?", "use", ["use", "used", "uses"]],
+  ["What did you use to ___ after school?", "do", ["do", "did", "doing"]],
+  ["Did you use to walk to school? — Yes, I ___.", "did", ["did", "used", "was"]],
+  ["She ___ used to eat vegetables. She hated them!", "never", ["never", "didn't", "not"]],
+  ["We didn't use to ___ a car.", "have", ["have", "had", "having"]],
+  ["___ did you use to live? — In Belo Horizonte.", "Where", ["Where", "What", "Who"]],
+  ["He didn't use to ___ so serious.", "be", ["be", "being", "was"]],
+ ],
+ falar=[
+  ["Rob! You look so different!", "Rob! Você está tão diferente!", "¡Rob! ¡Estás muy cambiado!"],
+  ["I didn't use to have a beard.", "Eu não tinha barba.", "Antes no tenía barba."],
+  ["Did you use to play basketball?", "Você jogava basquete?", "¿Jugabas al baloncesto?"],
+  ["No, I didn't. I used to play volleyball.", "Não. Eu jogava vôlei.", "No. Jugaba al voleibol."],
+  ["Did you use to like the maths teacher?", "Você gostava do professor de matemática?", "¿Te caía bien el profe de mates?"],
+  ["He never used to smile!", "Ele nunca sorria!", "¡Nunca sonreía!"],
+  ["Where did you use to sit?", "Onde você sentava?", "¿Dónde te sentabas?"],
+  ["You used to sit at the front and answer every question.", "Você sentava na frente e respondia todas as perguntas.", "Te sentabas delante y contestabas todas las preguntas."],
+  ["We didn't use to talk much.", "A gente não conversava muito.", "No solíamos hablar mucho."],
+  ["Deal. Let's meet for coffee next week.", "Combinado. Vamos tomar um café semana que vem.", "Trato hecho. Quedemos para un café la semana que viene."],
+ ],
+ trans=[
+  ["neg", "He used to wear a uniform.", ["He didn't use to wear a uniform.", "He did not use to wear a uniform."]],
+  ["neg", "We used to talk a lot.", ["We didn't use to talk a lot.", "We did not use to talk a lot."]],
+  ["perg", "You used to play basketball.", ["Did you use to play basketball?"]],
+  ["perg", "She used to sit at the front.", ["Did she use to sit at the front?"]],
+  ["corrigir", "Did you used to like school?", ["Did you use to like school?"]],
+  ["corrigir", "I didn't used to have a car.", ["I didn't use to have a car."]],
+  ["corrigir", "Where you used to sit?", ["Where did you use to sit?"]],
+  ["completar", "(Ele nunca sorria) ___.", ["He never used to smile.", "He never smiled."]],
+  ["completar", "(Você jogava vôlei?) ___", ["Did you use to play volleyball?", "Did you play volleyball?"]],
+  ["completar", "(A gente não conversava muito) ___.", ["We didn't use to talk much.", "We didn't talk much.", "We did not use to talk much."]],
+ ],
+))
+
+L.append(dict(
+ id=423, tit="Every summer we would go to the farm", pt="would para hábitos do passado", es="would para hábitos del pasado", en="would for past habits",
+ cenas=[dict(pt="As férias do vovô", es="Las vacaciones del abuelo", en="Grandpa's holidays"), dict(pt="Histórias de fantasma", es="Historias de fantasmas", en="Ghost stories")],
+ dlg=[
+  ["Lily", "Grandpa, what were your summer holidays like when you were little?", "Vô, como eram as suas férias de verão quando você era pequeno?", "Abuelo, ¿cómo eran tus vacaciones de verano cuando eras pequeño?"],
+  ["Grandpa", "Every summer, we would go to my uncle's farm in the mountains.", "Todo verão, a gente ia para a fazenda do meu tio nas montanhas.", "Todos los veranos íbamos a la granja de mi tío en la montaña."],
+  ["Lily", "What would you do there all day?", "E o que vocês faziam lá o dia todo?", "¿Y qué hacíais allí todo el día?"],
+  ["Grandpa", "We'd get up at five and help with the cows. Then we'd have a huge breakfast.", "A gente acordava às cinco e ajudava com as vacas. Depois tomava um café da manhã enorme.", "Nos levantábamos a las cinco y ayudábamos con las vacas. Luego desayunábamos muchísimo."],
+  ["Lily", "At five? I would hate that!", "Às cinco? Eu ia odiar isso!", "¿A las cinco? ¡Yo lo odiaría!"],
+  ["Grandpa", "We didn't mind. In the afternoons, we'd swim in the river until dinner.", "A gente não se importava. À tarde, nadávamos no rio até a hora do jantar.", "No nos importaba. Por las tardes nadábamos en el río hasta la cena."],
+  ["Lily", "Didn't you have a TV?", "Vocês não tinham TV?", "¿No teníais tele?"],
+  ["Grandpa", "No, there wasn't one. At night my aunt would tell us ghost stories by the fire.", "Não, não tinha. À noite, a minha tia contava histórias de fantasma perto da lareira.", "No, no había. Por la noche mi tía nos contaba historias de fantasmas junto al fuego."],
+ ],
+ cena2=[
+  ["Lily", "Were you scared of the stories?", "Você tinha medo das histórias?", "¿Te daban miedo las historias?"],
+  ["Grandpa", "Terrified! My cousin and I would hide under the blankets.", "Morria de medo! Eu e o meu primo nos escondíamos debaixo dos cobertores.", "¡Muchísimo! Mi primo y yo nos escondíamos debajo de las mantas."],
+  ["Lily", "Can we go to a farm next summer?", "A gente pode ir para uma fazenda no próximo verão?", "¿Podemos ir a una granja el verano que viene?"],
+  ["Grandpa", "Only if you get up at five!", "Só se você acordar às cinco!", "¡Solo si te levantas a las cinco!"],
+ ],
+ voc=[
+  ["would ('d)", "(hábito no passado) + imperfeito", "imperfecto (hábito pasado)", "used for actions we repeated in the past"],
+  ["when you were little", "quando você era pequeno", "cuando eras pequeño", "when you were a child"],
+  ["summer holidays", "férias de verão", "vacaciones de verano", "the long break from school in summer"],
+  ["farm", "fazenda, sítio", "granja", "land where people grow food or keep animals"],
+  ["in the mountains", "nas montanhas", "en la montaña", "in a high area of land"],
+  ["get up", "levantar-se", "levantarse", "get out of bed"],
+  ["cow", "vaca", "vaca", "a large farm animal that gives milk"],
+  ["huge", "enorme", "enorme", "very big"],
+  ["I would hate that!", "Eu ia odiar isso!", "¡Yo lo odiaría!", "imagining something you wouldn't like"],
+  ["not mind", "não se importar", "no importar", "not be unhappy about something"],
+  ["river", "rio", "río", "a long natural flow of water"],
+  ["ghost story", "história de fantasma", "historia de fantasmas", "a scary story about dead people"],
+  ["by the fire", "perto da lareira, ao pé do fogo", "junto al fuego", "next to a fire"],
+  ["scared of", "com medo de", "con miedo de", "afraid of"],
+  ["terrified", "apavorado", "aterrorizado", "extremely scared"],
+  ["cousin", "primo, prima", "primo, prima", "the child of your uncle or aunt"],
+ ],
+ gram=dict(
+  pt="<b>would + verbo: ações repetidas no passado</b><br>• <i>Every summer, we <b>would go</b> to the farm.</i><br>• <i>We<b>'d get up</b> at five and help with the cows.</i><br>• É muito usado para contar lembranças, com um tom nostálgico. Em português: <i>a gente ia, acordava, nadava…</i>" + HR +
+     "<b>Só para ações, não para estados</b><br>• ✔ <i>We <b>would swim</b> in the river.</i> (ação)<br>• ✘ <i>We would have a dog.</i> → ✔ <i>We <b>used to have</b> a dog.</i> / <i>We <b>had</b> a dog.</i><br>• Verbos de estado (<i>be, have, live, like, love, know</i>) ficam com <i>used to</i> ou passado simples." + HR +
+     "<b>Como usar bem</b><br>• Primeiro situe o tempo: <i>Every summer… · When I was little… · On Sundays…</i><br>• Depois continue com <i>would / 'd</i>: <i>We'd get up… then we'd have…</i>" + HR +
+     "<b>Atenção</b>: <i>would</i> também é condicional: <i>I <b>would</b> hate that!</i> (eu ia odiar — situação imaginária). O contexto mostra a diferença.",
+  es="<b>would + verbo: acciones repetidas en el pasado</b><br>• <i>Every summer, we <b>would go</b> to the farm.</i><br>• <i>We<b>'d get up</b> at five and help with the cows.</i><br>• Se usa mucho para contar recuerdos, con un tono nostálgico. En español: <i>íbamos, nos levantábamos, nadábamos…</i>" + HR +
+     "<b>Solo para acciones, no para estados</b><br>• ✔ <i>We <b>would swim</b> in the river.</i> (acción)<br>• ✘ <i>We would have a dog.</i> → ✔ <i>We <b>used to have</b> a dog.</i> / <i>We <b>had</b> a dog.</i><br>• Los verbos de estado (<i>be, have, live, like, love, know</i>) van con <i>used to</i> o pasado simple." + HR +
+     "<b>Cómo usarlo bien</b><br>• Primero sitúa el tiempo: <i>Every summer… · When I was little… · On Sundays…</i><br>• Después sigue con <i>would / 'd</i>: <i>We'd get up… then we'd have…</i>" + HR +
+     "<b>Ojo</b>: <i>would</i> también es condicional: <i>I <b>would</b> hate that!</i> (lo odiaría — situación imaginaria). El contexto marca la diferencia.",
+  en="<b>would + base form</b> — repeated actions in the past, often in nostalgic stories: <i>Every summer, we'd go to the farm. We'd get up at five.</i>" + HR +
+     "Actions only, not states: ✘ <i>We would have a dog</i> → <i>We used to have / had a dog.</i>" + HR +
+     "Set the time first (<i>Every summer…, When I was little…</i>), then continue with <i>would / 'd</i>." + HR +
+     "Don't confuse it with the conditional: <i>I would hate that!</i>",
+ ),
+ leitura=dict(
+  tit="Sundays at Nonna's",
+  texto="When I was a child, Sunday was the most important day of the week. Every Sunday morning, my parents would wake us up early, and we'd drive for an hour to my grandmother's house in a small village near the coast.\nNonna — that's what we used to call her — lived in an old yellow house with a lemon tree in the garden. As soon as we arrived, she would hug us so tightly that we couldn't breathe. Then she'd send us into the garden to pick lemons while she finished the lunch.\nLunch would always start at one o'clock and finish at about five. There used to be at least fifteen people at the table: uncles, aunts, cousins and neighbours. The adults would talk loudly about football and politics, and we children would hide under the table and tie their shoelaces together.\nAfter lunch, my grandfather would fall asleep in his armchair with the newspaper on his face, and Nonna would teach me to make pasta by hand. My hands were always covered in flour.\nNonna died many years ago, and the yellow house belongs to another family now. But every time I smell lemons, I'm eight years old again, sitting under that noisy table.",
+  perguntas=[
+   ["How long was the drive to Nonna's house?", "an hour", ["an hour", "fifteen minutes", "five hours"]],
+   ["What would Nonna do as soon as they arrived?", "hug them very tightly", ["hug them very tightly", "give them lunch", "send them to bed"]],
+   ["How long would Sunday lunch last?", "about four hours", ["about four hours", "one hour", "all day"]],
+   ["What would the children do under the table?", "tie the adults' shoelaces together", ["tie the adults' shoelaces together", "eat lemons", "read the newspaper"]],
+   ["What brings the writer's memories back?", "the smell of lemons", ["the smell of lemons", "the taste of pasta", "the sound of football"]],
+  ],
+  glossario=[["hug", "abraçar", "abrazar", "put your arms around someone"], ["tightly", "com força, apertado", "con fuerza", "firmly, very close"], ["shoelace", "cadarço", "cordón", "the string you use to tie your shoes"], ["armchair", "poltrona", "sillón", "a comfortable chair with arms"], ["flour", "farinha", "harina", "white powder used to make bread and pasta"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Descreva um dia típico das férias ou dos fins de semana da sua infância (cerca de 100 palavras). Comece situando o tempo e use would / 'd pelo menos 3 vezes para as ações e used to para os estados.",
+   es="Describe un día típico de las vacaciones o los fines de semana de tu infancia (unas 100 palabras). Empieza situando el tiempo y usa would / 'd al menos 3 veces para las acciones y used to para los estados.",
+   en="Describe a typical holiday or weekend day from your childhood (about 100 words). Start by setting the time and use would / 'd at least 3 times for actions and used to for states."),
+  min=90, usar=["Every summer", "we would", "we'd", "used to"],
+  modelo="Every summer, my family used to rent a small house by the beach in Bahia. It wasn't luxurious, but I loved it. In the mornings, we would wake up with the sound of the waves, and my father would make fresh juice for everyone. Then my brother and I would run to the beach and build sandcastles for hours. At lunchtime, we'd eat fried fish at a little restaurant where the owner knew our names. In the evenings, we'd sit outside and count the stars. We didn't have a TV there, and we never used to miss it. Those were the best days of my life.",
+  dicas=dict(pt="Every summer / When I was little, … · We used to have / live… · In the mornings, we would… · Then we'd… · In the evenings, … · Those were…", es="Every summer / When I was little, … · We used to have / live… · In the mornings, we would… · Then we'd… · In the evenings, … · Those were…", en="Every summer / When I was little, … · We used to have / live… · In the mornings, we would… · Then we'd… · In the evenings, … · Those were…"),
+ ),
+ ex=[
+  ["What were your summer holidays ___ when you were little?", "like", ["like", "how", "as"]],
+  ["Every summer, we would ___ to my uncle's farm.", "go", ["go", "went", "going"]],
+  ["What would you ___ there all day?", "do", ["do", "did", "doing"]],
+  ["We'd get ___ at five and help with the cows.", "up", ["up", "on", "off"]],
+  ["Then we'd have a ___ breakfast.", "huge", ["huge", "hugely", "much"]],
+  ["At five? I ___ hate that!", "would", ["would", "was", "am"]],
+  ["We didn't ___. We liked it.", "mind", ["mind", "care of", "matter"]],
+  ["In the afternoons, we'd swim in the river ___ dinner.", "until", ["until", "by", "since"]],
+  ["Didn't you have a TV? — No, there ___ one.", "wasn't", ["wasn't", "weren't", "didn't"]],
+  ["My aunt would tell us ghost stories ___ the fire.", "by", ["by", "on", "in"]],
+  ["Were you scared ___ the stories?", "of", ["of", "from", "with"]],
+  ["My cousin and I would hide ___ the blankets.", "under", ["under", "below of", "down"]],
+ ],
+ ex2=[
+  ["When I was little, we ___ a big dog called Max.", "used to have", ["used to have", "would have", "would had"]],
+  ["On Saturdays, my dad ___ make pancakes for breakfast.", "would", ["would", "was", "use to"]],
+  ["We ___ live in a flat near the station.", "used to", ["used to", "would", "were"]],
+  ["Every evening, my mum would ___ us a story.", "read", ["read", "reading", "reads"]],
+  ["I ___ love that old cartoon.", "used to", ["used to", "would", "was used to"]],
+  ["After school, we'd ___ football in the street.", "play", ["play", "played", "playing"]],
+  ["My grandmother ___ always give us sweets.", "would", ["would", "used", "did to"]],
+  ["She ___ to be a nurse before she retired.", "used", ["used", "would", "was"]],
+ ],
+ falar=[
+  ["What were your summer holidays like when you were little?", "Como eram as suas férias de verão quando você era pequeno?", "¿Cómo eran tus vacaciones de verano cuando eras pequeño?"],
+  ["Every summer, we would go to my uncle's farm.", "Todo verão, a gente ia para a fazenda do meu tio.", "Todos los veranos íbamos a la granja de mi tío."],
+  ["What would you do there all day?", "O que vocês faziam lá o dia todo?", "¿Qué hacíais allí todo el día?"],
+  ["We'd get up at five and help with the cows.", "A gente acordava às cinco e ajudava com as vacas.", "Nos levantábamos a las cinco y ayudábamos con las vacas."],
+  ["At five? I would hate that!", "Às cinco? Eu ia odiar isso!", "¿A las cinco? ¡Yo lo odiaría!"],
+  ["In the afternoons, we'd swim in the river.", "À tarde, a gente nadava no rio.", "Por las tardes nadábamos en el río."],
+  ["My aunt would tell us ghost stories by the fire.", "A minha tia contava histórias de fantasma perto da lareira.", "Mi tía nos contaba historias de fantasmas junto al fuego."],
+  ["Were you scared of the stories?", "Você tinha medo das histórias?", "¿Te daban miedo las historias?"],
+  ["My cousin and I would hide under the blankets.", "Eu e o meu primo nos escondíamos debaixo dos cobertores.", "Mi primo y yo nos escondíamos debajo de las mantas."],
+  ["Only if you get up at five!", "Só se você acordar às cinco!", "¡Solo si te levantas a las cinco!"],
+ ],
+ trans=[
+  ["sujeito", "We would swim in the river.", ["They would swim in the river.", "They'd swim in the river."], "They"],
+  ["sujeito", "My aunt would tell us stories.", ["My uncle would tell us stories."], "My uncle"],
+  ["neg", "We had a TV at the farm.", ["We didn't have a TV at the farm.", "We did not have a TV at the farm."]],
+  ["corrigir", "We would have a big garden.", ["We used to have a big garden.", "We had a big garden."]],
+  ["corrigir", "Every summer we would went to the farm.", ["Every summer we would go to the farm."]],
+  ["corrigir", "I would be very shy as a child.", ["I used to be very shy as a child.", "I was very shy as a child."]],
+  ["corrigir", "We'd swimming in the river.", ["We'd swim in the river.", "We would swim in the river."]],
+  ["completar", "(Todo verão, a gente ia para a fazenda) ___.", ["Every summer, we would go to the farm.", "Every summer, we'd go to the farm.", "Every summer, we used to go to the farm."]],
+  ["completar", "(A gente acordava às cinco) ___.", ["We would get up at five.", "We'd get up at five.", "We used to get up at five."]],
+  ["completar", "(A minha tia contava histórias) ___.", ["My aunt would tell stories.", "My aunt used to tell stories.", "My aunt would tell us stories."]],
+ ],
+))
+
+L.append(dict(
+ id=424, tit="I used to want to be a pilot", pt="used to, would ou passado simples?", es="¿used to, would o pasado simple?", en="used to, would or past simple?",
+ cenas=[dict(pt="Entrevista com uma chef", es="Entrevista con una chef", en="Interview with a chef"), dict(pt="O primeiro restaurante", es="El primer restaurante", en="The first restaurant")],
+ dlg=[
+  ["Host", "Nina, you're a famous chef now. Did you always want to cook?", "Nina, você é uma chef famosa hoje. Você sempre quis cozinhar?", "Nina, ahora eres una chef famosa. ¿Siempre quisiste cocinar?"],
+  ["Nina", "Not at all! I used to want to be a pilot.", "De jeito nenhum! Eu queria ser piloto.", "¡Para nada! Yo quería ser piloto."],
+  ["Host", "So when did that change?", "E quando isso mudou?", "¿Y cuándo cambió eso?"],
+  ["Nina", "When I was twelve, my mum broke her arm, and I cooked dinner for the family for six weeks.", "Quando eu tinha doze anos, a minha mãe quebrou o braço e eu fiz o jantar da família por seis semanas.", "Cuando tenía doce años, mi madre se rompió el brazo y preparé la cena para la familia durante seis semanas."],
+  ["Host", "Did you enjoy it?", "Você gostou?", "¿Te gustó?"],
+  ["Nina", "I loved it. After that, I'd spend every Saturday in the kitchen, trying new recipes.", "Adorei. Depois disso, eu passava todo sábado na cozinha, testando receitas novas.", "Me encantó. Después de eso, pasaba todos los sábados en la cocina probando recetas nuevas."],
+  ["Host", "And your first job?", "E o seu primeiro emprego?", "¿Y tu primer trabajo?"],
+  ["Nina", "I worked in a hotel in Porto. I used to wash dishes for ten hours a day, but I learned everything there.", "Trabalhei num hotel no Porto. Eu lavava louça dez horas por dia, mas aprendi tudo lá.", "Trabajé en un hotel en Oporto. Fregaba platos diez horas al día, pero allí lo aprendí todo."],
+ ],
+ cena2=[
+  ["Host", "You opened your first restaurant in 2015, right?", "Você abriu o seu primeiro restaurante em 2015, certo?", "Abriste tu primer restaurante en 2015, ¿verdad?"],
+  ["Nina", "Yes. It nearly closed three times in the first year!", "Sim. Ele quase fechou três vezes no primeiro ano!", "Sí. ¡Estuvo a punto de cerrar tres veces el primer año!"],
+  ["Host", "And now there's a queue outside every night.", "E agora tem fila na porta toda noite.", "Y ahora hay cola en la puerta todas las noches."],
+  ["Nina", "I still can't believe it. My mum's broken arm changed my life.", "Eu ainda não acredito. O braço quebrado da minha mãe mudou a minha vida.", "Todavía no me lo creo. El brazo roto de mi madre me cambió la vida."],
+ ],
+ voc=[
+  ["chef", "chef de cozinha", "chef", "a professional cook in a restaurant"],
+  ["famous", "famoso", "famoso", "known by many people"],
+  ["pilot", "piloto (de avião)", "piloto", "a person who flies a plane"],
+  ["break your arm (broke)", "quebrar o braço", "romperse el brazo", "hurt your arm so the bone cracks"],
+  ["cook dinner", "fazer o jantar", "preparar la cena", "prepare the evening meal"],
+  ["for six weeks", "por seis semanas", "durante seis semanas", "during a period of six weeks"],
+  ["enjoy", "gostar, curtir", "disfrutar", "like doing something"],
+  ["spend (time)", "passar (tempo)", "pasar (tiempo)", "use time doing something"],
+  ["recipe", "receita", "receta", "instructions for cooking a dish"],
+  ["wash dishes", "lavar louça", "fregar platos", "clean plates and cups"],
+  ["ten hours a day", "dez horas por dia", "diez horas al día", "every day for ten hours"],
+  ["learn", "aprender", "aprender", "get new knowledge or skills"],
+  ["nearly", "quase", "casi", "almost"],
+  ["queue", "fila", "cola", "a line of people waiting"],
+  ["change my life", "mudar a minha vida", "cambiarme la vida", "make my life very different"],
+  ["career", "carreira", "carrera", "the jobs you do during your working life"],
+ ],
+ gram=dict(
+  pt="<b>Qual usar?</b><br>• <b>Ação repetida</b> → os três servem: <i>I <b>used to spend</b> / I<b>'d spend</b> / I <b>spent</b> every Saturday in the kitchen.</i><br>• <b>Estado</b> (be, have, want, live, love…) → <i>used to</i> ou passado simples, <b>nunca</b> <i>would</i>: <i>I <b>used to want</b> to be a pilot.</i> ✘ <i>I would want…</i>" + HR +
+     "<b>Ação única ou data específica</b> → só o passado simples<br>• <i>My mum <b>broke</b> her arm. · I <b>opened</b> my first restaurant in 2015.</i><br>• ✘ <i>My mum used to break her arm.</i>" + HR +
+     "<b>Quantas vezes ou quanto tempo</b> → passado simples<br>• <i>It nearly <b>closed</b> three times. · I <b>cooked</b> dinner for six weeks.</i><br>• ✘ <i>It used to close three times.</i>" + HR +
+     "<b>Dica para contar a sua história</b>: use <i>used to</i> para apresentar a situação, <i>would</i> para os detalhes do dia a dia e o passado simples para os fatos que mudaram tudo.",
+  es="<b>¿Cuál usar?</b><br>• <b>Acción repetida</b> → valen los tres: <i>I <b>used to spend</b> / I<b>'d spend</b> / I <b>spent</b> every Saturday in the kitchen.</i><br>• <b>Estado</b> (be, have, want, live, love…) → <i>used to</i> o pasado simple, <b>nunca</b> <i>would</i>: <i>I <b>used to want</b> to be a pilot.</i> ✘ <i>I would want…</i>" + HR +
+     "<b>Acción única o fecha concreta</b> → solo pasado simple<br>• <i>My mum <b>broke</b> her arm. · I <b>opened</b> my first restaurant in 2015.</i><br>• ✘ <i>My mum used to break her arm.</i>" + HR +
+     "<b>Cuántas veces o cuánto tiempo</b> → pasado simple<br>• <i>It nearly <b>closed</b> three times. · I <b>cooked</b> dinner for six weeks.</i><br>• ✘ <i>It used to close three times.</i>" + HR +
+     "<b>Consejo para contar tu historia</b>: usa <i>used to</i> para presentar la situación, <i>would</i> para los detalles del día a día y el pasado simple para los hechos que lo cambiaron todo.",
+  en="<b>Repeated actions</b>: used to / would / past simple · <b>States</b>: used to / past simple (not would)" + HR +
+     "<b>Single actions and dates</b>: past simple only — <i>My mum broke her arm. I opened it in 2015.</i>" + HR +
+     "<b>How many times / how long</b>: past simple — <i>It nearly closed three times. I cooked for six weeks.</i>" + HR +
+     "Tip: <i>used to</i> sets the scene, <i>would</i> adds daily details, the past simple tells the key events.",
+ ),
+ leitura=dict(
+  tit="The postman who painted the sky",
+  texto="For thirty years, Ernesto Vidal used to deliver letters in a small town in the south of Spain. He knew every street, every dog and every grandmother who would wait at her window for news from her children.\nErnesto had a secret. Every evening, after he finished work, he would climb up to the roof of his building with a box of old paints. There, he'd paint the sky as the sun went down — orange, pink, purple — on pieces of wood that he found in the street. He never used to show his paintings to anyone. His wife used to say that the house smelled more of paint than of food.\nThen, in 2009, everything changed. A tourist got lost and asked Ernesto for directions. He walked her to her hotel, and on the way she saw a painting drying on his balcony. She was the owner of an art gallery in Madrid.\nSix months later, Ernesto had his first exhibition. He sold all forty paintings in two days.\nErnesto is retired now, but he still climbs onto the roof every evening. \"I used to think painting was just a hobby,\" he says. \"Now I know it was the most important part of my day.\"",
+  perguntas=[
+   ["What was Ernesto's job for thirty years?", "He delivered letters.", ["He delivered letters.", "He sold paintings.", "He worked in a hotel."]],
+   ["Where would he paint every evening?", "on the roof of his building", ["on the roof of his building", "in an art school", "on the beach"]],
+   ["What did his wife use to say?", "The house smelled more of paint than of food.", ["The house smelled more of paint than of food.", "He should sell his paintings.", "He worked too much."]],
+   ["How did the gallery owner discover his work?", "She saw a painting on his balcony.", ["She saw a painting on his balcony.", "She read about him online.", "He sent her a letter."]],
+   ["What happened at his first exhibition?", "He sold all forty paintings in two days.", ["He sold all forty paintings in two days.", "Nobody came.", "He sold one painting."]],
+  ],
+  glossario=[["deliver", "entregar", "repartir, entregar", "take something to a person's house"], ["roof", "telhado, terraço", "tejado, azotea", "the top of a building"], ["ask for directions", "pedir informação (do caminho)", "preguntar cómo llegar", "ask how to get somewhere"], ["exhibition", "exposição", "exposición", "a public show of art"], ["retired", "aposentado", "jubilado", "no longer working because of age"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva uma minibiografia (cerca de 100 palavras) de alguém da sua família ou de alguém que você admira. Use used to para a situação, would para hábitos e o passado simples para os fatos importantes (com datas ou quantas vezes).",
+   es="Escribe una minibiografía (unas 100 palabras) de alguien de tu familia o de alguien a quien admiras. Usa used to para la situación, would para los hábitos y el pasado simple para los hechos importantes (con fechas o cuántas veces).",
+   en="Write a short biography (about 100 words) of someone in your family or someone you admire. Use used to for the situation, would for habits, and the past simple for key events (with dates or how many times)."),
+  min=90, usar=["used to", "would", "When she was", "years later"],
+  modelo="My aunt Helena is the bravest person I know. When she was young, she used to live in a tiny village in Minas Gerais, and she used to dream about seeing the sea. Every night, she would study by candlelight, because there was no electricity in her house. In 1985, she won a place at a university in Rio. She took a bus for the first time and travelled for two days. Ten years later, she became a marine biologist. She has dived in three oceans since then, but she still says the best moment of her life was seeing the sea for the first time.",
+  dicas=dict(pt="When she was young, she used to… · Every day / night, she would… · In 19…, she… · … years later, … · She still…", es="When she was young, she used to… · Every day / night, she would… · In 19…, she… · … years later, … · She still…", en="When she was young, she used to… · Every day / night, she would… · In 19…, she… · … years later, … · She still…"),
+ ),
+ ex=[
+  ["Did you always want ___ cook?", "to", ["to", "for", "—"]],
+  ["I used to ___ to be a pilot.", "want", ["want", "wanted", "wanting"]],
+  ["When I was twelve, my mum ___ her arm.", "broke", ["broke", "used to break", "would break"]],
+  ["I cooked dinner for the family ___ six weeks.", "for", ["for", "during of", "since"]],
+  ["Did you ___ it? — I loved it.", "enjoy", ["enjoy", "enjoyed", "enjoying"]],
+  ["After that, I'd ___ every Saturday in the kitchen.", "spend", ["spend", "spent", "spending"]],
+  ["I'd spend hours trying new ___.", "recipes", ["recipes", "receipts", "prescriptions"]],
+  ["I used to wash ___ for ten hours a day.", "dishes", ["dishes", "plates of", "washing"]],
+  ["I learned everything ___.", "there", ["there", "their", "they're"]],
+  ["You ___ your first restaurant in 2015, right?", "opened", ["opened", "used to open", "would open"]],
+  ["It ___ closed three times in the first year!", "nearly", ["nearly", "near", "nearby"]],
+  ["Now there's a ___ outside every night.", "queue", ["queue", "row of", "tail"]],
+ ],
+ ex2=[
+  ["I ___ my first car in 2010.", "bought", ["bought", "used to buy", "would buy"]],
+  ["When I was a teenager, I ___ love heavy metal.", "used to", ["used to", "would", "was used to"]],
+  ["We visited Rome ___ times last year.", "three", ["three", "used to three", "for three"]],
+  ["He ___ to have a moustache.", "used", ["used", "would", "use"]],
+  ["Every morning, she ___ walk the dog before work.", "would", ["would", "was", "use to"]],
+  ["They lived in London ___ five years.", "for", ["for", "since", "during"]],
+  ["I ___ know my neighbours, but now I don't.", "used to", ["used to", "would", "use to"]],
+  ["One day, a tourist ___ him for directions.", "asked", ["asked", "used to ask", "would ask"]],
+ ],
+ falar=[
+  ["Did you always want to cook?", "Você sempre quis cozinhar?", "¿Siempre quisiste cocinar?"],
+  ["I used to want to be a pilot.", "Eu queria ser piloto.", "Yo quería ser piloto."],
+  ["When I was twelve, my mum broke her arm.", "Quando eu tinha doze anos, a minha mãe quebrou o braço.", "Cuando tenía doce años, mi madre se rompió el brazo."],
+  ["I cooked dinner for the family for six weeks.", "Eu fiz o jantar da família por seis semanas.", "Preparé la cena para la familia durante seis semanas."],
+  ["I'd spend every Saturday in the kitchen.", "Eu passava todo sábado na cozinha.", "Pasaba todos los sábados en la cocina."],
+  ["I used to wash dishes for ten hours a day.", "Eu lavava louça dez horas por dia.", "Fregaba platos diez horas al día."],
+  ["But I learned everything there.", "Mas aprendi tudo lá.", "Pero allí lo aprendí todo."],
+  ["It nearly closed three times in the first year!", "Ele quase fechou três vezes no primeiro ano!", "¡Estuvo a punto de cerrar tres veces el primer año!"],
+  ["Now there's a queue outside every night.", "Agora tem fila na porta toda noite.", "Ahora hay cola en la puerta todas las noches."],
+  ["My mum's broken arm changed my life.", "O braço quebrado da minha mãe mudou a minha vida.", "El brazo roto de mi madre me cambió la vida."],
+ ],
+ trans=[
+  ["neg", "I always wanted to cook.", ["I didn't always want to cook.", "I did not always want to cook."]],
+  ["perg", "You enjoyed cooking for your family.", ["Did you enjoy cooking for your family?"]],
+  ["sujeito", "I used to wash dishes in a hotel.", ["He used to wash dishes in a hotel."], "He"],
+  ["corrigir", "When I was twelve, my mum used to break her arm.", ["When I was twelve, my mum broke her arm."]],
+  ["corrigir", "I would want to be a pilot.", ["I used to want to be a pilot.", "I wanted to be a pilot."]],
+  ["corrigir", "It used to close three times in the first year.", ["It closed three times in the first year.", "It nearly closed three times in the first year."]],
+  ["corrigir", "She would be a nurse before she retired.", ["She used to be a nurse before she retired.", "She was a nurse before she retired."]],
+  ["completar", "(Eu passava todo sábado na cozinha) ___.", ["I would spend every Saturday in the kitchen.", "I'd spend every Saturday in the kitchen.", "I used to spend every Saturday in the kitchen.", "I spent every Saturday in the kitchen."]],
+  ["completar", "(Ela abriu o restaurante em 2015) ___.", ["She opened the restaurant in 2015.", "She opened her restaurant in 2015."]],
+  ["completar", "(Eu queria ser piloto) ___.", ["I used to want to be a pilot.", "I wanted to be a pilot."]],
+ ],
+))
+
+L.append(dict(
+ id=425, tit="I don't work there any more", pt="not… any more, no longer e still", es="not… any more, no longer y still", en="not… any more, no longer and still",
+ cenas=[dict(pt="Encontro com uma ex-colega", es="Encuentro con una excompañera", en="Meeting an old colleague"), dict(pt="E você?", es="¿Y tú?", en="What about you?")],
+ dlg=[
+  ["Dev", "Hi, Grace! Do you still work at the bank?", "Oi, Grace! Você ainda trabalha no banco?", "¡Hola, Grace! ¿Sigues trabajando en el banco?"],
+  ["Grace", "No, I don't work there any more. I left two years ago.", "Não, não trabalho mais lá. Saí há dois anos.", "No, ya no trabajo allí. Me fui hace dos años."],
+  ["Dev", "Really? What do you do these days?", "Sério? O que você faz hoje em dia?", "¿En serio? ¿A qué te dedicas ahora?"],
+  ["Grace", "I'm a yoga teacher now. I no longer wear a suit every day!", "Agora sou professora de ioga. Não uso mais terninho todo dia!", "Ahora soy profesora de yoga. ¡Ya no llevo traje todos los días!"],
+  ["Dev", "That's amazing. Do you still live in the city centre?", "Que incrível. Você ainda mora no centro?", "Qué pasada. ¿Sigues viviendo en el centro?"],
+  ["Grace", "No, we moved to the countryside. Nowadays I grow my own vegetables.", "Não, nos mudamos para o interior. Hoje em dia eu planto os meus próprios legumes.", "No, nos mudamos al campo. Hoy en día cultivo mis propias verduras."],
+  ["Dev", "And do you still eat meat? You used to love burgers.", "E você ainda come carne? Você adorava hambúrguer.", "¿Y sigues comiendo carne? Antes te encantaban las hamburguesas."],
+  ["Grace", "Not any more. I've been vegetarian for a year. But I still love a good veggie burger!", "Não mais. Sou vegetariana há um ano. Mas ainda adoro um bom hambúrguer vegetariano!", "Ya no. Soy vegetariana desde hace un año. ¡Pero me siguen encantando las hamburguesas vegetales!"],
+ ],
+ cena2=[
+  ["Grace", "What about you? Are you still at the same company?", "E você? Ainda está na mesma empresa?", "¿Y tú? ¿Sigues en la misma empresa?"],
+  ["Dev", "Yes, but I'm no longer in sales. I manage the team now.", "Sim, mas não estou mais em vendas. Agora eu coordeno a equipe.", "Sí, pero ya no estoy en ventas. Ahora dirijo el equipo."],
+  ["Grace", "Congratulations! Do you still play the guitar?", "Parabéns! Você ainda toca violão?", "¡Enhorabuena! ¿Sigues tocando la guitarra?"],
+  ["Dev", "Sadly not. I don't have time for it any longer.", "Infelizmente não. Não tenho mais tempo para isso.", "Por desgracia, no. Ya no tengo tiempo para eso."],
+ ],
+ voc=[
+  ["not… any more", "não… mais", "ya no", "something stopped being true"],
+  ["no longer", "não… mais (mais formal)", "ya no", "not now, although it was true before"],
+  ["not… any longer", "não… mais", "ya no", "the same as not any more"],
+  ["still", "ainda", "todavía, seguir + gerundio", "continuing from the past until now"],
+  ["these days", "hoje em dia", "estos días, ahora", "in the present time"],
+  ["nowadays", "hoje em dia, atualmente", "hoy en día", "at the present time, compared with the past"],
+  ["bank", "banco", "banco", "a company that keeps and lends money"],
+  ["leave (a job)", "sair (de um emprego)", "dejar (un trabajo)", "stop working for a company"],
+  ["suit", "terno, terninho", "traje", "a formal jacket with trousers or a skirt"],
+  ["city centre", "centro da cidade", "centro de la ciudad", "the main part of a city"],
+  ["countryside", "interior, campo", "campo", "land outside towns and cities"],
+  ["grow vegetables", "plantar legumes", "cultivar verduras", "plant and look after vegetables"],
+  ["vegetarian", "vegetariano", "vegetariano", "a person who doesn't eat meat"],
+  ["sales", "vendas", "ventas", "the department that sells products"],
+  ["manage", "gerenciar, coordenar", "dirigir, gestionar", "be in charge of people or work"],
+  ["sadly", "infelizmente", "por desgracia", "unfortunately"],
+ ],
+ gram=dict(
+  pt="<b>Algo parou: not… any more / not… any longer</b><br>• No final da frase: <i>I <b>don't</b> work there <b>any more</b>. · I <b>don't</b> have time <b>any longer</b>.</i><br>• Resposta curta: <i><b>Not any more.</b></i> (= não mais)" + HR +
+     "<b>no longer</b> (um pouco mais formal)<br>• Antes do verbo principal: <i>I <b>no longer</b> wear a suit.</i><br>• Depois de <i>be</i>: <i>I'm <b>no longer</b> in sales.</i><br>• Já é negativo: ✘ <i>I don't no longer…</i>" + HR +
+     "<b>Algo continua: still</b><br>• Antes do verbo principal: <i>I <b>still</b> love veggie burgers.</i> · Depois de <i>be</i>: <i>Are you <b>still</b> at the same company?</i><br>• Na pergunta: <i>Do you <b>still</b> play the guitar?</i>" + HR +
+     "<b>Agora × antes</b>: <i>these days, nowadays, now</i> × <i>in the past, back then, when I was…</i><br>• Português: <i>não… mais, ainda, hoje em dia</i>.",
+  es="<b>Algo terminó: not… any more / not… any longer</b><br>• Al final de la frase: <i>I <b>don't</b> work there <b>any more</b>. · I <b>don't</b> have time <b>any longer</b>.</i><br>• Respuesta corta: <i><b>Not any more.</b></i> (= ya no)" + HR +
+     "<b>no longer</b> (algo más formal)<br>• Antes del verbo principal: <i>I <b>no longer</b> wear a suit.</i><br>• Después de <i>be</i>: <i>I'm <b>no longer</b> in sales.</i><br>• Ya es negativo: ✘ <i>I don't no longer…</i>" + HR +
+     "<b>Algo continúa: still</b><br>• Antes del verbo principal: <i>I <b>still</b> love veggie burgers.</i> · Después de <i>be</i>: <i>Are you <b>still</b> at the same company?</i><br>• En la pregunta: <i>Do you <b>still</b> play the guitar?</i>" + HR +
+     "<b>Ahora × antes</b>: <i>these days, nowadays, now</i> × <i>in the past, back then, when I was…</i><br>• Español: <i>ya no, todavía, seguir + gerundio, hoy en día</i>.",
+  en="<b>Stopped</b>: <i>I don't work there any more / any longer.</i> · <i>Not any more.</i>" + HR +
+     "<b>no longer</b> (more formal): before the main verb, after <i>be</i> — <i>I no longer wear a suit. I'm no longer in sales.</i> ✘ <i>don't no longer</i>" + HR +
+     "<b>Continuing</b>: <i>still</i> — <i>I still love it. Are you still there? Do you still play?</i>" + HR +
+     "<i>these days, nowadays</i> × <i>in the past, back then</i>",
+ ),
+ leitura=dict(
+  tit="Jobs that don't exist any more",
+  texto="Every year, new jobs appear — app designers, drone pilots, social media managers. But what about the jobs that have disappeared? Here are a few that people no longer do.\nKnocker-up. Before cheap alarm clocks, factory workers in Britain used to pay someone to wake them up. The knocker-up would walk through the streets before dawn and hit bedroom windows with a long stick. They didn't leave until they were sure the person was awake.\nSwitchboard operator. If you wanted to make a phone call in the 1950s, you couldn't just dial a number. An operator would answer and connect your call by hand, using cables. Operators often knew all the local news, because they heard everything!\nIce cutter. Before fridges, people used to keep food cold with ice. In winter, ice cutters would cut huge blocks from frozen lakes and store them in buildings full of straw. The ice could last until the summer.\nLamplighter. Every evening, lamplighters would climb ladders to light the gas lamps in the streets, and every morning they would put them out again.\nSome old jobs still survive, though. In parts of the UK, milkmen still deliver fresh milk to people's doors early in the morning, just like they did fifty years ago.",
+  perguntas=[
+   ["What did a knocker-up use to do?", "wake people up by hitting their windows", ["wake people up by hitting their windows", "repair alarm clocks", "deliver newspapers"]],
+   ["Why did switchboard operators know the local news?", "They heard all the phone calls.", ["They heard all the phone calls.", "They read the newspaper.", "They worked in the town hall."]],
+   ["Where did ice cutters get the ice?", "from frozen lakes", ["from frozen lakes", "from factories", "from the mountains in summer"]],
+   ["What did lamplighters do every morning?", "They put the lamps out.", ["They put the lamps out.", "They cleaned the streets.", "They lit the lamps."]],
+   ["Which job still exists in parts of the UK?", "milkman", ["milkman", "knocker-up", "lamplighter"]],
+  ],
+  glossario=[["disappear", "desaparecer", "desaparecer", "stop existing"], ["dawn", "amanhecer", "amanecer", "the time when the sun comes up"], ["dial", "discar", "marcar", "press the numbers on a phone"], ["straw", "palha", "paja", "dry stems of plants"], ["survive", "sobreviver", "sobrevivir", "continue to exist"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva uma mensagem (cerca de 100 palavras) para um amigo que você não vê há muitos anos contando o que mudou na sua vida e o que continua igual. Use any more, no longer, still e these days / nowadays.",
+   es="Escribe un mensaje (unas 100 palabras) a un amigo al que no ves desde hace muchos años contándole qué ha cambiado en tu vida y qué sigue igual. Usa any more, no longer, still y these days / nowadays.",
+   en="Write a message (about 100 words) to a friend you haven't seen for many years, telling them what has changed in your life and what is still the same. Use any more, no longer, still and these days / nowadays."),
+  min=90, usar=["any more", "no longer", "still", "These days"],
+  modelo="Hi Carla,\nIt's been ages! So much has changed since we were at university together. I don't live in Porto Alegre any more — I moved to Florianópolis three years ago, and I love living near the sea. I'm no longer a nurse, either. These days I work for a company that makes medical apps, so I spend most of my time at a computer. But some things never change: I still drink far too much coffee, and I still play volleyball every Sunday. Do you still sing in that band? Let's have a video call soon!\nHugs,\nBianca",
+  dicas=dict(pt="It's been ages! · I don't… any more · I'm no longer… · These days / Nowadays I… · I still… · Do you still…? · Let's…", es="It's been ages! · I don't… any more · I'm no longer… · These days / Nowadays I… · I still… · Do you still…? · Let's…", en="It's been ages! · I don't… any more · I'm no longer… · These days / Nowadays I… · I still… · Do you still…? · Let's…"),
+ ),
+ ex=[
+  ["Do you ___ work at the bank?", "still", ["still", "yet", "already"]],
+  ["No, I don't work there ___ more.", "any", ["any", "no", "some"]],
+  ["I left two years ___.", "ago", ["ago", "before of", "since"]],
+  ["What do you do these ___?", "days", ["days", "times of", "hours"]],
+  ["I ___ longer wear a suit every day!", "no", ["no", "not", "don't"]],
+  ["Do you still live in the city ___?", "centre", ["centre", "middle of", "central"]],
+  ["We moved to the ___.", "countryside", ["countryside", "country side of", "inside"]],
+  ["Nowadays I ___ my own vegetables.", "grow", ["grow", "plant of", "growing"]],
+  ["You ___ to love burgers.", "used", ["used", "use", "would"]],
+  ["Do you still eat meat? — Not any ___.", "more", ["more", "longer of", "much"]],
+  ["I'm no longer ___ sales.", "in", ["in", "at the", "on"]],
+  ["I don't have time for it any ___.", "longer", ["longer", "long", "lengthier"]],
+ ],
+ ex2=[
+  ["She ___ lives with her parents. She hasn't moved out yet.", "still", ["still", "no longer", "any more"]],
+  ["He no longer ___ in that office.", "works", ["works", "doesn't work", "work"]],
+  ["We don't go to that café any ___.", "more", ["more", "longer of", "much"]],
+  ["Is your brother ___ at university? — Yes, he's in his last year.", "still", ["still", "yet", "any more"]],
+  ["They ___ live here any more.", "don't", ["don't", "no", "aren't"]],
+  ["I'm ___ afraid of dogs. I got over it last year.", "no longer", ["no longer", "still", "not longer"]],
+  ["___, most people pay with their phones.", "Nowadays", ["Nowadays", "In those days", "Back then"]],
+  ["Do you still play tennis? — Yes, I ___ play every week.", "still", ["still", "yet", "already"]],
+ ],
+ falar=[
+  ["Do you still work at the bank?", "Você ainda trabalha no banco?", "¿Sigues trabajando en el banco?"],
+  ["No, I don't work there any more.", "Não, não trabalho mais lá.", "No, ya no trabajo allí."],
+  ["What do you do these days?", "O que você faz hoje em dia?", "¿A qué te dedicas ahora?"],
+  ["I no longer wear a suit every day!", "Não uso mais terninho todo dia!", "¡Ya no llevo traje todos los días!"],
+  ["Do you still live in the city centre?", "Você ainda mora no centro?", "¿Sigues viviendo en el centro?"],
+  ["Nowadays I grow my own vegetables.", "Hoje em dia eu planto os meus próprios legumes.", "Hoy en día cultivo mis propias verduras."],
+  ["Not any more. I've been vegetarian for a year.", "Não mais. Sou vegetariana há um ano.", "Ya no. Soy vegetariana desde hace un año."],
+  ["I'm no longer in sales. I manage the team now.", "Não estou mais em vendas. Agora eu coordeno a equipe.", "Ya no estoy en ventas. Ahora dirijo el equipo."],
+  ["Do you still play the guitar?", "Você ainda toca violão?", "¿Sigues tocando la guitarra?"],
+  ["Sadly not. I don't have time for it any longer.", "Infelizmente não. Não tenho mais tempo para isso.", "Por desgracia, no. Ya no tengo tiempo para eso."],
+ ],
+ trans=[
+  ["neg", "I work at the bank.", ["I don't work at the bank.", "I do not work at the bank."]],
+  ["perg", "You still live in the city centre.", ["Do you still live in the city centre?"]],
+  ["sujeito", "I no longer wear a suit.", ["She no longer wears a suit."], "She"],
+  ["corrigir", "I don't no longer eat meat.", ["I no longer eat meat.", "I don't eat meat any more.", "I don't eat meat any longer."]],
+  ["corrigir", "I don't work there no more.", ["I don't work there any more.", "I don't work there any longer.", "I no longer work there."]],
+  ["corrigir", "Do you play still the guitar?", ["Do you still play the guitar?"]],
+  ["corrigir", "He no longer work in sales.", ["He no longer works in sales."]],
+  ["completar", "(Não trabalho mais lá) ___.", ["I don't work there any more.", "I don't work there any longer.", "I no longer work there.", "I don't work there anymore."]],
+  ["completar", "(Você ainda mora no centro?) ___", ["Do you still live in the city centre?", "Do you still live in the centre?", "Do you still live downtown?"]],
+  ["completar", "(Hoje em dia eu planto os meus legumes) ___.", ["Nowadays I grow my own vegetables.", "These days I grow my own vegetables.", "Nowadays I grow my vegetables."]],
+ ],
+))
+
+ES = {
+ "Eu era muito tímido na escola": "Yo era muy tímido en el colegio",
+ "Ele morava na casa ao lado": "Vivía en la casa de al lado",
+ "A gente ia junto para a escola": "Íbamos juntos al colegio",
+ "Ele nunca sorria": "Nunca sonreía",
+ "Você jogava vôlei?": "¿Jugabas al voleibol?",
+ "A gente não conversava muito": "No solíamos hablar mucho",
+ "Todo verão, a gente ia para a fazenda": "Todos los veranos íbamos a la granja",
+ "A gente acordava às cinco": "Nos levantábamos a las cinco",
+ "A minha tia contava histórias": "Mi tía contaba historias",
+ "Eu passava todo sábado na cozinha": "Pasaba todos los sábados en la cocina",
+ "Ela abriu o restaurante em 2015": "Abrió el restaurante en 2015",
+ "Eu queria ser piloto": "Yo quería ser piloto",
+ "Não trabalho mais lá": "Ya no trabajo allí",
+ "Você ainda mora no centro?": "¿Sigues viviendo en el centro?",
+ "Hoje em dia eu planto os meus legumes": "Hoy en día cultivo mis verduras",
+}

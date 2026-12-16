@@ -1,0 +1,630 @@
+# Evans Languages — inglês v2 · B1 · Unidade 44 "Plans and arrangements: the future" · lições 436–440
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=436, tit="Shall I carry that for you?", pt="Ofertas, promessas e recusas: shall, will, won't", es="Ofrecimientos, promesas y negativas: shall, will, won't", en="Offers, promises and refusals: shall, will, won't",
+ cenas=[dict(pt="O dia da mudança", es="El día de la mudanza", en="Moving day"), dict(pt="O carro não pega", es="El coche no arranca", en="The car won't start")],
+ dlg=[
+  ["Zoe", "Thanks for coming to help with the move!", "Obrigada por vir ajudar com a mudança!", "¡Gracias por venir a ayudar con la mudanza!"],
+  ["Finn", "No problem. Shall I carry this box to the van?", "Imagina. Quer que eu leve esta caixa para a van?", "No hay problema. ¿Llevo esta caja a la furgoneta?"],
+  ["Zoe", "Careful, it's full of plates. I'll take that one — you take the books.", "Cuidado, está cheia de pratos. Eu levo essa — você leva os livros.", "Cuidado, está llena de platos. Yo llevo esa, tú coge los libros."],
+  ["Finn", "OK. Shall we take the sofa down first? It's the heaviest thing.", "Tá. A gente desce o sofá primeiro? É a coisa mais pesada.", "Vale. ¿Bajamos primero el sofá? Es lo que más pesa."],
+  ["Zoe", "Good idea. I'll hold the door open.", "Boa ideia. Eu seguro a porta aberta.", "Buena idea. Yo sujeto la puerta."],
+  ["Finn", "Oops! I'm so sorry. I've scratched the wall.", "Opa! Desculpa mesmo. Arranhei a parede.", "¡Uy! Lo siento mucho. He rayado la pared."],
+  ["Zoe", "Don't worry. I won't tell the landlord!", "Não se preocupe. Não vou contar para o senhorio!", "No te preocupes. ¡No se lo diré al casero!"],
+  ["Finn", "Thanks. I promise I'll be more careful with the fridge.", "Valeu. Prometo que vou ter mais cuidado com a geladeira.", "Gracias. Te prometo que tendré más cuidado con la nevera."],
+ ],
+ cena2=[
+  ["Zoe", "Oh no. The van won't start!", "Ah, não. A van não pega!", "Ay, no. ¡La furgoneta no arranca!"],
+  ["Finn", "Shall I call my brother? He's a mechanic.", "Quer que eu ligue para o meu irmão? Ele é mecânico.", "¿Llamo a mi hermano? Es mecánico."],
+  ["Zoe", "Yes, please. And I'll make some tea while we wait.", "Sim, por favor. E eu faço um chá enquanto a gente espera.", "Sí, por favor. Y yo preparo un té mientras esperamos."],
+  ["Finn", "In which mug? They're all in boxes!", "Em qual caneca? Estão todas nas caixas!", "¿En qué taza? ¡Están todas en cajas!"],
+ ],
+ voc=[
+  ["Shall I…?", "Quer que eu…?", "¿Quieres que…? / ¿…? (ofrecimiento)", "offering to do something"],
+  ["Shall we…?", "Vamos…? A gente…?", "¿…? (sugerencia)", "suggesting doing something together"],
+  ["move (house)", "mudança, mudar-se", "mudanza, mudarse", "go to live in a new home"],
+  ["carry", "carregar, levar", "llevar, cargar", "hold and take something somewhere"],
+  ["van", "van, furgão", "furgoneta", "a vehicle for carrying things"],
+  ["plate", "prato", "plato", "a flat dish for food"],
+  ["heavy", "pesado", "pesado", "weighing a lot"],
+  ["hold the door open", "segurar a porta aberta", "sujetar la puerta", "keep the door from closing"],
+  ["scratch", "arranhar", "rayar", "make a thin mark on a surface"],
+  ["landlord", "senhorio, proprietário", "casero", "the person you rent a home from"],
+  ["I promise", "prometo", "te lo prometo", "I really will"],
+  ["fridge", "geladeira", "nevera", "the cold cupboard for food"],
+  ["won't start", "não pega, não liga", "no arranca", "refuses to work (a car or machine)"],
+  ["mechanic", "mecânico", "mecánico", "a person who repairs cars"],
+  ["while", "enquanto", "mientras", "during the time that"],
+  ["mug", "caneca", "taza", "a big cup"],
+ ],
+ gram=dict(
+  pt="<b>Oferecer: Shall I…? / I'll…</b><br>• Pergunta: <i><b>Shall I</b> carry this box?</i> (= Quer que eu…?)<br>• Decisão na hora: <i>I<b>'ll</b> hold the door open. · I<b>'ll</b> take that one.</i>" + HR +
+     "<b>Sugerir: Shall we…?</b><br>• <i><b>Shall we</b> take the sofa down first?</i> = <i>Let's take the sofa down first?</i><br>• Resposta: <i>Good idea. / Yes, let's. / I'd rather…</i>" + HR +
+     "<b>Prometer: will / won't</b><br>• <i>I promise I<b>'ll</b> be more careful.</i> · <i>I <b>won't</b> tell the landlord.</i> · <i>I<b>'ll</b> never do it again.</i>" + HR +
+     "<b>Recusar: won't</b> (pessoas e máquinas)<br>• <i>The van <b>won't</b> start.</i> (não pega) · <i>The door <b>won't</b> open.</i> · <i>He <b>won't</b> listen to me!</i><br>• <b>Atenção</b>: <i>shall</i> hoje é usado quase só em perguntas com <i>I</i> e <i>we</i>.",
+  es="<b>Ofrecerse: Shall I…? / I'll…</b><br>• Pregunta: <i><b>Shall I</b> carry this box?</i> (= ¿Llevo…? / ¿Quieres que…?)<br>• Decisión en el momento: <i>I<b>'ll</b> hold the door open. · I<b>'ll</b> take that one.</i>" + HR +
+     "<b>Sugerir: Shall we…?</b><br>• <i><b>Shall we</b> take the sofa down first?</i> = ¿Bajamos primero el sofá?<br>• Respuesta: <i>Good idea. / Yes, let's. / I'd rather…</i>" + HR +
+     "<b>Prometer: will / won't</b><br>• <i>I promise I<b>'ll</b> be more careful.</i> · <i>I <b>won't</b> tell the landlord.</i> · <i>I<b>'ll</b> never do it again.</i>" + HR +
+     "<b>Negarse: won't</b> (personas y máquinas)<br>• <i>The van <b>won't</b> start.</i> (no arranca) · <i>The door <b>won't</b> open.</i> · <i>He <b>won't</b> listen to me!</i><br>• <b>Ojo</b>: hoy <i>shall</i> se usa casi solo en preguntas con <i>I</i> y <i>we</i>.",
+  en="<b>Offers</b>: <i>Shall I carry this box? · I'll hold the door open.</i>" + HR +
+     "<b>Suggestions</b>: <i>Shall we take the sofa down first? — Good idea.</i>" + HR +
+     "<b>Promises</b>: <i>I promise I'll be careful. I won't tell anyone. I'll never do it again.</i>" + HR +
+     "<b>Refusals</b>: <i>The van won't start. He won't listen.</i> · <i>shall</i> = questions with I / we",
+ ),
+ leitura=dict(
+  tit="Ask Annie: \"My flatmate won't help!\"",
+  texto="Dear Annie,\nI share a flat with my friend Marta, and I'm going crazy. She won't wash her dishes, she won't take the rubbish out, and she won't clean the bathroom. Every time I mention it, she says, \"I'll do it later,\" but she never does. Last week I offered, \"Shall we make a cleaning rota?\" and she just laughed. What shall I do? — Tired in Toronto\n\nDear Tired,\nYou're not alone — this is the most common problem I hear about! Here's my advice.\nFirst, choose the right moment. Don't start the conversation when you're angry. Say, \"Shall we have a coffee on Sunday? I'd like to talk about the flat.\"\nSecond, be specific. Instead of \"You never help,\" try \"The bathroom needs cleaning every week. Shall I do it this week and you do it next week?\"\nThird, ask for a promise and write it down. Put the rota on the fridge. If she says, \"I'll do the rubbish on Mondays and Thursdays,\" she'll find it harder to forget.\nFinally, keep your own promises. If you say \"I'll do the shopping,\" do it.\nIf she still won't help after a month, you'll have to make a bigger decision. A friendship is more important than clean plates — but so is your sanity.\nGood luck! Annie",
+  perguntas=[
+   ["What does Marta say every time Tired mentions the housework?", "\"I'll do it later.\"", ["\"I'll do it later.\"", "\"Shall we make a rota?\"", "\"I won't do it.\""]],
+   ["How did Marta react to the idea of a cleaning rota?", "She laughed.", ["She laughed.", "She agreed.", "She got angry."]],
+   ["When does Annie say you shouldn't start the conversation?", "when you're angry", ["when you're angry", "on Sunday", "in the morning"]],
+   ["Where should they put the rota?", "on the fridge", ["on the fridge", "on the bathroom door", "on their phones"]],
+   ["What should Tired do if nothing changes after a month?", "make a bigger decision", ["make a bigger decision", "clean everything alone", "talk to Marta's parents"]],
+  ],
+  glossario=[["flatmate", "colega de apartamento", "compañero de piso", "a person you share a flat with"], ["take the rubbish out", "levar o lixo para fora", "sacar la basura", "put the rubbish outside"], ["rota", "escala (de tarefas)", "turnos", "a list of who does a job and when"], ["specific", "específico", "concreto", "clear and exact"], ["sanity", "sanidade mental", "salud mental, cordura", "a healthy, calm mind"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Você vai dividir a casa com um amigo. Escreva uma mensagem (cerca de 100 palavras) oferecendo ajuda, fazendo sugestões e prometendo coisas. Use Shall I…?, Shall we…?, I'll… e I won't…",
+   es="Vas a compartir piso con un amigo. Escribe un mensaje (unas 100 palabras) ofreciendo ayuda, haciendo sugerencias y prometiendo cosas. Usa Shall I…?, Shall we…?, I'll… y I won't…",
+   en="You're going to share a flat with a friend. Write a message (about 100 words) offering help, making suggestions and promising things. Use Shall I…?, Shall we…?, I'll… and I won't…"),
+  min=90, usar=["Shall I", "Shall we", "I'll", "I won't"],
+  modelo="Hi Leo,\nI'm so happy we're going to share the flat! I've got a car, so shall I pick up your things on Saturday morning? I'll bring some boxes too. Shall we make a list of the things we need for the kitchen? I think we'll need a new kettle and some pans. About housework: I'll do the cleaning on Mondays if you can do the shopping. And I promise I won't play my guitar after ten at night! One more thing: shall we have a small party when we finish moving? I'll make my famous lasagne.\nSee you soon,\nRafa",
+  dicas=dict(pt="Shall I pick up / bring…? · I'll… · Shall we make / have…? · I promise I won't… · I'll do… if you…", es="Shall I pick up / bring…? · I'll… · Shall we make / have…? · I promise I won't… · I'll do… if you…", en="Shall I pick up / bring…? · I'll… · Shall we make / have…? · I promise I won't… · I'll do… if you…"),
+ ),
+ ex=[
+  ["Thanks for coming to help with the ___!", "move", ["move", "moving of", "mudance"]],
+  ["___ I carry this box to the van?", "Shall", ["Shall", "Will", "Do"]],
+  ["It's full of ___.", "plates", ["plates", "dishes of", "plats"]],
+  ["Shall we take the sofa ___ first?", "down", ["down", "under", "below"]],
+  ["It's the ___ thing.", "heaviest", ["heaviest", "heavier", "most heavy"]],
+  ["Good idea. I'll ___ the door open.", "hold", ["hold", "holding", "held"]],
+  ["I've ___ the wall.", "scratched", ["scratched", "scratch", "scratching"]],
+  ["Don't worry. I ___ tell the landlord!", "won't", ["won't", "don't", "shan't to"]],
+  ["I ___ I'll be more careful with the fridge.", "promise", ["promise", "promised of", "compromise"]],
+  ["Oh no. The van won't ___!", "start", ["start", "starts", "starting"]],
+  ["Shall I call my brother? He's a ___.", "mechanic", ["mechanic", "mechanical", "mechanism"]],
+  ["I'll make some tea ___ we wait.", "while", ["while", "during", "meanwhile"]],
+ ],
+ ex2=[
+  ["It's cold in here. ___ I close the window?", "Shall", ["Shall", "Do", "Am"]],
+  ["The baby's crying. — Don't worry, I'll ___ to her.", "go", ["go", "going", "went"]],
+  ["___ we go to the cinema tonight?", "Shall", ["Shall", "Will", "Are"]],
+  ["I promise I won't ___ late again.", "be", ["be", "being", "am"]],
+  ["My laptop ___ turn on. I think it's broken.", "won't", ["won't", "doesn't to", "isn't"]],
+  ["Those bags look heavy. I'll ___ you.", "help", ["help", "helping", "helped"]],
+  ["He ___ listen to anyone. He's so stubborn!", "won't", ["won't", "doesn't to", "not"]],
+  ["Don't tell anyone, OK? — I won't. I ___.", "promise", ["promise", "promised", "promising"]],
+ ],
+ falar=[
+  ["Thanks for coming to help with the move!", "Obrigada por vir ajudar com a mudança!", "¡Gracias por venir a ayudar con la mudanza!"],
+  ["Shall I carry this box to the van?", "Quer que eu leve esta caixa para a van?", "¿Llevo esta caja a la furgoneta?"],
+  ["I'll take that one — you take the books.", "Eu levo essa — você leva os livros.", "Yo llevo esa, tú coge los libros."],
+  ["Shall we take the sofa down first?", "A gente desce o sofá primeiro?", "¿Bajamos primero el sofá?"],
+  ["Good idea. I'll hold the door open.", "Boa ideia. Eu seguro a porta aberta.", "Buena idea. Yo sujeto la puerta."],
+  ["Don't worry. I won't tell the landlord!", "Não se preocupe. Não vou contar para o senhorio!", "No te preocupes. ¡No se lo diré al casero!"],
+  ["I promise I'll be more careful with the fridge.", "Prometo que vou ter mais cuidado com a geladeira.", "Te prometo que tendré más cuidado con la nevera."],
+  ["Oh no. The van won't start!", "Ah, não. A van não pega!", "Ay, no. ¡La furgoneta no arranca!"],
+  ["Shall I call my brother? He's a mechanic.", "Quer que eu ligue para o meu irmão? Ele é mecânico.", "¿Llamo a mi hermano? Es mecánico."],
+  ["I'll make some tea while we wait.", "Eu faço um chá enquanto a gente espera.", "Yo preparo un té mientras esperamos."],
+ ],
+ trans=[
+  ["neg", "I'll tell the landlord.", ["I won't tell the landlord.", "I will not tell the landlord."]],
+  ["perg", "I'll carry this box.", ["Shall I carry this box?"]],
+  ["perg", "We'll take the sofa down first.", ["Shall we take the sofa down first?"]],
+  ["corrigir", "Do I carry this box for you?", ["Shall I carry this box for you?"]],
+  ["corrigir", "The van doesn't want to start.", ["The van won't start."]],
+  ["corrigir", "I promise I don't tell anyone.", ["I promise I won't tell anyone."]],
+  ["corrigir", "Wait, I hold the door for you!", ["Wait, I'll hold the door for you!", "Wait, I will hold the door for you!"]],
+  ["completar", "(Quer que eu leve esta caixa?) ___", ["Shall I carry this box?", "Shall I take this box?"]],
+  ["completar", "(A van não pega) ___.", ["The van won't start.", "The van will not start."]],
+  ["completar", "(Prometo que não vou contar para o senhorio) ___.", ["I promise I won't tell the landlord.", "I promise I will not tell the landlord."]],
+ ],
+))
+
+L.append(dict(
+ id=437, tit="Do you fancy coming to the beach?", pt="Convidar, aceitar e recusar", es="Invitar, aceptar y rechazar", en="Inviting, accepting and declining",
+ cenas=[dict(pt="Planos para o fim de semana", es="Planes para el fin de semana", en="Weekend plans"), dict(pt="Mudança de planos", es="Cambio de planes", en="A change of plan")],
+ dlg=[
+  ["Marta", "Hi, Jon! What are you up to this weekend?", "Oi, Jon! O que você vai fazer neste fim de semana?", "¡Hola, Jon! ¿Qué planes tienes para este fin de semana?"],
+  ["Jon", "Nothing much. Why?", "Nada de especial. Por quê?", "Nada especial. ¿Por qué?"],
+  ["Marta", "Some of us are going to the beach on Saturday. Do you fancy coming?", "Uns amigos vão para a praia no sábado. Você está a fim de vir?", "Algunos vamos a la playa el sábado. ¿Te apetece venir?"],
+  ["Jon", "I'd love to, but I'm helping my dad in the morning. What time are you leaving?", "Eu adoraria, mas vou ajudar o meu pai de manhã. Que horas vocês vão sair?", "Me encantaría, pero por la mañana ayudo a mi padre. ¿A qué hora salís?"],
+  ["Marta", "Around ten. How about joining us in the afternoon?", "Por volta das dez. Que tal se juntar à gente à tarde?", "Sobre las diez. ¿Qué tal si te unes por la tarde?"],
+  ["Jon", "That sounds great. I'll get the bus after lunch.", "Parece ótimo. Eu pego o ônibus depois do almoço.", "Suena genial. Cojo el autobús después de comer."],
+  ["Marta", "And would you like to come for dinner on Sunday? It's my birthday.", "E você gostaria de vir jantar no domingo? É o meu aniversário.", "¿Y te gustaría venir a cenar el domingo? Es mi cumpleaños."],
+  ["Jon", "I'm afraid I can't. I'm flying to Lisbon on Sunday. Can I let you know about a drink on Friday instead?", "Infelizmente não posso. Vou voar para Lisboa no domingo. Posso te confirmar um drink na sexta, em vez disso?", "Me temo que no puedo. El domingo vuelo a Lisboa. ¿Te digo algo para tomar algo el viernes?"],
+ ],
+ cena2=[
+  ["Jon", "Marta, I'm really sorry, but I can't make it on Saturday after all.", "Marta, sinto muito, mas no fim das contas não vou conseguir ir no sábado.", "Marta, lo siento mucho, pero al final no puedo ir el sábado."],
+  ["Marta", "Oh, what a shame! What happened?", "Ah, que pena! O que aconteceu?", "¡Ay, qué pena! ¿Qué ha pasado?"],
+  ["Jon", "My dad's car broke down, so we're taking it to the garage. Maybe next time?", "O carro do meu pai quebrou, então vamos levar na oficina. Fica para a próxima?", "Al coche de mi padre se le ha estropeado algo, así que lo llevamos al taller. ¿La próxima vez?"],
+  ["Marta", "Of course. Don't worry about it!", "Claro. Não se preocupe!", "Claro. ¡No te preocupes!"],
+ ],
+ voc=[
+  ["What are you up to?", "O que você vai fazer? / O que anda fazendo?", "¿Qué planes tienes? / ¿Qué haces?", "what are your plans / what are you doing"],
+  ["Nothing much.", "Nada de especial.", "Nada especial.", "I'm not doing anything important"],
+  ["Do you fancy + -ing?", "Você está a fim de…?", "¿Te apetece…?", "would you like to (informal)"],
+  ["I'd love to, but…", "Eu adoraria, mas…", "Me encantaría, pero…", "a polite way to say no"],
+  ["How about + -ing?", "Que tal…?", "¿Qué tal si…?", "making a suggestion"],
+  ["join", "juntar-se a", "unirse a", "come and be with a group"],
+  ["That sounds great.", "Parece ótimo.", "Suena genial.", "accepting with enthusiasm"],
+  ["Would you like to…?", "Você gostaria de…?", "¿Te gustaría…?", "a polite invitation"],
+  ["I'm afraid I can't.", "Infelizmente não posso.", "Me temo que no puedo.", "a polite refusal"],
+  ["let (someone) know", "avisar, confirmar", "avisar, decir algo", "tell someone later"],
+  ["instead", "em vez disso", "en su lugar", "as another option"],
+  ["can't make it", "não conseguir ir", "no poder ir", "not be able to come"],
+  ["after all", "no fim das contas", "al final", "in spite of what was planned"],
+  ["What a shame!", "Que pena!", "¡Qué pena!", "that's sad"],
+  ["break down", "quebrar (carro, máquina)", "estropearse, averiarse", "stop working"],
+  ["garage", "oficina mecânica", "taller", "a place where cars are repaired"],
+ ],
+ gram=dict(
+  pt="<b>Convidar</b><br>• Informal: <i><b>Do you fancy coming</b> to the beach?</i> (fancy + -ing) · <i><b>Are you free</b> on Sunday?</i><br>• Educado: <i><b>Would you like to come</b> for dinner?</i> (would like + to)<br>• Sugerir: <i><b>How about joining</b> us? · <b>Why don't you</b> come later? · <b>Shall we</b>…?</i>" + HR +
+     "<b>Aceitar</b><br>• <i>That sounds great! · I'd love to. · Yes, why not? · Count me in!</i>" + HR +
+     "<b>Recusar com educação</b> (desculpa + motivo + alternativa)<br>• <i><b>I'd love to, but</b> I'm helping my dad.</i><br>• <i><b>I'm afraid I can't.</b> I'm flying to Lisbon.</i><br>• <i>Maybe next time? · How about Friday instead?</i>" + HR +
+     "<b>Cancelar</b>: <i>I'm really sorry, but I <b>can't make it</b> after all.</i><br>• <b>Atenção</b>: depois de <i>fancy</i> e <i>how about</i> vem <b>-ing</b>; depois de <i>would you like</i> vem <b>to</b>.",
+  es="<b>Invitar</b><br>• Informal: <i><b>Do you fancy coming</b> to the beach?</i> (fancy + -ing) · <i><b>Are you free</b> on Sunday?</i><br>• Educado: <i><b>Would you like to come</b> for dinner?</i> (would like + to)<br>• Sugerir: <i><b>How about joining</b> us? · <b>Why don't you</b> come later? · <b>Shall we</b>…?</i>" + HR +
+     "<b>Aceptar</b><br>• <i>That sounds great! · I'd love to. · Yes, why not? · Count me in!</i>" + HR +
+     "<b>Rechazar con educación</b> (disculpa + motivo + alternativa)<br>• <i><b>I'd love to, but</b> I'm helping my dad.</i><br>• <i><b>I'm afraid I can't.</b> I'm flying to Lisbon.</i><br>• <i>Maybe next time? · How about Friday instead?</i>" + HR +
+     "<b>Cancelar</b>: <i>I'm really sorry, but I <b>can't make it</b> after all.</i><br>• <b>Ojo</b>: después de <i>fancy</i> y <i>how about</i> va <b>-ing</b>; después de <i>would you like</i> va <b>to</b>.",
+  en="<b>Inviting</b>: <i>Do you fancy coming…? Would you like to come…? How about joining us? Why don't you…?</i>" + HR +
+     "<b>Accepting</b>: <i>That sounds great! I'd love to. Count me in!</i>" + HR +
+     "<b>Declining</b>: <i>I'd love to, but… I'm afraid I can't. Maybe next time?</i>" + HR +
+     "<b>Cancelling</b>: <i>I can't make it after all.</i> · fancy / how about + <b>-ing</b> · would you like + <b>to</b>",
+ ),
+ leitura=dict(
+  tit="Why is it so hard to make plans?",
+  texto="\"Are you free on Saturday?\" It's a simple question, but for many young adults, making plans with friends has become surprisingly complicated.\nA recent survey of 2,000 people aged 18 to 30 found that the average group chat needs 47 messages to organise one evening out. People suggest dates, then change them. Someone says \"I'd love to, but…\", and the whole conversation starts again.\nPsychologists say part of the problem is choice. \"When you have hundreds of options, it's hard to commit to one,\" explains Dr Helen Park. \"Many people don't want to say yes in case something better comes along.\"\nThe survey also found that 60% of people have cancelled plans at the last minute in the past month, often with just a quick message: \"So sorry, can't make it after all!\" Most said they felt relieved, not guilty.\nBut cancelling has a cost. \"Friendships need regular contact,\" says Dr Park. \"If you always say 'maybe next time', eventually people stop inviting you.\"\nHer advice? Be clear. If you want to go, say \"Count me in!\" If you can't, say so quickly and suggest another day. And if a friend invites you somewhere, try saying yes more often. You'll probably enjoy it more than you think.",
+  perguntas=[
+   ["How many messages does the average group chat need to organise an evening?", "47", ["47", "2,000", "60"]],
+   ["According to Dr Park, why is it hard to commit to plans?", "There are too many options.", ["There are too many options.", "People are too busy.", "People don't like their friends."]],
+   ["How did most people feel after cancelling?", "relieved", ["relieved", "guilty", "angry"]],
+   ["What happens if you always say \"maybe next time\"?", "People stop inviting you.", ["People stop inviting you.", "You make more friends.", "Your friends get angry immediately."]],
+   ["What is Dr Park's advice?", "Be clear and say yes more often.", ["Be clear and say yes more often.", "Never make plans.", "Always cancel at the last minute."]],
+  ],
+  glossario=[["survey", "pesquisa (de opinião)", "encuesta", "questions asked to many people"], ["commit to", "comprometer-se com", "comprometerse con", "decide definitely to do something"], ["in case", "caso, para o caso de", "por si", "because something might happen"], ["relieved", "aliviado", "aliviado", "happy because a worry has gone"], ["guilty", "culpado", "culpable", "feeling bad because you did something wrong"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva duas mensagens curtas (total de cerca de 100 palavras): (1) convide um amigo para um evento, com dia, hora e lugar; (2) responda a um convite recusando com educação e sugerindo outra data.",
+   es="Escribe dos mensajes cortos (unas 100 palabras en total): (1) invita a un amigo a un evento, con día, hora y lugar; (2) responde a una invitación rechazándola con educación y proponiendo otra fecha.",
+   en="Write two short messages (about 100 words in total): (1) invite a friend to an event, with the day, time and place; (2) reply to an invitation, declining politely and suggesting another day."),
+  min=90, usar=["Do you fancy", "Would you like to", "I'd love to, but", "How about"],
+  modelo="1) Hi Bruna! There's a free jazz concert in the park on Saturday afternoon. Do you fancy coming with me? It starts at four, and we could have a picnic before. Would you like to meet at the main gate at three? Let me know!\n2) Hi Caio, thanks so much for the invitation to your barbecue on Sunday. I'd love to, but I'm visiting my grandparents in Campinas this weekend, and I'm not coming back until Monday. What a shame! How about getting a coffee next week instead? I'm free on Wednesday or Thursday after work. Have a great party!",
+  dicas=dict(pt="Do you fancy + -ing…? · Would you like to…? · It starts at… · Let me know! · Thanks for the invitation · I'd love to, but… · How about… instead?", es="Do you fancy + -ing…? · Would you like to…? · It starts at… · Let me know! · Thanks for the invitation · I'd love to, but… · How about… instead?", en="Do you fancy + -ing…? · Would you like to…? · It starts at… · Let me know! · Thanks for the invitation · I'd love to, but… · How about… instead?"),
+ ),
+ ex=[
+  ["What are you ___ to this weekend?", "up", ["up", "about", "on"]],
+  ["Nothing ___. Why?", "much", ["much", "many", "lot"]],
+  ["Do you fancy ___?", "coming", ["coming", "to come", "come"]],
+  ["I'd ___ to, but I'm helping my dad.", "love", ["love", "loved", "loving"]],
+  ["How about ___ us in the afternoon?", "joining", ["joining", "to join", "join"]],
+  ["That ___ great.", "sounds", ["sounds", "listens", "hears"]],
+  ["Would you like ___ for dinner on Sunday?", "to come", ["to come", "coming", "come"]],
+  ["I'm ___ I can't.", "afraid", ["afraid", "afraid of", "scared"]],
+  ["Can I ___ you know about Friday?", "let", ["let", "make", "tell"]],
+  ["I can't ___ it on Saturday after all.", "make", ["make", "take", "arrive"]],
+  ["Oh, what a ___!", "shame", ["shame", "shy", "sorry"]],
+  ["My dad's car broke ___.", "down", ["down", "up", "out"]],
+ ],
+ ex2=[
+  ["Do you fancy ___ a film tonight?", "watching", ["watching", "to watch", "watch"]],
+  ["Would you like ___ to my party?", "to come", ["to come", "coming", "come"]],
+  ["Why ___ you come with us?", "don't", ["don't", "not", "aren't"]],
+  ["How about ___ on Friday instead?", "meeting", ["meeting", "to meet", "meet"]],
+  ["Thanks for the invitation. I'd love ___!", "to", ["to", "it of", "that"]],
+  ["Sorry, I can't ___ it tonight. I'm working.", "make", ["make", "take", "reach"]],
+  ["Are you ___ next Saturday?", "free", ["free", "freedom", "freely"]],
+  ["A party? Count me ___!", "in", ["in", "on", "up"]],
+ ],
+ falar=[
+  ["What are you up to this weekend?", "O que você vai fazer neste fim de semana?", "¿Qué planes tienes para este fin de semana?"],
+  ["Some of us are going to the beach on Saturday. Do you fancy coming?", "Uns amigos vão para a praia no sábado. Você está a fim de vir?", "Algunos vamos a la playa el sábado. ¿Te apetece venir?"],
+  ["I'd love to, but I'm helping my dad in the morning.", "Eu adoraria, mas vou ajudar o meu pai de manhã.", "Me encantaría, pero por la mañana ayudo a mi padre."],
+  ["How about joining us in the afternoon?", "Que tal se juntar à gente à tarde?", "¿Qué tal si te unes por la tarde?"],
+  ["That sounds great. I'll get the bus after lunch.", "Parece ótimo. Eu pego o ônibus depois do almoço.", "Suena genial. Cojo el autobús después de comer."],
+  ["Would you like to come for dinner on Sunday?", "Você gostaria de vir jantar no domingo?", "¿Te gustaría venir a cenar el domingo?"],
+  ["I'm afraid I can't. I'm flying to Lisbon on Sunday.", "Infelizmente não posso. Vou voar para Lisboa no domingo.", "Me temo que no puedo. El domingo vuelo a Lisboa."],
+  ["I'm really sorry, but I can't make it after all.", "Sinto muito, mas no fim das contas não vou conseguir ir.", "Lo siento mucho, pero al final no puedo ir."],
+  ["Oh, what a shame! What happened?", "Ah, que pena! O que aconteceu?", "¡Ay, qué pena! ¿Qué ha pasado?"],
+  ["Maybe next time?", "Fica para a próxima?", "¿La próxima vez?"],
+ ],
+ trans=[
+  ["neg", "I can make it on Saturday.", ["I can't make it on Saturday.", "I cannot make it on Saturday."]],
+  ["perg", "You fancy coming to the beach.", ["Do you fancy coming to the beach?"]],
+  ["sujeito", "I'd love to come, but I'm busy.", ["She'd love to come, but she's busy.", "She would love to come, but she is busy."], "She"],
+  ["corrigir", "Do you fancy to come to the beach?", ["Do you fancy coming to the beach?"]],
+  ["corrigir", "Would you like coming for dinner?", ["Would you like to come for dinner?"]],
+  ["corrigir", "How about to go to the cinema on Friday?", ["How about going to the cinema on Friday?"]],
+  ["corrigir", "I'm afraid I don't can go to your party.", ["I'm afraid I can't go to your party."]],
+  ["completar", "(Você está a fim de vir?) ___", ["Do you fancy coming?", "Do you want to come?", "Would you like to come?"]],
+  ["completar", "(Infelizmente não posso) ___.", ["I'm afraid I can't.", "I'm afraid I can't come.", "Unfortunately, I can't."]],
+  ["completar", "(Que tal na sexta, em vez disso?) ___", ["How about Friday instead?", "What about Friday instead?"]],
+ ],
+))
+
+L.append(dict(
+ id=438, tit="I'm really looking forward to it", pt="Esperanças e expectativas: hope, expect, look forward to", es="Esperanzas y expectativas: hope, expect, look forward to", en="Hopes and expectations: hope, expect, look forward to",
+ cenas=[dict(pt="O novo emprego", es="El nuevo trabajo", en="The new job"), dict(pt="Nervos", es="Nervios", en="Nerves")],
+ dlg=[
+  ["Lena", "So, you start your new job on Monday! How do you feel?", "E aí, você começa no emprego novo na segunda! Como está se sentindo?", "¡Bueno, el lunes empiezas en el trabajo nuevo! ¿Cómo te sientes?"],
+  ["Raj", "Excited. I'm really looking forward to working with a bigger team.", "Animado. Estou muito ansioso para trabalhar com uma equipe maior.", "Ilusionado. Tengo muchas ganas de trabajar con un equipo más grande."],
+  ["Lena", "What do you expect the first week to be like?", "Como você imagina que vai ser a primeira semana?", "¿Cómo crees que será la primera semana?"],
+  ["Raj", "I expect it'll be quite tiring. There's a lot of training.", "Imagino que vai ser bem cansativa. Tem muito treinamento.", "Supongo que será bastante cansada. Hay mucha formación."],
+  ["Lena", "I hope your new boss is nice.", "Espero que o seu chefe novo seja legal.", "Espero que tu nuevo jefe sea simpático."],
+  ["Raj", "So do I. I met her at the interview, and she seemed friendly.", "Eu também. Conheci ela na entrevista, e ela pareceu simpática.", "Yo también. La conocí en la entrevista y parecía amable."],
+  ["Lena", "Are you nervous?", "Você está nervoso?", "¿Estás nervioso?"],
+  ["Raj", "A bit. I just hope I don't get lost in that huge building!", "Um pouco. Só espero não me perder naquele prédio enorme!", "Un poco. ¡Solo espero no perderme en ese edificio enorme!"],
+ ],
+ cena2=[
+  ["Lena", "Do you think you'll get a pay rise soon?", "Você acha que vai ter aumento logo?", "¿Crees que te subirán el sueldo pronto?"],
+  ["Raj", "I doubt it. Not in the first year, anyway.", "Duvido. Pelo menos não no primeiro ano.", "Lo dudo. Por lo menos no el primer año."],
+  ["Lena", "Well, I can't wait to hear all about it. Call me on Monday night!", "Bom, mal posso esperar para saber de tudo. Me liga na segunda à noite!", "Bueno, estoy deseando que me lo cuentes todo. ¡Llámame el lunes por la noche!"],
+  ["Raj", "I will. Wish me luck!", "Ligo. Me deseja sorte!", "Te llamo. ¡Deséame suerte!"],
+ ],
+ voc=[
+  ["look forward to + -ing", "estar ansioso por, aguardar com alegria", "tener ganas de, esperar con ilusión", "feel happy about something that is going to happen"],
+  ["can't wait to", "mal poder esperar para", "estar deseando", "be very excited about something"],
+  ["expect", "esperar, imaginar (que vai acontecer)", "esperar, suponer", "think something will probably happen"],
+  ["hope", "esperar (desejar)", "esperar (desear)", "want something to happen"],
+  ["excited", "animado, empolgado", "ilusionado, emocionado", "very happy and enthusiastic"],
+  ["team", "equipe", "equipo", "a group of people who work together"],
+  ["tiring", "cansativo", "cansado, agotador", "that makes you tired"],
+  ["training", "treinamento", "formación", "learning the skills for a job"],
+  ["So do I.", "Eu também.", "Yo también.", "me too (after a positive sentence)"],
+  ["interview", "entrevista", "entrevista", "a meeting to decide if you get a job"],
+  ["seem", "parecer", "parecer", "give the impression of being"],
+  ["nervous", "nervoso", "nervioso", "a bit worried and afraid"],
+  ["get lost", "perder-se", "perderse", "not know where you are"],
+  ["pay rise", "aumento de salário", "subida de sueldo", "an increase in the money you earn"],
+  ["anyway", "de qualquer forma, pelo menos", "de todos modos", "used to add or correct something"],
+  ["Wish me luck!", "Me deseja sorte!", "¡Deséame suerte!", "hope things go well for me"],
+ ],
+ gram=dict(
+  pt="<b>look forward to + -ing / substantivo</b> (o <i>to</i> é preposição!)<br>• <i>I'm looking forward to <b>working</b> with a bigger team.</i> ✘ <i>to work</i><br>• <i>I'm looking forward to <b>the holidays</b>.</i> · No fim de e-mails: <i>I look forward to <b>hearing</b> from you.</i><br>• Informal: <i>I <b>can't wait to</b> hear all about it!</i>" + HR +
+     "<b>hope</b> = desejo (bom ou ruim, não sei)<br>• <i>I hope your boss <b>is</b> nice.</i> (presente com sentido de futuro) · <i>I hope it <b>'ll be</b> OK.</i><br>• <i>I hope <b>to see</b> you soon.</i> · Negativa: <i>I hope I <b>don't</b> get lost.</i> ✘ <i>I don't hope…</i>" + HR +
+     "<b>expect</b> = acho que vai acontecer (previsão)<br>• <i>I <b>expect</b> it'll be tiring. · I <b>expect to</b> finish at six.</i><br>• <i>What do you <b>expect</b> the first week <b>to be</b> like?</i><br>• Em português, \"esperar\" serve para <i>hope</i>, <i>expect</i> e <i>wait</i> — em inglês são três verbos!" + HR +
+     "<b>Responder</b>: <i>I hope so. / I hope not. · I expect so. · I doubt it.</i> · <i>So do I.</i> (eu também)",
+  es="<b>look forward to + -ing / sustantivo</b> (¡el <i>to</i> es preposición!)<br>• <i>I'm looking forward to <b>working</b> with a bigger team.</i> ✘ <i>to work</i><br>• <i>I'm looking forward to <b>the holidays</b>.</i> · Al final de correos: <i>I look forward to <b>hearing</b> from you.</i><br>• Informal: <i>I <b>can't wait to</b> hear all about it!</i>" + HR +
+     "<b>hope</b> = deseo<br>• <i>I hope your boss <b>is</b> nice.</i> (presente con sentido de futuro) · <i>I hope it<b>'ll be</b> OK.</i><br>• <i>I hope <b>to see</b> you soon.</i> · Negativa: <i>I hope I <b>don't</b> get lost.</i> ✘ <i>I don't hope…</i>" + HR +
+     "<b>expect</b> = creo que va a pasar (predicción)<br>• <i>I <b>expect</b> it'll be tiring. · I <b>expect to</b> finish at six.</i><br>• <i>What do you <b>expect</b> the first week <b>to be</b> like?</i><br>• En español, \"esperar\" sirve para <i>hope</i>, <i>expect</i> y <i>wait</i> — ¡en inglés son tres verbos!" + HR +
+     "<b>Responder</b>: <i>I hope so. / I hope not. · I expect so. · I doubt it.</i> · <i>So do I.</i> (yo también)",
+  en="<b>look forward to + -ing / noun</b>: <i>I'm looking forward to working with you. I look forward to hearing from you.</i> · <i>I can't wait to…</i>" + HR +
+     "<b>hope</b> (a wish): <i>I hope your boss is nice. I hope to see you soon. I hope I don't get lost.</i> ✘ <i>I don't hope</i>" + HR +
+     "<b>expect</b> (a prediction): <i>I expect it'll be tiring. I expect to finish at six.</i>" + HR +
+     "<i>I hope so / not · I expect so · I doubt it · So do I.</i>",
+ ),
+ leitura=dict(
+  tit="New year, new start: what are you looking forward to?",
+  texto="We asked four readers what they're hoping for — and what they expect — in the coming year.\nAmara, 24, nurse: \"I'm really looking forward to finishing my night shifts in March. I hope to get a job in the children's hospital, but I don't expect it to be easy — there are only two places. If I don't get it, I'll try again in the summer.\"\nTomás, 41, taxi driver: \"My daughter is getting married in September, and I can't wait! I expect the wedding will cost a fortune, but who cares? I just hope it doesn't rain — it's outdoors.\"\nWendy, 67, retired teacher: \"I'm learning Italian, and in May I'm going to Florence for a month. I'm looking forward to speaking Italian with real people. I expect I'll make lots of mistakes, but I hope the Italians will be patient with me!\"\nLuca, 16, student: \"Honestly? I'm not looking forward to my exams in June at all. I expect they'll be really hard. But after that I'm going to a music festival with my friends, so I hope I pass and can enjoy the summer without worrying.\"\nWhatever you're hoping for this year, we wish you luck!",
+  perguntas=[
+   ["Why doesn't Amara expect it to be easy to get the job?", "There are only two places.", ["There are only two places.", "She works at night.", "She isn't a nurse."]],
+   ["What is Tomás worried about?", "rain on the wedding day", ["rain on the wedding day", "the cost of the wedding", "his daughter's husband"]],
+   ["What is Wendy looking forward to?", "speaking Italian with real people", ["speaking Italian with real people", "teaching again", "a holiday in Spain"]],
+   ["What does Wendy expect?", "She'll make lots of mistakes.", ["She'll make lots of mistakes.", "She'll speak perfectly.", "The Italians won't understand her."]],
+   ["How does Luca feel about his exams?", "He isn't looking forward to them.", ["He isn't looking forward to them.", "He can't wait.", "He expects them to be easy."]],
+  ],
+  glossario=[["night shift", "turno da noite", "turno de noche", "work during the night"], ["cost a fortune", "custar uma fortuna", "costar una fortuna", "be very expensive"], ["Who cares?", "E daí? / Quem liga?", "¿Qué más da?", "it isn't important"], ["outdoors", "ao ar livre", "al aire libre", "outside, not in a building"], ["patient", "paciente", "paciente", "able to wait calmly"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um texto (cerca de 100 palavras) sobre o próximo ano: o que você está ansioso para fazer, o que você espera (hope) e o que você acha que vai acontecer (expect). Use look forward to + -ing, hope, expect e can't wait to.",
+   es="Escribe un texto (unas 100 palabras) sobre el año que viene: qué tienes ganas de hacer, qué esperas (hope) y qué crees que va a pasar (expect). Usa look forward to + -ing, hope, expect y can't wait to.",
+   en="Write a text (about 100 words) about next year: what you're looking forward to, what you hope for and what you expect. Use look forward to + -ing, hope, expect and can't wait to."),
+  min=90, usar=["looking forward to", "I hope", "I expect", "can't wait to"],
+  modelo="Next year is going to be a big year for me. In February I'm starting a computer engineering course, and I'm really looking forward to learning how to build my own apps. I expect the first months will be difficult, because I'll have to work and study at the same time. I hope my boss lets me leave a bit earlier on class days. In July my best friend is coming from Portugal, and I can't wait to show her my city. I hope the weather is good! I don't expect to have much free time, but I'm sure it'll be worth it.",
+  dicas=dict(pt="I'm really looking forward to + -ing… · I expect… will… · I hope… · I can't wait to… · I don't expect to… · It'll be worth it", es="I'm really looking forward to + -ing… · I expect… will… · I hope… · I can't wait to… · I don't expect to… · It'll be worth it", en="I'm really looking forward to + -ing… · I expect… will… · I hope… · I can't wait to… · I don't expect to… · It'll be worth it"),
+ ),
+ ex=[
+  ["You start your new job ___ Monday!", "on", ["on", "in", "at"]],
+  ["I'm really looking forward to ___ with a bigger team.", "working", ["working", "work", "worked"]],
+  ["What do you ___ the first week to be like?", "expect", ["expect", "wait", "hope of"]],
+  ["I expect it'll be quite ___.", "tiring", ["tiring", "tired", "tire"]],
+  ["There's a lot of ___.", "training", ["training", "trainings", "trainer"]],
+  ["I ___ your new boss is nice.", "hope", ["hope", "expect of", "wait"]],
+  ["___ do I.", "So", ["So", "Too", "Also"]],
+  ["She ___ friendly.", "seemed", ["seemed", "seamed", "looked like of"]],
+  ["I just hope I don't get ___ in that huge building!", "lost", ["lost", "lose", "losing"]],
+  ["Do you think you'll get a pay ___ soon?", "rise", ["rise", "raise of", "up"]],
+  ["I can't wait ___ hear all about it.", "to", ["to", "for of", "that"]],
+  ["Wish me ___!", "luck", ["luck", "lucky", "luckily"]],
+ ],
+ ex2=[
+  ["We look forward to ___ you at the conference.", "seeing", ["seeing", "see", "saw"]],
+  ["I hope ___ you again soon.", "to see", ["to see", "seeing", "see"]],
+  ["Will it rain tomorrow? — I hope ___.", "not", ["not", "no", "don't"]],
+  ["We ___ to arrive at about six.", "expect", ["expect", "wait", "look forward"]],
+  ["I'm looking forward ___ the holidays.", "to", ["to", "for", "at"]],
+  ["I can't wait ___ my new flat.", "to see", ["to see", "seeing", "for see"]],
+  ["Do you think she'll say yes? — I ___ it.", "doubt", ["doubt", "hope", "expect"]],
+  ["I hope you ___ a great time in Rome!", "have", ["have", "having", "to have"]],
+ ],
+ falar=[
+  ["So, you start your new job on Monday!", "E aí, você começa no emprego novo na segunda!", "¡Bueno, el lunes empiezas en el trabajo nuevo!"],
+  ["I'm really looking forward to working with a bigger team.", "Estou muito ansioso para trabalhar com uma equipe maior.", "Tengo muchas ganas de trabajar con un equipo más grande."],
+  ["What do you expect the first week to be like?", "Como você imagina que vai ser a primeira semana?", "¿Cómo crees que será la primera semana?"],
+  ["I expect it'll be quite tiring.", "Imagino que vai ser bem cansativa.", "Supongo que será bastante cansada."],
+  ["I hope your new boss is nice. — So do I.", "Espero que o seu chefe novo seja legal. — Eu também.", "Espero que tu nuevo jefe sea simpático. — Yo también."],
+  ["I just hope I don't get lost in that huge building!", "Só espero não me perder naquele prédio enorme!", "¡Solo espero no perderme en ese edificio enorme!"],
+  ["Do you think you'll get a pay rise soon?", "Você acha que vai ter aumento logo?", "¿Crees que te subirán el sueldo pronto?"],
+  ["I doubt it. Not in the first year, anyway.", "Duvido. Pelo menos não no primeiro ano.", "Lo dudo. Por lo menos no el primer año."],
+  ["I can't wait to hear all about it.", "Mal posso esperar para saber de tudo.", "Estoy deseando que me lo cuentes todo."],
+  ["I will. Wish me luck!", "Ligo. Me deseja sorte!", "Te llamo. ¡Deséame suerte!"],
+ ],
+ trans=[
+  ["neg", "I'm looking forward to the exams.", ["I'm not looking forward to the exams.", "I am not looking forward to the exams."]],
+  ["perg", "You expect the first week to be tiring.", ["Do you expect the first week to be tiring?"]],
+  ["sujeito", "I'm looking forward to working with you.", ["We're looking forward to working with you.", "We are looking forward to working with you."], "We"],
+  ["corrigir", "I'm looking forward to work with you.", ["I'm looking forward to working with you."]],
+  ["corrigir", "I don't hope it rains tomorrow.", ["I hope it doesn't rain tomorrow.", "I hope it won't rain tomorrow."]],
+  ["corrigir", "I'm waiting that my boss is nice.", ["I hope my boss is nice.", "I hope that my boss is nice."]],
+  ["corrigir", "I can't wait for see you.", ["I can't wait to see you."]],
+  ["completar", "(Espero que o seu chefe seja legal) ___.", ["I hope your boss is nice.", "I hope your boss will be nice.", "I hope your new boss is nice."]],
+  ["completar", "(Estou ansioso para começar o emprego novo) ___.", ["I'm looking forward to starting my new job.", "I can't wait to start my new job.", "I am looking forward to starting my new job."]],
+  ["completar", "(Imagino que vai ser cansativo) ___.", ["I expect it'll be tiring.", "I expect it will be tiring.", "I expect it's going to be tiring."]],
+ ],
+))
+
+L.append(dict(
+ id=439, tit="Reading and writing: a friend's visit", pt="Leitura e escrita: e-mail informal sobre planos", es="Lectura y escritura: correo informal sobre planes", en="Reading and writing: an informal email about plans",
+ cenas=[dict(pt="Uma visita chegando", es="Llega una visita", en="A visitor is coming"), dict(pt="Respondendo ao e-mail", es="Respondiendo al correo", en="Answering the email")],
+ dlg=[
+  ["Ana", "Guess what? My pen friend Chloe is coming to visit me in July!", "Adivinha? A minha amiga por correspondência, a Chloe, vem me visitar em julho!", "¿Sabes qué? ¡Mi amiga por correspondencia, Chloe, viene a verme en julio!"],
+  ["Luis", "That's great! How long is she staying?", "Que ótimo! Quanto tempo ela vai ficar?", "¡Qué bien! ¿Cuánto tiempo se queda?"],
+  ["Ana", "Ten days. She's just sent me an email with lots of questions.", "Dez dias. Ela acabou de me mandar um e-mail com um monte de perguntas.", "Diez días. Me acaba de mandar un correo con un montón de preguntas."],
+  ["Luis", "What does she want to know?", "O que ela quer saber?", "¿Qué quiere saber?"],
+  ["Ana", "What we're going to do, what clothes to bring, and if she needs to book anything.", "O que a gente vai fazer, que roupas trazer e se ela precisa reservar alguma coisa.", "Qué vamos a hacer, qué ropa traer y si tiene que reservar algo."],
+  ["Luis", "Are you going to take her to the waterfalls?", "Você vai levar ela nas cachoeiras?", "¿La vas a llevar a las cascadas?"],
+  ["Ana", "Definitely. And I'm sure she'll love the food market.", "Com certeza. E tenho certeza que ela vai adorar o mercado.", "Seguro. Y estoy segura de que le encantará el mercado."],
+  ["Luis", "Then answer her quickly. She's probably waiting!", "Então responde logo. Ela provavelmente está esperando!", "Pues contéstale rápido. ¡Seguramente está esperando!"],
+ ],
+ cena2=[
+  ["Ana", "How should I start the reply?", "Como devo começar a resposta?", "¿Cómo empiezo la respuesta?"],
+  ["Teacher", "Thank her for her email and say how happy you are.", "Agradeça pelo e-mail e diga como você está feliz.", "Dale las gracias por su correo y dile lo contenta que estás."],
+  ["Ana", "And then answer all her questions?", "E depois responder todas as perguntas?", "¿Y luego contestar todas sus preguntas?"],
+  ["Teacher", "Yes, one paragraph for each. And end with something friendly.", "Sim, um parágrafo para cada uma. E termine com algo simpático.", "Sí, un párrafo para cada una. Y termina con algo cariñoso."],
+ ],
+ voc=[
+  ["pen friend", "amigo por correspondência", "amigo por correspondencia", "a friend in another country you write to"],
+  ["How long is she staying?", "Quanto tempo ela vai ficar?", "¿Cuánto tiempo se queda?", "asking about the length of a visit"],
+  ["lots of", "um monte de", "un montón de", "many"],
+  ["bring", "trazer", "traer", "take something with you to a place"],
+  ["book", "reservar", "reservar", "arrange in advance"],
+  ["waterfall", "cachoeira", "cascada", "water falling from a high place"],
+  ["food market", "mercado (de comida)", "mercado", "a place with stalls that sell food"],
+  ["reply", "resposta", "respuesta", "an answer to a message"],
+  ["thank (someone) for", "agradecer por", "dar las gracias por", "say thank you for something"],
+  ["paragraph", "parágrafo", "párrafo", "a group of sentences about one idea"],
+  ["end with", "terminar com", "terminar con", "finish with"],
+  ["friendly", "simpático, amigável", "cariñoso, amable", "kind and pleasant"],
+  ["pick (someone) up", "buscar (alguém)", "recoger (a alguien)", "go and collect someone"],
+  ["sun cream", "protetor solar", "crema solar", "cream that protects your skin from the sun"],
+  ["Let me know.", "Me avisa.", "Avísame.", "tell me"],
+  ["Love,", "Beijos,", "Un abrazo,", "an informal way to end a letter"],
+ ],
+ gram=dict(
+  pt="<b>E-mail informal sobre planos (prova B1)</b><br>• <b>Abertura</b>: <i>Hi Chloe, / Dear Chloe,</i> + <i>Thanks for your email! It was great to hear from you.</i><br>• <b>Responda a todas as perguntas</b>, uma por parágrafo." + HR +
+     "<b>Os tempos do futuro trabalhando juntos</b><br>• Compromisso: <i>My dad<b>'s picking</b> you up at the airport.</i><br>• Horário: <i>Your flight <b>arrives</b> at six.</i><br>• Plano: <i>We<b>'re going to visit</b> the waterfalls.</i><br>• Previsão / opinião: <i>You<b>'ll love</b> the market. It<b>'s likely to be</b> hot.</i><br>• Tempo: <i><b>When</b> you <b>arrive</b>, we<b>'ll have</b> dinner.</i>" + HR +
+     "<b>Fechamento</b><br>• <i>I'm really looking forward to seeing you! · I can't wait! · Let me know if you have any other questions.</i><br>• <i>Love, / See you soon, / Best wishes,</i>" + HR +
+     "<b>Checklist</b>: respondeu tudo? usou tempos de futuro variados? ~100 palavras? abertura e fechamento informais?",
+  es="<b>Correo informal sobre planes (examen B1)</b><br>• <b>Saludo</b>: <i>Hi Chloe, / Dear Chloe,</i> + <i>Thanks for your email! It was great to hear from you.</i><br>• <b>Contesta todas las preguntas</b>, una por párrafo." + HR +
+     "<b>Los tiempos de futuro juntos</b><br>• Plan fijado: <i>My dad<b>'s picking</b> you up at the airport.</i><br>• Horario: <i>Your flight <b>arrives</b> at six.</i><br>• Intención: <i>We<b>'re going to visit</b> the waterfalls.</i><br>• Predicción / opinión: <i>You<b>'ll love</b> the market. It<b>'s likely to be</b> hot.</i><br>• Tiempo: <i><b>When</b> you <b>arrive</b>, we<b>'ll have</b> dinner.</i>" + HR +
+     "<b>Despedida</b><br>• <i>I'm really looking forward to seeing you! · I can't wait! · Let me know if you have any other questions.</i><br>• <i>Love, / See you soon, / Best wishes,</i>" + HR +
+     "<b>Lista</b>: ¿has contestado todo? ¿tiempos de futuro variados? ¿~100 palabras? ¿saludo y despedida informales?",
+  en="<b>Informal email (B1 exam)</b>: <i>Hi… Thanks for your email!</i> · answer every question, one paragraph each" + HR +
+     "Mix the futures: arrangement (<i>Dad's picking you up</i>), timetable (<i>your flight arrives</i>), intention (<i>we're going to</i>), prediction (<i>you'll love it</i>), time clause (<i>when you arrive</i>)" + HR +
+     "<i>I'm looking forward to seeing you! Let me know… Love, / See you soon,</i>",
+ ),
+ leitura=dict(
+  tit="Chloe's email — and Ana's reply",
+  texto="Hi Ana,\nI've booked my flight! I arrive in Belo Horizonte on 12th July at 6.40 p.m. I can't wait! I've got a few questions. What are we going to do while I'm there? What clothes should I bring — is it going to be cold? And do I need to book any tours? Love, Chloe\n\nHi Chloe,\nThanks for your email — I'm so excited! My dad and I are picking you up at the airport, so don't worry about a taxi. When you arrive, we're going to have dinner with my family. My mum is already planning the menu!\nAbout plans: on the first weekend we're going to visit some waterfalls in the mountains. It's a long walk, so bring comfortable trainers. We're also going to Ouro Preto, an old town with beautiful churches. The bus leaves at eight, so we'll have to get up early!\nAbout clothes: July is winter here, but it isn't very cold. It's likely to be warm during the day and cool at night, so bring a jumper and a jacket. And sun cream — you'll need it.\nYou don't need to book anything. I've arranged everything with my cousin, who works for a tour company.\nI'm really looking forward to seeing you. Let me know if you have any other questions!\nLove,\nAna",
+  perguntas=[
+   ["When does Chloe's flight arrive?", "on 12th July at 6.40 p.m.", ["on 12th July at 6.40 p.m.", "on 12th July in the morning", "on 6th July at 12.40"]],
+   ["Who is picking Chloe up at the airport?", "Ana and her dad", ["Ana and her dad", "a taxi", "Ana's cousin"]],
+   ["Why should Chloe bring comfortable trainers?", "The walk to the waterfalls is long.", ["The walk to the waterfalls is long.", "They're going dancing.", "It's going to rain."]],
+   ["What is the weather likely to be like?", "warm during the day and cool at night", ["warm during the day and cool at night", "very cold all day", "hot and rainy"]],
+   ["Why doesn't Chloe need to book anything?", "Ana's cousin has arranged everything.", ["Ana's cousin has arranged everything.", "Everything is free.", "Ana's dad will drive them everywhere."]],
+  ],
+  glossario=[["while", "enquanto", "mientras", "during the time that"], ["trainers", "tênis", "zapatillas de deporte", "sports shoes"], ["jumper", "suéter, blusa de lã", "jersey", "a warm piece of clothing for the top of the body"], ["cool", "fresco (temperatura)", "fresco", "a little cold"], ["arrange", "organizar, combinar", "organizar", "plan or prepare something"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Um amigo estrangeiro vai visitar você. Ele perguntou: o que vocês vão fazer, que roupas trazer e se precisa reservar algo. Responda ao e-mail (cerca de 100 palavras) usando vários tempos do futuro e um fechamento amigável.",
+   es="Un amigo extranjero va a visitarte. Te ha preguntado qué vais a hacer, qué ropa traer y si tiene que reservar algo. Contesta el correo (unas 100 palabras) usando varios tiempos de futuro y una despedida cariñosa.",
+   en="A friend from abroad is coming to visit you. They asked what you're going to do, what clothes to bring and if they need to book anything. Reply to the email (about 100 words) using different future forms and a friendly ending."),
+  min=90, usar=["When you arrive", "We're going to", "It's likely to", "I'm really looking forward to"],
+  modelo="Hi Max,\nThanks for your email! I'm so happy you're coming. I'm meeting you at the bus station, so text me when you leave São Paulo. When you arrive, we'll go straight to my favourite pizza place.\nWe're going to spend two days at the beach in Ubatuba, and on Saturday we're going to a samba party with my friends — you'll love it.\nIt's likely to be very hot, so bring shorts, a swimsuit and a hat. Bring one smart shirt for the party too.\nYou don't need to book anything — I've organised it all.\nI'm really looking forward to seeing you!\nSee you soon,\nGabi",
+  dicas=dict(pt="Thanks for your email! · I'm meeting / picking you up… · When you arrive, we'll… · We're going to… · It's likely to be… so bring… · You don't need to… · I'm really looking forward to seeing you!", es="Thanks for your email! · I'm meeting / picking you up… · When you arrive, we'll… · We're going to… · It's likely to be… so bring… · You don't need to… · I'm really looking forward to seeing you!", en="Thanks for your email! · I'm meeting / picking you up… · When you arrive, we'll… · We're going to… · It's likely to be… so bring… · You don't need to… · I'm really looking forward to seeing you!"),
+ ),
+ ex=[
+  ["My pen friend is coming to ___ me in July!", "visit", ["visit", "visiting", "visits"]],
+  ["How long is she ___?", "staying", ["staying", "stay", "stayed"]],
+  ["She's just sent me an email with ___ of questions.", "lots", ["lots", "many", "much"]],
+  ["She wants to know what clothes ___ bring.", "to", ["to", "for", "of"]],
+  ["Are you going to take her ___ the waterfalls?", "to", ["to", "at", "in"]],
+  ["I'm sure she'll ___ the food market.", "love", ["love", "loves", "loving"]],
+  ["She's ___ waiting!", "probably", ["probably", "probable", "probability"]],
+  ["How should I start the ___?", "reply", ["reply", "replay", "respond"]],
+  ["Thank her ___ her email.", "for", ["for", "by", "of"]],
+  ["Then answer ___ her questions.", "all", ["all", "every", "whole"]],
+  ["Write one paragraph ___ each question.", "for", ["for", "of", "to"]],
+  ["End ___ something friendly.", "with", ["with", "by", "in"]],
+ ],
+ ex2=[
+  ["My dad and I ___ you up at the airport.", "are picking", ["are picking", "pick", "picked"]],
+  ["Your flight ___ at 6.40 p.m.", "arrives", ["arrives", "is arrive", "arriving"]],
+  ["When you ___, we'll have dinner.", "arrive", ["arrive", "will arrive", "arrived"]],
+  ["It's ___ to be warm during the day.", "likely", ["likely", "like", "probably"]],
+  ["Bring sun cream — you'll ___ it.", "need", ["need", "needs", "needing"]],
+  ["You don't ___ to book anything.", "need", ["need", "must", "should"]],
+  ["I'm looking forward to ___ you round the city!", "showing", ["showing", "show", "showed"]],
+  ["Let me ___ if you have any questions.", "know", ["know", "knowing", "to know"]],
+ ],
+ falar=[
+  ["My pen friend is coming to visit me in July!", "A minha amiga por correspondência vem me visitar em julho!", "¡Mi amiga por correspondencia viene a verme en julio!"],
+  ["How long is she staying?", "Quanto tempo ela vai ficar?", "¿Cuánto tiempo se queda?"],
+  ["She wants to know what we're going to do.", "Ela quer saber o que a gente vai fazer.", "Quiere saber qué vamos a hacer."],
+  ["I'm sure she'll love the food market.", "Tenho certeza que ela vai adorar o mercado.", "Estoy segura de que le encantará el mercado."],
+  ["Thanks for your email — I'm so excited!", "Obrigada pelo e-mail — estou tão animada!", "¡Gracias por tu correo! ¡Qué ilusión!"],
+  ["My dad and I are picking you up at the airport.", "Eu e o meu pai vamos te buscar no aeroporto.", "Mi padre y yo te recogemos en el aeropuerto."],
+  ["When you arrive, we're going to have dinner with my family.", "Quando você chegar, a gente vai jantar com a minha família.", "Cuando llegues, vamos a cenar con mi familia."],
+  ["It's likely to be warm during the day and cool at night.", "É provável que faça calor de dia e fresco à noite.", "Es probable que haga calor de día y fresco por la noche."],
+  ["You don't need to book anything.", "Você não precisa reservar nada.", "No tienes que reservar nada."],
+  ["Let me know if you have any other questions!", "Me avisa se tiver mais alguma pergunta!", "¡Avísame si tienes alguna otra pregunta!"],
+ ],
+ trans=[
+  ["neg", "You need to book a tour.", ["You don't need to book a tour.", "You do not need to book a tour."]],
+  ["perg", "She's staying for ten days.", ["Is she staying for ten days?"]],
+  ["sujeito", "I'm picking you up at the airport.", ["My dad's picking you up at the airport.", "My dad is picking you up at the airport."], "My dad"],
+  ["corrigir", "When you will arrive, we'll have dinner.", ["When you arrive, we'll have dinner."]],
+  ["corrigir", "I'm looking forward to see the waterfalls.", ["I'm looking forward to seeing the waterfalls."]],
+  ["corrigir", "It's likely be warm.", ["It's likely to be warm."]],
+  ["corrigir", "Thanks your email!", ["Thanks for your email!"]],
+  ["completar", "(Quanto tempo ela vai ficar?) ___", ["How long is she staying?", "How long is she going to stay?", "How long will she stay?"]],
+  ["completar", "(A gente vai te buscar no aeroporto) ___.", ["We're picking you up at the airport.", "We're going to pick you up at the airport.", "We'll pick you up at the airport."]],
+  ["completar", "(Me avisa se tiver perguntas) ___.", ["Let me know if you have any questions.", "Let me know if you have questions."]],
+ ],
+))
+
+L.append(dict(
+ id=440, tit="Unit 44 review", pt="Revisão da Unidade 44", es="Repaso de la Unidad 44", en="Unit 44 review",
+ cenas=[dict(pt="Organizando a festa", es="Organizando la fiesta", en="Organising the party"), dict(pt="Quase na hora", es="Casi la hora", en="Almost time")],
+ dlg=[
+  ["Hana", "So, the surprise party for Dad is on Saturday. What's the plan?", "E aí, a festa surpresa do pai é no sábado. Qual é o plano?", "Bueno, la fiesta sorpresa de papá es el sábado. ¿Cuál es el plan?"],
+  ["Ivo", "Mum's taking him to the cinema at four. The film finishes at six.", "A mãe vai levar ele ao cinema às quatro. O filme termina às seis.", "Mamá lo lleva al cine a las cuatro. La película termina a las seis."],
+  ["Hana", "Perfect. Shall I pick up the cake?", "Perfeito. Quer que eu busque o bolo?", "Perfecto. ¿Recojo yo la tarta?"],
+  ["Ivo", "Yes, please. I'm going to decorate the garden. Look at the sky, though — I think it's going to rain.", "Sim, por favor. Eu vou decorar o jardim. Mas olha o céu — acho que vai chover.", "Sí, por favor. Yo voy a decorar el jardín. Pero mira el cielo, creo que va a llover."],
+  ["Hana", "The forecast says it'll clear up by five. I hope it's right!", "A previsão diz que vai abrir até as cinco. Espero que esteja certa!", "El pronóstico dice que despejará a las cinco. ¡Espero que acierte!"],
+  ["Ivo", "Uncle Paulo is likely to be late, as usual.", "O tio Paulo provavelmente vai se atrasar, como sempre.", "Es probable que el tío Paulo llegue tarde, como siempre."],
+  ["Hana", "I'll text him as soon as Dad leaves the cinema.", "Eu mando mensagem para ele assim que o pai sair do cinema.", "Le escribo en cuanto papá salga del cine."],
+  ["Ivo", "Great. I can't wait to see Dad's face!", "Ótimo. Mal posso esperar para ver a cara do pai!", "Genial. ¡Estoy deseando ver la cara de papá!"],
+ ],
+ cena2=[
+  ["Hana", "Quick! Mum's just texted. They're about to arrive!", "Rápido! A mãe acabou de mandar mensagem. Eles estão chegando!", "¡Rápido! Mamá acaba de escribir. ¡Están a punto de llegar!"],
+  ["Ivo", "Everyone, hide! And don't make a sound.", "Todo mundo, se esconde! E ninguém faz barulho.", "¡Todos, escondeos! Y no hagáis ruido."],
+  ["Hana", "The lights won't turn off! Where's the switch?", "As luzes não apagam! Cadê o interruptor?", "¡Las luces no se apagan! ¿Dónde está el interruptor?"],
+  ["Ivo", "Too late — he's at the door. Surprise!", "Tarde demais — ele está na porta. Surpresa!", "Demasiado tarde, ya está en la puerta. ¡Sorpresa!"],
+ ],
+ voc=[
+  ["surprise party", "festa surpresa", "fiesta sorpresa", "a party the guest of honour doesn't know about"],
+  ["What's the plan?", "Qual é o plano?", "¿Cuál es el plan?", "what are we going to do?"],
+  ["pick up", "buscar", "recoger", "collect"],
+  ["decorate", "decorar", "decorar", "make a place look nice for a special occasion"],
+  ["though", "mas, porém (no fim da frase)", "pero, aunque", "however"],
+  ["forecast", "previsão do tempo", "pronóstico", "what the weather will be like"],
+  ["by five", "até as cinco (no máximo)", "para las cinco", "not later than five"],
+  ["as usual", "como sempre", "como siempre", "like always"],
+  ["face", "rosto, cara", "cara", "the front of the head"],
+  ["Quick!", "Rápido!", "¡Rápido!", "hurry"],
+  ["hide", "esconder-se", "esconderse", "go where people can't see you"],
+  ["make a sound", "fazer barulho", "hacer ruido", "make a noise"],
+  ["turn off", "apagar, desligar", "apagar", "stop a light or machine"],
+  ["switch", "interruptor", "interruptor", "the button that turns a light on or off"],
+  ["Too late!", "Tarde demais!", "¡Demasiado tarde!", "there's no time now"],
+  ["Surprise!", "Surpresa!", "¡Sorpresa!", "what you shout at a surprise party"],
+ ],
+ gram=dict(
+  pt="<b>Revisão da Unidade 44: as formas do futuro</b><br>• <b>Presente contínuo</b> (compromisso): <i>Mum<b>'s taking</b> him to the cinema at four.</i><br>• <b>Presente simples</b> (horário): <i>The film <b>finishes</b> at six.</i><br>• <b>going to</b> (intenção / evidência): <i>I<b>'m going to decorate</b> the garden. · Look at the sky — it<b>'s going to rain</b>.</i><br>• <b>will</b> (opinião, decisão na hora, promessa): <i>It<b>'ll clear up</b>. · I<b>'ll text</b> him.</i>" + HR +
+     "• <b>Orações de tempo</b> + presente: <i>as soon as Dad <b>leaves</b> · when you <b>arrive</b> · until I <b>go</b></i><br>• <b>about to / due to / likely to / bound to</b>: <i>They<b>'re about to</b> arrive. · He<b>'s likely to</b> be late.</i><br>• <b>Shall I…? Shall we…? · won't</b> (recusa): <i>The lights <b>won't</b> turn off!</i>" + HR +
+     "• <b>Convites</b>: <i>Do you fancy + -ing? · Would you like to…? · I'd love to, but… · I'm afraid I can't.</i><br>• <b>Esperanças</b>: <i>I hope it's right! · I expect… · I'm looking forward to + -ing · I can't wait to…</i>" + HR +
+     "<b>Erros que você não comete mais</b>: ✘ <i>as soon as I will arrive</i> · ✘ <i>I meet Lucy tomorrow</i> (compromisso) · ✘ <i>looking forward to see</i> · ✘ <i>Do you fancy to come</i> · ✘ <i>I don't hope</i> · ✘ <i>I'm about to leave tomorrow</i>",
+  es="<b>Repaso de la Unidad 44: las formas del futuro</b><br>• <b>Presente continuo</b> (plan fijado): <i>Mum<b>'s taking</b> him to the cinema at four.</i><br>• <b>Presente simple</b> (horario): <i>The film <b>finishes</b> at six.</i><br>• <b>going to</b> (intención / evidencia): <i>I<b>'m going to decorate</b> the garden. · Look at the sky — it<b>'s going to rain</b>.</i><br>• <b>will</b> (opinión, decisión en el momento, promesa): <i>It<b>'ll clear up</b>. · I<b>'ll text</b> him.</i>" + HR +
+     "• <b>Oraciones de tiempo</b> + presente: <i>as soon as Dad <b>leaves</b> · when you <b>arrive</b> · until I <b>go</b></i><br>• <b>about to / due to / likely to / bound to</b>: <i>They<b>'re about to</b> arrive. · He<b>'s likely to</b> be late.</i><br>• <b>Shall I…? Shall we…? · won't</b> (negativa): <i>The lights <b>won't</b> turn off!</i>" + HR +
+     "• <b>Invitaciones</b>: <i>Do you fancy + -ing? · Would you like to…? · I'd love to, but… · I'm afraid I can't.</i><br>• <b>Esperanzas</b>: <i>I hope it's right! · I expect… · I'm looking forward to + -ing · I can't wait to…</i>" + HR +
+     "<b>Errores que ya no cometes</b>: ✘ <i>as soon as I will arrive</i> · ✘ <i>I meet Lucy tomorrow</i> (plan) · ✘ <i>looking forward to see</i> · ✘ <i>Do you fancy to come</i> · ✘ <i>I don't hope</i> · ✘ <i>I'm about to leave tomorrow</i>",
+  en="<b>Unit 44 review</b>: present continuous (arrangements) · present simple (timetables) · going to (intentions, evidence) · will (opinions, instant decisions, promises)" + HR +
+     "Time clauses + present · about to / due to / likely to / bound to · Shall I / we…? · won't (refusal)" + HR +
+     "<i>Do you fancy + -ing? Would you like to…? I'd love to, but… · hope, expect, look forward to + -ing, can't wait to</i>" + HR +
+     "✘ <i>as soon as I will arrive</i> · ✘ <i>looking forward to see</i> · ✘ <i>fancy to come</i> · ✘ <i>I don't hope</i>",
+ ),
+ leitura=dict(
+  tit="The world's slowest surprise",
+  texto="Most surprise parties are planned in a few weeks. Gloria Méndez spent three years planning hers.\nIt all started when her husband, Rafael, mentioned that he had always wanted to see his old school friends again. \"They're all over the world now,\" Gloria explains. \"One lives in Australia, two are in Canada, and one is a doctor on a ship! I knew it was going to be difficult.\"\nGloria contacted them secretly. They agreed to meet in their home town for Rafael's sixtieth birthday. \"Everyone said, 'I'll be there, I promise.' But I expected some of them to cancel. I hope you don't think that's negative — it's just realistic!\"\nIncredibly, nobody cancelled. The doctor's ship was due to arrive in port on the morning of the party, and it was delayed by a storm. \"I was about to give up,\" says Gloria, \"but he arrived at the restaurant ten minutes before Rafael.\"\nRafael thought he was going for a quiet dinner with his wife. \"When I opened the door and saw them all, I couldn't speak,\" he says. \"I'll never forget that moment.\"\nThe friends have already made plans for next year. \"We're meeting in Australia,\" says Rafael. \"And this time, I'm organising it — so there won't be any surprises!\"",
+  perguntas=[
+   ["How long did Gloria spend planning the party?", "three years", ["three years", "a few weeks", "sixty days"]],
+   ["Where does one of Rafael's friends work?", "on a ship", ["on a ship", "in a restaurant", "in a school"]],
+   ["What did Gloria expect?", "Some friends would cancel.", ["Some friends would cancel.", "Everyone would come early.", "Rafael would find out."]],
+   ["Why was the doctor almost late?", "His ship was delayed by a storm.", ["His ship was delayed by a storm.", "His flight was cancelled.", "He forgot the date."]],
+   ["Where are the friends meeting next year?", "in Australia", ["in Australia", "in Canada", "in their home town"]],
+  ],
+  glossario=[["secretly", "em segredo", "en secreto", "without other people knowing"], ["agree", "concordar, aceitar", "aceptar, quedar", "say yes to a plan"], ["realistic", "realista", "realista", "seeing things as they really are"], ["port", "porto", "puerto", "a place where ships stop"], ["give up", "desistir", "rendirse", "stop trying"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Você está organizando uma festa surpresa. Escreva uma mensagem (cerca de 100 palavras) para os convidados explicando o plano: horários, quem vai fazer o quê e o que você espera. Use várias formas do futuro.",
+   es="Estás organizando una fiesta sorpresa. Escribe un mensaje (unas 100 palabras) a los invitados explicando el plan: horarios, quién hace qué y qué esperas. Usa varias formas de futuro.",
+   en="You're organising a surprise party. Write a message (about 100 words) to the guests explaining the plan: times, who is doing what and what you hope. Use different future forms."),
+  min=90, usar=["is taking", "finishes at", "as soon as", "I hope"],
+  modelo="Hi everyone!\nHere's the plan for Carla's surprise party on Friday. Her sister is taking her to the gym after work, and her class finishes at 7.30, so please arrive at my flat by seven. Bruno is bringing the music, and I'm going to make a big pot of feijoada. Don't park in front of the building, or she's bound to see your cars! I'll send a message as soon as they leave the gym. When you hear the key in the door, turn off the lights. I hope nobody tells her before Friday — she's very curious!\nSee you there,\nDani",
+  dicas=dict(pt="Here's the plan… · … is taking her to… · … finishes at…, so please arrive by… · … is bringing… · I'm going to… · I'll send a message as soon as… · I hope…", es="Here's the plan… · … is taking her to… · … finishes at…, so please arrive by… · … is bringing… · I'm going to… · I'll send a message as soon as… · I hope…", en="Here's the plan… · … is taking her to… · … finishes at…, so please arrive by… · … is bringing… · I'm going to… · I'll send a message as soon as… · I hope…"),
+ ),
+ ex=[
+  ["The surprise party for Dad is ___ Saturday.", "on", ["on", "in", "at"]],
+  ["Mum's ___ him to the cinema at four.", "taking", ["taking", "take", "takes"]],
+  ["The film ___ at six.", "finishes", ["finishes", "is finish", "will finishing"]],
+  ["___ I pick up the cake?", "Shall", ["Shall", "Do", "Am"]],
+  ["Look at the sky — I think it's going ___ rain.", "to", ["to", "for", "—"]],
+  ["The forecast says it'll clear up ___ five.", "by", ["by", "until", "since"]],
+  ["Uncle Paulo is ___ to be late, as usual.", "likely", ["likely", "probably", "like"]],
+  ["I'll text him as soon as Dad ___ the cinema.", "leaves", ["leaves", "will leave", "left"]],
+  ["I can't wait ___ see Dad's face!", "to", ["to", "for", "that"]],
+  ["They're ___ to arrive!", "about", ["about", "due of", "around"]],
+  ["The lights won't ___ off!", "turn", ["turn", "turning", "turned"]],
+  ["Too ___ — he's at the door.", "late", ["late", "lately", "later"]],
+ ],
+ ex2=[
+  ["I ___ my dentist tomorrow at nine. It's booked.", "'m seeing", ["'m seeing", "see", "'ll be see"]],
+  ["Our train ___ at 8.15.", "leaves", ["leaves", "is leave", "leaving"]],
+  ["Watch out! You're ___ to drop those glasses!", "going", ["going", "will", "about of"]],
+  ["Call me when you ___ home.", "get", ["get", "will get", "got"]],
+  ["Do you fancy ___ for a walk?", "going", ["going", "to go", "go"]],
+  ["I'm looking forward ___ meeting your family.", "to", ["to", "for", "of"]],
+  ["The car ___ start. I'll call a taxi.", "won't", ["won't", "doesn't to", "isn't"]],
+  ["The baby is ___ in April.", "due", ["due", "about", "likely"]],
+ ],
+ falar=[
+  ["The surprise party for Dad is on Saturday. What's the plan?", "A festa surpresa do pai é no sábado. Qual é o plano?", "La fiesta sorpresa de papá es el sábado. ¿Cuál es el plan?"],
+  ["Mum's taking him to the cinema at four.", "A mãe vai levar ele ao cinema às quatro.", "Mamá lo lleva al cine a las cuatro."],
+  ["The film finishes at six.", "O filme termina às seis.", "La película termina a las seis."],
+  ["Shall I pick up the cake?", "Quer que eu busque o bolo?", "¿Recojo yo la tarta?"],
+  ["Look at the sky — I think it's going to rain.", "Olha o céu — acho que vai chover.", "Mira el cielo, creo que va a llover."],
+  ["The forecast says it'll clear up by five.", "A previsão diz que vai abrir até as cinco.", "El pronóstico dice que despejará a las cinco."],
+  ["I'll text him as soon as Dad leaves the cinema.", "Eu mando mensagem para ele assim que o pai sair do cinema.", "Le escribo en cuanto papá salga del cine."],
+  ["I can't wait to see Dad's face!", "Mal posso esperar para ver a cara do pai!", "¡Estoy deseando ver la cara de papá!"],
+  ["Quick! They're about to arrive!", "Rápido! Eles estão chegando!", "¡Rápido! ¡Están a punto de llegar!"],
+  ["The lights won't turn off!", "As luzes não apagam!", "¡Las luces no se apagan!"],
+ ],
+ trans=[
+  ["neg", "Mum's taking him to the cinema.", ["Mum isn't taking him to the cinema.", "Mum's not taking him to the cinema.", "Mum is not taking him to the cinema."]],
+  ["perg", "The film finishes at six.", ["Does the film finish at six?"]],
+  ["sujeito", "I'm going to decorate the garden.", ["We're going to decorate the garden.", "We are going to decorate the garden."], "We"],
+  ["corrigir", "I'll text him as soon as Dad will leave.", ["I'll text him as soon as Dad leaves."]],
+  ["corrigir", "I can't wait seeing his face.", ["I can't wait to see his face."]],
+  ["corrigir", "Do I pick up the cake for you?", ["Shall I pick up the cake for you?"]],
+  ["corrigir", "He's likely being late.", ["He's likely to be late."]],
+  ["completar", "(Eles estão para chegar) ___.", ["They're about to arrive.", "They are about to arrive."]],
+  ["completar", "(Eu mando mensagem para ele assim que o pai sair) ___.", ["I'll text him as soon as Dad leaves.", "I will text him as soon as Dad leaves.", "I'll message him as soon as Dad leaves."]],
+  ["completar", "(As luzes não apagam) ___.", ["The lights won't turn off.", "The lights won't go off.", "The lights will not turn off."]],
+ ],
+))
+
+ES = {
+ "Quer que eu leve esta caixa?": "¿Llevo esta caja?",
+ "A van não pega": "La furgoneta no arranca",
+ "Prometo que não vou contar para o senhorio": "Te prometo que no se lo diré al casero",
+ "Você está a fim de vir?": "¿Te apetece venir?",
+ "Infelizmente não posso": "Me temo que no puedo",
+ "Que tal na sexta, em vez disso?": "¿Qué tal el viernes, en su lugar?",
+ "Espero que o seu chefe seja legal": "Espero que tu jefe sea simpático",
+ "Estou ansioso para começar o emprego novo": "Tengo muchas ganas de empezar el trabajo nuevo",
+ "Imagino que vai ser cansativo": "Supongo que será cansado",
+ "Quanto tempo ela vai ficar?": "¿Cuánto tiempo se queda?",
+ "A gente vai te buscar no aeroporto": "Te recogemos en el aeropuerto",
+ "Me avisa se tiver perguntas": "Avísame si tienes preguntas",
+ "Eles estão para chegar": "Están a punto de llegar",
+ "Eu mando mensagem para ele assim que o pai sair": "Le escribo en cuanto papá salga",
+ "As luzes não apagam": "Las luces no se apagan",
+}

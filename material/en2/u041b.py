@@ -1,0 +1,638 @@
+# Evans Languages — inglês v2 · B1 · Unidade 41 "Who we are: present tenses" · lições 406–410
+L = []
+HR = '<hr class="gram-sep">'
+
+L.append(dict(
+ id=406, tit="He's always losing his keys!", pt="Hábitos irritantes: always + contínuo", es="Hábitos molestos: always + continuo", en="Annoying habits: always + continuous",
+ cenas=[dict(pt="Reclamando do colega de apartamento", es="Quejándose del compañero de piso", en="Complaining about a flatmate"), dict(pt="A conversa difícil", es="La conversación difícil", en="The difficult conversation")],
+ dlg=[
+  ["Hana", "I need to talk to someone. Jake is driving me crazy.", "Preciso falar com alguém. O Jake está me deixando louca.", "Necesito hablar con alguien. Jake me está volviendo loca."],
+  ["Owen", "Your flatmate? What's he doing now?", "O seu colega de apartamento? O que ele está fazendo agora?", "¿Tu compañero de piso? ¿Qué está haciendo ahora?"],
+  ["Hana", "He's always losing his keys, so he keeps ringing the bell at midnight.", "Ele vive perdendo as chaves, aí fica tocando a campainha à meia-noite.", "Siempre está perdiendo las llaves, así que no para de tocar el timbre a medianoche."],
+  ["Owen", "That's annoying. Does he do it every night?", "Que chato. Ele faz isso toda noite?", "Qué pesado. ¿Lo hace todas las noches?"],
+  ["Hana", "Not every night, but he tends to come home late at weekends.", "Toda noite não, mas ele costuma chegar tarde nos fins de semana.", "Todas las noches no, pero suele volver tarde los fines de semana."],
+  ["Owen", "Anything else?", "Mais alguma coisa?", "¿Algo más?"],
+  ["Hana", "He's constantly borrowing my things without asking. Yesterday it was my laptop!", "Ele vive pegando as minhas coisas emprestadas sem pedir. Ontem foi o meu notebook!", "Siempre me está cogiendo cosas sin pedirlas. ¡Ayer fue mi portátil!"],
+  ["Owen", "You should talk to him. Calmly.", "Você devia conversar com ele. Com calma.", "Deberías hablar con él. Con calma."],
+ ],
+ cena2=[
+  ["Hana", "Jake, can we talk? You keep borrowing my things without asking.", "Jake, a gente pode conversar? Você fica pegando as minhas coisas sem pedir.", "Jake, ¿podemos hablar? No paras de coger mis cosas sin pedirlas."],
+  ["Jake", "Oh no. Am I always doing that? I'm really sorry.", "Ai, não. Eu vivo fazendo isso? Me desculpa mesmo.", "Ay, no. ¿Siempre hago eso? Lo siento mucho."],
+  ["Hana", "And please take your keys at night. I tend to sleep early.", "E, por favor, leva as suas chaves à noite. Eu costumo dormir cedo.", "Y por favor, llévate las llaves por la noche. Suelo dormirme pronto."],
+  ["Jake", "Deal. I'll put a spare key under the plant.", "Combinado. Vou deixar uma chave reserva debaixo do vaso.", "Trato hecho. Dejaré una llave de repuesto debajo de la planta."],
+ ],
+ voc=[
+  ["drive someone crazy", "deixar alguém louco", "volver loco a alguien", "annoy someone a lot"],
+  ["flatmate", "colega de apartamento", "compañero de piso", "a person you share a flat with"],
+  ["always + -ing", "viver fazendo (algo irritante)", "siempre estar + -ndo", "an annoying habit"],
+  ["keep + -ing", "ficar fazendo, não parar de", "no parar de", "do something again and again"],
+  ["ring the bell", "tocar a campainha", "tocar el timbre", "press the button at the door"],
+  ["annoying", "irritante, chato", "molesto, pesado", "making you a bit angry"],
+  ["tend to", "costumar, tender a", "soler", "usually do"],
+  ["Anything else?", "Mais alguma coisa?", "¿Algo más?", "is there more?"],
+  ["constantly", "constantemente", "constantemente", "all the time"],
+  ["borrow", "pegar emprestado", "coger prestado", "take something for a time and give it back"],
+  ["without asking", "sem pedir", "sin pedir", "not asking first"],
+  ["calmly", "com calma", "con calma", "in a relaxed way"],
+  ["Can we talk?", "A gente pode conversar?", "¿Podemos hablar?", "asking for a serious conversation"],
+  ["sleep early", "dormir cedo", "dormirse pronto", "go to sleep before most people"],
+  ["Deal.", "Combinado.", "Trato hecho.", "I agree"],
+  ["spare key", "chave reserva", "llave de repuesto", "an extra key"],
+ ],
+ gram=dict(
+  pt="<b>always / constantly / forever + presente contínuo = hábito irritante</b><br>• <i>He<b>'s always losing</b> his keys!</i> (e isso me irrita)<br>• <i>She<b>'s constantly checking</b> her phone.</i><br>• Compare: <i>He <b>always loses</b> his keys.</i> (só informa o fato)" + HR +
+     "<b>keep + -ing = ficar fazendo, repetir</b><br>• <i>He <b>keeps ringing</b> the bell. · You <b>keep borrowing</b> my things.</i><br>• Também para algo sem parar: <i>It <b>kept raining</b> all day.</i>" + HR +
+     "<b>tend to + verbo = costumar</b><br>• <i>He <b>tends to come</b> home late. · I <b>tend to sleep</b> early.</i><br>• Negativa: <i>I <b>don't tend to</b> eat breakfast.</i>" + HR +
+     "<b>Dica de conversa</b>: reclame com calma usando <i>You keep…</i> e não <i>You always…!</i> — soa menos agressivo.",
+  es="<b>always / constantly / forever + presente continuo = hábito molesto</b><br>• <i>He<b>'s always losing</b> his keys!</i> (y me molesta)<br>• <i>She<b>'s constantly checking</b> her phone.</i><br>• Compara: <i>He <b>always loses</b> his keys.</i> (solo informa del hecho)" + HR +
+     "<b>keep + -ing = no parar de, repetir</b><br>• <i>He <b>keeps ringing</b> the bell. · You <b>keep borrowing</b> my things.</i><br>• También algo continuo: <i>It <b>kept raining</b> all day.</i>" + HR +
+     "<b>tend to + verbo = soler</b><br>• <i>He <b>tends to come</b> home late. · I <b>tend to sleep</b> early.</i><br>• Negativa: <i>I <b>don't tend to</b> eat breakfast.</i>" + HR +
+     "<b>Consejo de conversación</b>: quéjate con calma usando <i>You keep…</i> y no <i>You always…!</i> — suena menos agresivo.",
+  en="<b>always / constantly + present continuous</b> = an annoying habit: <i>He's always losing his keys!</i>" + HR +
+     "<b>keep + -ing</b> = repeat: <i>He keeps ringing the bell.</i>" + HR +
+     "<b>tend to + verb</b> = usually: <i>He tends to come home late. I don't tend to eat breakfast.</i>" + HR +
+     "<i>You keep…</i> sounds softer than <i>You always…!</i>",
+ ),
+ leitura=dict(
+  tit="Living with other people: the five most annoying habits",
+  texto="Sharing a flat can be fun, but it can also be stressful. We asked 2,000 young people what their flatmates do that annoys them most. Here are the top five answers.\n1. Leaving dirty dishes in the sink. \"My flatmate is always saying he'll wash them later,\" says Priya, 23. \"Later never comes.\"\n2. Eating other people's food. Many people label their food in the fridge, but someone keeps finishing the milk anyway.\n3. Noise late at night. Music, loud phone calls and doors closing at 2 a.m. were common complaints. People who start work early tend to suffer most.\n4. Borrowing things without asking — from phone chargers to clothes.\n5. Never buying shared things like toilet paper or washing-up liquid.\nSo what's the solution? Experts say that most problems start small and grow because nobody talks about them. \"People tend to stay quiet for weeks and then explode,\" says psychologist Dr Leah Grant. \"Have a short, calm conversation early. Use 'I' sentences, like 'I find it hard to sleep when the music is loud,' instead of 'You're always so noisy!'\"\nMany flatmates also find it helpful to agree on a few simple rules on the first day, before anyone gets annoyed.",
+  perguntas=[
+   ["What is Priya's flatmate always saying?", "that he'll wash the dishes later", ["that he'll wash the dishes later", "that he's tired", "that the milk is finished"]],
+   ["Who tends to suffer most from late noise?", "people who start work early", ["people who start work early", "students", "people who work from home"]],
+   ["What things do people borrow without asking?", "phone chargers and clothes", ["phone chargers and clothes", "cars and bikes", "food and drinks"]],
+   ["Why do small problems grow, according to experts?", "because nobody talks about them", ["because nobody talks about them", "because flats are small", "because rules are too strict"]],
+   ["What kind of sentences does Dr Grant recommend?", "\"I\" sentences", ["\"I\" sentences", "\"You\" sentences", "very short sentences"]],
+  ],
+  glossario=[["sink", "pia", "fregadero", "the place in the kitchen where you wash dishes"], ["label", "etiquetar", "etiquetar", "put a name on something"], ["complaint", "reclamação", "queja", "saying you are unhappy about something"], ["suffer", "sofrer", "sufrir", "have problems or pain"], ["explode", "explodir", "explotar", "suddenly become very angry"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva uma mensagem educada (cerca de 90 palavras) para um colega de apartamento, de trabalho ou um vizinho sobre um hábito irritante. Explique o problema com keep + -ing e tend to, diga como você se sente (I find it hard to…) e sugira uma solução.",
+   es="Escribe un mensaje educado (unas 90 palabras) a un compañero de piso, de trabajo o a un vecino sobre un hábito molesto. Explica el problema con keep + -ing y tend to, di cómo te sientes (I find it hard to…) y propón una solución.",
+   en="Write a polite message (about 90 words) to a flatmate, colleague or neighbour about an annoying habit. Explain the problem with keep + -ing and tend to, say how you feel (I find it hard to…) and suggest a solution."),
+  min=80, usar=["keep", "tend to", "I find it hard to", "Could we"],
+  modelo="Hi Marcus, I hope you're well. I wanted to talk to you about something small. You keep leaving your bike in the hall, and I tend to come home late when it's dark, so I fell over it twice this week. I find it hard to see it without the light on, and I'm worried someone might get hurt. Could we find a better place for it? Maybe there's space in the garden, or I could help you put a hook on the wall. Thanks for understanding — and let me know if anything I do bothers you too! Ana",
+  dicas=dict(pt="You keep + -ing… · I tend to… · I find it hard to… · Could we…? / Maybe we could… · Thanks for understanding.", es="You keep + -ing… · I tend to… · I find it hard to… · Could we…? / Maybe we could… · Thanks for understanding.", en="You keep + -ing… · I tend to… · I find it hard to… · Could we…? / Maybe we could… · Thanks for understanding."),
+ ),
+ ex=[
+  ["Jake is ___ me crazy.", "driving", ["driving", "doing", "making of"]],
+  ["He's always ___ his keys.", "losing", ["losing", "loses", "lost"]],
+  ["He keeps ___ the bell at midnight.", "ringing", ["ringing", "to ring", "ring"]],
+  ["That's ___. Does he do it every night?", "annoying", ["annoying", "annoyed", "annoy"]],
+  ["He tends ___ come home late.", "to", ["to", "—", "for"]],
+  ["He's ___ borrowing my things.", "constantly", ["constantly", "constant", "constants"]],
+  ["...without ___.", "asking", ["asking", "ask", "to ask"]],
+  ["You should talk to him ___.", "calmly", ["calmly", "calm", "calmer of"]],
+  ["You keep ___ my things.", "borrowing", ["borrowing", "borrowed", "to borrow"]],
+  ["I tend to sleep ___.", "early", ["early", "soon", "fast"]],
+  ["___! I'll take my keys from now on.", "Deal", ["Deal", "Done of", "Agree"]],
+  ["I'll put a ___ key under the plant.", "spare", ["spare", "spear", "sparse"]],
+ ],
+ ex2=[
+  ["It ___ raining all day yesterday.", "kept", ["kept", "keeped", "keeps of"]],
+  ["Can I ___ your charger? I'll give it back.", "borrow", ["borrow", "lend", "borrowing"]],
+  ["She's ___ checking her phone. It's so rude!", "always", ["always", "ever", "usually of"]],
+  ["I don't tend ___ eat breakfast.", "to", ["to", "—", "for"]],
+  ["He always ___ his keys. (fato)", "loses", ["loses", "'s losing", "lose"]],
+  ["Stop it! You keep ___ me!", "interrupting", ["interrupting", "interrupt", "to interrupt"]],
+  ["People tend ___ stay quiet and then explode.", "to", ["to", "for", "—"]],
+  ["Can we ___? It's important.", "talk", ["talk", "talking", "speak of"]],
+ ],
+ falar=[
+  ["Jake is driving me crazy.", "O Jake está me deixando louca.", "Jake me está volviendo loca."],
+  ["He's always losing his keys.", "Ele vive perdendo as chaves.", "Siempre está perdiendo las llaves."],
+  ["He keeps ringing the bell at midnight.", "Ele fica tocando a campainha à meia-noite.", "No para de tocar el timbre a medianoche."],
+  ["He tends to come home late at weekends.", "Ele costuma chegar tarde nos fins de semana.", "Suele volver tarde los fines de semana."],
+  ["He's constantly borrowing my things without asking.", "Ele vive pegando as minhas coisas sem pedir.", "Siempre me está cogiendo cosas sin pedirlas."],
+  ["You should talk to him calmly.", "Você devia conversar com ele com calma.", "Deberías hablar con él con calma."],
+  ["Jake, can we talk?", "Jake, a gente pode conversar?", "Jake, ¿podemos hablar?"],
+  ["Am I always doing that? I'm really sorry.", "Eu vivo fazendo isso? Me desculpa mesmo.", "¿Siempre hago eso? Lo siento mucho."],
+  ["I tend to sleep early.", "Eu costumo dormir cedo.", "Suelo dormirme pronto."],
+  ["I'll put a spare key under the plant.", "Vou deixar uma chave reserva debaixo do vaso.", "Dejaré una llave de repuesto debajo de la planta."],
+ ],
+ trans=[
+  ["neg", "He tends to come home late.", ["He doesn't tend to come home late.", "He does not tend to come home late."]],
+  ["perg", "He keeps borrowing your things.", ["Does he keep borrowing your things?"]],
+  ["sujeito", "He's always losing his keys.", ["You're always losing your keys.", "You are always losing your keys."], "You"],
+  ["corrigir", "He keeps to ring the bell.", ["He keeps ringing the bell."]],
+  ["corrigir", "I tend sleep early.", ["I tend to sleep early."]],
+  ["corrigir", "Can I lend your laptop?", ["Can I borrow your laptop?"]],
+  ["corrigir", "She always is checking her phone!", ["She's always checking her phone!", "She is always checking her phone!"]],
+  ["completar", "(Ele vive perdendo as coisas!) ___!", ["He's always losing things!", "He is always losing things!", "He keeps losing things!"]],
+  ["completar", "(Eu costumo acordar cedo) ___.", ["I tend to wake up early.", "I tend to get up early.", "I usually wake up early."]],
+  ["completar", "(Você fica me interrompendo) ___.", ["You keep interrupting me."]],
+ ],
+))
+
+L.append(dict(
+ id=407, tit="She comes across as a bit shy", pt="Descrever a personalidade", es="Describir la personalidad", en="Describing personality",
+ cenas=[dict(pt="Escolhendo um colega de equipe", es="Eligiendo a un compañero de equipo", en="Choosing a team member"), dict(pt="Primeiras impressões", es="Primeras impresiones", en="First impressions")],
+ dlg=[
+  ["Manager", "So, we need someone for the new project. What do you think of the two candidates?", "Então, precisamos de alguém para o projeto novo. O que você acha dos dois candidatos?", "Bueno, necesitamos a alguien para el proyecto nuevo. ¿Qué te parecen los dos candidatos?"],
+  ["Rosa", "Well, Daniel is very outgoing. He gets on with everyone.", "Bom, o Daniel é muito extrovertido. Ele se dá bem com todo mundo.", "Pues Daniel es muy extrovertido. Se lleva bien con todo el mundo."],
+  ["Manager", "Yes, but is he reliable? He was late for the interview.", "Sim, mas ele é confiável? Ele se atrasou para a entrevista.", "Sí, pero ¿es fiable? Llegó tarde a la entrevista."],
+  ["Rosa", "True. He seems a bit disorganised. What about Mei?", "É verdade. Ele parece um pouco desorganizado. E a Mei?", "Es verdad. Parece un poco desorganizado. ¿Y Mei?"],
+  ["Manager", "She comes across as rather shy, but her work is excellent.", "Ela passa a impressão de ser bem tímida, mas o trabalho dela é excelente.", "Da la impresión de ser bastante tímida, pero su trabajo es excelente."],
+  ["Rosa", "I've worked with her before. She's quiet in meetings, but she's very hard-working and patient.", "Já trabalhei com ela. Ela é calada nas reuniões, mas é muito esforçada e paciente.", "He trabajado con ella antes. Es callada en las reuniones, pero es muy trabajadora y paciente."],
+  ["Manager", "And this project needs someone calm. The client can be quite difficult.", "E este projeto precisa de alguém calmo. O cliente pode ser bem difícil.", "Y este proyecto necesita a alguien tranquilo. El cliente puede ser bastante difícil."],
+  ["Rosa", "Then I think Mei is the right person.", "Então acho que a Mei é a pessoa certa.", "Entonces creo que Mei es la persona adecuada."],
+ ],
+ cena2=[
+  ["Mei", "I was so nervous on my first day. Did I seem unfriendly?", "Eu estava tão nervosa no meu primeiro dia. Eu pareci antipática?", "Estaba tan nerviosa el primer día. ¿Parecí antipática?"],
+  ["Rosa", "Not at all! You seemed a bit quiet, that's all.", "De jeito nenhum! Você pareceu um pouco calada, só isso.", "¡Para nada! Parecías un poco callada, nada más."],
+  ["Mei", "People often think I'm cold, but I'm just shy at first.", "As pessoas costumam achar que sou fria, mas só sou tímida no começo.", "La gente suele pensar que soy fría, pero solo soy tímida al principio."],
+  ["Rosa", "Well, now everyone knows you're really funny!", "Bom, agora todo mundo sabe que você é muito engraçada!", "¡Pues ahora todo el mundo sabe que eres muy graciosa!"],
+ ],
+ voc=[
+  ["candidate", "candidato", "candidato", "a person who wants a job"],
+  ["outgoing", "extrovertido", "extrovertido", "friendly and liking to meet people"],
+  ["get on with", "se dar bem com", "llevarse bien con", "have a good relationship with"],
+  ["reliable", "confiável", "fiable", "you can trust them to do things"],
+  ["disorganised", "desorganizado", "desorganizado", "not good at planning"],
+  ["come across as", "passar a impressão de ser", "dar la impresión de ser", "seem to other people"],
+  ["rather", "bem, um tanto", "bastante", "quite, fairly"],
+  ["shy", "tímido", "tímido", "nervous with new people"],
+  ["quiet", "calado, quieto", "callado", "not talking much"],
+  ["hard-working", "esforçado, trabalhador", "trabajador", "working with a lot of effort"],
+  ["patient", "paciente", "paciente", "able to wait without getting angry"],
+  ["calm", "calmo, tranquilo", "tranquilo", "relaxed, not nervous"],
+  ["the right person", "a pessoa certa", "la persona adecuada", "the best person for something"],
+  ["unfriendly", "antipático", "antipático", "not friendly"],
+  ["cold", "frio (pessoa)", "frío", "not showing feelings"],
+  ["at first", "no começo", "al principio", "at the beginning"],
+ ],
+ gram=dict(
+  pt="<b>Descrever pessoas: verbos</b><br>• <i>She <b>is</b> patient.</i> (fato) · <i>He <b>seems</b> disorganised.</i> (impressão)<br>• <i>She <b>comes across as</b> shy.</i> = é a imagem que ela passa<br>• <i>He <b>gets on with</b> everyone.</i> = se dá bem" + HR +
+     "<b>Graduar adjetivos</b><br>• <i>a bit / a little</i> (um pouco — bom para críticas): <i>He's <b>a bit</b> disorganised.</i><br>• <i>quite / rather</i> (bastante): <i>She's <b>quite</b> shy. · The client can be <b>rather</b> difficult.</i><br>• <i>very / really / extremely</i> (muito)<br>• <b>Atenção</b>: <i>a bit</i> só com adjetivos negativos: ✘ <i>a bit nice</i> → ✔ <i>quite nice</i>" + HR +
+     "<b>Prefixos negativos</b>: <i><b>un</b>friendly, <b>un</b>reliable, <b>dis</b>organised, <b>im</b>patient, <b>dis</b>honest, <b>ir</b>responsible</i>" + HR +
+     "<b>Falso amigo</b>: <i>sensible</i> = sensato (não sensível!). Sensível = <i>sensitive</i>.",
+  es="<b>Describir personas: verbos</b><br>• <i>She <b>is</b> patient.</i> (hecho) · <i>He <b>seems</b> disorganised.</i> (impresión)<br>• <i>She <b>comes across as</b> shy.</i> = es la imagen que da<br>• <i>He <b>gets on with</b> everyone.</i> = se lleva bien" + HR +
+     "<b>Graduar adjetivos</b><br>• <i>a bit / a little</i> (un poco — bueno para críticas): <i>He's <b>a bit</b> disorganised.</i><br>• <i>quite / rather</i> (bastante): <i>She's <b>quite</b> shy. · The client can be <b>rather</b> difficult.</i><br>• <i>very / really / extremely</i> (muy)<br>• <b>Ojo</b>: <i>a bit</i> solo con adjetivos negativos: ✘ <i>a bit nice</i> → ✔ <i>quite nice</i>" + HR +
+     "<b>Prefijos negativos</b>: <i><b>un</b>friendly, <b>un</b>reliable, <b>dis</b>organised, <b>im</b>patient, <b>dis</b>honest, <b>ir</b>responsible</i>" + HR +
+     "<b>Falso amigo</b>: <i>sensible</i> = sensato (¡no sensible!). Sensible = <i>sensitive</i>.",
+  en="<i>She is patient.</i> (fact) · <i>He seems disorganised.</i> · <i>She comes across as shy.</i> · <i>He gets on with everyone.</i>" + HR +
+     "<i>a bit</i> (negative adjectives) · <i>quite / rather</i> · <i>very / really / extremely</i>" + HR +
+     "<i>unfriendly, unreliable, disorganised, impatient, dishonest, irresponsible</i>" + HR +
+     "<i>sensible</i> = with good judgement; <i>sensitive</i> = easily affected.",
+ ),
+ leitura=dict(
+  tit="Are introverts better leaders?",
+  texto="When we imagine a great leader, we often picture someone outgoing and confident — a person who loves speaking in public and is always the centre of attention. But research suggests that quieter people can be just as successful, and sometimes even more.\nIntroverts are people who get their energy from time alone. They are not necessarily shy; many are comfortable with others, but they prefer small groups and deep conversations to big parties. In meetings, they tend to listen more and speak less.\nOne study of pizza shops in the United States found something surprising. In shops where the staff were passive and simply followed orders, outgoing managers got the best results. But where the staff were active and full of ideas, quiet managers did better, because they listened to those ideas instead of talking over them.\nFamous introverts include Bill Gates and the scientist Marie Curie. People who worked with them often described them as calm, patient and focused.\nThe lesson? Teams need both types. An outgoing person might come across as more of a leader at first, but a quiet, reliable colleague may be the one who makes the project work.",
+  perguntas=[
+   ["Where do introverts get their energy from?", "time alone", ["time alone", "big parties", "speaking in public"]],
+   ["What do introverts tend to do in meetings?", "listen more and speak less", ["listen more and speak less", "talk all the time", "leave early"]],
+   ["When did outgoing managers get the best results?", "when the staff were passive", ["when the staff were passive", "when the staff were full of ideas", "always"]],
+   ["Why did quiet managers do better with active staff?", "They listened to the staff's ideas.", ["They listened to the staff's ideas.", "They worked longer hours.", "They made more pizzas."]],
+   ["What is the writer's conclusion?", "Teams need both types.", ["Teams need both types.", "Introverts are always better.", "Leaders must be outgoing."]],
+  ],
+  glossario=[["leader", "líder", "líder", "a person who leads a group"], ["picture", "imaginar", "imaginar", "see in your mind"], ["introvert", "introvertido", "introvertido", "a person who prefers quiet and time alone"], ["talk over someone", "falar por cima de alguém", "hablar por encima de alguien", "speak while they are speaking"], ["focused", "concentrado, focado", "concentrado", "giving attention to one thing"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Descreva a personalidade de uma pessoa que você conhece bem (cerca de 100 palavras): como ela passa a impressão de ser no começo (comes across as, seems), como ela é de verdade, as qualidades e um pequeno defeito (a bit…). Dê exemplos.",
+   es="Describe la personalidad de una persona que conoces bien (unas 100 palabras): qué impresión da al principio (comes across as, seems), cómo es de verdad, sus cualidades y un pequeño defecto (a bit…). Da ejemplos.",
+   en="Describe the personality of someone you know well (about 100 words): how they come across at first (comes across as, seems), what they are really like, their good qualities and one small fault (a bit…). Give examples."),
+  min=90, usar=["comes across as", "at first", "a bit", "gets on with"],
+  modelo="My best friend Lucas comes across as quite serious at first, because he doesn't talk much with new people. Some people even think he's unfriendly. But when you get to know him, he's really funny and generous. He's also very reliable: if he says he'll help you move house, he'll be there at eight in the morning with a van. He gets on with everyone, from children to old people, because he's patient and a great listener. His only fault is that he's a bit disorganised — he's always losing his phone. But I wouldn't change him!",
+  dicas=dict(pt="He/She comes across as… at first · When you get to know him/her, … · He's very reliable / patient · He gets on with… · His/Her only fault is that he's a bit…", es="He/She comes across as… at first · When you get to know him/her, … · He's very reliable / patient · He gets on with… · His/Her only fault is that he's a bit…", en="He/She comes across as… at first · When you get to know him/her, … · He's very reliable / patient · He gets on with… · His/Her only fault is that he's a bit…"),
+ ),
+ ex=[
+  ["What do you think of the two ___?", "candidates", ["candidates", "candidate's", "candies"]],
+  ["Daniel is very ___. He loves meeting people.", "outgoing", ["outgoing", "outgone", "going out"]],
+  ["He gets ___ with everyone.", "on", ["on", "in", "up"]],
+  ["Is he ___? He was late for the interview.", "reliable", ["reliable", "relying", "reliability"]],
+  ["He seems a bit ___.", "disorganised", ["disorganised", "unorganised of", "organised"]],
+  ["She comes ___ as rather shy.", "across", ["across", "over", "through"]],
+  ["She's quiet, but very ___ and patient.", "hard-working", ["hard-working", "hardly working", "working hard of"]],
+  ["The client can be ___ difficult.", "quite", ["quite", "quiet", "a quite"]],
+  ["Then Mei is the ___ person.", "right", ["right", "correct of", "true"]],
+  ["Did I seem ___? — Not at all!", "unfriendly", ["unfriendly", "infriendly", "disfriendly"]],
+  ["People think I'm ___, but I'm just shy.", "cold", ["cold", "cool of", "freeze"]],
+  ["I'm just shy at ___.", "first", ["first", "the first", "firstly"]],
+ ],
+ ex2=[
+  ["He's very ___: he never gets angry when he waits.", "patient", ["patient", "impatient", "patience"]],
+  ["She's a ___ late. (crítica leve)", "bit", ["bit", "quite", "very of"]],
+  ["She's ___ nice. (bastante)", "quite", ["quite", "a bit", "quiet"]],
+  ["He tells lies. He's ___.", "dishonest", ["dishonest", "unhonest", "inhonest"]],
+  ["Leaving a child alone? That's ___!", "irresponsible", ["irresponsible", "unresponsible", "disresponsible"]],
+  ["Take an umbrella — it's the ___ thing to do. (sensato)", "sensible", ["sensible", "sensitive", "sense"]],
+  ["Don't criticise her. She's very ___. (sensível)", "sensitive", ["sensitive", "sensible", "sensation"]],
+  ["How do you get ___ with your boss?", "on", ["on", "in", "to"]],
+ ],
+ falar=[
+  ["What do you think of the two candidates?", "O que você acha dos dois candidatos?", "¿Qué te parecen los dos candidatos?"],
+  ["Daniel is very outgoing. He gets on with everyone.", "O Daniel é muito extrovertido. Ele se dá bem com todo mundo.", "Daniel es muy extrovertido. Se lleva bien con todo el mundo."],
+  ["Is he reliable?", "Ele é confiável?", "¿Es fiable?"],
+  ["He seems a bit disorganised.", "Ele parece um pouco desorganizado.", "Parece un poco desorganizado."],
+  ["She comes across as rather shy.", "Ela passa a impressão de ser bem tímida.", "Da la impresión de ser bastante tímida."],
+  ["She's very hard-working and patient.", "Ela é muito esforçada e paciente.", "Es muy trabajadora y paciente."],
+  ["This project needs someone calm.", "Este projeto precisa de alguém calmo.", "Este proyecto necesita a alguien tranquilo."],
+  ["Did I seem unfriendly?", "Eu pareci antipática?", "¿Parecí antipática?"],
+  ["People often think I'm cold, but I'm just shy at first.", "As pessoas costumam achar que sou fria, mas só sou tímida no começo.", "La gente suele pensar que soy fría, pero solo soy tímida al principio."],
+  ["Now everyone knows you're really funny!", "Agora todo mundo sabe que você é muito engraçada!", "¡Ahora todo el mundo sabe que eres muy graciosa!"],
+ ],
+ trans=[
+  ["neg", "He gets on with everyone.", ["He doesn't get on with everyone.", "He does not get on with everyone."]],
+  ["perg", "She seems shy.", ["Does she seem shy?"]],
+  ["sujeito", "She comes across as shy.", ["They come across as shy."], "They"],
+  ["corrigir", "My new boss is a bit kind.", ["My new boss is quite kind.", "My new boss is very kind.", "My new boss is really kind."]],
+  ["corrigir", "She's very sensible — she cries at every film.", ["She's very sensitive — she cries at every film.", "She is very sensitive — she cries at every film."]],
+  ["corrigir", "He is unorganised.", ["He is disorganised.", "He's disorganised."]],
+  ["corrigir", "My brother gets on well to his boss.", ["My brother gets on well with his boss."]],
+  ["completar", "(Ela parece tímida no começo) ___.", ["She seems shy at first.", "She comes across as shy at first."]],
+  ["completar", "(Ele é muito confiável) ___.", ["He's very reliable.", "He is very reliable.", "He's really reliable."]],
+  ["completar", "(Eu me dou bem com todo mundo) ___.", ["I get on with everyone.", "I get on well with everyone.", "I get along with everyone."]],
+ ],
+))
+
+L.append(dict(
+ id=408, tit="Oh, do you? Small talk", pt="Conversa informal: perguntas de eco e respostas curtas", es="Charla informal: preguntas eco y respuestas cortas", en="Small talk: echo questions and short answers",
+ cenas=[dict(pt="Na festa de um amigo", es="En la fiesta de un amigo", en="At a friend's party"), dict(pt="Na fila do café", es="En la cola de la cafetería", en="In the coffee queue")],
+ dlg=[
+  ["Clara", "Hi, I'm Clara. I'm Sam's sister. How do you know Sam?", "Oi, eu sou a Clara. Sou irmã do Sam. De onde você conhece o Sam?", "Hola, soy Clara. Soy la hermana de Sam. ¿De qué conoces a Sam?"],
+  ["Dev", "Nice to meet you. We work together. I'm a programmer.", "Prazer. A gente trabalha junto. Sou programador.", "Encantado. Trabajamos juntos. Soy programador."],
+  ["Clara", "Oh, are you? So am I! Which language do you use?", "Ah, é? Eu também! Que linguagem você usa?", "¿Ah, sí? ¡Yo también! ¿Qué lenguaje usas?"],
+  ["Dev", "Mostly Python. I've just moved here from Bristol.", "Principalmente Python. Acabei de me mudar de Bristol para cá.", "Sobre todo Python. Me acabo de mudar aquí desde Bristol."],
+  ["Clara", "Have you? How do you like it so far?", "É mesmo? E está gostando até agora?", "¿Sí? ¿Qué te parece hasta ahora?"],
+  ["Dev", "I love it, but I don't know many people yet.", "Estou adorando, mas ainda não conheço muita gente.", "Me encanta, pero todavía no conozco a mucha gente."],
+  ["Clara", "Don't you? Well, you know me now! Do you play any sports?", "Não? Bom, agora você me conhece! Você pratica algum esporte?", "¿No? ¡Pues ahora me conoces a mí! ¿Practicas algún deporte?"],
+  ["Dev", "I do, actually. I play five-a-side football on Wednesdays. Do you want to join?", "Pratico, sim. Jogo futebol society às quartas. Quer participar?", "Sí, la verdad. Juego al fútbol cinco los miércoles. ¿Quieres apuntarte?"],
+ ],
+ cena2=[
+  ["Man", "Lovely weather today, isn't it?", "Que tempo bom hoje, não é?", "Qué buen tiempo hace hoy, ¿verdad?"],
+  ["Clara", "It is! Finally some sun. Are you waiting for the flat white too?", "É mesmo! Finalmente um pouco de sol. Você também está esperando o flat white?", "¡Sí! Por fin un poco de sol. ¿Usted también espera el flat white?"],
+  ["Man", "I am. They're the best in town, but the queue is always long.", "Estou. São os melhores da cidade, mas a fila é sempre longa.", "Sí. Son los mejores de la ciudad, pero la cola siempre es larga."],
+  ["Clara", "Is it? It's my first time here.", "É? É a minha primeira vez aqui.", "¿Ah, sí? Es mi primera vez aquí."],
+ ],
+ voc=[
+  ["How do you know…?", "De onde você conhece…?", "¿De qué conoces a…?", "asking how two people met"],
+  ["programmer", "programador", "programador", "a person who writes computer programs"],
+  ["Oh, are you?", "Ah, é?", "¿Ah, sí?", "an echo question showing interest"],
+  ["So am I.", "Eu também. (com be)", "Yo también.", "the same is true for me"],
+  ["mostly", "principalmente", "sobre todo", "mainly"],
+  ["I've just moved", "acabei de me mudar", "me acabo de mudar", "I moved very recently"],
+  ["How do you like it?", "Está gostando?", "¿Qué te parece?", "asking for an opinion about a new place or thing"],
+  ["so far", "até agora", "hasta ahora", "until now"],
+  ["not… yet", "ainda não", "todavía no", "not until now"],
+  ["I do, actually.", "Sim, na verdade.", "Sí, la verdad.", "a short answer with a little surprise"],
+  ["five-a-side football", "futebol society (5 contra 5)", "fútbol cinco", "football with five players in each team"],
+  ["join", "participar, entrar", "apuntarse, unirse", "become part of a group"],
+  ["Lovely weather, isn't it?", "Que tempo bom, não é?", "Qué buen tiempo, ¿verdad?", "a typical way to start small talk"],
+  ["finally", "finalmente", "por fin", "after a long time"],
+  ["queue", "fila", "cola", "a line of people waiting"],
+  ["small talk", "conversa informal, papo", "charla informal", "light conversation about simple topics"],
+ ],
+ gram=dict(
+  pt="<b>Perguntas de eco — mostrar interesse</b><br>• Repita o <b>auxiliar</b> da frase da outra pessoa em forma de pergunta:<br>• <i>I'm a programmer. — Oh, <b>are you</b>?</i> · <i>I've just moved. — <b>Have you</b>?</i><br>• <i>I don't know many people. — <b>Don't you</b>?</i> · <i>The queue is long. — <b>Is it</b>?</i><br>• Sem auxiliar na frase → use <i>do / does / did</i>: <i>I play football. — <b>Do you</b>?</i> · <i>She left. — <b>Did she</b>?</i>" + HR +
+     "<b>Respostas curtas</b><br>• <i>Do you play any sports? — <b>I do</b>. / <b>I don't</b>.</i> · <i>Are you waiting? — <b>I am</b>.</i><br>• Soa mais natural que só <i>Yes</i> ou <i>No</i>." + HR +
+     "<b>So am I / So do I</b> = eu também (com o mesmo auxiliar): <i>I'm a programmer. — <b>So am I</b>!</i> · <i>I love Python. — <b>So do I</b>!</i>" + HR +
+     "<b>Temas seguros de small talk</b>: tempo, trabalho, viagens, comida, o lugar onde vocês estão. Evite: dinheiro, política, religião.",
+  es="<b>Preguntas eco — mostrar interés</b><br>• Repite el <b>auxiliar</b> de la frase de la otra persona en forma de pregunta:<br>• <i>I'm a programmer. — Oh, <b>are you</b>?</i> · <i>I've just moved. — <b>Have you</b>?</i><br>• <i>I don't know many people. — <b>Don't you</b>?</i> · <i>The queue is long. — <b>Is it</b>?</i><br>• Sin auxiliar en la frase → usa <i>do / does / did</i>: <i>I play football. — <b>Do you</b>?</i> · <i>She left. — <b>Did she</b>?</i>" + HR +
+     "<b>Respuestas cortas</b><br>• <i>Do you play any sports? — <b>I do</b>. / <b>I don't</b>.</i> · <i>Are you waiting? — <b>I am</b>.</i><br>• Suena más natural que solo <i>Yes</i> o <i>No</i>." + HR +
+     "<b>So am I / So do I</b> = yo también (con el mismo auxiliar): <i>I'm a programmer. — <b>So am I</b>!</i> · <i>I love Python. — <b>So do I</b>!</i>" + HR +
+     "<b>Temas seguros de small talk</b>: el tiempo, el trabajo, los viajes, la comida, el lugar donde estáis. Evita: dinero, política, religión.",
+  en="<b>Echo questions</b> repeat the auxiliary: <i>I'm a programmer. — Oh, are you? · I've just moved. — Have you? · I play football. — Do you? · She left. — Did she?</i>" + HR +
+     "<b>Short answers</b>: <i>Do you play sports? — I do. · Are you waiting? — I am.</i>" + HR +
+     "<i>So am I. / So do I.</i> = me too" + HR +
+     "Safe small talk topics: weather, work, travel, food, the place you're in.",
+ ),
+ leitura=dict(
+  tit="The art of small talk",
+  texto="Many people hate small talk. They say it is boring and fake. Why talk about the weather when you could have a real conversation? But scientists who study communication say small talk is more important than we think.\nFirst, it builds trust. When we chat with a stranger about simple things, like the weather or a long queue, we are checking that the other person is friendly and safe. Only after that do we feel comfortable sharing more personal information.\nSecond, small talk is good for us. In one experiment, commuters on trains in Chicago were asked to talk to the person next to them. Most expected it to be uncomfortable, but afterwards they reported feeling happier than people who sat in silence.\nSo how can you get better at it? Experts suggest three simple techniques. Ask open questions, such as \"How do you know the host?\". Show interest with echo questions — \"Oh, do you?\", \"Have you?\" — and short comments. And look for something you have in common, like a job, a hobby or a city.\nFinally, remember that small talk is a door, not a room. Its job is to start a conversation. If you both find something interesting, the real conversation can begin.",
+  perguntas=[
+   ["Why do many people hate small talk?", "They think it is boring and fake.", ["They think it is boring and fake.", "It is too personal.", "It takes too long."]],
+   ["What are we checking when we make small talk with a stranger?", "that the person is friendly and safe", ["that the person is friendly and safe", "what the weather is like", "how much money they earn"]],
+   ["How did the commuters feel after talking to a stranger?", "happier", ["happier", "uncomfortable", "tired"]],
+   ["Which technique do experts NOT mention?", "talking about money", ["talking about money", "asking open questions", "finding something in common"]],
+   ["What does \"small talk is a door, not a room\" mean?", "Its job is to start a conversation.", ["Its job is to start a conversation.", "It should be short.", "It should happen at home."]],
+  ],
+  glossario=[["fake", "falso, artificial", "falso", "not real or sincere"], ["trust", "confiança", "confianza", "believing someone is honest and safe"], ["commuter", "pessoa que viaja para o trabalho", "persona que va al trabajo", "someone who travels to work every day"], ["host", "anfitrião", "anfitrión", "the person who gives a party"], ["in common", "em comum", "en común", "shared by two or more people"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um diálogo de small talk (cerca de 80 palavras) entre duas pessoas que acabaram de se conhecer numa festa ou num curso. Use pelo menos 3 perguntas de eco (Oh, are you? Have you? Do you?), 2 respostas curtas (I do. I am.) e So am I / So do I.",
+   es="Escribe un diálogo de small talk (unas 80 palabras) entre dos personas que se acaban de conocer en una fiesta o en un curso. Usa al menos 3 preguntas eco (Oh, are you? Have you? Do you?), 2 respuestas cortas (I do. I am.) y So am I / So do I.",
+   en="Write a small talk dialogue (about 80 words) between two people who have just met at a party or on a course. Use at least 3 echo questions (Oh, are you? Have you? Do you?), 2 short answers (I do. I am.) and So am I / So do I."),
+  min=70, usar=["are you?", "Have you?", "So do I", "I do"],
+  modelo="Lia: Hi! How do you know Marta? Ben: We're in the same yoga class. Lia: Oh, are you? I'm thinking of joining. Is it hard? Ben: It is at first! I've only been three times. Lia: Have you? So you're new too. Do you like it? Ben: I do. It helps me sleep. Lia: Really? I never sleep well. Ben: Don't you? You should come on Monday, then. Lia: Maybe I will. I love trying new things. Ben: So do I! Last month I tried rock climbing. Lia: Did you? Brave!",
+  dicas=dict(pt="Eco: Oh, are you? / Have you? / Do you? / Did you? / Don't you? · Curtas: I do. / I am. / I have. · So am I! / So do I!", es="Eco: Oh, are you? / Have you? / Do you? / Did you? / Don't you? · Cortas: I do. / I am. / I have. · So am I! / So do I!", en="Echo: Oh, are you? / Have you? / Do you? / Did you? / Don't you? · Short: I do. / I am. / I have. · So am I! / So do I!"),
+ ),
+ ex=[
+  ["How do you ___ Sam? — We work together.", "know", ["know", "meet", "known"]],
+  ["I'm a programmer. — Oh, ___ you?", "are", ["are", "do", "is"]],
+  ["I'm a programmer. — So ___ I!", "am", ["am", "do", "have"]],
+  ["I use ___ Python.", "mostly", ["mostly", "most", "mainly of"]],
+  ["I've just moved here. — ___ you?", "Have", ["Have", "Did", "Are"]],
+  ["How do you like it so ___?", "far", ["far", "long", "much"]],
+  ["I don't know many people ___.", "yet", ["yet", "still", "already"]],
+  ["I don't know many people. — ___ you?", "Don't", ["Don't", "Do", "Aren't"]],
+  ["Do you play any sports? — I ___, actually.", "do", ["do", "play", "am"]],
+  ["Do you want to ___? — Sure!", "join", ["join", "joint", "enjoy"]],
+  ["Lovely weather today, ___ it?", "isn't", ["isn't", "is", "doesn't"]],
+  ["The ___ is always long here.", "queue", ["queue", "cue", "queen"]],
+ ],
+ ex2=[
+  ["I play the guitar. — Oh, ___ you?", "do", ["do", "are", "play"]],
+  ["She left early. — ___ she? Why?", "Did", ["Did", "Was", "Does"]],
+  ["I love Italian food. — So ___ I!", "do", ["do", "am", "love"]],
+  ["Are you waiting for a table? — I ___.", "am", ["am", "do", "wait"]],
+  ["We've met before. — ___ we?", "Have", ["Have", "Did", "Are"]],
+  ["It's my birthday today. — ___ it? Happy birthday!", "Is", ["Is", "Does", "Was"]],
+  ["He can speak five languages. — ___ he? Wow!", "Can", ["Can", "Does", "Is"]],
+  ["___ a door, not a room.", "Small talk is", ["Small talk is", "Small talks are", "A small talk is"]],
+ ],
+ falar=[
+  ["How do you know Sam?", "De onde você conhece o Sam?", "¿De qué conoces a Sam?"],
+  ["Oh, are you? So am I!", "Ah, é? Eu também!", "¿Ah, sí? ¡Yo también!"],
+  ["I've just moved here from Bristol.", "Acabei de me mudar de Bristol para cá.", "Me acabo de mudar aquí desde Bristol."],
+  ["Have you? How do you like it so far?", "É mesmo? E está gostando até agora?", "¿Sí? ¿Qué te parece hasta ahora?"],
+  ["I don't know many people yet.", "Ainda não conheço muita gente.", "Todavía no conozco a mucha gente."],
+  ["Well, you know me now!", "Bom, agora você me conhece!", "¡Pues ahora me conoces a mí!"],
+  ["I do, actually.", "Sim, na verdade.", "Sí, la verdad."],
+  ["Do you want to join?", "Quer participar?", "¿Quieres apuntarte?"],
+  ["Lovely weather today, isn't it?", "Que tempo bom hoje, não é?", "Qué buen tiempo hace hoy, ¿verdad?"],
+  ["It's my first time here.", "É a minha primeira vez aqui.", "Es mi primera vez aquí."],
+ ],
+ trans=[
+  ["sim", "Do you play any sports?", ["Yes, I do.", "I do."]],
+  ["nao", "Are you a programmer?", ["No, I'm not.", "No, I am not.", "I'm not."]],
+  ["sim", "Have you lived here long?", ["Yes, I have.", "I have."]],
+  ["corrigir", "I play tennis. — Oh, are you?", ["I play tennis. — Oh, do you?"]],
+  ["corrigir", "I'm tired. — So do I.", ["I'm tired. — So am I.", "I am tired. — So am I."]],
+  ["corrigir", "She's moved to Rome. — Did she?", ["She's moved to Rome. — Has she?"]],
+  ["corrigir", "Do you like it? — Yes, I like.", ["Do you like it? — Yes, I do."]],
+  ["completar", "(Ah, é? Eu também!) I'm a teacher. — ___", ["Oh, are you? So am I!", "Are you? So am I!"]],
+  ["completar", "(De onde você conhece o Tom?) ___?", ["How do you know Tom?"]],
+  ["completar", "(Está gostando até agora?) ___?", ["How do you like it so far?", "Do you like it so far?"]],
+ ],
+))
+
+L.append(dict(
+ id=409, tit="Reading and writing: introducing yourself by email", pt="Leitura e escrita: e-mail para a família anfitriã", es="Lectura y escritura: correo a la familia anfitriona", en="Reading and writing: an email to a host family",
+ cenas=[dict(pt="Preparando a viagem", es="Preparando el viaje", en="Getting ready for the trip"), dict(pt="A resposta chegou", es="Llegó la respuesta", en="The reply arrives")],
+ dlg=[
+  ["Laura", "Mum, I'm writing to my host family in Canada. Can you check my email?", "Mãe, estou escrevendo para a minha família anfitriã no Canadá. Você pode revisar o meu e-mail?", "Mamá, estoy escribiendo a mi familia anfitriona en Canadá. ¿Me revisas el correo?"],
+  ["Mum", "Of course. What are you telling them?", "Claro. O que você está contando para eles?", "Claro. ¿Qué les estás contando?"],
+  ["Laura", "Where I come from, what I do, my hobbies… the usual things.", "De onde eu sou, o que eu faço, os meus hobbies… o de sempre.", "De dónde soy, a qué me dedico, mis aficiones… lo de siempre."],
+  ["Mum", "You should tell them you don't eat meat. That's important.", "Você devia dizer que não come carne. Isso é importante.", "Deberías decirles que no comes carne. Es importante."],
+  ["Laura", "Good idea. And I'm allergic to cats! Do they have pets?", "Boa ideia. E eu sou alérgica a gato! Eles têm bichos?", "Buena idea. ¡Y soy alérgica a los gatos! ¿Tienen mascotas?"],
+  ["Mum", "I don't know. Why don't you ask them?", "Não sei. Por que você não pergunta?", "No lo sé. ¿Por qué no se lo preguntas?"],
+  ["Laura", "OK. How should I finish it? \"Best wishes\" or \"Love\"?", "Tá. Como eu termino? \"Best wishes\" ou \"Love\"?", "Vale. ¿Cómo lo termino? ¿\"Best wishes\" o \"Love\"?"],
+  ["Mum", "\"Best wishes\" is perfect. \"Love\" is for family and close friends.", "\"Best wishes\" está perfeito. \"Love\" é para a família e amigos próximos.", "\"Best wishes\" es perfecto. \"Love\" es para la familia y los amigos íntimos."],
+ ],
+ cena2=[
+  ["Laura", "They've replied! Mrs Taylor says they're really looking forward to meeting me.", "Eles responderam! A Sra. Taylor diz que estão ansiosos para me conhecer.", "¡Han respondido! La señora Taylor dice que tienen muchas ganas de conocerme."],
+  ["Mum", "And the cats?", "E os gatos?", "¿Y los gatos?"],
+  ["Laura", "No cats, just a very old dog called Biscuit. And her son is vegetarian too!", "Nada de gato, só um cachorro bem velhinho chamado Biscuit. E o filho dela também é vegetariano!", "Nada de gatos, solo un perro muy viejito que se llama Biscuit. ¡Y su hijo también es vegetariano!"],
+  ["Mum", "Perfect. You're going to love it there.", "Perfeito. Você vai adorar lá.", "Perfecto. Te va a encantar estar allí."],
+ ],
+ voc=[
+  ["host family", "família anfitriã", "familia anfitriona", "a family that a student lives with abroad"],
+  ["check", "revisar, conferir", "revisar", "look for mistakes"],
+  ["the usual things", "o de sempre", "lo de siempre", "normal, typical topics"],
+  ["I don't eat meat.", "Não como carne.", "No como carne.", "I'm vegetarian"],
+  ["allergic to", "alérgico a", "alérgico a", "having a bad reaction to something"],
+  ["pet", "bicho de estimação", "mascota", "an animal that lives with you"],
+  ["Why don't you…?", "Por que você não…?", "¿Por qué no…?", "making a suggestion"],
+  ["Best wishes", "Um abraço, Atenciosamente (neutro)", "Un saludo", "a friendly, polite way to end an email"],
+  ["Love", "Beijos, Com carinho", "Un beso, Con cariño", "an ending for family and close friends"],
+  ["close friend", "amigo próximo", "amigo íntimo", "a very good friend"],
+  ["reply", "responder", "responder", "answer a message"],
+  ["look forward to + -ing", "estar ansioso para, aguardar", "tener ganas de", "be happy about something in the future"],
+  ["vegetarian", "vegetariano", "vegetariano", "a person who doesn't eat meat or fish"],
+  ["Dear…", "Querido(a)…, Prezado(a)…", "Querido(a)…, Estimado(a)…", "the usual start of an email or letter"],
+  ["I'm writing to…", "Escrevo para…", "Os escribo para…", "saying why you are writing"],
+  ["I can't wait to…", "Mal posso esperar para…", "Estoy deseando…", "I'm very excited about"],
+ ],
+ gram=dict(
+  pt="<b>Estrutura de um e-mail semi-formal (para quem você ainda não conhece bem)</b><br>• Começo: <i>Dear Mrs Taylor, / Dear Taylor family,</i><br>• Motivo: <i>I'm writing to introduce myself.</i><br>• Sobre você (presente simples): <i>I come from… I'm studying… I love…</i><br>• Agora (presente contínuo): <i>At the moment I'm preparing for…</i><br>• Pedidos e perguntas educadas: <i>Could you tell me…? I'd like to know if…</i><br>• Fim: <i>I'm really looking forward to meeting you. · Best wishes, Laura</i>" + HR +
+     "<b>Informações importantes</b>: <i>I don't eat meat. · I'm allergic to cats. · I'm a light sleeper.</i>" + HR +
+     "<b>Fechamentos</b>: <i>Best wishes</i> (neutro) · <i>Kind regards</i> (trabalho) · <i>Love</i> (família, amigos) · <i>Yours sincerely</i> (muito formal)" + HR +
+     "<b>look forward to + -ing</b>: <i>I look forward to <b>meeting</b> you.</i> (não <i>to meet</i>!)",
+  es="<b>Estructura de un correo semiformal (a alguien que aún no conoces bien)</b><br>• Inicio: <i>Dear Mrs Taylor, / Dear Taylor family,</i><br>• Motivo: <i>I'm writing to introduce myself.</i><br>• Sobre ti (presente simple): <i>I come from… I'm studying… I love…</i><br>• Ahora (presente continuo): <i>At the moment I'm preparing for…</i><br>• Peticiones y preguntas educadas: <i>Could you tell me…? I'd like to know if…</i><br>• Final: <i>I'm really looking forward to meeting you. · Best wishes, Laura</i>" + HR +
+     "<b>Información importante</b>: <i>I don't eat meat. · I'm allergic to cats. · I'm a light sleeper.</i>" + HR +
+     "<b>Despedidas</b>: <i>Best wishes</i> (neutro) · <i>Kind regards</i> (trabajo) · <i>Love</i> (familia, amigos) · <i>Yours sincerely</i> (muy formal)" + HR +
+     "<b>look forward to + -ing</b>: <i>I look forward to <b>meeting</b> you.</i> (¡no <i>to meet</i>!)",
+  en="<b>A semi-formal email</b>: <i>Dear Mrs Taylor, — I'm writing to introduce myself. — I come from… At the moment I'm… — Could you tell me…? — I'm really looking forward to meeting you. — Best wishes,</i>" + HR +
+     "<i>I don't eat meat. I'm allergic to cats.</i>" + HR +
+     "<i>Best wishes · Kind regards · Love · Yours sincerely</i>" + HR +
+     "<i>look forward to + -ing</i>",
+ ),
+ leitura=dict(
+  tit="Subject: Hello from Brazil!",
+  texto="Dear Mrs Taylor,\n\nI'm writing to introduce myself before my stay with your family in July. My name is Laura Mendes, I'm seventeen and I come from Belo Horizonte, a big city in the south-east of Brazil. I live with my mum and my younger brother, Pedro, who is twelve and loves football more than anything.\n\nI'm in my last year of secondary school, and at the moment I'm studying hard for my final exams. I want to study biology at university, because I'm really interested in animals and nature. In my free time, I play the guitar, I go hiking with my friends, and I watch far too many series.\n\nThere are a couple of things you should know. I'm vegetarian, so I don't eat meat or fish, but I eat eggs and cheese, and I'm happy to cook for myself. I'm also allergic to cats. Do you have any pets?\n\nI'd also like to ask what the weather is like in July, so I know what clothes to bring. And is there anything special I can bring you from Brazil?\n\nI'm really looking forward to meeting you all and improving my English!\n\nBest wishes,\nLaura",
+  perguntas=[
+   ["Why is Laura writing?", "to introduce herself", ["to introduce herself", "to cancel her stay", "to book a hotel"]],
+   ["What is Laura doing at the moment?", "studying for her final exams", ["studying for her final exams", "working in a shop", "travelling in Canada"]],
+   ["Why does she want to study biology?", "She's interested in animals and nature.", ["She's interested in animals and nature.", "Her mum is a biologist.", "It's easy."]],
+   ["What does Laura eat?", "eggs and cheese, but no meat or fish", ["eggs and cheese, but no meat or fish", "everything", "only fruit"]],
+   ["Why does she ask about the weather?", "to know what clothes to bring", ["to know what clothes to bring", "because she hates the cold", "to plan a hike"]],
+  ],
+  glossario=[["introduce yourself", "se apresentar", "presentarse", "tell people who you are"], ["stay", "estadia", "estancia", "a period of time living somewhere"], ["secondary school", "ensino médio", "secundaria", "school for students aged about 11 to 18"], ["far too many", "demais da conta", "demasiados", "much more than is good"], ["cook for myself", "cozinhar para mim mesma", "cocinar para mí", "make my own food"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um e-mail (cerca de 120 palavras) para uma família anfitriã no Reino Unido ou nos EUA. Apresente-se (de onde você é, o que faz, hobbies), conte o que está fazendo no momento, dê uma informação importante (comida, alergia, hábitos), faça duas perguntas educadas e termine corretamente.",
+   es="Escribe un correo (unas 120 palabras) a una familia anfitriona en el Reino Unido o en EE. UU. Preséntate (de dónde eres, a qué te dedicas, aficiones), cuenta qué estás haciendo ahora, da una información importante (comida, alergia, costumbres), haz dos preguntas educadas y termina correctamente.",
+   en="Write an email (about 120 words) to a host family in the UK or the USA. Introduce yourself (where you come from, what you do, hobbies), say what you're doing at the moment, give one important piece of information (food, allergy, habits), ask two polite questions and finish correctly."),
+  min=110, usar=["I'm writing to", "At the moment", "I'd like to ask", "looking forward to meeting"],
+  modelo="Dear Mr and Mrs Collins,\nI'm writing to introduce myself before my stay with you in September. My name is Thiago, I'm twenty-two and I come from Porto Alegre, in the south of Brazil. I'm studying architecture at university, and I love drawing old buildings, cycling and cooking Brazilian food. At the moment I'm doing an internship in an architect's office, so I'm learning a lot of technical English. There is one thing you should know: I'm allergic to nuts, so I need to be careful with some sauces and desserts. I'd like to ask how far your house is from the language school. Is there a bus, or can I borrow a bike? I'm really looking forward to meeting you and practising my English every day.\nBest wishes,\nThiago",
+  dicas=dict(pt="Dear… · I'm writing to introduce myself · I come from… I'm studying… · At the moment I'm… · I'm allergic to… / I don't eat… · I'd like to ask… / Could you tell me…? · I'm really looking forward to meeting you · Best wishes,", es="Dear… · I'm writing to introduce myself · I come from… I'm studying… · At the moment I'm… · I'm allergic to… / I don't eat… · I'd like to ask… / Could you tell me…? · I'm really looking forward to meeting you · Best wishes,", en="Dear… · I'm writing to introduce myself · I come from… I'm studying… · At the moment I'm… · I'm allergic to… / I don't eat… · I'd like to ask… / Could you tell me…? · I'm really looking forward to meeting you · Best wishes,"),
+ ),
+ ex=[
+  ["I'm writing to my ___ family in Canada.", "host", ["host", "home", "house"]],
+  ["Can you ___ my email for mistakes?", "check", ["check", "control", "chick"]],
+  ["You should tell them you don't eat ___.", "meat", ["meat", "meet", "meal"]],
+  ["I'm allergic ___ cats!", "to", ["to", "of", "with"]],
+  ["Do they have any ___?", "pets", ["pets", "pots", "pet's"]],
+  ["Why ___ you ask them?", "don't", ["don't", "not", "aren't"]],
+  ["\"Best ___\" is perfect for this email.", "wishes", ["wishes", "wish", "wished"]],
+  ["\"Love\" is for family and ___ friends.", "close", ["close", "closed", "near of"]],
+  ["They've ___ to my email!", "replied", ["replied", "replyed", "answered to"]],
+  ["They're looking forward to ___ me.", "meeting", ["meeting", "meet", "met"]],
+  ["Her son is ___ too.", "vegetarian", ["vegetarian", "vegetable", "vegan of"]],
+  ["___ Mrs Taylor,", "Dear", ["Dear", "Hi of", "Expensive"]],
+ ],
+ ex2=[
+  ["I'm writing to ___ myself.", "introduce", ["introduce", "present of", "show"]],
+  ["Before my ___ with your family in July.", "stay", ["stay", "stand", "stop"]],
+  ["I'm in my last year of ___ school.", "secondary", ["secondary", "second", "middle of"]],
+  ["I watch ___ too many series.", "far", ["far", "very", "much of"]],
+  ["What is the weather ___ in July?", "like", ["like", "as", "how"]],
+  ["Is there anything special I can ___ you from Brazil?", "bring", ["bring", "take of", "carry"]],
+  ["Formal (trabalho): Kind ___,", "regards", ["regards", "regard", "wishes of"]],
+  ["Muito formal: Yours ___,", "sincerely", ["sincerely", "faithful", "sincere"]],
+ ],
+ falar=[
+  ["I'm writing to my host family in Canada.", "Estou escrevendo para a minha família anfitriã no Canadá.", "Estoy escribiendo a mi familia anfitriona en Canadá."],
+  ["Can you check my email?", "Você pode revisar o meu e-mail?", "¿Me revisas el correo?"],
+  ["You should tell them you don't eat meat.", "Você devia dizer que não come carne.", "Deberías decirles que no comes carne."],
+  ["I'm allergic to cats!", "Eu sou alérgica a gato!", "¡Soy alérgica a los gatos!"],
+  ["Why don't you ask them?", "Por que você não pergunta?", "¿Por qué no se lo preguntas?"],
+  ["How should I finish it?", "Como eu termino?", "¿Cómo lo termino?"],
+  ["\"Love\" is for family and close friends.", "\"Love\" é para a família e amigos próximos.", "\"Love\" es para la familia y los amigos íntimos."],
+  ["They're really looking forward to meeting me.", "Eles estão ansiosos para me conhecer.", "Tienen muchas ganas de conocerme."],
+  ["I'm writing to introduce myself.", "Escrevo para me apresentar.", "Os escribo para presentarme."],
+  ["You're going to love it there.", "Você vai adorar lá.", "Te va a encantar estar allí."],
+ ],
+ trans=[
+  ["neg", "I eat meat.", ["I don't eat meat.", "I do not eat meat."]],
+  ["perg", "They have pets.", ["Do they have pets?", "Do they have any pets?", "Have they got any pets?"]],
+  ["sujeito", "I'm looking forward to meeting you.", ["We're looking forward to meeting you.", "We are looking forward to meeting you."], "We"],
+  ["corrigir", "We look forward to meet your family.", ["We look forward to meeting your family.", "We're looking forward to meeting your family."]],
+  ["corrigir", "I'm allergic of cats.", ["I'm allergic to cats.", "I am allergic to cats."]],
+  ["corrigir", "What is the weather in July like it?", ["What is the weather like in July?", "What's the weather like in July?"]],
+  ["corrigir", "I write to introduce myself.", ["I'm writing to introduce myself.", "I am writing to introduce myself."]],
+  ["completar", "(Escrevo para me apresentar) ___.", ["I'm writing to introduce myself.", "I am writing to introduce myself."]],
+  ["completar", "(Vocês têm bichos de estimação?) ___?", ["Do you have any pets?", "Do you have pets?", "Have you got any pets?"]],
+  ["completar", "(Estou ansiosa para conhecer vocês) ___.", ["I'm looking forward to meeting you.", "I'm really looking forward to meeting you.", "I am looking forward to meeting you."]],
+ ],
+))
+
+L.append(dict(
+ id=410, tit="Unit 41 review", pt="Revisão da Unidade 41", es="Repaso de la Unidad 41", en="Unit 41 review",
+ cenas=[dict(pt="Entrevista para o jornal da escola", es="Entrevista para el periódico del instituto", en="Interview for the school newspaper"), dict(pt="Depois da entrevista", es="Después de la entrevista", en="After the interview")],
+ dlg=[
+  ["Ivy", "Thanks for talking to me, Mr Okoye. Who do you teach this year?", "Obrigada por falar comigo, Sr. Okoye. Para quem o senhor dá aula este ano?", "Gracias por hablar conmigo, señor Okoye. ¿A quién da clase este año?"],
+  ["Mr Okoye", "I usually teach the older students, but this year I'm teaching the first-years too.", "Eu geralmente dou aula para os alunos mais velhos, mas este ano estou dando aula para o primeiro ano também.", "Normalmente doy clase a los mayores, pero este año también estoy dando clase a los de primero."],
+  ["Ivy", "Really? How do you find them?", "Sério? E como o senhor acha que eles são?", "¿En serio? ¿Qué le parecen?"],
+  ["Mr Okoye", "They seem a bit shy at first, but they're really hard-working.", "Eles parecem um pouco tímidos no começo, mas são muito esforçados.", "Parecen un poco tímidos al principio, pero son muy trabajadores."],
+  ["Ivy", "What are you working on at the moment, outside school?", "No que o senhor está trabalhando no momento, fora da escola?", "¿En qué está trabajando ahora, fuera del instituto?"],
+  ["Mr Okoye", "I'm writing a book about Nigerian music. It's taking forever!", "Estou escrevendo um livro sobre música nigeriana. Está demorando uma eternidade!", "Estoy escribiendo un libro sobre música nigeriana. ¡Está tardando una eternidad!"],
+  ["Ivy", "Who inspired you to become a teacher?", "Quem inspirou o senhor a se tornar professor?", "¿Quién le inspiró para ser profesor?"],
+  ["Mr Okoye", "My grandmother. She taught in a village school for forty years.", "A minha avó. Ela deu aula numa escola de vilarejo por quarenta anos.", "Mi abuela. Dio clase en una escuela de pueblo durante cuarenta años."],
+ ],
+ cena2=[
+  ["Friend", "How did it go? What did he talk about?", "Como foi? Sobre o que ele falou?", "¿Qué tal fue? ¿De qué habló?"],
+  ["Ivy", "His book, his grandmother… He comes across as serious, but he's really funny!", "O livro dele, a avó… Ele passa a impressão de ser sério, mas é muito engraçado!", "Su libro, su abuela… Da la impresión de ser serio, ¡pero es muy gracioso!"],
+  ["Friend", "Is he? He's always giving us homework, though.", "É mesmo? Mas ele vive passando lição de casa.", "¿Ah, sí? Pero siempre nos está poniendo deberes."],
+  ["Ivy", "So is every teacher!", "Todos os professores também!", "¡Como todos los profes!"],
+ ],
+ voc=[
+  ["school newspaper", "jornal da escola", "periódico del instituto", "a newspaper made by students"],
+  ["first-years", "alunos do primeiro ano", "los de primero", "students in their first year"],
+  ["How do you find…?", "O que você acha de…?", "¿Qué te parece…?", "asking for an opinion"],
+  ["work on", "trabalhar em (projeto)", "trabajar en", "spend time creating something"],
+  ["outside school", "fora da escola", "fuera del instituto", "not at school"],
+  ["take forever", "demorar uma eternidade", "tardar una eternidad", "take a very long time"],
+  ["inspire", "inspirar", "inspirar", "make someone want to do something"],
+  ["become", "tornar-se", "convertirse en, llegar a ser", "start to be"],
+  ["village school", "escola de vilarejo", "escuela de pueblo", "a school in a small place"],
+  ["How did it go?", "Como foi?", "¿Qué tal fue?", "asking about the result"],
+  ["serious", "sério", "serio", "not joking, not laughing much"],
+  ["homework", "lição de casa", "deberes", "school work you do at home"],
+  ["though", "mas, porém (no fim da frase)", "pero, aunque", "however"],
+  ["interview", "entrevista, entrevistar", "entrevista", "a meeting where one person asks questions"],
+  ["grandmother", "avó", "abuela", "your mother's or father's mother"],
+  ["for forty years", "por quarenta anos", "durante cuarenta años", "during forty years"],
+ ],
+ gram=dict(
+  pt="<b>Revisão da Unidade 41</b><br>• <b>Presente simples × contínuo</b>: <i>I usually <b>teach</b> older students, but this year I<b>'m teaching</b> the first-years.</i> (rotina × temporário)<br>• <b>Tendências</b>: <i>More and more people <b>are cycling</b>. It<b>'s getting</b> expensive.</i><br>• <b>Verbos de estado</b>: <i>I <b>know</b>, it <b>seems</b>, it <b>costs</b></i> (sem -ing) · <i>I <b>think</b> (opinião) × I<b>'m thinking</b> (processo)</i>" + HR +
+     "• <b>Hábitos irritantes</b>: <i>He<b>'s always giving</b> us homework! · You <b>keep borrowing</b> my things. · He <b>tends to</b> come late.</i><br>• <b>Perguntas de sujeito</b>: <i>Who <b>inspired</b> you?</i> × <b>de objeto</b>: <i>Who <b>do</b> you <b>teach</b>?</i><br>• <b>Preposição no final</b>: <i>What are you working <b>on</b>? What did he talk <b>about</b>?</i>" + HR +
+     "• <b>Personalidade</b>: <i>He <b>comes across as</b> serious. She <b>seems</b> a bit shy.</i><br>• <b>Eco e respostas curtas</b>: <i>He's funny! — <b>Is he</b>? · Do you play? — <b>I do</b>.</i>" + HR +
+     "<b>Erros que você não comete mais</b>: ✘ <i>I'm knowing</i> · ✘ <i>Who did win?</i> · ✘ <i>With who do you live?</i> · ✘ <i>He keeps to ring</i> · ✘ <i>looking forward to meet</i>",
+  es="<b>Repaso de la Unidad 41</b><br>• <b>Presente simple × continuo</b>: <i>I usually <b>teach</b> older students, but this year I<b>'m teaching</b> the first-years.</i> (rutina × temporal)<br>• <b>Tendencias</b>: <i>More and more people <b>are cycling</b>. It<b>'s getting</b> expensive.</i><br>• <b>Verbos de estado</b>: <i>I <b>know</b>, it <b>seems</b>, it <b>costs</b></i> (sin -ing) · <i>I <b>think</b> (opinión) × I<b>'m thinking</b> (proceso)</i>" + HR +
+     "• <b>Hábitos molestos</b>: <i>He<b>'s always giving</b> us homework! · You <b>keep borrowing</b> my things. · He <b>tends to</b> come late.</i><br>• <b>Preguntas de sujeto</b>: <i>Who <b>inspired</b> you?</i> × <b>de objeto</b>: <i>Who <b>do</b> you <b>teach</b>?</i><br>• <b>Preposición al final</b>: <i>What are you working <b>on</b>? What did he talk <b>about</b>?</i>" + HR +
+     "• <b>Personalidad</b>: <i>He <b>comes across as</b> serious. She <b>seems</b> a bit shy.</i><br>• <b>Eco y respuestas cortas</b>: <i>He's funny! — <b>Is he</b>? · Do you play? — <b>I do</b>.</i>" + HR +
+     "<b>Errores que ya no cometes</b>: ✘ <i>I'm knowing</i> · ✘ <i>Who did win?</i> · ✘ <i>With who do you live?</i> · ✘ <i>He keeps to ring</i> · ✘ <i>looking forward to meet</i>",
+  en="<b>Unit 41 review</b>: present simple × continuous · trends (<i>is getting</i>) · state verbs · <i>always + -ing, keep + -ing, tend to</i>" + HR +
+     "Subject questions (<i>Who inspired you?</i>) × object questions (<i>Who do you teach?</i>) · prepositions at the end (<i>What are you working on?</i>)" + HR +
+     "<i>comes across as, seems, a bit</i> · echo questions and short answers" + HR +
+     "✘ <i>I'm knowing · Who did win? · With who do you live? · He keeps to ring · looking forward to meet</i>",
+ ),
+ leitura=dict(
+  tit="Meet our new teachers",
+  texto="Every September, the school newspaper introduces the new members of staff. This year three teachers have joined us.\nMs Ana Ferreira teaches chemistry. She comes from Lisbon, but she is living in our town at the moment because her husband is working at the hospital. Students say she seems strict at first, but her experiments are amazing. \"I tend to start every lesson with a small explosion,\" she laughs. \"It wakes everyone up!\"\nMr Leo Brandt is our new PE teacher. He used to be a professional swimmer, and he still swims five kilometres every morning before school. He is very outgoing and gets on with everyone. His only problem? He keeps forgetting students' names. \"There are eight hundred of you!\" he says.\nFinally, Ms Grace Kim teaches music. She is quite shy and comes across as very calm, but on stage she is a different person — she plays in a rock band at weekends. This term she is organising the school's first musical, and she is looking for singers, dancers and anyone who can build scenery.\nWho do students want to meet most? According to our survey, Mr Brandt. But Ms Kim's musical is getting more popular every day.",
+  perguntas=[
+   ["Why is Ms Ferreira living in the town at the moment?", "Her husband is working at the hospital.", ["Her husband is working at the hospital.", "She is studying there.", "She comes from there."]],
+   ["How does she tend to start her lessons?", "with a small explosion", ["with a small explosion", "with a test", "with music"]],
+   ["What does Mr Brandt keep doing?", "forgetting students' names", ["forgetting students' names", "losing his keys", "arriving late"]],
+   ["How does Ms Kim come across?", "very calm", ["very calm", "very strict", "very loud"]],
+   ["What is Ms Kim organising this term?", "the school's first musical", ["the school's first musical", "a swimming race", "a science fair"]],
+  ],
+  glossario=[["member of staff", "funcionário, membro da equipe", "miembro del personal", "a person who works for an organisation"], ["strict", "rígido, severo", "estricto", "making people follow rules"], ["PE (physical education)", "educação física", "educación física", "sport lessons at school"], ["on stage", "no palco", "en el escenario", "performing in front of people"], ["scenery", "cenário", "decorado", "painted backgrounds for a play"]],
+ ),
+ escrita=dict(
+  tarefa=dict(
+   pt="Escreva um texto curto para o jornal da escola ou do trabalho (cerca de 120 palavras) apresentando uma pessoa nova. Use presente simples (rotina), presente contínuo (o que está fazendo agora), uma descrição de personalidade (comes across as, seems) e um hábito engraçado (keeps + -ing ou tends to).",
+   es="Escribe un texto corto para el periódico del instituto o del trabajo (unas 120 palabras) presentando a una persona nueva. Usa presente simple (rutina), presente continuo (qué está haciendo ahora), una descripción de personalidad (comes across as, seems) y un hábito gracioso (keeps + -ing o tends to).",
+   en="Write a short text for a school or company newsletter (about 120 words) introducing a new person. Use the present simple (routine), the present continuous (what they're doing now), a personality description (comes across as, seems) and a funny habit (keeps + -ing or tends to)."),
+  min=110, usar=["comes across as", "at the moment", "tends to", "keeps"],
+  modelo="This month we welcome Paula Rocha to the design team. Paula comes from Salvador, and she has worked as a graphic designer for six years. At the moment she is creating the new logo for our summer campaign, and she is also learning Spanish in the evenings, because she wants to work with our office in Madrid. Paula comes across as quiet and serious in meetings, but her colleagues say she is very funny and generous once you get to know her. She tends to arrive early and always brings fruit for everyone. She does have one funny habit: she keeps drawing little cats on every piece of paper on her desk. Welcome, Paula — we're happy you're here!",
+  dicas=dict(pt="This month we welcome… · He/She comes from… and works as… · At the moment he/she is… · comes across as… but… · tends to… · keeps + -ing · Welcome, …!", es="This month we welcome… · He/She comes from… and works as… · At the moment he/she is… · comes across as… but… · tends to… · keeps + -ing · Welcome, …!", en="This month we welcome… · He/She comes from… and works as… · At the moment he/she is… · comes across as… but… · tends to… · keeps + -ing · Welcome, …!"),
+ ),
+ ex=[
+  ["Who ___ you teach this year?", "do", ["do", "—", "are"]],
+  ["I usually ___ the older students.", "teach", ["teach", "'m teaching", "teaches"]],
+  ["This year I ___ the first-years too.", "'m teaching", ["'m teaching", "teach", "teaches"]],
+  ["They ___ a bit shy at first.", "seem", ["seem", "'re seeming", "seems"]],
+  ["What are you working ___ at the moment?", "on", ["on", "in", "at"]],
+  ["It's ___ forever!", "taking", ["taking", "doing", "lasting of"]],
+  ["Who ___ you to become a teacher?", "inspired", ["inspired", "did inspire", "inspires of"]],
+  ["She taught in a village school ___ forty years.", "for", ["for", "since", "during of"]],
+  ["What did he talk ___?", "about", ["about", "of", "on of"]],
+  ["He comes ___ as serious.", "across", ["across", "over", "out"]],
+  ["He's always ___ us homework!", "giving", ["giving", "gives", "give"]],
+  ["He's funny! — ___ he?", "Is", ["Is", "Does", "Has"]],
+ ],
+ ex2=[
+  ["More and more students ___ online courses.", "are taking", ["are taking", "takes", "is taking"]],
+  ["I ___ your answer is right.", "believe", ["believe", "'m believing", "believes"]],
+  ["You keep ___ my pens!", "taking", ["taking", "take", "to take"]],
+  ["She tends ___ arrive early.", "to", ["to", "—", "for"]],
+  ["Who ___ in that house? (mora)", "lives", ["lives", "does live", "live"]],
+  ["Who do you share a flat ___?", "with", ["with", "to", "—"]],
+  ["I'm a teacher. — So ___ I!", "am", ["am", "do", "teach"]],
+  ["Do you like it here? — I ___.", "do", ["do", "like", "am"]],
+ ],
+ falar=[
+  ["Who do you teach this year?", "Para quem o senhor dá aula este ano?", "¿A quién da clase este año?"],
+  ["I usually teach the older students, but this year I'm teaching the first-years too.", "Eu geralmente dou aula para os mais velhos, mas este ano estou dando aula para o primeiro ano também.", "Normalmente doy clase a los mayores, pero este año también estoy dando clase a los de primero."],
+  ["They seem a bit shy at first, but they're really hard-working.", "Eles parecem um pouco tímidos no começo, mas são muito esforçados.", "Parecen un poco tímidos al principio, pero son muy trabajadores."],
+  ["What are you working on at the moment?", "No que o senhor está trabalhando no momento?", "¿En qué está trabajando ahora?"],
+  ["It's taking forever!", "Está demorando uma eternidade!", "¡Está tardando una eternidad!"],
+  ["Who inspired you to become a teacher?", "Quem inspirou o senhor a se tornar professor?", "¿Quién le inspiró para ser profesor?"],
+  ["How did it go? What did he talk about?", "Como foi? Sobre o que ele falou?", "¿Qué tal fue? ¿De qué habló?"],
+  ["He comes across as serious, but he's really funny!", "Ele passa a impressão de ser sério, mas é muito engraçado!", "Da la impresión de ser serio, ¡pero es muy gracioso!"],
+  ["He's always giving us homework, though.", "Mas ele vive passando lição de casa.", "Pero siempre nos está poniendo deberes."],
+  ["So is every teacher!", "Todos os professores também!", "¡Como todos los profes!"],
+ ],
+ trans=[
+  ["neg", "I'm teaching the first-years this year.", ["I'm not teaching the first-years this year.", "I am not teaching the first-years this year."]],
+  ["perg", "He comes across as serious.", ["Does he come across as serious?"]],
+  ["perg", "You're writing a book.", ["Are you writing a book?"]],
+  ["sujeito", "I keep forgetting names.", ["He keeps forgetting names."], "He"],
+  ["corrigir", "Who did inspire you?", ["Who inspired you?"]],
+  ["corrigir", "About what are you writing?", ["What are you writing about?"]],
+  ["corrigir", "This book is costing twenty euros.", ["This book costs twenty euros."]],
+  ["completar", "(Este ano estou dando aula para o primeiro ano) ___.", ["This year I'm teaching the first-years.", "I'm teaching the first-years this year.", "This year I am teaching the first-years."]],
+  ["completar", "(Quem te inspirou?) ___?", ["Who inspired you?"]],
+  ["completar", "(Está demorando uma eternidade!) ___!", ["It's taking forever!", "It is taking forever!"]],
+ ],
+))
+
+ES = {
+ "Ele vive perdendo as coisas!": "¡Siempre está perdiendo cosas!",
+ "Eu costumo acordar cedo": "Suelo despertarme temprano",
+ "Você fica me interrompendo": "No paras de interrumpirme",
+ "fato": "hecho",
+ "crítica leve": "crítica suave",
+ "bastante": "bastante",
+ "sensato": "sensato",
+ "sensível": "sensible",
+ "Ela parece tímida no começo": "Parece tímida al principio",
+ "Ele é muito confiável": "Es muy fiable",
+ "Eu me dou bem com todo mundo": "Me llevo bien con todo el mundo",
+ "Ah, é? Eu também!": "¿Ah, sí? ¡Yo también!",
+ "De onde você conhece o Tom?": "¿De qué conoces a Tom?",
+ "Está gostando até agora?": "¿Qué te parece hasta ahora?",
+ "Formal (trabalho)": "Formal (trabajo)",
+ "Muito formal": "Muy formal",
+ "Escrevo para me apresentar": "Os escribo para presentarme",
+ "Vocês têm bichos de estimação?": "¿Tenéis mascotas?",
+ "Estou ansiosa para conhecer vocês": "Tengo muchas ganas de conoceros",
+ "Este ano estou dando aula para o primeiro ano": "Este año estoy dando clase a los de primero",
+ "Quem te inspirou?": "¿Quién te inspiró?",
+ "Está demorando uma eternidade!": "¡Está tardando una eternidad!",
+}
