@@ -73,6 +73,18 @@ def dados_v2(de, ate):
     return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
 
 
+def tema_curto(s, n=80):
+    import re
+    if len(s) <= n: return s
+    partes = re.split(r"(:| \(| — |; |, e )", s)
+    out, i = partes[0], 1
+    while len(out) < 28 and i + 1 < len(partes):
+        out += partes[i] + partes[i + 1]; i += 2
+    out = out.rstrip(" ,;:(—")
+    if len(out) > n: out = out[:n].rsplit(" ", 1)[0].rstrip(" ,;:(—") + "…"
+    return out
+
+
 class Livro2(Livro):
     def __init__(self, curso, nivel, lang, tipo, vol, div=None):
         self.curso, self.nivel, self.lang, self.tipo, self.vol = curso, nivel, lang, tipo, vol
@@ -85,6 +97,10 @@ class Livro2(Livro):
         self.pags = []
 
     def num(self, l): return l["id"]
+    def tema(self, l):
+        # a partir do B2 (lição 801) a descrição da lição é longa: no livro vai só a primeira parte
+        x = super().tema(l)
+        return tema_curto(x) if l["id"] > 800 else x
     def cab(self, rot):
         s = super().cab(rot)
         return s.replace(f"· {e(self.t[self.tipo])}", f"· {e(self.t[self.tipo])} · {e(self.t2['vol'])} {self.vol}", 1)
@@ -183,7 +199,12 @@ def livro2(curso, nivel, lang, vol, div=None):
             pl = B.partes(f"leit{lid}")
             p_txt = f'<div class="caixa texto"><h3>{e(L_["tit"])}</h3>{txt}</div>'
             p_q = f'<h3 class="sub">{e(t2["perguntas"])}</h3><div class="caixa perg"><ol>{pergs}</ol></div><h3 class="sub">{e(t2["palavras_txt"])}</h3><div class="chips">{glos}</div>'
-            for j, corpo in enumerate([p_txt + p_q] if pl == 1 else [p_txt, p_q]):
+            blocos = [p_txt + p_q] if pl == 1 else [p_txt, p_q]
+            if pl >= 3 and lid > 800:   # B2: texto longo demais para uma página → o texto vai em duas
+                ps = [x for x in L_["texto"].split("\n") if x.strip()]; m = (len(ps) + 1) // 2
+                blocos = [f'<div class="caixa texto"><h3>{e(L_["tit"])}</h3>{"".join(f"<p>{e(x)}</p>" for x in ps[:m])}</div>',
+                          f'<div class="caixa texto">{"".join(f"<p>{e(x)}</p>" for x in ps[m:])}</div>', p_q]
+            for j, corpo in enumerate(blocos):
                 B.add(f"""{h2(B, t2['leitura'] + ' · ' + t['licao'] + ' ' + str(n), cont if j else '')}{corpo}""", rot, f"leit{lid}")
             # escrita + fala
             E = l["escrita"]
