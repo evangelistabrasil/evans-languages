@@ -1,5 +1,5 @@
 // Evans Languages — vozes gravadas das lições (Google Text-to-Speech, geradas por ferramentas/vozes/gerar_audios.py).
-// Cada áudio fica em <audioBase>/<curso>/<código>.mp3; o código é o SHA-1 de "curso|papel|texto" (24 primeiros dígitos),
+// Cada áudio fica em <audioBase>/<curso>/<código>.mp3 (no Firebase Storage: pasta audio/<curso>/); o código é o SHA-1 de "curso|papel|texto" (24 primeiros dígitos),
 // o mesmo que o gerador usa. papel = nome do personagem (diálogo), "voc" (vocabulário) ou "expl-pt"/"expl-es" (explicação).
 // Sem endereço configurado, sem internet ou sem o áudio, o app usa a voz do aparelho, como antes.
 // Made by Evangelista PS
@@ -27,7 +27,8 @@
     let k;
     try { k = await codigo(curso, papel, texto); } catch (e) { return false; }
     if (!k) return false;
-    const url = BASE + "/" + curso + "/" + k + ".mp3";
+    // Firebase Storage (".../o/audio") usa o caminho codificado e ?alt=media; outros servidores, o caminho normal
+    const url = /\/o\/[^/]+$/.test(BASE) ? BASE + "%2F" + curso + "%2F" + k + ".mp3?alt=media" : BASE + "/" + curso + "/" + k + ".mp3";
     if (faltam.has(url)) return false;
     parar();
     return new Promise(res => {

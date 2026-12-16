@@ -1,0 +1,14 @@
+rules_version = '2';
+// Evans Languages — Cloud Storage: só os áudios das vozes ficam públicos (leitura).
+// Ninguém grava pelo app ou pelo site: os áudios são enviados pelo terminal (ferramentas/vozes/enviar_audios.sh).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /audio/{curso}/{arquivo} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{tudo=**} {
+      allow read, write: if false;
+    }
+  }
+}
