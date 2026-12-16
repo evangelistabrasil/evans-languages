@@ -23,7 +23,7 @@ window.EF_CONFIG = {
   planoAnual: "anual-prepago",
   // Função do Firebase que confere a compra no Google Play e libera o Premium também no site.
   // Só ligue (true) depois de publicar a função (precisa do plano Blaze).
-  servidorPremium: false,
+  servidorPremium: true,
   verificarCompraUrl: "https://southamerica-east1-curso-de-frances-evans.cloudfunctions.net/verificarCompra",
 
   // AdMob → Apps → Evans Languages → bloco "Premiado - liberar licao" (rewarded).
