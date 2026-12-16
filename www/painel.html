@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do professor · Evans Languages</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="paginas.css"></head>
+<body>
+<header class="topo"><a href="./"><img src="logo-nome.png" alt="Evans Languages"></a>
+  <nav><a href="./">Curso</a><a href="planos.html">Planos</a><a href="instituicoes.html">Para instituições</a><a href="painel.html" aria-current="page">Painel do professor</a></nav></header>
+<main>
+  <h1>Painel do professor</h1>
+  <p id="status" class="lead">Carregando…</p>
+
+  <!-- entrar -->
+  <section id="vEntrar" class="oculto">
+    <div class="card" style="max-width:440px">
+      <h3>Entrar</h3>
+      <p class="nota">Use o e-mail que a sua instituição cadastrou como professor.</p>
+      <button class="bt sec" id="bGoogle" type="button">Entrar com o Google</button>
+      <form id="fEntrar" style="display:grid;gap:10px">
+        <label>E-mail<input id="eEmail" type="email" required autocomplete="username"></label>
+        <label>Senha<input id="eSenha" type="password" required autocomplete="current-password"></label>
+        <button class="bt">Entrar</button>
+      </form>
+      <p class="nota">Não tem conta? Crie no <a href="./">curso</a> com o mesmo e-mail e confirme o e-mail.</p>
+      <p id="eErro" class="erro"></p>
+    </div>
+  </section>
+
+  <!-- logado -->
+  <section id="vPainel" class="oculto">
+    <div class="linha"><span id="quem" class="nota"></span><button class="bt sec" id="bSair" type="button">Sair</button></div>
+
+    <div id="vAdmin" class="oculto">
+      <h2 style="margin-top:28px">Administração</h2>
+      <div class="card">
+        <h3 id="tInst">Nova instituição</h3>
+        <form id="fInst" class="grade">
+          <input type="hidden" name="id">
+          <label>Nome<input name="nome" required maxlength="120"></label>
+          <label>Tipo<select name="tipo"><option value="privada">Institucional (privada)</option><option value="publica">Social: escola pública</option><option value="ong">Social: ONG / sem fins lucrativos</option><option value="empresa">Empresa</option><option value="piloto">Turma piloto (30 dias)</option></select></label>
+          <label>CNPJ<input name="cnpj" maxlength="30"></label>
+          <label>Contato<input name="contato" maxlength="160" placeholder="nome, e-mail, telefone"></label>
+          <label>Licenças (alunos)<input name="licencas" type="number" min="1" required value="30"></label>
+          <label>Preço por aluno/ano (R$)<input name="precoAluno" type="number" min="0" step="0.01"></label>
+          <label>Válida até<input name="ate" type="date" required></label>
+          <label>Ativa<select name="ativa"><option value="1">Sim</option><option value="0">Não (suspensa)</option></select></label>
+          <label style="grid-column:1/-1">E-mails dos professores (um por linha)<textarea name="professores"></textarea></label>
+          <label style="grid-column:1/-1">Observações<textarea name="observacoes" style="min-height:60px"></textarea></label>
+          <div class="linha"><button class="bt">Salvar instituição</button><button class="bt sec" type="button" id="bNovaInst">Limpar</button></div>
+        </form>
+        <p id="instMsg" class="nota"></p>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Convênios (30% de desconto)</h3>
+        <form id="fConv" class="grade">
+          <label>Código<input name="codigo" required maxlength="40" placeholder="EX.: UNIVX30"></label>
+          <label>Nome da instituição<input name="nome" required maxlength="120"></label>
+          <label>Só para e-mails do domínio (opcional)<input name="dominio" maxlength="120" placeholder="universidade.edu.br"></label>
+          <label>Válido até (opcional)<input name="ate" type="date"></label>
+          <div class="linha"><button class="bt">Salvar convênio</button></div>
+        </form>
+        <div class="tabela" style="margin-top:12px"><table><thead><tr><th>Código</th><th>Instituição</th><th>Domínio</th><th>Até</th></tr></thead><tbody id="convLista"></tbody></table></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:28px">Instituições</h2>
+    <div class="tabela"><table><thead><tr><th>Instituição</th><th>Tipo</th><th>Licenças</th><th>Válida até</th><th></th></tr></thead><tbody id="instLista"></tbody></table></div>
+    <p id="semInst" class="aviso oculto" style="margin-top:12px">Este e-mail ainda não está cadastrado como professor de nenhuma instituição. Fale com contato@evanslanguages.com.</p>
+
+    <div id="vInst" class="oculto">
+      <h2 style="margin-top:28px" id="instNome"></h2>
+      <p id="instResumo" class="nota"></p>
+      <form id="fTurma" class="linha" style="margin:12px 0">
+        <input name="nome" required maxlength="80" placeholder="Nome da nova turma (ex.: Inglês B1 — noite)" style="max-width:380px">
+        <button class="bt">Criar turma</button>
+      </form>
+      <div class="tabela"><table><thead><tr><th>Turma</th><th>Alunos</th><th></th></tr></thead><tbody id="turmaLista"></tbody></table></div>
+    </div>
+
+    <div id="vTurma" class="oculto">
+      <h2 style="margin-top:28px" id="turmaNome"></h2>
+      <div class="grade">
+        <div class="card">
+          <h3>Adicionar alunos</h3>
+          <p class="nota">Cole os e-mails (um por linha, ou separados por vírgula). O aluno entra no Evans com esse e-mail e tudo é liberado.</p>
+          <textarea id="tAdd" placeholder="aluno1@email.com&#10;aluno2@email.com"></textarea>
+          <button class="bt" id="bAdd" type="button">Adicionar</button>
+        </div>
+        <div class="card">
+          <h3>Relatório</h3>
+          <p class="nota">Acessos, lições feitas, notas e diagnóstico de cada aluno.</p>
+          <div class="linha"><button class="bt" id="bRel" type="button">Atualizar relatório</button><button class="bt sec" id="bCsv" type="button" disabled>Baixar planilha (CSV)</button></div>
+          <button class="bt nao" id="bApagar" type="button" style="margin-top:auto">Apagar turma</button>
+        </div>
+      </div>
+      <p id="turmaMsg" class="nota" style="margin:10px 0"></p>
+      <div class="tabela"><table><thead><tr><th>Aluno</th><th>Último acesso</th><th>Dias de estudo (30 dias)</th><th>Lições feitas</th><th>Média</th><th>Diagnóstico</th><th></th></tr></thead><tbody id="relLista"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>Evans Languages · Made by Evangelista PS · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></footer>
+<script src="config.js"></script>
+<script type="module" src="painel.js"></script>
+</body></html>

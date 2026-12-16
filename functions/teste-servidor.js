@@ -1,0 +1,146 @@
+// Testes do servidor com Firestore e Google Play falsos (não usa a internet): npm --prefix functions test
+const Module = require("module");
+const path = require("path");
+const DIR = __dirname;
+const store = new Map();
+const clone = o => o === undefined ? undefined : JSON.parse(JSON.stringify(o));
+class AU { constructor(v) { this.v = v; } } class AR { constructor(v) { this.v = v; } }
+function aplicar(atual, novo) {
+  const r = Object.assign({}, atual);
+  for (const [k, v] of Object.entries(novo)) {
+    if (v instanceof AU) r[k] = Array.from(new Set([...(r[k] || []), ...v.v]));
+    else if (v instanceof AR) r[k] = (r[k] || []).filter(x => !v.v.includes(x));
+    else r[k] = clone(v);
+  }
+  return r;
+}
+let auto = 0;
+function docRef(p) {
+  return { id: p.split("/").pop(), path: p,
+    get: async () => snap(p),
+    set: async (d, o) => { store.set(p, o && o.merge ? aplicar(store.get(p) || {}, d) : aplicar({}, d)); },
+    update: async d => { if (!store.has(p)) throw new Error("no doc " + p); store.set(p, aplicar(store.get(p), d)); },
+    delete: async () => { store.delete(p); } };
+}
+function snap(p) { const d = store.get(p); return { exists: !!d, id: p.split("/").pop(), ref: docRef(p), data: () => clone(d) }; }
+function coll(name, filtros = []) {
+  const docs = () => [...store.keys()].filter(k => k.startsWith(name + "/") && k.split("/").length === 2).map(snap)
+    .filter(s => filtros.every(([f, op, v]) => op === "==" ? s.data()[f] === v : (s.data()[f] || []).includes(v)));
+  return { where: (f, op, v) => coll(name, [...filtros, [f, op, v]]),
+    get: async () => { const d = docs(); return { docs: d, forEach: fn => d.forEach(fn) }; },
+    doc: () => docRef(name + "/auto" + (++auto)),
+    add: async d => { const r = docRef(name + "/auto" + (++auto)); await r.set(d); return r; } };
+}
+const db = { doc: p => docRef(p), collection: n => coll(n),
+  runTransaction: async fn => fn({ get: r => r.get(), set: (r, d, o) => r.set(d, o) }) };
+const usuarios = {};
+const compras = {};   // token -> resposta do Play
+class HttpsError extends Error { constructor(c, m) { super(m); this.code = c; } }
+const mocks = {
+  "firebase-functions/v2/https": { onCall: (o, fn) => fn, HttpsError },
+  "firebase-admin/app": { initializeApp: () => {} },
+  "firebase-admin/firestore": { getFirestore: () => db, FieldValue: { arrayUnion: (...v) => new AU(v), arrayRemove: (...v) => new AR(v) } },
+  "firebase-admin/auth": { getAuth: () => ({ getUserByEmail: async e => { if (!usuarios[e]) throw new Error("nf"); return usuarios[e]; } }) },
+  "@googleapis/androidpublisher": { auth: { GoogleAuth: class {} }, androidpublisher: () => ({ purchases: {
+    products: { get: async ({ productId, token }) => { const c = compras[token]; if (!c || c.productId !== productId) throw Object.assign(new Error("x"), { code: 400 }); return { data: c }; } },
+    subscriptionsv2: { get: async ({ token }) => { const c = compras[token]; if (!c) throw Object.assign(new Error("x"), { code: 400 }); return { data: c }; } } } }) }
+};
+const orig = Module._load;
+Module._load = function (req, parent, isMain) { if (mocks[req]) return mocks[req]; return orig.apply(this, arguments); };
+const F = require(path.join(DIR, "index.js"));
+
+const conta = (uid, email, verif = true, name) => { usuarios[email] = { uid, email, emailVerified: verif, displayName: name }; return { auth: { uid, token: { email, email_verified: verif, name } } }; };
+const chama = (fn, c, data) => F[fn](Object.assign({}, c, { data }));
+let falhas = 0;
+const ok = (cond, msg) => { console.log((cond ? "✔ " : "✘ ") + msg); if (!cond) falhas++; };
+const erro = async (p, code, msg) => { try { await p; ok(false, msg + " (não deu erro)"); } catch (e) { ok(e.code === code, msg + " → " + e.code + ": " + e.message); } };
+const daqui = dias => new Date(Date.now() + dias * 864e5).toISOString();
+
+(async () => {
+  const titular = conta("u1", "pai@x.com", true, "Pai");
+  const filho = conta("u2", "filho@x.com");
+  const naoVerif = conta("u3", "tia@x.com", false);
+  // 1. compra individual vitalícia
+  compras["TOKEN-TESTE-1"] = { productId: "evangelista_premium_b1_c2", purchaseState: 0 };
+  let r = await chama("verificarCompra", titular, { tipo: "vitalicio", token: "TOKEN-TESTE-1" });
+  ok(r.tipo === "vitalicio" && r.origem === "play", "vitalício individual libera");
+  await erro(chama("verificarCompra", filho, { tipo: "vitalicio", token: "TOKEN-TESTE-1" }), "permission-denied", "mesma compra em outra conta é recusada");
+  // 2. upgrade para família vitalícia
+  compras["TOKEN-TESTE-2"] = { productId: "evans_upgrade_familia_vitalicio", purchaseState: 0 };
+  r = await chama("verificarCompra", titular, { tipo: "upgrade_familia_vitalicio", token: "TOKEN-TESTE-2" });
+  ok(r.titularFamilia === true, "upgrade cria a família");
+  // 3. convidar membros
+  let f = await chama("familia", titular, { acao: "adicionar", email: "Filho@X.com " });
+  ok(f.membros.includes("filho@x.com"), "membro adicionado (e-mail normalizado)");
+  ok(store.get("direitos/u2").tipo === "vitalicio" && store.get("direitos/u2").origem === "familia" && store.get("direitos/u2").familiaDe === "Pai", "membro com conta já ganha acesso");
+  await chama("familia", titular, { acao: "adicionar", email: "tia@x.com" });
+  r = await chama("meuAcesso", naoVerif, {});
+  ok(r.tipo === null, "membro com e-mail NÃO confirmado não ganha acesso");
+  await chama("familia", titular, { acao: "adicionar", email: "a@x.com" });
+  await chama("familia", titular, { acao: "adicionar", email: "b@x.com" });
+  await erro(chama("familia", titular, { acao: "adicionar", email: "c@x.com" }), "resource-exhausted", "limite de 4 membros");
+  await erro(chama("familia", titular, { acao: "adicionar", email: "pai@x.com" }), "invalid-argument", "titular não se adiciona");
+  await erro(chama("familia", filho, { acao: "ver" }), "failed-precondition", "membro não gerencia a família");
+  f = await chama("familia", titular, { acao: "remover", email: "filho@x.com" });
+  ok(!f.membros.includes("filho@x.com") && store.get("direitos/u2").tipo === null, "removido perde o acesso na hora");
+  await erro(chama("familia", titular, { acao: "remover", email: "a@x.com" }), "failed-precondition", "só 1 remoção a cada 30 dias");
+  // 4. upgrade sem plano individual é recusado
+  const outro = conta("u4", "outro@x.com");
+  compras["TOKEN-TESTE-3"] = { productId: "evans_upgrade_familia_anual", purchaseState: 0 };
+  await erro(chama("verificarCompra", outro, { tipo: "upgrade_familia_anual", token: "TOKEN-TESTE-3" }), "failed-precondition", "upgrade anual sem plano anual é recusado");
+  // 5. família anual (assinatura pré-paga)
+  compras["TOKEN-TESTE-4"] = { subscriptionState: "SUBSCRIPTION_STATE_ACTIVE", lineItems: [{ productId: "evans_familia_anual", expiryTime: daqui(365) }] };
+  r = await chama("verificarCompra", outro, { tipo: "familia_anual", token: "TOKEN-TESTE-4" });
+  ok(r.tipo === "anual" && r.titularFamilia, "família anual libera o titular");
+  // 6. upgrade anual com plano anual
+  const mae = conta("u5", "mae@x.com");
+  compras["TOKEN-TESTE-5"] = { subscriptionState: "SUBSCRIPTION_STATE_ACTIVE", lineItems: [{ productId: "evans_premium_anual", expiryTime: daqui(200) }] };
+  await chama("verificarCompra", mae, { tipo: "anual", token: "TOKEN-TESTE-5" });
+  compras["TOKEN-TESTE-6"] = { productId: "evans_upgrade_familia_anual", purchaseState: 0 };
+  r = await chama("verificarCompra", mae, { tipo: "upgrade_familia_anual", token: "TOKEN-TESTE-6" });
+  ok(r.titularFamilia && store.get("familias/u5").ate === store.get("fontes/u5").play.ate, "upgrade anual: família com a mesma validade do plano individual");
+  // 7. conta antiga (direito sem origem) continua valendo
+  const antigo = conta("u6", "antigo@x.com");
+  store.set("direitos/u6", { tipo: "anual", ate: daqui(100) });
+  r = await chama("meuAcesso", antigo, {});
+  ok(r.tipo === "anual" && r.origem === "play", "direito antigo (antes desta versão) é mantido");
+  // 8. painel: só admin cria instituição
+  const admin = conta("a0", "evangelistaps@gmail.com");
+  const prof = conta("p1", "prof@facul.edu.br");
+  await erro(chama("painel", prof, { acao: "salvarInstituicao", nome: "X", ate: daqui(30) }), "permission-denied", "professor não cria instituição");
+  const { id: inst } = await chama("painel", admin, { acao: "salvarInstituicao", nome: "Faculdade Teste", tipo: "piloto", licencas: 2, ate: daqui(30), professores: "prof@facul.edu.br" });
+  let eu = await chama("painel", prof, { acao: "eu" });
+  ok(eu.instituicoes.length === 1 && !eu.admin, "professor vê a sua instituição");
+  const { id: turma } = await chama("painel", prof, { acao: "criarTurma", instituicaoId: inst, nome: "Inglês 1" });
+  await chama("painel", prof, { acao: "alunos", turmaId: turma, adicionar: "filho@x.com, aluna@facul.edu.br" });
+  ok(store.get("direitos/u2").origem === "instituicao" && store.get("direitos/u2").instituicao === "Faculdade Teste", "aluno com conta ganha acesso pela instituição");
+  ok((store.get("direitos/u2").acompanhadoPor || []).includes("Faculdade Teste"), "aluno sabe que a instituição acompanha o progresso");
+  await erro(chama("painel", prof, { acao: "alunos", turmaId: turma, adicionar: ["terceiro@facul.edu.br"] }), "resource-exhausted", "não passa do número de licenças");
+  const estranho = conta("p2", "intruso@x.com");
+  await erro(chama("painel", estranho, { acao: "relatorio", turmaId: turma }), "permission-denied", "outro professor não vê a turma");
+  // relatório
+  store.set("alunos/u2", { nome: "Filho", atualizado: Date.now(), estado_en2: JSON.stringify({ prog: { 401: { melhor: 50, feita: true }, 402: { melhor: 40, feita: true } }, dias: [new Date().toISOString().slice(0, 10)] }) });
+  const rel = await chama("painel", prof, { acao: "relatorio", turmaId: turma });
+  const linha = rel.alunos.find(a => a.email === "filho@x.com");
+  ok(linha && linha.mediaGeral === 45 && /reforço/.test(linha.diagnostico) && linha.cursos[0].licoesFeitas === 2, "relatório: média 45 → precisa de reforço");
+  ok(rel.alunos.find(a => a.email === "aluna@facul.edu.br").temConta === false, "relatório: aluno sem conta aparece");
+  // instituição vencida tira o acesso
+  await chama("painel", admin, { acao: "salvarInstituicao", id: inst, nome: "Faculdade Teste", licencas: 2, ate: daqui(-1), professores: ["prof@facul.edu.br"] });
+  ok(store.get("direitos/u2").tipo === null, "licença vencida tira o acesso na hora");
+  // vitalício + família: fica o melhor
+  await chama("painel", admin, { acao: "salvarInstituicao", id: inst, nome: "Faculdade Teste", licencas: 2, ate: daqui(60), professores: ["prof@facul.edu.br"] });
+  // 9. convênio
+  await chama("painel", admin, { acao: "salvarConvenio", codigo: "facul30", nome: "Faculdade Teste", dominio: "@facul.edu.br" });
+  await erro(chama("usarConvenio", filho, { codigo: "FACUL30" }), "permission-denied", "convênio com domínio recusa outro e-mail");
+  const aluna = conta("u7", "aluna@facul.edu.br");
+  const cv = await chama("usarConvenio", aluna, { codigo: "facul30" });
+  ok(cv.codigo === "FACUL30" && cv.desconto === 30, "convênio aceito");
+  r = await chama("meuAcesso", aluna, {});
+  ok(r.convenio && r.convenio.codigo === "FACUL30" && r.origem === "instituicao", "convênio e instituição convivem");
+  compras["TOKEN-TESTE-7"] = { productId: "evans_convenio_vitalicio", purchaseState: 0 };
+  r = await chama("verificarCompra", aluna, { tipo: "convenio_vitalicio", token: "TOKEN-TESTE-7" });
+  ok(r.tipo === "vitalicio" && r.origem === "play", "compra com desconto do convênio: vitalício vale mais que a licença");
+  await erro(chama("verificarCompra", aluna, { tipo: "qualquer", token: "TTTTTTTTTTT" }), "invalid-argument", "produto desconhecido");
+  console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo.");
+  process.exit(falhas ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
