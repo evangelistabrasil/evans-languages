@@ -2,11 +2,12 @@
 // CATÁLOGO: curso → nível → línguas do aluno com PDF pronto. O gerador (material/gerar.py) lê esta lista.
 // Made by Evangelista PS
 window.EVANS_LIVROS = /*CATALOGO*/{
-  "en": { "A1": ["pt", "es"], "A2": ["pt", "es"], "B1": ["pt"], "B2": ["pt"], "C1": ["pt"], "C2": ["pt"], "EX": ["pt"] }
+  "en": { "A1": ["pt", "es"], "A2": ["pt", "es"], "B1": ["pt", "es"], "B2": ["pt"], "C1": ["pt"], "C2": ["pt"], "EX": ["pt"] }
 }/*FIM*/;
 // Níveis em volumes (o inglês novo): curso → nível → [primeira lição, última] de cada volume.
 window.EVANS_LIVROS_VOL = /*VOLUMES*/{
-  "en": { "A1": [[1, 50], [51, 100], [101, 150], [151, 200]], "A2": [[201, 250], [251, 300], [301, 350], [351, 400]] }
+  "en": { "A1": [[1, 50], [51, 100], [101, 150], [151, 200]], "A2": [[201, 250], [251, 300], [301, 350], [351, 400]],
+         "B1": [[401, 450], [451, 500], [501, 550], [551, 600], [601, 650], [651, 700], [701, 750], [751, 800]] }
 }/*FIMVOL*/;
 
 (function () {

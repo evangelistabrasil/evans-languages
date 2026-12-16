@@ -126,7 +126,9 @@ def livro2(curso, nivel, lang, vol, div=None):
     B.add(capa2(B))
     como = "".join(f'<li><span class="n">{k + 1}</span><div><b>{e(a)}</b>{e(b)}</div></li>' for k, (a, b) in enumerate(t["como"]))
     B.add(f"""{h2(B, t['como_t'])}<div class="caixa como"><ol>{como}</ol></div>{nota(t['site'] + ' ' + t['creditos'])}""")
-    sum_i = len(B.pags); B.add(""); B.add("")
+    ns = max(2, B.partes("sum"))   # páginas do sumário (2; mais se o conteúdo não couber)
+    sum_i = len(B.pags)
+    for _ in range(ns): B.add("")
     inicio, revs, resp = {}, [], []
     cont = f' <small style="font:500 10pt Lexend;color:#7A8BAA">({e(t["continua"])})</small>'
     for u, ls in B.unidades():
@@ -203,7 +205,7 @@ def livro2(curso, nivel, lang, vol, div=None):
         un = u["u"]; rotr = t2["rev_unid"].format(n=un); r = random.Random(900 + un)
         revs.append((un, len(B.pags) + 1))
         tab = "".join(f'<tr><td class="n">{l["id"]}</td><td class="en">{e(l["tit"])}</td><td class="tr">{e(B.tema(l))}</td><td class="tr">{e("; ".join(X.topicos_gram(tl(l["gram"], lang), 1)))}</td></tr>' for l in ls)
-        pal = [v for l in ls for v in r.sample(l["voc"], min(2, len(l["voc"])))][:20]
+        pal = [v for l in ls for v in r.sample(l["voc"], min(2, len(l["voc"])))][:{1: 20, 2: 20, 3: 16}.get(B.partes(f"rev{un}"), 12)]
         B.add(f"""{h2(B, rotr)}
           <h3 class="sub">{e(t['rev_aprendeu'])}</h3><div class="caixa"><table class="sum">{tab}</table></div>
           <h3 class="sub">{e(t['rev_palavras'])}</h3><div class="chips grade">{''.join(f'<span><b>{e(v[0])}</b> {e(B.voc_tr(v))}</span>' for v in pal)}</div>""", rotr, f"rev{un}")
@@ -245,7 +247,7 @@ def livro2(curso, nivel, lang, vol, div=None):
     B.add(capa2(B, verso=True))
     sm = "".join(f'<tr><td class="n">{l["id"]}</td><td class="en">{e(l["tit"])}</td><td class="tr">{e(B.tema(l))}</td><td class="p">{t["pag"]} {inicio[l["id"]]}</td></tr>' for l in B.L)
     sm += "".join(f'<tr><td class="n">★</td><td class="en">{e(t2["rev_unid"].format(n=un))}</td><td class="tr"></td><td class="p">{t["pag"]} {pg}</td></tr>' for un, pg in revs)
-    for j, fat in enumerate(dividir(sm.split("</tr>")[:-1], 2)):
+    for j, fat in enumerate(dividir(sm.split("</tr>")[:-1], ns)):
         B.pags[sum_i + j] = (f'{h2(B, t["sumario"], cont if j else "")}<div class="caixa"><table class="sum">{"</tr>".join(fat)}</tr></table></div>', "", "sum")
     return B
 
@@ -270,7 +272,9 @@ def caderno2(curso, nivel, lang, vol, div=None):
     B.add(capa2(B))
     como = "".join(f'<li><span class="n">{k + 1}</span><div><b>{e(a)}</b>{e(b)}</div></li>' for k, (a, b) in enumerate(t["como_cad"]))
     B.add(f"""{h2(B, t['como_t'].replace('livro', 'caderno').replace('libro', 'cuaderno'))}<div class="caixa como"><ol>{como}</ol></div>{nota(t['site'] + ' ' + t['creditos'])}""")
-    sum_i = len(B.pags); B.add(""); B.add("")
+    ns = max(2, B.partes("sum"))   # páginas do sumário (2; mais se o conteúdo não couber)
+    sum_i = len(B.pags)
+    for _ in range(ns): B.add("")
     inicio, gab, extras_sum = {}, [], []
     cor = f"--cor:{B.cor}"
     unids = B.unidades()
@@ -356,6 +360,6 @@ def caderno2(curso, nivel, lang, vol, div=None):
     B.add(capa2(B, verso=True))
     sm = "".join(f'<tr><td class="n">{l["id"]}</td><td class="en">{e(l["tit"])}</td><td class="tr">{e(B.tema(l))}</td><td class="p">{t["pag"]} {inicio[l["id"]]}</td></tr>' for l in B.L)
     sm += "".join(f'<tr><td class="n">★</td><td class="en">{e(a)}</td><td class="tr">{e(b)}</td><td class="p">{t["pag"]} {pg}</td></tr>' for a, b, pg in extras_sum)
-    for j, fat in enumerate(dividir(sm.split("</tr>")[:-1], 2)):
+    for j, fat in enumerate(dividir(sm.split("</tr>")[:-1], ns)):
         B.pags[sum_i + j] = (f'{h2(B, t["sumario"])}<div class="caixa"><table class="sum">{"</tr>".join(fat)}</tr></table></div>', "", "sum")
     return B
