@@ -23,7 +23,7 @@
 #   python3 ferramentas/vozes/gerar_audios.py                   gera tudo (até a cota grátis do mês)
 #   python3 ferramentas/vozes/gerar_audios.py --curso de        só um curso
 # Made by Evangelista PS
-import argparse, base64, datetime, hashlib, html, json, os, re, subprocess, sys, threading, time
+import argparse, base64, datetime, fcntl, hashlib, html, json, os, random, re, subprocess, sys, threading, time
 import urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
@@ -119,19 +119,20 @@ def chave_api():
 def pedir(caminho, k, corpo=None):
     url = f"{API}/{caminho}?key={k}"
     dados = json.dumps(corpo).encode() if corpo is not None else None
-    for tentativa in range(6):
+    for tentativa in range(9):
         req = urllib.request.Request(url, data=dados, headers={"Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")
-            if e.code in (429, 500, 503) and tentativa < 5:
-                time.sleep(2 ** tentativa + 1)
+            if e.code in (429, 500, 503) and tentativa < 8:
+                # 429 = pedidos demais por minuto: espera cada vez mais (até 1 min) e tenta de novo
+                time.sleep(min(60, 2 ** tentativa) + random.random() * 2)
                 continue
             raise RuntimeError(f"Erro do Google ({e.code}): {msg[:300]}")
         except (urllib.error.URLError, TimeoutError) as e:
-            if tentativa < 5:
+            if tentativa < 8:
                 time.sleep(2 ** tentativa + 1)
                 continue
             raise RuntimeError(f"Sem conexão com o Google: {e}")
@@ -353,8 +354,16 @@ def main():
     ap.add_argument("--licao", action="append", default=[], help="curso:id, por exemplo fr:1 (pode repetir)")
     ap.add_argument("--curso", action="append", default=[], choices=list(IDIOMA), help="só estes cursos")
     ap.add_argument("--pagar", action="store_true", help="passa da cota grátis do mês (gera custo)")
-    ap.add_argument("--paralelo", type=int, default=6)
+    ap.add_argument("--paralelo", type=int, default=4)
     a = ap.parse_args()
+
+    # um gerador de cada vez: dois ao mesmo tempo estouram o limite de pedidos do Google e bagunçam a contagem da cota
+    SAIDA.mkdir(exist_ok=True)
+    trava = open(SAIDA / ".gerador-rodando", "w")
+    try:
+        fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("Já tem um gerador rodando (veja a outra aba do terminal). Espere ele terminar e rode de novo.")
 
     dados = json.loads(subprocess.run(["node", str(AQUI / "extrair.js")], capture_output=True, text=True, check=True).stdout)
     sel = set()

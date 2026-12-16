@@ -12,7 +12,7 @@ command -v gcloud >/dev/null || { echo "Falta o gcloud. Rode antes: bash ferrame
 echo "Enviando os áudios de $ORIGEM para $BUCKET/audio ..."
 # só as pastas dos cursos (fr, en, es, de, pt) com os .mp3; os arquivos de controle (.json, .html) ficam no notebook
 gcloud storage rsync "$ORIGEM" "$BUCKET/audio" --recursive \
-  --exclude='^[^/]+$|\.tmp$|\.json$|\.html$' \
+  --exclude='.*\.(json|html|tmp)$|\..*' \
   --cache-control='public, max-age=31536000, immutable' \
   --content-type='audio/mpeg' \
   --project=curso-de-frances-evans
