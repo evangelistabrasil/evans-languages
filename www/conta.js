@@ -306,6 +306,7 @@ window.criarConta = function (ctx) {
   }
   async function sair() {
     clearTimeout(timerSync);
+    if (window.EvansLigas && window.EvansLigas.aoSairConta) await window.EvansLigas.aoSairConta();   // este celular para de receber avisos desta conta
     if (fb) { await enviarNuvem(); try { if (nativo && P.FirebaseAuthentication) await P.FirebaseAuthentication.signOut(); } catch (e) {} await fb.A.signOut(fb.auth); }
     else { if (usuario) gravarJ("ef-prog-demo:" + usuario.email, S()); localStorage.removeItem(LS); }
     usuario = null; pendente = null; direitoServidor = null; ctx.resetar(); ctx.aoSair && ctx.aoSair();

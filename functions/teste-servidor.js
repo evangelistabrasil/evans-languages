@@ -25,7 +25,7 @@ function docRef(p) {
 function snap(p) { const d = store.get(p); return { exists: !!d, id: p.split("/").pop(), ref: docRef(p), data: () => clone(d) }; }
 function coll(name, filtros = []) {
   const docs = () => [...store.keys()].filter(k => k.startsWith(name + "/") && k.split("/").length === 2).map(snap)
-    .filter(s => filtros.every(([f, op, v]) => op === "==" ? s.data()[f] === v : (s.data()[f] || []).includes(v)));
+    .filter(s => filtros.every(([f, op, v]) => op === "==" ? s.data()[f] === v : op === ">=" ? s.data()[f] >= v : (s.data()[f] || []).includes(v)));
   return { where: (f, op, v) => coll(name, [...filtros, [f, op, v]]),
     get: async () => { const d = docs(); return { docs: d, forEach: fn => d.forEach(fn) }; },
     doc: () => docRef(name + "/auto" + (++auto)),
@@ -35,10 +35,14 @@ const db = { doc: p => docRef(p), collection: n => coll(n),
   runTransaction: async fn => fn({ get: r => r.get(), set: (r, d, o) => r.set(d, o) }) };
 const usuarios = {};
 const compras = {};   // token -> resposta do Play
+const enviados = [];  // notificações enviadas (Firebase Cloud Messaging falso)
 class HttpsError extends Error { constructor(c, m) { super(m); this.code = c; } }
 const mocks = {
   "firebase-functions/v2/https": { onCall: (o, fn) => fn, HttpsError },
   "firebase-admin/app": { initializeApp: () => {} },
+  "firebase-admin/messaging": { getMessaging: () => ({ sendEachForMulticast: async m => { enviados.push(m);
+    return { successCount: m.tokens.filter(t => !t.startsWith("ruim")).length, responses: m.tokens.map(t => t.startsWith("ruim") ? { success: false, error: { code: "messaging/registration-token-not-registered" } } : { success: true }) }; } }) },
+  "firebase-functions/v2/scheduler": { onSchedule: (o, fn) => fn },
   "firebase-admin/firestore": { getFirestore: () => db, FieldValue: { arrayUnion: (...v) => new AU(v), arrayRemove: (...v) => new AR(v) } },
   "firebase-admin/auth": { getAuth: () => ({ getUserByEmail: async e => { if (!usuarios[e]) throw new Error("nf"); return usuarios[e]; } }) },
   "@googleapis/androidpublisher": { auth: { GoogleAuth: class {} }, androidpublisher: () => ({ purchases: {
@@ -297,6 +301,60 @@ const daqui = dias => new Date(Date.now() + dias * 864e5).toISOString();
   ok(r.tipo === "anual" && r.origem === "premio" && Math.round((new Date(r.ate) - Date.now()) / 864e5) === 7, "prêmio: Premium liberado por 7 dias");
   vg = await chama("ligas", d2, { acao: "ver" });
   ok(!vg.resultado.premioDias && store.get("ligaPerfis/u31").podios === 1, "prêmio: 2º lugar não ganha (mas conta pódio)");
+  // 14. notificações no celular
+  const n1 = conta("u40", "n1@x.com"), n2 = conta("u41", "n2@x.com");
+  await chama("ligas", n1, { acao: "entrar", apelido: "Nina" });
+  await chama("ligas", n2, { acao: "entrar", apelido: "Nuno" });
+  await erro(chama("notificacoes", n1, { acao: "registrar", token: "x" }), "invalid-argument", "push: token inválido");
+  let nt = await chama("notificacoes", n1, { acao: "registrar", token: "token-nina-aparelho-1-aaaaaaaaaaaa", lang: "es", tz: "Europe/Madrid" });
+  ok(nt.ligado && store.get("push/u40").lang === "es", "push: aparelho registrado com idioma e fuso");
+  await chama("notificacoes", n1, { acao: "registrar", token: "ruim-token-desinstalado-aaaaaaaaaaaa", lang: "es", tz: "Europe/Madrid" });
+  await chama("notificacoes", n2, { acao: "registrar", token: "token-nuno-aparelho-1-aaaaaaaaaaaa", lang: "pt" });
+  const cn2 = (await chama("ligas", n2, { acao: "amigos" })).codigo;
+  enviados.length = 0;
+  await chama("ligas", n1, { acao: "adicionarAmigo", codigo: cn2 });
+  ok(enviados.length === 1 && enviados[0].notification.body.includes("Nina") && enviados[0].data.rota === "ligas/amigos", "push: novo amigo avisa o outro");
+  // ultrapassagem: Nuno faz 300, Nina passa com 500
+  await chama("ligas", n2, { acao: "pontuar", curso: "en2", total: 0 }); await chama("ligas", n2, { acao: "pontuar", curso: "en2", total: 300 });
+  await chama("ligas", n1, { acao: "pontuar", curso: "en2", total: 0 });
+  const hLocal = new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "America/Sao_Paulo" }).format(new Date());
+  enviados.length = 0;
+  await chama("ligas", n1, { acao: "pontuar", curso: "en2", total: 500 });
+  const noturno = +hLocal >= 22 || +hLocal < 8;
+  ok(noturno ? enviados.length === 0 : enviados.some(m => m.tokens[0].startsWith("token-nuno") && /Nina passou você/.test(m.notification.title)), "push: avisa quem foi ultrapassado (em silêncio de noite)");
+  enviados.length = 0;
+  await chama("ligas", n2, { acao: "pontuar", curso: "en2", total: 900 });
+  const pr2 = enviados.find(m => m.tokens.includes("token-nina-aparelho-1-aaaaaaaaaaaa"));
+  const hMad = +new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Madrid" }).format(new Date());
+  ok(hMad >= 22 || hMad < 8 ? !pr2 : pr2 && /te ha adelantado/.test(pr2.notification.title) && !(store.get("push/u40").tokens || []).some(t => t.t.startsWith("ruim")), "push: no idioma do aluno e apaga o aparelho que saiu");
+  enviados.length = 0;
+  await chama("ligas", n2, { acao: "pontuar", curso: "en2", total: 900 });
+  await chama("ligas", n1, { acao: "pontuar", curso: "en2", total: 1500 });
+  ok(!enviados.some(m => m.tokens[0].startsWith("token-nuno")), "push: no máximo 1 aviso de ultrapassagem a cada 3 horas");
+  await chama("notificacoes", n2, { acao: "desligar" });
+  enviados.length = 0;
+  { const e = store.get("push/u41"); e.ultimos = {}; store.set("push/u41", e); }
+  await chama("ligas", n1, { acao: "reagir", id: (await chama("ligas", n1, { acao: "amigos" })).amigos.find(m => m.a === "Nuno").id, emoji: "🎉" });
+  ok(enviados.length === 0, "push: desligado não recebe");
+  await chama("notificacoes", n2, { acao: "ligar" });
+  // agendados
+  { const e = store.get("push/u41"); e.ultimos = {}; e.nDia = 0; store.set("push/u41", e); const f = store.get("push/u40"); f.ultimos = {}; f.nDia = 0; store.set("push/u40", f); }
+  { const p = store.get("ligaPerfis/u41"); p.seq = 9; p.dia = "2000-01-01"; store.set("ligaPerfis/u41", p); }
+  enviados.length = 0;
+  const ns = await F.avisoSequencia();
+  ok(ns >= 1 && enviados.some(m => /9 dias/.test(m.notification.title)), "push: lembrete de sequência para quem não estudou hoje");
+  enviados.length = 0;
+  const nf = await F.avisoLigaFechando();
+  ok(typeof nf === "number", "push: aviso de liga fechando roda (" + nf + " avisos)");
+  const gN = store.get("ligaPerfis/u40").grupo, gg = store.get("ligaGrupos/" + gN);
+  gg.semana = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);   // finge que foi a semana passada
+  { const t = new Date(Date.now() - 3 * 864e5 - 3 * 36e5); const dow = (t.getUTCDay() + 6) % 7; gg.semana = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() - dow)).toISOString().slice(0, 10); }
+  store.set("ligaGrupos/" + gN, gg);
+  enviados.length = 0;
+  const nr = await F.avisoResultado();
+  ok(nr >= 1 && enviados.some(m => /subiu|Subiste|continua|Sigues/.test(m.notification.title)), "push: resultado da semana na segunda");
+  await chama("notificacoes", n1, { acao: "apagar" });
+  ok(!store.get("push/u40"), "push: apagar ao excluir a conta");
   console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo.");
   process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

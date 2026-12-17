@@ -10,6 +10,11 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <!-- notificações (Firebase Cloud Messaging): ícone, cor e canal padrão -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_evans" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/evans_notificacao" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="ligas" />
+
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"

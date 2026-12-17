@@ -43,6 +43,9 @@
       cq: { seq7: "7 dias seguidos", seq30: "30 dias seguidos", seq100: "100 dias seguidos", liga1: "Chegou à Prata", liga2: "Chegou ao Ouro", liga3: "Chegou ao Rubi", liga4: "Chegou ao Diamante",
         podio: "Pódio da liga", vitoria: "1º lugar da liga", vitoria5: "5 vezes campeão", semana1000: "1.000 pontos numa semana", semana5000: "5.000 pontos numa semana",
         amigos1: "Primeiro amigo", amigos5: "5 amigos", premio: "Ganhou Premium" },
+      notif: "Notificações", notifDesc: "Receba um aviso no celular quando alguém passar você, quando um amigo lembrar você de estudar, antes de a liga fechar e para não perder a sua sequência.",
+      notifAtivar: "🔔 Ativar notificações", notifOn: "✔ Notificações ligadas", notifOff: "Notificações desligadas", notifDesligar: "Desligar", notifLigar: "Ligar",
+      notifNegada: "As notificações estão bloqueadas neste celular. Libere em Configurações → Apps → Evans Languages → Notificações.", canal: "Ligas e amigos",
       nomes: ["Bronze", "Prata", "Ouro", "Rubi", "Diamante"]
     },
     es: {
@@ -78,6 +81,9 @@
       cq: { seq7: "7 días seguidos", seq30: "30 días seguidos", seq100: "100 días seguidos", liga1: "Llegó a Plata", liga2: "Llegó a Oro", liga3: "Llegó a Rubí", liga4: "Llegó a Diamante",
         podio: "Podio de la liga", vitoria: "1.º de la liga", vitoria5: "5 veces campeón", semana1000: "1.000 puntos en una semana", semana5000: "5.000 puntos en una semana",
         amigos1: "Primer amigo", amigos5: "5 amigos", premio: "Ganó Premium" },
+      notif: "Notificaciones", notifDesc: "Recibe un aviso en el móvil cuando alguien te adelante, cuando un amigo te recuerde estudiar, antes de que cierre la liga y para no perder tu racha.",
+      notifAtivar: "🔔 Activar notificaciones", notifOn: "✔ Notificaciones activadas", notifOff: "Notificaciones desactivadas", notifDesligar: "Desactivar", notifLigar: "Activar",
+      notifNegada: "Las notificaciones están bloqueadas en este móvil. Actívalas en Ajustes → Aplicaciones → Evans Languages → Notificaciones.", canal: "Ligas y amigos",
       nomes: ["Bronce", "Plata", "Oro", "Rubí", "Diamante"]
     },
     en: {
@@ -113,6 +119,9 @@
       cq: { seq7: "7-day streak", seq30: "30-day streak", seq100: "100-day streak", liga1: "Reached Silver", liga2: "Reached Gold", liga3: "Reached Ruby", liga4: "Reached Diamond",
         podio: "League podium", vitoria: "League #1", vitoria5: "5-time champion", semana1000: "1,000 points in a week", semana5000: "5,000 points in a week",
         amigos1: "First friend", amigos5: "5 friends", premio: "Won Premium" },
+      notif: "Notifications", notifDesc: "Get a phone alert when someone passes you, when a friend reminds you to study, before the league closes and so you don't lose your streak.",
+      notifAtivar: "🔔 Turn on notifications", notifOn: "✔ Notifications on", notifOff: "Notifications off", notifDesligar: "Turn off", notifLigar: "Turn on",
+      notifNegada: "Notifications are blocked on this phone. Allow them in Settings → Apps → Evans Languages → Notifications.", canal: "Leagues and friends",
       nomes: ["Bronze", "Silver", "Gold", "Ruby", "Diamond"]
     },
     fr: {
@@ -148,6 +157,9 @@
       cq: { seq7: "7 jours d'affilée", seq30: "30 jours d'affilée", seq100: "100 jours d'affilée", liga1: "Arrivé en Argent", liga2: "Arrivé en Or", liga3: "Arrivé en Rubis", liga4: "Arrivé en Diamant",
         podio: "Podium de la ligue", vitoria: "1er de la ligue", vitoria5: "5 fois champion", semana1000: "1 000 points en une semaine", semana5000: "5 000 points en une semaine",
         amigos1: "Premier ami", amigos5: "5 amis", premio: "A gagné du Premium" },
+      notif: "Notifications", notifDesc: "Recevez une alerte quand quelqu'un vous dépasse, quand un ami vous rappelle d'étudier, avant la fermeture de la ligue et pour garder votre série.",
+      notifAtivar: "🔔 Activer les notifications", notifOn: "✔ Notifications activées", notifOff: "Notifications désactivées", notifDesligar: "Désactiver", notifLigar: "Activer",
+      notifNegada: "Les notifications sont bloquées sur ce téléphone. Autorisez-les dans Paramètres → Applications → Evans Languages → Notifications.", canal: "Ligues et amis",
       nomes: ["Bronze", "Argent", "Or", "Rubis", "Diamant"]
     },
     de: {
@@ -183,6 +195,9 @@
       cq: { seq7: "7 Tage in Folge", seq30: "30 Tage in Folge", seq100: "100 Tage in Folge", liga1: "Silber erreicht", liga2: "Gold erreicht", liga3: "Rubin erreicht", liga4: "Diamant erreicht",
         podio: "Liga-Podium", vitoria: "Platz 1 der Liga", vitoria5: "5-facher Champion", semana1000: "1.000 Punkte in einer Woche", semana5000: "5.000 Punkte in einer Woche",
         amigos1: "Erster Freund", amigos5: "5 Freunde", premio: "Premium gewonnen" },
+      notif: "Benachrichtigungen", notifDesc: "Erhalte eine Nachricht, wenn dich jemand überholt, ein Freund dich ans Lernen erinnert, die Liga bald schließt oder deine Serie in Gefahr ist.",
+      notifAtivar: "🔔 Benachrichtigungen aktivieren", notifOn: "✔ Benachrichtigungen an", notifOff: "Benachrichtigungen aus", notifDesligar: "Ausschalten", notifLigar: "Einschalten",
+      notifNegada: "Benachrichtigungen sind auf diesem Handy blockiert. Erlaube sie unter Einstellungen → Apps → Evans Languages → Benachrichtigungen.", canal: "Ligen und Freunde",
       nomes: ["Bronze", "Silber", "Gold", "Rubin", "Diamant"]
     }
   };
@@ -249,7 +264,7 @@
       const bt = f.querySelector("button"); bt.disabled = true; f.querySelector(".liga-erro").textContent = "";
       try {
         const r = await chamar(v ? "perfil" : "entrar", { apelido: f.apelido.value, avatar: +f.avatar.value });
-        if (!v) { try { gravar(await c.Conta.funcao("ligas", { acao: "pontuar", curso: c.curso(), total: c.pontos(), seq: c.seq ? c.seq() : 0 })); } catch (er) {} }
+        if (!v) { try { gravar(await c.Conta.funcao("ligas", { acao: "pontuar", curso: c.curso(), total: c.pontos(), seq: c.seq ? c.seq() : 0 })); } catch (er) {} ativarPush(true); }
         depois(r);
       } catch (er) { f.querySelector(".liga-erro").textContent = (er && er.message) || x("erro"); bt.disabled = false; }
     };
@@ -312,11 +327,13 @@
       <div class="botoes"><button class="bt sec" id="ligaAtu" type="button">${x("atualizar")}</button></div>
       ${regras(v.limiteDia)}
       ${medalhas(v.conquistas)}
+      ${cartaoPush()}
       <details class="cartao"><summary>${x("mudar")}</summary>${formulario(v)}</details>
       <div class="botoes"><button class="bt nao" id="ligaSair" type="button">${x("sair")}</button></div>`;
     el.querySelector("#ligaAtu").onclick = async e => { e.target.disabled = true; try { await pontuarAgora(); desenhar(el, await chamar("ver")); } catch (er) { c.avisar(x("erro")); e.target.disabled = false; } };
     ligarFormulario(el, v, r => desenhar(el, r));
     ligarPerfis(el, () => tela(el));
+    ligarCartaoPush(el);
     el.querySelector("#ligaSair").onclick = async e => {
       if (e.target.dataset.ok !== "1") { e.target.dataset.ok = "1"; e.target.textContent = x("sairOk"); return; }
       try { await chamar("sair"); try { localStorage.removeItem(LAMIGOS); } catch (e2) {} desenhar(el, null); } catch (er) { c.avisar(x("erro")); }
@@ -446,6 +463,54 @@
     await procurar(el.querySelector("#amAchado"), codigo, irAmigos);
   }
 
+  // ---------- notificações no celular (app Android, Firebase Cloud Messaging) ----------
+  const LPUSH = "evans-push";        // "0" = o aluno desligou
+  const FM = () => { const C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseMessaging; };
+  let ouvindo = false, tokenAtual = null;
+  const fuso = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } };
+  const prefPush = () => { try { return localStorage.getItem(LPUSH); } catch (e) { return null; } };
+  const gravarPref = v => { try { localStorage.setItem(LPUSH, v); } catch (e) {} };
+  async function registrarToken(token, ligar) {
+    tokenAtual = token;
+    try { await c.Conta.funcao("notificacoes", { acao: "registrar", token, lang: c.lang(), tz: fuso(), ligar }); } catch (e) {}
+  }
+  function ouvir(fm) {
+    if (ouvindo) return; ouvindo = true;
+    fm.addListener("tokenReceived", e => { if (e && e.token && prefPush() !== "0" && disponivel()) registrarToken(e.token); });
+    // tocou na notificação: abre a tela certa (liga, amigos, início)
+    fm.addListener("notificationActionPerformed", e => { const r = e && e.notification && e.notification.data && e.notification.data.rota; if (r) location.hash = r; });
+    // chegou com o app aberto: mostra dentro do app
+    fm.addListener("notificationReceived", e => { const n = e && e.notification; if (n) c.avisar([n.title, n.body].filter(Boolean).join(" — ")); });
+  }
+  async function permissaoPush() { const fm = FM(); if (!fm) return "sem"; try { return (await fm.checkPermissions()).receive; } catch (e) { return "sem"; } }
+  async function ativarPush(perguntar) {
+    const fm = FM(); if (!fm || !disponivel()) return "sem";
+    try {
+      ouvir(fm);
+      let p = (await fm.checkPermissions()).receive;
+      if (p !== "granted" && perguntar) p = (await fm.requestPermissions()).receive;
+      if (p !== "granted") return p;
+      try { await fm.createChannel({ id: "ligas", name: x("canal"), description: x("notifDesc"), importance: 4 }); } catch (e) {}
+      const r = await fm.getToken();
+      if (r && r.token) await registrarToken(r.token, perguntar ? true : undefined);
+      if (perguntar) gravarPref("1");
+      return "granted";
+    } catch (e) { return "erro"; }
+  }
+  const cartaoPush = () => FM() ? `<div class="cartao" id="ligaPush"><h3>🔔 ${x("notif")}</h3><p class="dica" style="margin-top:0">${esc(x("notifDesc"))}</p><div id="pushEstado"></div></div>` : "";
+  async function ligarCartaoPush(el) {
+    const caixa = el.querySelector("#pushEstado"); if (!caixa) return;
+    const p = await permissaoPush(), pref = prefPush();
+    if (p === "denied") { caixa.innerHTML = `<p class="dica">${esc(x("notifNegada"))}</p>`; return; }
+    if (p === "granted" && pref !== "0") {
+      caixa.innerHTML = `<div class="linha-push"><b class="ok">${x("notifOn")}</b><button class="bt sec" type="button" id="pushDes">${x("notifDesligar")}</button></div>`;
+      caixa.querySelector("#pushDes").onclick = async () => { try { await c.Conta.funcao("notificacoes", { acao: "desligar" }); gravarPref("0"); } catch (e) { c.avisar(x("erro")); } ligarCartaoPush(el); };
+      return;
+    }
+    caixa.innerHTML = `<div class="linha-push">${p === "granted" ? `<span class="dica" style="margin:0">${x("notifOff")}</span>` : ""}<button class="bt" type="button" id="pushAt">${p === "granted" ? x("notifLigar") : x("notifAtivar")}</button></div>`;
+    caixa.querySelector("#pushAt").onclick = async () => { await ativarPush(true); ligarCartaoPush(el); };
+  }
+
   // ---------- pontos: enviados alguns segundos depois de estudar ----------
   async function pontuarAgora() {
     if (!ler() || !disponivel() || ocupado) return;
@@ -455,8 +520,11 @@
   const agendar = () => { if (!ler() || !disponivel()) return; clearTimeout(timer); timer = setTimeout(pontuarAgora, 8000); };
 
   window.EvansLigas = {
-    iniciar: ctx => { c = ctx; if (ler()) setTimeout(pontuarAgora, 3000); },
+    iniciar: ctx => { c = ctx; if (ler()) { setTimeout(pontuarAgora, 3000); if (prefPush() !== "0") setTimeout(() => ativarPush(false), 5000); } },
+    // ao sair da conta: este celular deixa de receber os avisos dessa conta
+    aoSairConta: async () => { if (tokenAtual && disponivel()) { try { await c.Conta.funcao("notificacoes", { acao: "removerToken", token: tokenAtual }); } catch (e) {} } tokenAtual = null; },
     cartao, ligar, chip, tela, convite, agendar, pontuarAgora,
-    sairAoExcluir: async () => { if (!ler() || !disponivel()) return; try { await c.Conta.funcao("ligas", { acao: "sair" }); } catch (e) {} gravar(null); try { localStorage.removeItem(LAMIGOS); } catch (e) {} }
+    sairAoExcluir: async () => { if (disponivel()) { try { await c.Conta.funcao("notificacoes", { acao: "apagar" }); } catch (e) {} }
+      if (!ler() || !disponivel()) return; try { await c.Conta.funcao("ligas", { acao: "sair" }); } catch (e) {} gravar(null); try { localStorage.removeItem(LAMIGOS); } catch (e) {} }
   };
 })();

@@ -11,6 +11,9 @@ const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
 const { androidpublisher, auth } = require("@googleapis/androidpublisher");
+const { getMessaging } = require("firebase-admin/messaging");
+const { onSchedule } = require("firebase-functions/v2/scheduler");
+const { textoPush } = require("./avisos");
 const crypto = require("crypto");
 
 initializeApp();
@@ -412,7 +415,9 @@ exports.ligas = onCall(REGIAO, async req => {
     const curso = String(d.curso || "");
     const total = Number(d.total);
     if (!/^[a-z]{2}2?$/.test(curso) || !Number.isFinite(total) || total < 0 || total > 1e7) throw new HttpsError("invalid-argument", "Pontos inválidos.");
+    let passados = [];
     perfil = await db().runTransaction(async tx => {
+      passados = [];
       const [p, g] = await Promise.all([tx.get(refPerfil(uid)), tx.get(refGrupo(perfil.grupo))]);
       const pf = p.data(), gd = g.data();
       const totais = Object.assign({}, pf.totais), hoje = diaDe();
@@ -427,11 +432,18 @@ exports.ligas = onCall(REGIAO, async req => {
       tx.set(refPerfil(uid), novo);
       if (ganho > 0) {
         const membros = Object.assign({}, gd.membros);
-        membros[uid] = Object.assign({}, membros[uid], { p: (membros[uid].p || 0) + ganho, t: iso(agora()) });
+        const antes = membros[uid].p || 0, depois = antes + ganho;
+        // quem estava na minha frente (ou empatado) e agora ficou para trás
+        passados = Object.entries(membros).filter(([u, m]) => u !== uid && (m.p || 0) > 0 && (m.p || 0) >= antes && (m.p || 0) < depois).sort((x, y) => (y[1].p || 0) - (x[1].p || 0)).map(([u]) => u);   // primeiro quem ficou logo atrás de mim
+        membros[uid] = Object.assign({}, membros[uid], { p: depois, t: iso(agora()) });
         tx.set(refGrupo(perfil.grupo), Object.assign({}, gd, { membros, atualizado: iso(agora()) }));
       }
       return novo;
     });
+    for (const u of passados.slice(0, 3)) {
+      const op = await refPerfil(u).get();
+      if (op.exists && !bloqueou(op.data(), perfil.pid)) await avisarCelular(u, "passou", { nome: perfil.apelido, liga: op.data().liga || 0 }, "ligas");
+    }
   }
   if (["cutucar", "reagir", "denunciar", "bloquear", "desbloquear", "verPerfil"].includes(d.acao)) return interagir(uid, perfil, d);
   if (["amigos", "verCodigo", "adicionarAmigo", "removerAmigo"].includes(d.acao)) return entregarRecados(uid, await amigos(uid, perfil, d));
@@ -523,9 +535,117 @@ async function interagir(uid, perfil, d) {
   const enviados = Object.fromEntries(Object.entries(perfil.enviados || {}).filter(([, dia]) => dia === hoje));
   enviados[chave] = hoje;
   await refPerfil(uid).set({ enviados }, { merge: true });
-  if (!bloqueou(a, perfil.pid)) await refPerfil(alvo).set({ recados: [...(a.recados || []), recado].slice(-20) }, { merge: true });
+  if (!bloqueou(a, perfil.pid)) {
+    await refPerfil(alvo).set({ recados: [...(a.recados || []), recado].slice(-20) }, { merge: true });
+    await avisarCelular(alvo, d.acao === "cutucar" ? "cutucar" : "reacao", { nome: perfil.apelido, e: d.emoji || "" }, d.acao === "cutucar" ? "ligas/amigos" : "ligas");
+  }
   return { ok: true };
 }
+
+// ---------------------------------------------------------------- notificações no celular (Firebase Cloud Messaging)
+// /push/{uid}: tokens dos aparelhos, idioma, fuso horário, ligado/desligado e controle de quantos avisos já foram hoje
+const MAX_TOKENS = 5;
+const MAX_AVISOS_DIA = 6;
+// tempo mínimo entre dois avisos do mesmo tipo (para não incomodar)
+const INTERVALO_AVISO = { cutucar: 36e5, reacao: 36e5, amigo: 0, passou: 3 * 36e5, fechandoDesce: 20 * 36e5, fechandoQuase: 20 * 36e5,
+  fechandoLider: 20 * 36e5, sequencia: 20 * 36e5, subiu: 20 * 36e5, desceu: 20 * 36e5, ficou: 20 * 36e5, premio: 0 };
+const SILENCIO = ["cutucar", "reacao", "amigo", "passou"];     // estes não tocam de noite (22h–8h no horário do aluno)
+function horaLocal(tz) {
+  try { return parseInt(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: tz || "America/Sao_Paulo" }).format(agora()), 10); }
+  catch (e) { return 12; }
+}
+async function avisarCelular(uid, tipo, vars, rota) {
+  try {
+    const ref = db().doc(`push/${uid}`), s = await ref.get();
+    if (!s.exists) return false;
+    const p = s.data(), tokens = (p.tokens || []).map(t => t.t);
+    if (!tokens.length || p.desligado) return false;
+    const ult = p.ultimos || {}, hoje = diaDe();
+    if (ult[tipo] && agora() - new Date(ult[tipo]) < (INTERVALO_AVISO[tipo] || 0)) return false;
+    const nDia = p.dia === hoje ? p.nDia || 0 : 0;
+    if (nDia >= MAX_AVISOS_DIA) return false;
+    if (SILENCIO.includes(tipo)) { const h = horaLocal(p.tz); if (h >= 22 || h < 8) return false; }
+    const [title, body] = textoPush(p.lang, tipo, vars || {});
+    const r = await getMessaging().sendEachForMulticast({
+      tokens, notification: { title, body }, data: { rota: rota || "ligas", tipo },
+      android: { priority: "high", notification: { channelId: "ligas", icon: "ic_stat_evans", color: "#FFC23D" } }
+    });
+    // aparelhos que desinstalaram o app ou trocaram de token saem da lista
+    const ruins = r.responses.map((x, i) => !x.success && /not-registered|invalid-registration-token|invalid-argument/.test((x.error && x.error.code) || "") ? tokens[i] : null).filter(Boolean);
+    await ref.set({ tokens: (p.tokens || []).filter(t => !ruins.includes(t.t)), ultimos: Object.assign({}, ult, { [tipo]: iso(agora()) }), dia: hoje, nDia: nDia + 1 }, { merge: true });
+    return r.successCount > 0;
+  } catch (e) { console.warn("push", tipo, e.message); return false; }
+}
+exports.notificacoes = onCall(REGIAO, async req => {
+  const c = exigirConta(req);
+  const d = req.data || {}, ref = db().doc(`push/${c.uid}`);
+  const s = await ref.get(), p = s.exists ? s.data() : {};
+  const token = typeof d.token === "string" && d.token.length > 20 && d.token.length < 4096 ? d.token : null;
+  if (d.acao === "registrar") {
+    if (!token) throw new HttpsError("invalid-argument", "Token inválido.");
+    const tokens = [...(p.tokens || []).filter(t => t.t !== token), { t: token, em: iso(agora()) }].slice(-MAX_TOKENS);
+    const lang = ["pt", "es", "en", "fr", "de"].includes(d.lang) ? d.lang : p.lang || "pt";
+    const tz = typeof d.tz === "string" && /^[A-Za-z_\/+-]{3,40}$/.test(d.tz) ? d.tz : p.tz || "America/Sao_Paulo";
+    await ref.set({ tokens, lang, tz, desligado: d.ligar === false ? true : d.ligar === true ? false : !!p.desligado, atualizado: iso(agora()) }, { merge: true });
+    return { ligado: !(d.ligar === false || (d.ligar === undefined && p.desligado)) };
+  }
+  if (d.acao === "ligar" || d.acao === "desligar") { await ref.set({ desligado: d.acao === "desligar", atualizado: iso(agora()) }, { merge: true }); return { ligado: d.acao === "ligar" }; }
+  if (d.acao === "removerToken") { if (s.exists && token) await ref.set({ tokens: (p.tokens || []).filter(t => t.t !== token) }, { merge: true }); return { ok: true }; }
+  if (d.acao === "apagar") { if (s.exists) await ref.delete(); return { ok: true }; }
+  if (d.acao === "estado") return { ligado: s.exists && !p.desligado && (p.tokens || []).length > 0 };
+  throw new HttpsError("invalid-argument", "Ação desconhecida.");
+});
+
+// domingo 15h (Brasília): avisa quem pode subir, cair ou ganhar o prêmio antes de a liga fechar à meia-noite
+const AGENDA = { region: "southamerica-east1", timeZone: "America/Sao_Paulo" };
+async function avisarLigaFechando() {
+  const q = await db().collection("ligaGrupos").where("semana", "==", semanaDe().chave).get();
+  let n = 0;
+  for (const g of q.docs) {
+    const gd = g.data(), lista = ordenar(gd.membros), liga = gd.liga || 0, { sobem, descem } = zonas(lista.length, liga);
+    const ativos = lista.filter(m => (m.p || 0) > 0).length;
+    for (let i = 0; i < lista.length; i++) {
+      const m = lista[i], p = m.p || 0;
+      let tipo = null, vars = { liga };
+      if (i === 0 && p >= PREMIO_MIN_PTS && ativos >= PREMIO_MIN_ATIVOS) { tipo = "fechandoLider"; vars.d = PREMIO_DIAS[liga] || 7; }
+      else if (liga > 0 && (p === 0 || (descem && i >= lista.length - descem))) tipo = "fechandoDesce";
+      else if (sobem && i === sobem && p > 0) tipo = "fechandoQuase";
+      if (tipo && await avisarCelular(m.uid, tipo, vars, "ligas")) n++;
+    }
+  }
+  return n;
+}
+// todo dia 19h (Brasília): lembra quem tem sequência de 3+ dias e ainda não estudou hoje
+async function avisarSequencia() {
+  const q = await db().collection("ligaPerfis").where("seq", ">=", 3).get(), hoje = diaDe();
+  let n = 0;
+  for (const s of q.docs) {
+    const p = s.data();
+    if (p.dia === hoje && (p.ptsDia || 0) > 0) continue;
+    if (await avisarCelular(s.id, "sequencia", { n: p.seq }, "inicio")) n++;
+  }
+  return n;
+}
+// segunda 9h (Brasília): resultado da semana que fechou (subiu, desceu, ficou, prêmio)
+async function avisarResultado() {
+  const anterior = semanaDe(new Date(agora().getTime() - 3 * 864e5)).chave;
+  const q = await db().collection("ligaGrupos").where("semana", "==", anterior).get();
+  let n = 0;
+  for (const g of q.docs) {
+    const gd = g.data(), liga = gd.liga || 0, ativos = Object.values(gd.membros || {}).filter(m => (m.p || 0) > 0).length;
+    for (const uid of Object.keys(gd.membros || {})) {
+      const r = resultado(gd.membros, liga, uid);
+      if (!r.posicao) continue;
+      const premio = r.posicao === 1 && (r.pontos || 0) >= PREMIO_MIN_PTS && ativos >= PREMIO_MIN_ATIVOS;
+      const tipo = premio ? "premio" : r.mudou > 0 ? "subiu" : r.mudou < 0 ? "desceu" : (r.pontos || 0) > 0 ? "ficou" : null;
+      if (tipo && await avisarCelular(uid, tipo, { liga: premio ? liga : r.liga, n: r.posicao, d: PREMIO_DIAS[liga] || 7 }, "ligas")) n++;
+    }
+  }
+  return n;
+}
+exports.avisoLigaFechando = onSchedule(Object.assign({ schedule: "0 15 * * 0" }, AGENDA), avisarLigaFechando);
+exports.avisoSequencia = onSchedule(Object.assign({ schedule: "0 19 * * *" }, AGENDA), avisarSequencia);
+exports.avisoResultado = onSchedule(Object.assign({ schedule: "0 9 * * 1" }, AGENDA), avisarResultado);
 
 // ---------------------------------------------------------------- amigos (ranking só entre quem se adicionou)
 // Cada aluno das ligas tem um código (ex.: K7P2QXAB); quem digita o código ou abre o link vira amigo dos dois lados.
@@ -578,6 +698,7 @@ async function amigos(uid, perfil, d) {
       tx.set(refPerfil(uid), Object.assign({}, a.data(), { amigos: [...la, outro] }));
       tx.set(refPerfil(outro), Object.assign({}, b.data(), { amigos: [...lb.filter(x => x !== uid), uid] }));
     });
+    await avisarCelular(outro, "amigo", { nome: perfil.apelido }, "ligas/amigos");
   }
   if (d.acao === "removerAmigo") {
     const outro = d.id ? await uidDoPid(d.id) : await uidDoCodigo(d.codigo);

@@ -1502,3 +1502,4 @@ details.unidade .lista{padding:0 6px 8px}
 .liga-reacao:disabled{opacity:.4;cursor:default}
 .liga-pm-acoes{justify-content:center;flex-wrap:wrap;margin-top:6px}
 .liga-pm-acoes .bt{padding:10px 16px;font-size:.9rem}
+.linha-push{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
