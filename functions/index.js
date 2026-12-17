@@ -3,6 +3,7 @@
 //   • compra no Google Play (individual, família, upgrade, convênio)
 //   • membro de uma família (o titular convida pelo e-mail)
 //   • aluno de uma turma de instituição (faculdade, escola, ONG, empresa)
+//   • presente do administrador (liberado pelo e-mail no painel)
 // O resultado fica em /direitos/{uid}: o aluno só lê; só estas funções escrevem.
 // Made by Evangelista PS
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
@@ -90,6 +91,9 @@ async function recalcular(uid, email, verificado) {
 
   // só com e-mail confirmado: família e instituição são ligadas pelo e-mail
   if (verificado && email) {
+    const pres = await base.doc(`presentes/${email}`).get();
+    if (pres.exists) { const p = pres.data(); if (p.ativo !== false && valido(p)) opcoes.push({ tipo: p.tipo, ate: p.ate || null, origem: "presente" }); }
+
     const fams = await base.collection("familias").where("membros", "array-contains", email).get();
     fams.forEach(f => { const d = f.data(); if (valido(d)) opcoes.push({ tipo: d.tipo, ate: d.ate || null, origem: "familia", familiaDe: d.titularNome || "" }); });
 
@@ -303,6 +307,39 @@ exports.painel = onCall(Object.assign({}, REGIAO, { timeoutSeconds: 120 }), asyn
         ate: d.ate ? dataValida(d.ate) : null, ativo: d.ativo !== false, atualizado: iso(agora())
       }, { merge: true });
       return { codigo };
+    }
+
+    // presentes: o administrador libera o Premium para um e-mail (vale no app e no site)
+    case "listarPresentes": {
+      if (!ehAdmin(c)) throw new HttpsError("permission-denied", "Só o administrador.");
+      const q = await base.collection("presentes").get();
+      return q.docs.map(s => Object.assign({ email: s.id }, s.data())).sort((a, b) => String(b.criado).localeCompare(String(a.criado)));
+    }
+    case "darPresente": {
+      if (!ehAdmin(c)) throw new HttpsError("permission-denied", "Só o administrador.");
+      const email = limparEmail(d.email);
+      if (!emailOk(email)) throw new HttpsError("invalid-argument", "E-mail inválido.");
+      let tipo = "vitalicio", ate = null;
+      if (d.duracao === "anual") { tipo = "anual"; ate = umAno(agora()); }
+      else if (d.duracao === "data") {
+        tipo = "anual"; ate = dataValida(d.ate);
+        if (new Date(ate) <= agora()) throw new HttpsError("invalid-argument", "Escolha uma data no futuro.");
+      } else if (d.duracao !== "vitalicio") throw new HttpsError("invalid-argument", "Escolha a duração do presente.");
+      const ref = base.doc(`presentes/${email}`), antes = await ref.get();
+      await ref.set({ tipo, ate, ativo: true, nome: texto(d.nome, 120), observacoes: texto(d.observacoes, 500), por: c.email,
+        criado: antes.exists ? antes.data().criado : iso(agora()), atualizado: iso(agora()) });
+      await recalcularPorEmail(email);
+      let temConta = true; try { await getAuth().getUserByEmail(email); } catch (e) { temConta = false; }
+      return { email, tipo, ate, temConta };
+    }
+    case "cancelarPresente": {
+      if (!ehAdmin(c)) throw new HttpsError("permission-denied", "Só o administrador.");
+      const email = limparEmail(d.email);
+      const ref = base.doc(`presentes/${email}`);
+      if (!(await ref.get()).exists) throw new HttpsError("not-found", "Presente não encontrado.");
+      await ref.set({ ativo: false, cancelado: iso(agora()), atualizado: iso(agora()) }, { merge: true });
+      await recalcularPorEmail(email);
+      return { email };
     }
 
     // ---------- professor (ou administrador) ----------

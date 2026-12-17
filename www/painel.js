@@ -55,10 +55,10 @@ async function iniciarPainel(u) {
   $("quem").textContent = "Conectado como " + u.email;
   eu = await tentar(() => painel("eu"), $("status"));
   if (!eu) return;
-  $("status").textContent = eu.admin ? "Você é o administrador: cadastre instituições, professores e convênios." : "Escolha a instituição para ver as turmas.";
+  $("status").textContent = eu.admin ? "Você é o administrador: cadastre instituições, professores e convênios, e dê o curso de presente." : "Escolha a instituição para ver as turmas.";
   mostrar("vEntrar", false); mostrar("vPainel", true); mostrar("vAdmin", eu.admin);
   desenharInstituicoes();
-  if (eu.admin) carregarConvenios();
+  if (eu.admin) { carregarConvenios(); carregarPresentes(); }
   if (eu.instituicoes.length === 1) abrirInstituicao(eu.instituicoes[0].id);
 }
 
@@ -116,6 +116,39 @@ $("fConv").onsubmit = async e => {
   const f = e.target;
   const r = await tentar(() => painel("salvarConvenio", { codigo: f.codigo.value, nome: f.nome.value, dominio: f.dominio.value, ate: f.ate.value ? f.ate.value + "T23:59:59-03:00" : null }));
   if (r) { f.reset(); carregarConvenios(); }
+};
+
+// ---------- presentes ----------
+const fPres = $("fPres");
+fPres.duracao.onchange = () => { mostrar("presAteL", fPres.duracao.value === "data"); fPres.ate.required = fPres.duracao.value === "data"; };
+const nomePresente = p => p.tipo === "vitalicio" ? "Vitalício" : "Até " + data(p.ate);
+async function carregarPresentes() {
+  const lista = await tentar(() => painel("listarPresentes")) || [];
+  $("presLista").innerHTML = lista.map(p => {
+    const ativo = p.ativo !== false && (p.tipo === "vitalicio" || new Date(p.ate) > new Date());
+    const sit = p.ativo === false ? "Cancelado" : ativo ? "Ativo" : "Vencido";
+    return `<tr><td><b>${esc(p.email)}</b>${p.observacoes ? `<div class="nota">${esc(p.observacoes)}</div>` : ""}</td><td>${esc(p.nome || "")}</td><td>${nomePresente(p)}</td><td>${data(p.criado)}</td>
+      <td class="${ativo ? "ok" : "nota"}">${sit}</td><td>${ativo ? `<button class="bt nao" data-cancelar="${esc(p.email)}">Cancelar</button>` : ""}</td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="nota">Nenhum presente ainda.</td></tr>`;
+}
+fPres.onsubmit = async e => {
+  e.preventDefault();
+  const bt = fPres.querySelector("button"); bt.disabled = true; $("presMsg").textContent = "";
+  const r = await tentar(() => painel("darPresente", { email: fPres.email.value, nome: fPres.nome.value, duracao: fPres.duracao.value,
+    ate: fPres.ate.value ? fPres.ate.value + "T23:59:59-03:00" : null, observacoes: fPres.observacoes.value }), $("presMsg"));
+  bt.disabled = false;
+  if (!r) return;
+  $("presMsg").className = "ok";
+  $("presMsg").textContent = `Presente liberado para ${r.email} (${nomePresente(r)}). ` + (r.temConta
+    ? "A pessoa já tem conta: o Premium aparece na próxima vez que ela abrir o app ou o site."
+    : "A pessoa ainda não tem conta: avise para ela entrar no Evans com este mesmo e-mail.");
+  fPres.reset(); mostrar("presAteL", false); fPres.ate.required = false;
+  carregarPresentes();
+};
+$("presLista").onclick = async e => {
+  const email = e.target.dataset && e.target.dataset.cancelar;
+  if (!email || !confirm(`Cancelar o presente de ${email}? A pessoa perde o Premium na hora.`)) return;
+  if (await tentar(() => painel("cancelarPresente", { email }))) carregarPresentes();
 };
 
 // ---------- turmas ----------

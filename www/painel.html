@@ -51,6 +51,20 @@
         <p id="instMsg" class="nota"></p>
       </div>
       <div class="card" style="margin-top:16px">
+        <h3>🎁 Dar de presente</h3>
+        <p class="nota">Libera o Premium (níveis B1 a C2, todos os cursos) para um e-mail, no app e no site. A pessoa entra no Evans com esse e-mail (Google ou e-mail confirmado) e já encontra tudo liberado. Se ela ainda não tem conta, o presente fica guardado até ela criar.</p>
+        <form id="fPres" class="grade">
+          <label>E-mail da pessoa<input name="email" type="email" required maxlength="200" placeholder="amigo@email.com"></label>
+          <label>Nome (opcional)<input name="nome" maxlength="120"></label>
+          <label>Duração<select name="duracao"><option value="vitalicio">Vitalício</option><option value="anual">1 ano</option><option value="data">Até uma data</option></select></label>
+          <label id="presAteL" class="oculto">Até<input name="ate" type="date"></label>
+          <label style="grid-column:1/-1">Observações (só você vê)<input name="observacoes" maxlength="500" placeholder="ex.: professor parceiro, sorteio, família"></label>
+          <div class="linha"><button class="bt">Dar de presente</button></div>
+        </form>
+        <p id="presMsg" class="nota"></p>
+        <div class="tabela" style="margin-top:12px"><table><thead><tr><th>E-mail</th><th>Nome</th><th>Presente</th><th>Desde</th><th>Situação</th><th></th></tr></thead><tbody id="presLista"></tbody></table></div>
+      </div>
+      <div class="card" style="margin-top:16px">
         <h3>Convênios (30% de desconto)</h3>
         <form id="fConv" class="grade">
           <label>Código<input name="codigo" required maxlength="40" placeholder="EX.: UNIVX30"></label>

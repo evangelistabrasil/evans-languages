@@ -19,7 +19,7 @@ service cloud.firestore {
         && (!('estado_en2' in request.resource.data) || (request.resource.data.estado_en2 is string && request.resource.data.estado_en2.size() < 500000));
     }
     // direito ao Premium (compra no Google Play, família ou instituição), gravado só pelas funções do servidor.
-    // As coleções fontes, compras, familias, instituicoes, turmas e convenios são só do servidor (regra final abaixo).
+    // As coleções fontes, compras, familias, instituicoes, turmas, convenios e presentes são só do servidor (regra final abaixo).
     match /direitos/{uid} {
       allow read: if dono(uid);
       allow write: if false;
