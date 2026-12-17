@@ -21,6 +21,13 @@
       regras: "• A semana vai de segunda a domingo (horário de Brasília).\n• Os pontos que você ganha estudando, em qualquer curso, contam para a liga.\n• No fim da semana, os primeiros colocados sobem de liga (com pelo menos 50 pontos) e os últimos descem.\n• Quem não estudar na semana desce uma liga.\n• Ligas: Bronze, Prata, Ouro, Rubi e Diamante.\n• Contam no máximo {lim} pontos por dia.",
       mudar: "Mudar apelido ou avatar", salvar: "Salvar", sair: "Sair das ligas", sairOk: "Toque de novo para confirmar: o seu apelido sai do ranking.",
       atualizar: "Atualizar", erro: "Não foi possível falar com o servidor. Tente de novo.", carregando: "Carregando o ranking…",
+      abaLiga: "Minha liga", abaAmigos: "Amigos", amigosTit: "Ranking dos amigos", amigosDesc: "Só você e quem você adicionar. Os pontos são os desta semana.",
+      seuCodigo: "Seu código de amigo", convidar: "Convidar amigos", copiar: "Copiar código", copiado: "Copiado!",
+      convite: "Vamos estudar idiomas juntos no Evans Languages? Me adicione como amigo: {link} (código {codigo})",
+      addTit: "Adicionar pelo código", addPh: "Ex.: K7P2QXAB", procurar: "Procurar", adicionar: "Adicionar como amigo",
+      addPerg: "Adicionar {nome} como amigo?", addOk: "{nome} agora é seu amigo!", jaAmigo: "{nome} já é seu amigo.", proprio: "Esse é o seu próprio código.",
+      remover: "Remover", removerOk: "Toque de novo para remover", semAmigos: "Você ainda não tem amigos aqui. Mande o seu código ou o link do convite!",
+      seqDias: "{n} dias seguidos", conviteEntrar: "{nome} convidou você para estudar juntos! Entre nas ligas para virar amigo.", cancelar: "Agora não",
       nomes: ["Bronze", "Prata", "Ouro", "Rubi", "Diamante"]
     },
     es: {
@@ -38,6 +45,13 @@
       regras: "• La semana va de lunes a domingo (hora de Brasilia).\n• Los puntos que ganas estudiando, en cualquier curso, cuentan para la liga.\n• Al final de la semana, los primeros suben de liga (con al menos 50 puntos) y los últimos bajan.\n• Quien no estudia en la semana baja una liga.\n• Ligas: Bronce, Plata, Oro, Rubí y Diamante.\n• Cuentan como máximo {lim} puntos por día.",
       mudar: "Cambiar apodo o avatar", salvar: "Guardar", sair: "Salir de las ligas", sairOk: "Toca de nuevo para confirmar: tu apodo saldrá de la clasificación.",
       atualizar: "Actualizar", erro: "No se pudo conectar con el servidor. Inténtalo de nuevo.", carregando: "Cargando la clasificación…",
+      abaLiga: "Mi liga", abaAmigos: "Amigos", amigosTit: "Clasificación de amigos", amigosDesc: "Solo tú y quienes agregues. Los puntos son los de esta semana.",
+      seuCodigo: "Tu código de amigo", convidar: "Invitar amigos", copiar: "Copiar código", copiado: "¡Copiado!",
+      convite: "¿Estudiamos idiomas juntos en Evans Languages? Agrégame como amigo: {link} (código {codigo})",
+      addTit: "Agregar por código", addPh: "Ej.: K7P2QXAB", procurar: "Buscar", adicionar: "Agregar como amigo",
+      addPerg: "¿Agregar a {nome} como amigo?", addOk: "¡{nome} ahora es tu amigo!", jaAmigo: "{nome} ya es tu amigo.", proprio: "Ese es tu propio código.",
+      remover: "Quitar", removerOk: "Toca de nuevo para quitar", semAmigos: "Aún no tienes amigos aquí. ¡Envía tu código o el enlace de invitación!",
+      seqDias: "{n} días seguidos", conviteEntrar: "¡{nome} te invitó a estudiar juntos! Entra en las ligas para ser su amigo.", cancelar: "Ahora no",
       nomes: ["Bronce", "Plata", "Oro", "Rubí", "Diamante"]
     },
     en: {
@@ -55,6 +69,13 @@
       regras: "• The week runs Monday to Sunday (Brasília time).\n• Points you earn studying, in any course, count for the league.\n• At the end of the week, the top learners move up (with at least 50 points) and the bottom ones move down.\n• If you don't study during the week, you drop one league.\n• Leagues: Bronze, Silver, Gold, Ruby and Diamond.\n• At most {lim} points count per day.",
       mudar: "Change nickname or avatar", salvar: "Save", sair: "Leave the leagues", sairOk: "Tap again to confirm: your nickname will leave the ranking.",
       atualizar: "Refresh", erro: "Couldn't reach the server. Please try again.", carregando: "Loading the ranking…",
+      abaLiga: "My league", abaAmigos: "Friends", amigosTit: "Friends ranking", amigosDesc: "Only you and the people you add. Points are for this week.",
+      seuCodigo: "Your friend code", convidar: "Invite friends", copiar: "Copy code", copiado: "Copied!",
+      convite: "Let's learn languages together on Evans Languages! Add me as a friend: {link} (code {codigo})",
+      addTit: "Add by code", addPh: "E.g. K7P2QXAB", procurar: "Search", adicionar: "Add as friend",
+      addPerg: "Add {nome} as a friend?", addOk: "{nome} is now your friend!", jaAmigo: "{nome} is already your friend.", proprio: "That's your own code.",
+      remover: "Remove", removerOk: "Tap again to remove", semAmigos: "You don't have friends here yet. Send your code or the invite link!",
+      seqDias: "{n}-day streak", conviteEntrar: "{nome} invited you to study together! Join the leagues to become friends.", cancelar: "Not now",
       nomes: ["Bronze", "Silver", "Gold", "Ruby", "Diamond"]
     },
     fr: {
@@ -72,6 +93,13 @@
       regras: "• La semaine va du lundi au dimanche (heure de Brasília).\n• Les points gagnés en étudiant, dans n'importe quel cours, comptent pour la ligue.\n• En fin de semaine, les premiers montent (avec au moins 50 points) et les derniers descendent.\n• Sans étude dans la semaine, on descend d'une ligue.\n• Ligues : Bronze, Argent, Or, Rubis et Diamant.\n• Au maximum {lim} points comptent par jour.",
       mudar: "Changer de pseudo ou d'avatar", salvar: "Enregistrer", sair: "Quitter les ligues", sairOk: "Touchez encore pour confirmer : votre pseudo quittera le classement.",
       atualizar: "Actualiser", erro: "Impossible de joindre le serveur. Réessayez.", carregando: "Chargement du classement…",
+      abaLiga: "Ma ligue", abaAmigos: "Amis", amigosTit: "Classement des amis", amigosDesc: "Seulement vous et les personnes ajoutées. Points de cette semaine.",
+      seuCodigo: "Votre code ami", convidar: "Inviter des amis", copiar: "Copier le code", copiado: "Copié !",
+      convite: "On apprend des langues ensemble sur Evans Languages ? Ajoute-moi en ami : {link} (code {codigo})",
+      addTit: "Ajouter avec un code", addPh: "Ex. : K7P2QXAB", procurar: "Chercher", adicionar: "Ajouter en ami",
+      addPerg: "Ajouter {nome} en ami ?", addOk: "{nome} est maintenant votre ami !", jaAmigo: "{nome} est déjà votre ami.", proprio: "C'est votre propre code.",
+      remover: "Retirer", removerOk: "Touchez encore pour retirer", semAmigos: "Vous n'avez pas encore d'amis ici. Envoyez votre code ou le lien d'invitation !",
+      seqDias: "{n} jours d'affilée", conviteEntrar: "{nome} vous invite à étudier ensemble ! Rejoignez les ligues pour devenir amis.", cancelar: "Pas maintenant",
       nomes: ["Bronze", "Argent", "Or", "Rubis", "Diamant"]
     },
     de: {
@@ -89,6 +117,13 @@
       regras: "• Die Woche läuft von Montag bis Sonntag (Brasília-Zeit).\n• Punkte aus allen Kursen zählen für die Liga.\n• Am Wochenende steigen die Besten auf (mit mindestens 50 Punkten), die Letzten steigen ab.\n• Wer in der Woche nicht lernt, steigt eine Liga ab.\n• Ligen: Bronze, Silber, Gold, Rubin und Diamant.\n• Pro Tag zählen höchstens {lim} Punkte.",
       mudar: "Spitzname oder Avatar ändern", salvar: "Speichern", sair: "Ligen verlassen", sairOk: "Zum Bestätigen noch einmal tippen: dein Spitzname verschwindet aus der Rangliste.",
       atualizar: "Aktualisieren", erro: "Der Server ist nicht erreichbar. Bitte erneut versuchen.", carregando: "Rangliste wird geladen…",
+      abaLiga: "Meine Liga", abaAmigos: "Freunde", amigosTit: "Freundes-Rangliste", amigosDesc: "Nur du und die Leute, die du hinzufügst. Punkte dieser Woche.",
+      seuCodigo: "Dein Freundescode", convidar: "Freunde einladen", copiar: "Code kopieren", copiado: "Kopiert!",
+      convite: "Lernen wir zusammen Sprachen mit Evans Languages? Füge mich als Freund hinzu: {link} (Code {codigo})",
+      addTit: "Per Code hinzufügen", addPh: "z. B. K7P2QXAB", procurar: "Suchen", adicionar: "Als Freund hinzufügen",
+      addPerg: "{nome} als Freund hinzufügen?", addOk: "{nome} ist jetzt dein Freund!", jaAmigo: "{nome} ist schon dein Freund.", proprio: "Das ist dein eigener Code.",
+      remover: "Entfernen", removerOk: "Zum Entfernen noch einmal tippen", semAmigos: "Du hast hier noch keine Freunde. Schick deinen Code oder den Einladungslink!",
+      seqDias: "{n} Tage in Folge", conviteEntrar: "{nome} hat dich zum gemeinsamen Lernen eingeladen! Tritt den Ligen bei, um Freunde zu werden.", cancelar: "Jetzt nicht",
       nomes: ["Bronze", "Silber", "Gold", "Rubin", "Diamant"]
     }
   };
@@ -143,7 +178,7 @@
       const bt = f.querySelector("button"); bt.disabled = true; f.querySelector(".liga-erro").textContent = "";
       try {
         const r = await chamar(v ? "perfil" : "entrar", { apelido: f.apelido.value, avatar: +f.avatar.value });
-        if (!v) { try { gravar(await c.Conta.funcao("ligas", { acao: "pontuar", curso: c.curso(), total: c.pontos() })); } catch (er) {} }
+        if (!v) { try { gravar(await c.Conta.funcao("ligas", { acao: "pontuar", curso: c.curso(), total: c.pontos(), seq: c.seq ? c.seq() : 0 })); } catch (er) {} }
         depois(r);
       } catch (er) { f.querySelector(".liga-erro").textContent = (er && er.message) || x("erro"); bt.disabled = false; }
     };
@@ -165,12 +200,14 @@
   const chip = () => { const v = ler(), m = eu(v); return v && m ? `<a class="liga-chip" href="#ligas" style="--lc:${CORES[v.liga]}">🏆 <b>${esc(troca(x("lugar"), { n: m.pos }))}</b></a>` : ""; };
 
   // ---------- tela #ligas ----------
+  const abas = qual => `<div class="liga-abas"><a href="#ligas" class="${qual === "liga" ? "ativa" : ""}">🏆 ${x("abaLiga")}</a><a href="#ligas/amigos" class="${qual === "amigos" ? "ativa" : ""}">👥 ${x("abaAmigos")}</a></div>`;
   async function tela(el) {
     c.cabecalho(x("tit"), true);
+    if (location.hash.slice(1) === "ligas/amigos" && ler()) return telaAmigos(el);
     if (!disponivel()) { el.innerHTML = `<div class="cartao"><p>${esc(x("erro"))}</p></div>`; return; }
     const v0 = ler();
     if (v0) desenhar(el, v0); else el.innerHTML = `<div class="cartao"><p class="dica">${esc(x("carregando"))}</p></div>`;
-    try { const v = await chamar("ver"); if (location.hash.slice(1) === "ligas") desenhar(el, v); }
+    try { const v = await chamar("ver"); if (location.hash.slice(1) === "ligas") desenhar(el, v); else if (location.hash.slice(1) === "ligas/amigos" && v.participa) telaAmigos(el); }
     catch (e) { if (!v0) el.innerHTML = `<div class="cartao"><p>${esc(x("erro"))}</p></div>`; }
   }
   function desenhar(el, v) {
@@ -195,7 +232,7 @@
       return `${corte}${corte2}<li class="${zona} ${o.eu ? "eu" : ""}"><span class="liga-pos">${o.pos}</span><span class="liga-av">${AVATARES[o.v] || "🙂"}</span>
         <span class="liga-nome">${esc(o.a)}${o.eu ? ` <small>(${x("voce")})</small>` : ""}</span><b>${fmt(o.p)}</b></li>`;
     }).join("");
-    el.innerHTML = `${banner}<div class="cartao liga-topo" style="--lc:${CORES[v.liga]}"><span class="liga-escudo xl">🛡️</span>
+    el.innerHTML = `${abas("liga")}${banner}<div class="cartao liga-topo" style="--lc:${CORES[v.liga]}"><span class="liga-escudo xl">🛡️</span>
         <div><b class="liga-tit">${esc(troca(x("liga"), { nome: nomeLiga(v.liga) }))}</b><div class="tr">${esc(tempoRestante(v.fim))}</div>
         <div class="tr"><b>${esc(troca(x("lugar"), { n: m.pos }))}</b> · ${fmt(m.p)} ${x("pts")}</div></div></div>
       <ol class="liga-lista">${linhas}</ol>
@@ -208,22 +245,99 @@
     ligarFormulario(el, v, r => desenhar(el, r));
     el.querySelector("#ligaSair").onclick = async e => {
       if (e.target.dataset.ok !== "1") { e.target.dataset.ok = "1"; e.target.textContent = x("sairOk"); return; }
-      try { await chamar("sair"); desenhar(el, null); } catch (er) { c.avisar(x("erro")); }
+      try { await chamar("sair"); try { localStorage.removeItem(LAMIGOS); } catch (e2) {} desenhar(el, null); } catch (er) { c.avisar(x("erro")); }
     };
   }
   const regras = lim => `<details class="cartao"><summary>${x("como")}</summary><p class="dica" style="white-space:pre-line">${esc(troca(x("regras"), { lim: fmt(lim || 2000) }))}</p></details>`;
+
+  // ---------- amigos ----------
+  const LAMIGOS = "evans-ligas-amigos";
+  const site = () => "https://evanslanguages.com/";
+  const fmtCodigo = k => String(k || "").replace(/^(.{4})(.+)$/, "$1-$2");
+  async function telaAmigos(el) {
+    let a = null; try { a = JSON.parse(localStorage.getItem(LAMIGOS) || "null"); } catch (e) {}
+    if (a) desenharAmigos(el, a); else el.innerHTML = `${abas("amigos")}<div class="cartao"><p class="dica">${esc(x("carregando"))}</p></div>`;
+    try { a = await c.Conta.funcao("ligas", { acao: "amigos" }); salvarAmigos(a); if (location.hash.slice(1) === "ligas/amigos") desenharAmigos(el, a); }
+    catch (e) { if (!a) el.innerHTML = `${abas("amigos")}<div class="cartao"><p>${esc(x("erro"))}</p></div>`; }
+  }
+  const salvarAmigos = a => { try { localStorage.setItem(LAMIGOS, JSON.stringify(a)); } catch (e) {} };
+  function desenharAmigos(el, a) {
+    const ligaTag = i => `<span class="liga-tag" style="--lc:${CORES[i]}">${esc(nomeLiga(i))}</span>`;
+    const linhas = a.amigos.map(o => `<li class="${o.eu ? "eu" : ""}"><span class="liga-pos">${o.pos}</span><span class="liga-av">${AVATARES[o.v] || "🙂"}</span>
+      <span class="liga-nome">${esc(o.a)}${o.eu ? ` <small>(${x("voce")})</small>` : ""}<small class="liga-sub">${ligaTag(o.liga)}${o.seq ? ` · 🔥 ${esc(troca(x("seqDias"), { n: o.seq }))}` : ""}</small></span>
+      <b>${fmt(o.p)}</b>${o.eu ? "" : `<button class="liga-x" type="button" data-rem="${esc(o.codigo)}" aria-label="${esc(x("remover"))}">✕</button>`}</li>`).join("");
+    el.innerHTML = `${abas("amigos")}
+      <div class="cartao"><h3>👥 ${x("amigosTit")}</h3><p class="dica" style="margin-top:0">${esc(x("amigosDesc"))} ${esc(tempoRestante(a.fim))}.</p></div>
+      <ol class="liga-lista">${linhas}</ol>
+      ${a.amigos.length === 1 ? `<p class="dica" style="text-align:center">${esc(x("semAmigos"))}</p>` : ""}
+      <div class="cartao liga-codigo"><div class="rot" style="margin-top:0">${x("seuCodigo")}</div><b class="liga-cod">${esc(fmtCodigo(a.codigo))}</b>
+        <div class="botoes" style="margin-bottom:0"><button class="bt" id="amConvidar" type="button">${x("convidar")}</button><button class="bt sec" id="amCopiar" type="button">${x("copiar")}</button></div></div>
+      <div class="cartao"><h3>${x("addTit")}</h3><form class="liga-add"><input name="codigo" maxlength="12" placeholder="${esc(x("addPh"))}" autocapitalize="characters" autocomplete="off" required>
+        <button class="bt sec">${x("procurar")}</button></form><div id="amAchado"></div></div>`;
+    const link = site() + "#amigo/" + a.codigo;
+    const texto = troca(x("convite"), { link, codigo: fmtCodigo(a.codigo) });
+    el.querySelector("#amConvidar").onclick = async () => {
+      try { if (navigator.share) { await navigator.share({ text: texto }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+      copiar(texto);
+    };
+    el.querySelector("#amCopiar").onclick = () => copiar(fmtCodigo(a.codigo));
+    el.querySelector(".liga-add").onsubmit = async e => { e.preventDefault(); await procurar(el.querySelector("#amAchado"), e.target.codigo.value, () => telaAmigos(el)); };
+    el.querySelectorAll("[data-rem]").forEach(b => b.onclick = async () => {
+      if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = x("removerOk"); b.classList.add("confirma"); return; }
+      try { const r = await c.Conta.funcao("ligas", { acao: "removerAmigo", codigo: b.dataset.rem }); salvarAmigos(r); desenharAmigos(el, r); } catch (er) { c.avisar((er && er.message) || x("erro")); }
+    });
+  }
+  async function copiar(t) {
+    try { await navigator.clipboard.writeText(t); c.avisar(x("copiado")); }
+    catch (e) { const i = document.createElement("textarea"); i.value = t; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); c.avisar(x("copiado")); } catch (er) {} i.remove(); }
+  }
+  // procura o código e pergunta se quer adicionar
+  async function procurar(caixa, codigo, depois) {
+    caixa.innerHTML = "";
+    try {
+      const r = await c.Conta.funcao("ligas", { acao: "verCodigo", codigo });
+      const nome = r.amigo.a;
+      if (r.voceMesmo) { caixa.innerHTML = `<p class="dica">${esc(x("proprio"))}</p>`; return; }
+      if (r.jaAmigo) { caixa.innerHTML = `<p class="dica">${esc(troca(x("jaAmigo"), { nome }))}</p>`; return; }
+      caixa.innerHTML = `<div class="liga-achado"><span class="liga-av">${AVATARES[r.amigo.v] || "🙂"}</span><span><b>${esc(troca(x("addPerg"), { nome }))}</b><small class="liga-sub">${esc(troca(x("liga"), { nome: nomeLiga(r.amigo.liga) }))}</small></span></div>
+        <div class="botoes" style="margin-bottom:0"><button class="bt" type="button" id="amSim">${x("adicionar")}</button><button class="bt sec" type="button" id="amNao">${x("cancelar")}</button></div>`;
+      caixa.querySelector("#amNao").onclick = () => { caixa.innerHTML = ""; if (location.hash.startsWith("#amigo/")) location.hash = "ligas/amigos"; };
+      caixa.querySelector("#amSim").onclick = async ev => {
+        ev.target.disabled = true;
+        try { const a = await c.Conta.funcao("ligas", { acao: "adicionarAmigo", codigo }); salvarAmigos(a); c.avisar(troca(x("addOk"), { nome })); depois(); }
+        catch (er) { caixa.innerHTML = `<p class="erro">${esc((er && er.message) || x("erro"))}</p>`; }
+      };
+    } catch (er) { caixa.innerHTML = `<p class="erro">${esc((er && er.message) || x("erro"))}</p>`; }
+  }
+  // link de convite: evanslanguages.com/#amigo/CODIGO
+  async function convite(el, codigo) {
+    c.cabecalho(x("abaAmigos"), true);
+    if (!disponivel()) { el.innerHTML = `<div class="cartao"><p>${esc(x("erro"))}</p></div>`; return; }
+    const irAmigos = () => { location.hash = "ligas/amigos"; };
+    if (!ler()) {
+      el.innerHTML = `<div class="cartao"><h3>🏆 ${x("tit")}</h3><p class="dica" id="cvTxt">${esc(x("desc"))}</p>${formulario(null)}</div>`;
+      ligarFormulario(el, null, () => convite(el, codigo));
+      try {   // mostra quem convidou
+        const r = await c.Conta.funcao("ligas", { acao: "verCodigo", codigo });
+        const t = el.querySelector("#cvTxt"); if (t && r.amigo) t.innerHTML = `<b>${AVATARES[r.amigo.v] || "🙂"} ${esc(troca(x("conviteEntrar"), { nome: r.amigo.a }))}</b>`;
+      } catch (e) {}
+      return;
+    }
+    el.innerHTML = `<div class="cartao"><h3>👥 ${x("abaAmigos")}</h3><div id="amAchado"></div></div>`;
+    await procurar(el.querySelector("#amAchado"), codigo, irAmigos);
+  }
 
   // ---------- pontos: enviados alguns segundos depois de estudar ----------
   async function pontuarAgora() {
     if (!ler() || !disponivel() || ocupado) return;
     ocupado = true;
-    try { await chamar("pontuar", { curso: c.curso(), total: c.pontos() }); } catch (e) {} finally { ocupado = false; }
+    try { await chamar("pontuar", { curso: c.curso(), total: c.pontos(), seq: c.seq ? c.seq() : 0 }); } catch (e) {} finally { ocupado = false; }
   }
   const agendar = () => { if (!ler() || !disponivel()) return; clearTimeout(timer); timer = setTimeout(pontuarAgora, 8000); };
 
   window.EvansLigas = {
     iniciar: ctx => { c = ctx; if (ler()) setTimeout(pontuarAgora, 3000); },
-    cartao, ligar, chip, tela, agendar, pontuarAgora,
-    sairAoExcluir: async () => { if (!ler() || !disponivel()) return; try { await c.Conta.funcao("ligas", { acao: "sair" }); } catch (e) {} gravar(null); }
+    cartao, ligar, chip, tela, convite, agendar, pontuarAgora,
+    sairAoExcluir: async () => { if (!ler() || !disponivel()) return; try { await c.Conta.funcao("ligas", { acao: "sair" }); } catch (e) {} gravar(null); try { localStorage.removeItem(LAMIGOS); } catch (e) {} }
   };
 })();

@@ -1465,3 +1465,17 @@ details.unidade .lista{padding:0 6px 8px}
 .liga-avatares input:focus-visible+span{outline:2px solid var(--craie)}
 @media (max-width:420px){.liga-avatares{grid-template-columns:repeat(4,1fr)}}
 .liga-form div.rot{font-size:.88rem;color:var(--brume);margin:12px 0 4px}
+.liga-abas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;padding:4px;border-radius:999px;background:var(--tunnel);border:1px solid var(--trilho)}
+.liga-abas a{text-align:center;padding:9px 10px;border-radius:999px;color:var(--brume);text-decoration:none;font-weight:700}
+.liga-abas a.ativa{background:var(--quai);color:var(--craie)}
+.liga-sub{display:block;font-size:.78rem;color:var(--brume);font-weight:400;margin-top:2px}
+.liga-tag{color:var(--lc);font-weight:700}
+.liga-x{margin-left:6px;background:none;border:0;color:var(--brume);font-size:.95rem;cursor:pointer;padding:4px 6px;border-radius:8px}
+.liga-x.confirma{color:var(--erro);font-size:.75rem;font-weight:700;border:1px solid var(--erro)}
+.liga-codigo{text-align:center}
+.liga-cod{display:block;font-family:var(--display);font-size:2rem;letter-spacing:.12em;margin:4px 0 12px}
+.liga-codigo .botoes{justify-content:center}
+.liga-add{display:flex;gap:8px}
+.liga-add input{flex:1;min-width:0;padding:12px 14px;border-radius:var(--r-s);border:1px solid var(--trilho);background:var(--quai);color:var(--craie);font:inherit;text-transform:uppercase;letter-spacing:.08em}
+.liga-achado{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.liga-achado .liga-av{font-size:2rem}

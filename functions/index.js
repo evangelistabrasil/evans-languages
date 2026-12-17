@@ -289,7 +289,7 @@ async function garantirGrupo(uid) {
     else grupoId = `${sem.chave}_${liga}_${crypto.randomBytes(5).toString("hex")}`;
     membros[uid] = { a: atual.apelido, v: atual.avatar || 0, p: 0, t: iso(agora()) };
     const grupos = [...(atual.grupos || []).filter(x => x !== grupoId), grupoId].slice(-60);   // para apagar o apelido de todos ao sair
-    const novo = Object.assign({}, atual, { liga, semana: sem.chave, grupo: grupoId, grupos, resultado: res, atualizado: iso(agora()) });
+    const novo = Object.assign({}, atual, { liga, semana: sem.chave, grupo: grupoId, grupos, resultado: res, ptsSemana: 0, atualizado: iso(agora()) });
     tx.set(refGrupo(grupoId), { semana: sem.chave, liga, membros, atualizado: iso(agora()) });
     tx.set(refVaga, { grupo: grupoId, n: Object.keys(membros).length });
     tx.set(refPerfil(uid), novo);
@@ -331,6 +331,14 @@ exports.ligas = onCall(REGIAO, async req => {
         tx.set(refGrupo(id), Object.assign({}, gd, { membros }));
       });
     }
+    if (ps.exists) {
+      const pd = ps.data();
+      for (const a of pd.amigos || []) {
+        const r = refPerfil(a), s2 = await r.get();
+        if (s2.exists) await r.set({ amigos: (s2.data().amigos || []).filter(x => x !== uid) }, { merge: true });
+      }
+      if (pd.codigo) await db().doc(`ligaCodigos/${pd.codigo}`).delete();
+    }
     await refPerfil(uid).delete();
     return { participa: false };
   }
@@ -338,6 +346,11 @@ exports.ligas = onCall(REGIAO, async req => {
   let perfil = await garantirGrupo(uid);
   if (!perfil) {
     if (d.acao === "ver" || d.acao === "pontuar") return { participa: false };
+    if (d.acao === "verCodigo") {          // convite aberto por quem ainda não está nas ligas: mostra só quem convidou
+      const s2 = await refPerfil(await uidDoCodigo(d.codigo)).get();
+      if (!s2.exists) throw new HttpsError("not-found", "Não encontramos ninguém com esse código.");
+      return { amigo: cartaoAmigo(s2.data()), participa: false };
+    }
     throw new HttpsError("failed-precondition", "Entre nas ligas primeiro.");
   }
 
@@ -370,7 +383,8 @@ exports.ligas = onCall(REGIAO, async req => {
       ganho = Math.max(0, Math.min(ganho, LIMITE_DIA - ptsDia));
       totais[curso] = Math.round(total);
       ptsDia += ganho;
-      const novo = Object.assign({}, pf, { totais, dia: hoje, ptsDia, atualizado: iso(agora()) });
+      const seq = Math.max(0, Math.min(3650, parseInt(d.seq, 10) || 0));       // dias seguidos (só para mostrar aos amigos)
+      const novo = Object.assign({}, pf, { totais, dia: hoje, ptsDia, ptsSemana: (pf.ptsSemana || 0) + ganho, seq, atualizado: iso(agora()) });
       tx.set(refPerfil(uid), novo);
       if (ganho > 0) {
         const membros = Object.assign({}, gd.membros);
@@ -380,8 +394,74 @@ exports.ligas = onCall(REGIAO, async req => {
       return novo;
     });
   }
+  if (["amigos", "verCodigo", "adicionarAmigo", "removerAmigo"].includes(d.acao)) return amigos(uid, perfil, d);
   return visaoLiga(uid, perfil);
 });
+
+// ---------------------------------------------------------------- amigos (ranking só entre quem se adicionou)
+// Cada aluno das ligas tem um código (ex.: K7P2QXAB); quem digita o código ou abre o link vira amigo dos dois lados.
+const MAX_AMIGOS = 100;
+const LETRAS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";       // sem 0/O e 1/I, para não confundir
+const limparCodigo = v => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+async function garantirCodigo(uid, perfil) {
+  if (perfil.codigo) return perfil;
+  for (let i = 0; i < 6; i++) {
+    const codigo = Array.from(crypto.randomBytes(8)).map(b => LETRAS[b % LETRAS.length]).join("");
+    const ref = db().doc(`ligaCodigos/${codigo}`);
+    const livre = await db().runTransaction(async tx => {
+      if ((await tx.get(ref)).exists) return false;
+      tx.set(ref, { uid, criado: iso(agora()) });
+      return true;
+    });
+    if (livre) { await refPerfil(uid).set({ codigo }, { merge: true }); return Object.assign({}, perfil, { codigo }); }
+  }
+  throw new HttpsError("internal", "Não foi possível criar o código. Tente de novo.");
+}
+async function uidDoCodigo(v) {
+  const codigo = limparCodigo(v);
+  if (codigo.length < 6) throw new HttpsError("invalid-argument", "Código inválido.");
+  const s = await db().doc(`ligaCodigos/${codigo}`).get();
+  if (!s.exists) throw new HttpsError("not-found", "Não encontramos ninguém com esse código.");
+  return s.data().uid;
+}
+const semanaAtual = p => p && p.semana === semanaDe().chave;
+const cartaoAmigo = (p, eu) => ({ codigo: p.codigo || "", a: p.apelido, v: p.avatar || 0, liga: p.liga || 0, p: semanaAtual(p) ? p.ptsSemana || 0 : 0, seq: p.seq || 0, eu: !!eu });
+async function amigos(uid, perfil, d) {
+  perfil = await garantirCodigo(uid, perfil);
+  if (d.acao === "verCodigo") {
+    const outro = await uidDoCodigo(d.codigo);
+    const s = await refPerfil(outro).get();
+    if (!s.exists) throw new HttpsError("not-found", "Não encontramos ninguém com esse código.");
+    return { amigo: cartaoAmigo(s.data()), voceMesmo: outro === uid, jaAmigo: (perfil.amigos || []).includes(outro) };
+  }
+  if (d.acao === "adicionarAmigo") {
+    const outro = await uidDoCodigo(d.codigo);
+    if (outro === uid) throw new HttpsError("invalid-argument", "Esse é o seu próprio código.");
+    await db().runTransaction(async tx => {
+      const [a, b] = await Promise.all([tx.get(refPerfil(uid)), tx.get(refPerfil(outro))]);
+      if (!b.exists) throw new HttpsError("not-found", "Não encontramos ninguém com esse código.");
+      const la = a.data().amigos || [], lb = b.data().amigos || [];
+      if (la.includes(outro)) return;
+      if (la.length >= MAX_AMIGOS) throw new HttpsError("resource-exhausted", `Você já tem ${MAX_AMIGOS} amigos.`);
+      if (lb.length >= MAX_AMIGOS) throw new HttpsError("resource-exhausted", "Essa pessoa já tem o número máximo de amigos.");
+      tx.set(refPerfil(uid), Object.assign({}, a.data(), { amigos: [...la, outro] }));
+      tx.set(refPerfil(outro), Object.assign({}, b.data(), { amigos: [...lb.filter(x => x !== uid), uid] }));
+    });
+  }
+  if (d.acao === "removerAmigo") {
+    const outro = await uidDoCodigo(d.codigo);
+    for (const [x, y] of [[uid, outro], [outro, uid]]) {
+      const s = await refPerfil(x).get();
+      if (s.exists) await refPerfil(x).set({ amigos: (s.data().amigos || []).filter(z => z !== y) }, { merge: true });
+    }
+  }
+  const eu = (await refPerfil(uid).get()).data();
+  const snaps = await Promise.all((eu.amigos || []).map(a => refPerfil(a).get()));
+  const lista = [cartaoAmigo(eu, true), ...snaps.filter(s => s.exists).map(s => cartaoAmigo(s.data()))]
+    .sort((a, b) => b.p - a.p || (a.eu ? -1 : b.eu ? 1 : 0) || a.a.localeCompare(b.a))
+    .map((m, i) => Object.assign(m, { pos: i + 1 }));
+  return { codigo: eu.codigo, amigos: lista, max: MAX_AMIGOS, fim: semanaDe().fim };
+}
 
 // ---------------------------------------------------------------- painel das instituições (professores) e do administrador
 async function instDoProfessor(c, instituicaoId) {

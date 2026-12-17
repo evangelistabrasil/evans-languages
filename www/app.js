@@ -1632,6 +1632,7 @@ function rotear(animar = true) {
   else if (r === "progresso") progresso();
   else if (r === "plano") plano();
   else if (r === "ligas" && window.EvansLigas) window.EvansLigas.tela(tela);
+  else if (r === "amigo" && a && window.EvansLigas) window.EvansLigas.convite(tela, a);
   else inicio();
 }
 let iniciado = false;
@@ -1650,12 +1651,12 @@ Conta = window.criarConta({
   atualizar: () => { if (!iniciado) return; const r = location.hash.slice(1).split("/")[0]; if (r !== "licao") rotear(false); },
   resetar: () => { const { lang, rate, sfx } = S; S = Object.assign({}, padrao, { lang, rate, sfx, dias: [hoje], pts: { cartoes: 0, dia: "", hoje: 0 } }); salvar(); },
   // ao entrar, vai para o início — menos quando veio do QR code do livro (#licao/N): abre a lição
-  aoEntrar: () => { const h = location.hash.slice(1) || "inicio"; if (h !== "inicio" && !h.startsWith("licao/")) location.hash = "inicio"; else rotear(); },
+  aoEntrar: () => { const h = location.hash.slice(1) || "inicio"; if (h !== "inicio" && !h.startsWith("licao/") && !h.startsWith("amigo/")) location.hash = "inicio"; else rotear(); },
   aoSair: () => { if (location.hash && location.hash !== "#inicio") location.hash = "inicio"; else rotear(); }
 });
 // ligas semanais (ligas.js)
 if (window.EvansLigas) window.EvansLigas.iniciar({ Conta, pontos: () => pontos(), curso: () => (window.EVANS_CURSO || "fr") + (IDI.versao === 2 ? "2" : ""),
-  lang: () => S.lang, esc, avisar, cabecalho, locale: () => LOCALE() });
+  lang: () => S.lang, esc, avisar, cabecalho, locale: () => LOCALE(), seq: () => sequencia() });
 const comecar = () => { if (iniciado) return; iniciado = true; clearTimeout(esperaCarregar); rotear(); };
 Conta.pronto.then(comecar, comecar);
 
@@ -1688,7 +1689,7 @@ if (!window.Capacitor && /Android/i.test(navigator.userAgent)) {
     const play = (window.EF_CONFIG && window.EF_CONFIG.linkPlayStore) || "https://play.google.com/store/apps/details?id=com.evangelistapsilva.evans";
     const link = () => { let c = ""; try { c = localStorage.getItem("evans-curso") || ""; } catch (e) {}
       const r = location.hash.slice(1);
-      return `intent://evanslanguages.com/?${c ? "curso=" + encodeURIComponent(c) + "&" : ""}r=${encodeURIComponent(r.startsWith("licao/") ? r : "inicio")}#Intent;scheme=https;package=com.evangelistapsilva.evans;S.browser_fallback_url=${encodeURIComponent(play)};end`; };
+      return `intent://evanslanguages.com/?${c ? "curso=" + encodeURIComponent(c) + "&" : ""}r=${encodeURIComponent(r.startsWith("licao/") || r.startsWith("amigo/") ? r : "inicio")}#Intent;scheme=https;package=com.evangelistapsilva.evans;S.browser_fallback_url=${encodeURIComponent(play)};end`; };
     const f = document.createElement("div"); f.className = "faixa-app";
     f.innerHTML = `<img src="icon-192.png" alt=""><span>${esc(tx[0])}</span><a class="bt" href="#">${esc(tx[1])}</a><button aria-label="x">✕</button>`;
     f.querySelector("a").onclick = ev => { ev.preventDefault(); location.href = link(); };
