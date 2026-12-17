@@ -163,6 +163,45 @@ const daqui = dias => new Date(Date.now() + dias * 864e5).toISOString();
   ok(store.get("direitos/u8").tipo === null, "presente cancelado tira o acesso na hora");
   await chama("painel", admin, { acao: "darPresente", email: "pai@x.com", duracao: "anual" });
   ok(store.get("direitos/u1").tipo === "vitalicio" && store.get("direitos/u1").origem === "play", "presente anual não tira o vitalício que a pessoa já comprou");
+  // 11. ligas semanais
+  const lg = require("./logica");
+  r = await chama("ligas", titular, { acao: "ver" });
+  ok(r.participa === false, "ligas: quem não entrou não participa");
+  await erro(chama("ligas", naoVerif, { acao: "entrar", apelido: "Tia" }), "permission-denied", "ligas: precisa de e-mail confirmado");
+  await erro(chama("ligas", titular, { acao: "entrar", apelido: "a@b.com" }), "invalid-argument", "ligas: apelido com @ é recusado");
+  await erro(chama("ligas", titular, { acao: "entrar", apelido: "M3rd4 total" }), "invalid-argument", "ligas: palavrão disfarçado é recusado");
+  r = await chama("ligas", titular, { acao: "entrar", apelido: "  Pai   Leão ", avatar: 3 });
+  ok(r.participa && r.apelido === "Pai Leão" && r.liga === 0 && r.membros.length === 1 && r.membros[0].eu, "ligas: entrou na liga Bronze");
+  r = await chama("ligas", titular, { acao: "pontuar", curso: "en2", total: 5000 });
+  ok(r.membros[0].p === 0, "ligas: o progresso antigo não conta (só marca o ponto de partida)");
+  r = await chama("ligas", titular, { acao: "pontuar", curso: "en2", total: 5300 });
+  ok(r.membros[0].p === 300, "ligas: ganhou 300 pontos");
+  await chama("ligas", filho, { acao: "entrar", apelido: "Filhão" });
+  await chama("ligas", filho, { acao: "pontuar", curso: "es", total: 100 });
+  r = await chama("ligas", filho, { acao: "pontuar", curso: "es", total: 600 });
+  ok(r.membros.length === 2 && r.membros[0].a === "Filhão" && r.membros[0].p === 500 && r.membros[0].eu && !r.membros[0].uid, "ligas: ranking do grupo, sem expor o uid");
+  r = await chama("ligas", filho, { acao: "pontuar", curso: "es", total: 99999 });
+  ok(r.membros[0].p === 2000 && r.limiteDia === 2000, "ligas: limite de pontos por dia");
+  r = await chama("ligas", filho, { acao: "pontuar", curso: "es", total: 50 });
+  ok(r.membros[0].p === 2000, "ligas: pontos que diminuem não tiram nada");
+  await erro(chama("ligas", filho, { acao: "pontuar", curso: "../x", total: 1 }), "invalid-argument", "ligas: curso inválido");
+  // virada da semana: filho (1º) sobe, pai fica
+  for (const u of ["u1", "u2"]) { const p = store.get("ligaPerfis/" + u); p.semana = "2000-01-03"; store.set("ligaPerfis/" + u, p); }
+  r = await chama("ligas", filho, { acao: "ver" });
+  ok(r.liga === 1 && r.resultado && r.resultado.mudou === 1 && r.resultado.posicao === 1 && r.membros.length === 1, "ligas: o 1º colocado sobe para a Prata");
+  r = await chama("ligas", titular, { acao: "ver" });
+  ok(r.liga === 0 && r.resultado.posicao === 2, "ligas: o 2º de 2 fica no Bronze");
+  // na Prata, semana sem estudar: desce
+  { const p = store.get("ligaPerfis/u2"); p.semana = "2000-01-10"; store.set("ligaPerfis/u2", p); }
+  r = await chama("ligas", filho, { acao: "ver" });
+  ok(r.liga === 0 && r.resultado.mudou === -1, "ligas: semana com 0 pontos desce de liga");
+  r = await chama("ligas", filho, { acao: "perfil", apelido: "Filho Novo", avatar: 5 });
+  ok(r.membros.find(m => m.eu).a === "Filho Novo", "ligas: trocar o apelido muda no ranking");
+  ok(lg.zonas(30, 2).sobem === 7 && lg.zonas(30, 2).descem === 5 && lg.zonas(1, 0).sobem === 1 && lg.zonas(5, 4).sobem === 0, "ligas: zonas de subida e descida");
+  r = await chama("ligas", filho, { acao: "sair" });
+  ok(r.participa === false && !store.get("ligaPerfis/u2") && [...store.entries()].every(([k, v]) => !k.startsWith("ligaGrupos/") || !v.membros.u2), "ligas: sair apaga o perfil e tira do grupo");
+  r = await chama("ligas", titular, { acao: "ver" });
+  ok(r.membros.length === 1 && r.membros[0].eu, "ligas: quem saiu some do ranking");
   console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo.");
   process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

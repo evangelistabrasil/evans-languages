@@ -153,7 +153,7 @@ if (!LGS.LINGUAS[S.lang] || S.lang === IDI.cod) {
 // um Premium libera todos os cursos (no celular a compra também é conferida no Google Play ao abrir)
 try { if (!S.premium) Object.values(window.EVANS_CURSOS || {}).forEach(c => { const o = c.chave !== CHAVE && JSON.parse(localStorage.getItem(c.chave) || "null"); if (o && o.premium && !S.premium) { S.premium = true; S.premiumTipo = o.premiumTipo || null; S.premiumAte = o.premiumAte || null; } }); } catch (e) {}
 let Conta = null;   // contas, nuvem, compra e anúncios (conta.js)
-const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} if (Conta) Conta.agendarSync(); };
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} if (Conta) Conta.agendarSync(); if (window.EvansLigas) window.EvansLigas.agendar(); };
 const hoje = new Date().toISOString().slice(0, 10);
 if (!S.dias.includes(hoje)) { S.dias.push(hoje); S.dias = S.dias.slice(-400); salvar(); }
 if (!S.pts || typeof S.pts !== "object") S.pts = { cartoes: 0, dia: "", hoje: 0 };
@@ -427,7 +427,7 @@ function inicio() {
       <div class="acoes"><button class="bt" id="btMeta" data-id="${prox.id}">${esc(t("comecarLicao"))}${ico("seta", "dir")}</button><span class="estado">${estado}</span></div>`
       : `<div class="trofeu-g">${ico("trofeu")}</div><p class="station-tr">${esc(t("fimCurso"))}</p>`}
       <div class="percurso" aria-hidden="true">${NIVEIS.map(n => { const ls = doNivel(n); return `<span style="--cor:${n.cor}"><i style="width:${ls.length ? ls.filter(feita).length / ls.length * 100 : 0}%"></i></span>`; }).join("")}</div>
-      <div class="percurso-txt"><span><b>${total}</b>/${L.length} ${esc(t("estacoes"))}</span><span>${rankIco(pts)}<b>${fmtPts(pts)}</b> ${t("pontos")}</span><span>${ico("chama", "fogo")}<b>${sequencia()}</b> ${t("seq")}</span></div>
+      <div class="percurso-txt"><span><b>${total}</b>/${L.length} ${esc(t("estacoes"))}</span><span>${rankIco(pts)}<b>${fmtPts(pts)}</b> ${t("pontos")}</span><span>${ico("chama", "fogo")}<b>${sequencia()}</b> ${t("seq")}</span>${window.EvansLigas ? window.EvansLigas.chip() : ""}</div>
     </section>`;
   const item = l => {
     const p = progDe(l), bloq = !liberada(l), atual = prox && prox.id === l.id, prem = !bloq && !temAcesso(l);
@@ -1501,7 +1501,7 @@ function progresso() {
   const vistas = L.filter(l => S.visto[l.id]).reduce((n, l) => n + l.voc.length, 0);
   const dom = Object.values(S.leit).filter(n => n >= 4).length;
   const pts = pontos(), rk = rank(pts);
-  tela.innerHTML = `${Conta ? Conta.cartaoConta() : ""}<div class="cartao rank"><div class="grande">${rankIco(pts, "xl")}</div><div><div class="contador">${t("nivelJog")}</div><b style="font-size:1.2rem">${rk.r[2]}</b>
+  tela.innerHTML = `${Conta ? Conta.cartaoConta() : ""}${window.EvansLigas ? window.EvansLigas.cartao() : ""}<div class="cartao rank"><div class="grande">${rankIco(pts, "xl")}</div><div><div class="contador">${t("nivelJog")}</div><b style="font-size:1.2rem">${rk.r[2]}</b>
       <div class="rk-linha"><span><b>${fmtPts(pts)}</b> ${t("pontos")}</span><span>${ico("chama", "fogo")}<b>${sequencia()}</b> ${t("seq")}</span></div>
       ${rk.prox ? `<div class="barra fina"><i style="width:${(pts - rk.r[0]) / (rk.prox[0] - rk.r[0]) * 100}%"></i></div><div class="tr" style="font-size:.8rem">${rankIcoN(RANKS.indexOf(rk.prox), "p")} ${rk.prox[2]}: ${fmtPts(rk.prox[0] - pts)} ${t("pontos")}</div>` : ""}</div></div>
     <details class="cartao"><summary>${ico("estrela", "on")}${t("comoPontos")}</summary><p class="dica" style="white-space:pre-line">${esc(t("regras"))}</p></details>
@@ -1517,6 +1517,7 @@ function progresso() {
       <div class="botoes" style="margin:12px 0 0"><button class="bt sec" id="testar">${ico("som")}${t("testarVoz")}</button></div></div>
     <div class="botoes"><button class="bt nao" id="zerar">${t("zerar")}</button></div>${rodape()}`;
   if (Conta) Conta.ligarCartaoConta(tela);
+  if (window.EvansLigas) window.EvansLigas.ligar(tela);
   $("#sfx").onchange = e => { S.sfx = e.target.checked; salvar(); if (S.sfx) som("certo"); };
   $("#rate").oninput = e => { S.rate = +e.target.value; $("#rv").textContent = S.rate.toFixed(1); salvar(); };
   $("#testar").onclick = () => falar(IDI.teste || "Bonjour ! Je m'appelle Raquel. J'adore le français.");
@@ -1630,6 +1631,7 @@ function rotear(animar = true) {
   else if (r === "tutora") tutora();
   else if (r === "progresso") progresso();
   else if (r === "plano") plano();
+  else if (r === "ligas" && window.EvansLigas) window.EvansLigas.tela(tela);
   else inicio();
 }
 let iniciado = false;
@@ -1651,6 +1653,9 @@ Conta = window.criarConta({
   aoEntrar: () => { const h = location.hash.slice(1) || "inicio"; if (h !== "inicio" && !h.startsWith("licao/")) location.hash = "inicio"; else rotear(); },
   aoSair: () => { if (location.hash && location.hash !== "#inicio") location.hash = "inicio"; else rotear(); }
 });
+// ligas semanais (ligas.js)
+if (window.EvansLigas) window.EvansLigas.iniciar({ Conta, pontos: () => pontos(), curso: () => (window.EVANS_CURSO || "fr") + (IDI.versao === 2 ? "2" : ""),
+  lang: () => S.lang, esc, avisar, cabecalho, locale: () => LOCALE() });
 const comecar = () => { if (iniciado) return; iniciado = true; clearTimeout(esperaCarregar); rotear(); };
 Conta.pronto.then(comecar, comecar);
 

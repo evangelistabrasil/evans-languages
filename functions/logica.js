@@ -49,4 +49,38 @@ function resumoAluno(d) {
 
 const listaEmails = v => (Array.isArray(v) ? v : String(v || "").split(/[\s,;]+/)).map(limparEmail).filter(emailOk).filter((e, i, a) => a.indexOf(e) === i);
 
-module.exports = { agora, iso, valido, limparEmail, emailOk, umAno, melhor, CURSOS, resumoAluno, listaEmails };
+// ---------------------------------------------------------------- ligas semanais
+// A semana vai de segunda 00:00 a domingo 23:59 no horário de Brasília (UTC-3).
+const LIGAS = ["Bronze", "Prata", "Ouro", "Rubi", "Diamante"];
+const BRT = 3 * 3600e3;
+const diaDe = (d = agora()) => new Date(new Date(d).getTime() - BRT).toISOString().slice(0, 10);
+function semanaDe(d = agora()) {
+  const t = new Date(new Date(d).getTime() - BRT);                     // "relógio" de Brasília
+  const dow = (t.getUTCDay() + 6) % 7;                                  // 0 = segunda
+  const seg = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() - dow));
+  return { chave: seg.toISOString().slice(0, 10), fim: new Date(seg.getTime() + 7 * 864e5 + BRT).toISOString() };
+}
+// zonas do grupo: quantos sobem e quantos descem
+function zonas(n, liga) {
+  const sobem = liga >= LIGAS.length - 1 ? 0 : n <= 3 ? 1 : Math.min(7, Math.ceil(n / 4));
+  const descem = liga <= 0 ? 0 : n >= 10 ? 5 : 0;
+  return { sobem, descem };
+}
+const PTS_SUBIR = 50;          // precisa de pelo menos 50 pontos na semana para subir
+// ordena o grupo: mais pontos primeiro; empate fica com quem chegou antes a essa pontuação
+function ordenar(membros) {
+  return Object.entries(membros || {}).map(([uid, m]) => Object.assign({ uid }, m))
+    .sort((a, b) => (b.p || 0) - (a.p || 0) || String(a.t || "").localeCompare(String(b.t || "")) || a.uid.localeCompare(b.uid));
+}
+// resultado da semana de um aluno: posição e nova liga
+function resultado(membros, liga, uid) {
+  const lista = ordenar(membros), n = lista.length, i = lista.findIndex(m => m.uid === uid);
+  if (i < 0) return { posicao: null, liga, mudou: 0 };
+  const { sobem, descem } = zonas(n, liga), p = lista[i].p || 0;
+  let nova = liga;
+  if (i < sobem && p >= PTS_SUBIR) nova = liga + 1;
+  else if (liga > 0 && (p === 0 || (descem && i >= n - descem))) nova = liga - 1;
+  return { posicao: i + 1, de: n, pontos: p, liga: nova, mudou: nova - liga };
+}
+
+module.exports = { agora, iso, valido, limparEmail, emailOk, umAno, melhor, CURSOS, resumoAluno, listaEmails, LIGAS, diaDe, semanaDe, zonas, ordenar, resultado, PTS_SUBIR };

@@ -313,6 +313,7 @@ window.criarConta = function (ctx) {
   async function excluirConta() {
     if (fb && fb.auth.currentUser) {
       const u = fb.auth.currentUser;
+      if (window.EvansLigas) await window.EvansLigas.sairAoExcluir();   // tira o apelido das ligas
       try { await fb.F.deleteDoc(fb.F.doc(fb.db, "alunos", u.uid)); } catch (e) {}
       await u.delete();
     } else if (usuario) {
@@ -826,6 +827,6 @@ window.criarConta = function (ctx) {
     logado: () => !!usuario, usuario: () => usuario,
     premium: premiumGeral, paga, acesso, porAnuncio, testador,
     telaEntrar, abrirPaywall, cartaoConta, ligarCartaoConta,
-    agendarSync, sair, tag: () => x("tag")
+    agendarSync, sair, tag: () => x("tag"), funcao: chamarFuncao
   };
 };

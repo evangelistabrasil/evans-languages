@@ -35,7 +35,7 @@ const PRODUTOS = {
 };
 
 const db = () => getFirestore();
-const { agora, iso, valido, limparEmail, emailOk, umAno, melhor, resumoAluno, listaEmails } = require("./logica");
+const { agora, iso, valido, limparEmail, emailOk, umAno, melhor, resumoAluno, listaEmails, LIGAS, diaDe, semanaDe, zonas, ordenar, resultado } = require("./logica");
 function exigirConta(req) {
   if (!req.auth) throw new HttpsError("unauthenticated", "Entre na sua conta primeiro.");
   const email = limparEmail(req.auth.token.email);
@@ -240,6 +240,147 @@ exports.usarConvenio = onCall(REGIAO, async req => {
   const convenio = { codigo, nome: cv.nome || codigo, desconto: cv.desconto || 30 };
   await db().doc(`direitos/${c.uid}`).set({ convenio }, { merge: true });
   return convenio;
+});
+
+// ---------------------------------------------------------------- ligas semanais (só para quem entra; aparece com apelido)
+// /ligaPerfis/{uid}: apelido, avatar, liga atual, grupo da semana, pontos já contados de cada curso
+// /ligaGrupos/{id}:  grupo de até 30 alunos da mesma liga na mesma semana (apelido, avatar e pontos da semana)
+// /ligaVagas/{semana}_{liga}: grupo que está recebendo alunos agora
+const MAX_GRUPO = 30;
+const LIMITE_DIA = 2000;                   // mais do que isso num dia não conta (protege contra trapaça)
+const AVATARES = 16;
+const PROIBIDOS = ["porra", "caralho", "merda", "puta", "puto", "buceta", "foda", "fdp", "viado", "bosta", "piroca", "cacete", "arrombad", "vagabund", "corno",
+  "cono", "mierda", "joder", "gilipollas", "pendejo", "verga", "cabron", "fuck", "shit", "bitch", "cunt", "dick", "nigg", "nazi", "hitler", "porn", "sexo",
+  "hure", "scheisse", "fotze", "merde", "salope", "connard", "admin", "moderador", "evans", "suporte", "oficial"];
+function apelidoValido(v, admin) {
+  const a = String(v || "").trim().replace(/\s+/g, " ");
+  if (a.length < 3 || a.length > 20) throw new HttpsError("invalid-argument", "O apelido precisa ter de 3 a 20 letras.");
+  if (!/^[\p{L}\p{N} ._-]+$/u.test(a)) throw new HttpsError("invalid-argument", "Use só letras, números, espaço, ponto, hífen ou sublinhado.");
+  const limpo = a.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s");
+  if (!admin && PROIBIDOS.some(w => limpo.includes(w))) throw new HttpsError("invalid-argument", "Escolha outro apelido.");
+  return a;
+}
+const refPerfil = uid => db().doc(`ligaPerfis/${uid}`);
+const refGrupo = id => db().doc(`ligaGrupos/${id}`);
+
+// coloca o aluno no grupo desta semana (fechando a semana anterior: sobe, desce ou fica)
+async function garantirGrupo(uid) {
+  const base = db(), sem = semanaDe();
+  const ps = await refPerfil(uid).get();
+  if (!ps.exists) return null;
+  const perfil = ps.data();
+  if (perfil.semana === sem.chave && perfil.grupo) return perfil;
+  let liga = perfil.liga || 0, res = perfil.resultado || null;
+  if (perfil.grupo) {
+    const g = await refGrupo(perfil.grupo).get();
+    const r = resultado(g.exists ? g.data().membros : {}, liga, uid);
+    res = { semana: perfil.semana, posicao: r.posicao, de: r.de || 0, pontos: r.pontos || 0, ligaAntes: liga, liga: r.liga, mudou: r.mudou };
+    liga = r.liga;
+  }
+  const refVaga = base.doc(`ligaVagas/${sem.chave}_${liga}`);
+  return base.runTransaction(async tx => {
+    const [vaga, p2] = await Promise.all([tx.get(refVaga), tx.get(refPerfil(uid))]);
+    const atual = p2.exists ? p2.data() : null;
+    if (!atual) return null;
+    if (atual.semana === sem.chave && atual.grupo) return atual;           // outra chamada já fez
+    let grupoId = vaga.exists && (vaga.data().n || 0) < MAX_GRUPO ? vaga.data().grupo : null;
+    let membros = {};
+    if (grupoId) { const g = await tx.get(refGrupo(grupoId)); membros = g.exists ? g.data().membros || {} : {}; }
+    else grupoId = `${sem.chave}_${liga}_${crypto.randomBytes(5).toString("hex")}`;
+    membros[uid] = { a: atual.apelido, v: atual.avatar || 0, p: 0, t: iso(agora()) };
+    const grupos = [...(atual.grupos || []).filter(x => x !== grupoId), grupoId].slice(-60);   // para apagar o apelido de todos ao sair
+    const novo = Object.assign({}, atual, { liga, semana: sem.chave, grupo: grupoId, grupos, resultado: res, atualizado: iso(agora()) });
+    tx.set(refGrupo(grupoId), { semana: sem.chave, liga, membros, atualizado: iso(agora()) });
+    tx.set(refVaga, { grupo: grupoId, n: Object.keys(membros).length });
+    tx.set(refPerfil(uid), novo);
+    return novo;
+  });
+}
+async function visaoLiga(uid, perfil) {
+  if (!perfil) return { participa: false };
+  const g = await refGrupo(perfil.grupo).get();
+  const lista = ordenar(g.exists ? g.data().membros : {});
+  const { sobem, descem } = zonas(lista.length, perfil.liga || 0);
+  return {
+    participa: true, apelido: perfil.apelido, avatar: perfil.avatar || 0,
+    liga: perfil.liga || 0, ligas: LIGAS, semana: perfil.semana, fim: semanaDe().fim, sobem, descem,
+    resultado: perfil.resultado || null, limiteDia: LIMITE_DIA,
+    membros: lista.map((m, i) => ({ pos: i + 1, a: m.a, v: m.v || 0, p: m.p || 0, eu: m.uid === uid }))
+  };
+}
+
+exports.ligas = onCall(REGIAO, async req => {
+  const c = exigirVerificado(req);
+  const d = req.data || {}, uid = c.uid;
+
+  if (d.acao === "entrar") {
+    const apelido = apelidoValido(d.apelido, ehAdmin(c));
+    const avatar = Math.max(0, Math.min(AVATARES - 1, parseInt(d.avatar, 10) || 0));
+    const ps = await refPerfil(uid).get();
+    if (!ps.exists) await refPerfil(uid).set({ apelido, avatar, liga: 0, totais: {}, dia: diaDe(), ptsDia: 0, criado: iso(agora()), atualizado: iso(agora()) });
+    else await refPerfil(uid).set({ apelido, avatar, atualizado: iso(agora()) }, { merge: true });
+  }
+  if (d.acao === "sair") {
+    const ps = await refPerfil(uid).get();
+    const grupos = ps.exists ? Array.from(new Set([...(ps.data().grupos || []), ps.data().grupo].filter(Boolean))) : [];
+    for (const id of grupos) {
+      await db().runTransaction(async tx => {
+        const g = await tx.get(refGrupo(id));
+        if (!g.exists) return;
+        const gd = g.data(), membros = Object.assign({}, gd.membros); delete membros[uid];
+        tx.set(refGrupo(id), Object.assign({}, gd, { membros }));
+      });
+    }
+    await refPerfil(uid).delete();
+    return { participa: false };
+  }
+
+  let perfil = await garantirGrupo(uid);
+  if (!perfil) {
+    if (d.acao === "ver" || d.acao === "pontuar") return { participa: false };
+    throw new HttpsError("failed-precondition", "Entre nas ligas primeiro.");
+  }
+
+  if (d.acao === "entrar" || d.acao === "perfil") {
+    // muda apelido/avatar também no grupo desta semana
+    const apelido = d.acao === "perfil" ? apelidoValido(d.apelido, ehAdmin(c)) : perfil.apelido;
+    const avatar = d.acao === "perfil" ? Math.max(0, Math.min(AVATARES - 1, parseInt(d.avatar, 10) || 0)) : perfil.avatar;
+    perfil = await db().runTransaction(async tx => {
+      const [p, g] = await Promise.all([tx.get(refPerfil(uid)), tx.get(refGrupo(perfil.grupo))]);
+      const gd = g.data(), membros = Object.assign({}, gd.membros);
+      membros[uid] = Object.assign({}, membros[uid], { a: apelido, v: avatar });
+      tx.set(refGrupo(perfil.grupo), Object.assign({}, gd, { membros }));
+      const novo = Object.assign({}, p.data(), { apelido, avatar, atualizado: iso(agora()) });
+      tx.set(refPerfil(uid), novo);
+      return novo;
+    });
+  }
+
+  if (d.acao === "pontuar") {
+    const curso = String(d.curso || "");
+    const total = Number(d.total);
+    if (!/^[a-z]{2}2?$/.test(curso) || !Number.isFinite(total) || total < 0 || total > 1e7) throw new HttpsError("invalid-argument", "Pontos inválidos.");
+    perfil = await db().runTransaction(async tx => {
+      const [p, g] = await Promise.all([tx.get(refPerfil(uid)), tx.get(refGrupo(perfil.grupo))]);
+      const pf = p.data(), gd = g.data();
+      const totais = Object.assign({}, pf.totais), hoje = diaDe();
+      let ptsDia = pf.dia === hoje ? pf.ptsDia || 0 : 0;
+      // a primeira vez de cada curso só marca o ponto de partida: o que conta é o que se ganha daqui para frente
+      let ganho = totais[curso] === undefined ? 0 : Math.max(0, Math.round(total - totais[curso]));
+      ganho = Math.max(0, Math.min(ganho, LIMITE_DIA - ptsDia));
+      totais[curso] = Math.round(total);
+      ptsDia += ganho;
+      const novo = Object.assign({}, pf, { totais, dia: hoje, ptsDia, atualizado: iso(agora()) });
+      tx.set(refPerfil(uid), novo);
+      if (ganho > 0) {
+        const membros = Object.assign({}, gd.membros);
+        membros[uid] = Object.assign({}, membros[uid], { p: (membros[uid].p || 0) + ganho, t: iso(agora()) });
+        tx.set(refGrupo(perfil.grupo), Object.assign({}, gd, { membros, atualizado: iso(agora()) }));
+      }
+      return novo;
+    });
+  }
+  return visaoLiga(uid, perfil);
 });
 
 // ---------------------------------------------------------------- painel das instituições (professores) e do administrador
