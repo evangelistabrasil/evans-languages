@@ -221,6 +221,8 @@ input[type=range]{width:100%;accent-color:var(--c)}
 .ritmo b{font:700 1.15rem var(--display)}
 .ritmo span{color:var(--brume);font-size:.88rem}
 .ritmo small{color:var(--brume);font-size:.78rem}
+.ritmo.pers{cursor:pointer}
+.ritmo.pers input{width:4.2em;padding:4px 6px;border-radius:8px;border:1px solid var(--trilho);background:var(--tunnel);color:var(--craie);font:700 1rem var(--display)}
 .ritmo.ativo{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--tunnel))}
 .semanas{display:flex;flex-direction:column;gap:10px;margin:14px 0}
 .semana{background:var(--tunnel);border:1px solid var(--trilho);border-radius:var(--r-m);padding:14px}
@@ -242,7 +244,7 @@ input[type=range]{width:100%;accent-color:var(--c)}
   .voc{grid-template-columns:1fr 1fr}
   .opcoes{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:repeat(3,1fr)}
-  .ritmos{grid-template-columns:repeat(4,1fr)}
+  .ritmos{grid-template-columns:repeat(3,1fr)}
   .fala .quem{width:110px}
 }
 

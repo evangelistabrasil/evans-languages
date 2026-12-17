@@ -99,7 +99,8 @@ function sequencia() {
 const fmtPts = n => n.toLocaleString(LOCALE());
 
 // ---------- plano de estudo ----------
-const RITMOS = [[2, "leve"], [3, "normal"], [5, "intenso"], [7, "maximo"]];
+const RITMOS = [[2, "leve"], [3, "normal"], [5, "intenso"], [7, "maximo"], [14, "intensivo"]];
+const RITMO_MIN = 1, RITMO_MAX = 49;   // ritmo personalizado: de 1 a 49 lições por semana (até 7 por dia)
 function dataPlanejada(id) {
   if (!S.plano) return null;
   const k = S.plano.ordem.indexOf(id);
@@ -172,7 +173,7 @@ const T = {
     sons: "Efeitos sonoros", revisao: "Revisão", modoTeste: "Modo teste: todas as lições estão liberadas.", comecarAqui: "Começar", continuarAqui: "Continuar", lentamente: "Mais devagar",
     nav_plano: "Plano", proxEstacao: "Próxima estação", comecarLicao: "Começar a lição", estacoes: "estações", licaoN: "Lição", fazerPlano: "Crie seu plano de estudo", fimCurso: "Você chegou ao fim da linha C2. Bravo !", pontos: "pontos", seq: "dias seguidos", nivelJog: "Nível",
     planoTit: "Plano de estudo", planoSub: "Escolha seu ritmo e veja quando você vai terminar o curso completo (A1 → C2).",
-    ritmo: "Ritmo", porSemana: "lições por semana", leve: "Leve", normal: "Normal", intenso: "Intenso", maximo: "Máximo",
+    ritmo: "Ritmo", porSemana: "lições por semana", leve: "Leve", normal: "Normal", intenso: "Intenso", maximo: "Diário", intensivo: "Intensivo", personalizado: "Personalizado", escolhaN: "Escolha de {min} a {max} lições por semana.",
     porDia: "min por dia (média)", inicio: "Começa em", termino: "Termina em", semanas: "semanas", criarPlano: "Criar meu plano",
     mudarPlano: "Mudar ritmo / recomeçar", hojeMeta: "Meta de hoje", proximaMeta: "Próxima lição", estudarAgora: "Estudar agora",
     emDia: "✅ Você está em dia com o plano!", adiantado: "🚀 Você está adiantado(a)", atrasado: "⏰ Você está atrasado(a)", licoesTxt: "lição(ões)",
@@ -214,7 +215,7 @@ const T = {
     sons: "Efectos de sonido", revisao: "Repaso", modoTeste: "Modo prueba: todas las lecciones están desbloqueadas.", comecarAqui: "Empezar", continuarAqui: "Continuar", lentamente: "Más despacio",
     nav_plano: "Plan", proxEstacao: "Próxima estación", comecarLicao: "Empezar la lección", estacoes: "estaciones", licaoN: "Lección", fazerPlano: "Crea tu plan de estudio", fimCurso: "Has llegado al final de la línea C2. Bravo !", pontos: "puntos", seq: "días seguidos", nivelJog: "Nivel",
     planoTit: "Plan de estudio", planoSub: "Elige tu ritmo y mira cuándo terminarás el curso completo (A1 → C2).",
-    ritmo: "Ritmo", porSemana: "lecciones por semana", leve: "Suave", normal: "Normal", intenso: "Intenso", maximo: "Máximo",
+    ritmo: "Ritmo", porSemana: "lecciones por semana", leve: "Suave", normal: "Normal", intenso: "Intenso", maximo: "Diario", intensivo: "Intensivo", personalizado: "Personalizado", escolhaN: "Elige de {min} a {max} lecciones por semana.",
     porDia: "min al día (media)", inicio: "Empieza el", termino: "Termina el", semanas: "semanas", criarPlano: "Crear mi plan",
     mudarPlano: "Cambiar ritmo / reiniciar", hojeMeta: "Meta de hoy", proximaMeta: "Próxima lección", estudarAgora: "Estudiar ahora",
     emDia: "✅ ¡Vas al día con el plan!", adiantado: "🚀 Vas adelantado(a)", atrasado: "⏰ Vas con retraso", licoesTxt: "lección(es)",
@@ -1552,22 +1553,44 @@ function plano() {
 function configPlano() {
   const faltam = L.filter(l => !feita(l)).map(l => l.id);
   let escolhido = (S.plano && S.plano.ritmo) || 3;
-  const desenhar = () => {
+  // personalizado: quando o ritmo salvo não é um dos botões prontos, ou quando o aluno escolhe o cartão "Personalizado"
+  let pers = !RITMOS.some(([n]) => n === escolhido);
+  let nPers = pers ? escolhido : 10;
+  const limita = v => Math.min(RITMO_MAX, Math.max(RITMO_MIN, Math.round(+v) || RITMO_MIN));
+  const minDia = n => Math.round(n * 45 / 7);
+  const contas = () => {   // atualiza só os números, sem redesenhar (o campo não perde o foco)
     const fim = somaDias(hoje, Math.floor(Math.max(0, faltam.length - 1) * 7 / escolhido));
-    const sem = Math.ceil(faltam.length / escolhido), min = Math.round(escolhido * 45 / 7);
+    $("#stSem").textContent = Math.ceil(faltam.length / escolhido);
+    $("#stMin").textContent = "≈ " + minDia(escolhido);
+    $("#stFim").textContent = fmtData(fim);
+    $("#persMin").textContent = "≈ " + minDia(nPers) + " " + t("porDia");
+  };
+  const desenhar = () => {
     tela.innerHTML = `<p class="dica" style="margin:0 0 12px">${t("planoSub")}</p>
-      <div class="ritmos">${RITMOS.map(([n, k]) => `<button class="ritmo ${n === escolhido ? "ativo" : ""}" data-n="${n}"><b>${t(k)}</b><span>${n} ${t("porSemana")}</span><small>≈ ${Math.round(n * 45 / 7)} ${t("porDia")}</small></button>`).join("")}</div>
+      <div class="ritmos">${RITMOS.map(([n, k]) => `<button class="ritmo ${!pers && n === escolhido ? "ativo" : ""}" data-n="${n}"><b>${t(k)}</b><span>${n} ${t("porSemana")}</span><small>≈ ${minDia(n)} ${t("porDia")}</small></button>`).join("")}
+        <div class="ritmo pers ${pers ? "ativo" : ""}" role="button" tabindex="0" id="cartPers"><b>${t("personalizado")}</b>
+          <span><input type="number" id="nPers" min="${RITMO_MIN}" max="${RITMO_MAX}" step="1" inputmode="numeric" value="${nPers}" aria-label="${esc(t("porSemana"))}"> ${t("porSemana")}</span>
+          <small id="persMin"></small></div></div>
+      <p class="dica" style="margin:-4px 0 12px">${esc(t("escolhaN").replace("{min}", RITMO_MIN).replace("{max}", RITMO_MAX))}</p>
       <div class="stats">
         <div class="stat"><b>${faltam.length}</b><span>${t("licoesTxt")}</span></div>
-        <div class="stat"><b>${sem}</b><span>${t("semanas")}</span></div>
-        <div class="stat"><b>≈ ${min}</b><span>${t("porDia")}</span></div>
-        <div class="stat"><b style="font-size:1.05rem">${fmtData(fim)}</b><span>${t("termino")}</span></div></div>
+        <div class="stat"><b id="stSem"></b><span>${t("semanas")}</span></div>
+        <div class="stat"><b id="stMin"></b><span>${t("porDia")}</span></div>
+        <div class="stat"><b style="font-size:1.05rem" id="stFim"></b><span>${t("termino")}</span></div></div>
       <p class="dica">${t("tempoLicao")}</p>
       <div class="botoes" style="margin-top:14px"><button class="bt" id="criar">${t("criarPlano")}</button>
       ${S.plano ? `<button class="bt sec" id="cancelar" aria-label="Cancelar">${ico("x")}</button>` : ""}</div>${rodape()}`;
-    tela.querySelectorAll(".ritmo").forEach(b => b.onclick = () => { escolhido = +b.dataset.n; desenhar(); });
-    $("#criar").onclick = () => { S.plano = { ritmo: escolhido, inicio: hoje, ordem: faltam }; salvar(); editandoPlano = false; plano(); };
+    tela.querySelectorAll("button.ritmo").forEach(b => b.onclick = () => { pers = false; escolhido = +b.dataset.n; desenhar(); });
+    const cart = $("#cartPers"), campo = $("#nPers");
+    const usarPers = () => { if (!pers) { pers = true; escolhido = nPers; tela.querySelectorAll(".ritmo").forEach(r => r.classList.toggle("ativo", r === cart)); contas(); } };
+    cart.onclick = usarPers;
+    cart.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target === cart) { e.preventDefault(); usarPers(); campo.focus(); } };
+    campo.onfocus = usarPers;
+    campo.oninput = () => { if (campo.value === "") return; usarPers(); nPers = limita(campo.value); escolhido = nPers; contas(); };
+    campo.onchange = () => { usarPers(); nPers = limita(campo.value); campo.value = nPers; escolhido = nPers; contas(); };
+    $("#criar").onclick = () => { if (pers) escolhido = nPers = limita(campo.value); S.plano = { ritmo: escolhido, inicio: hoje, ordem: faltam }; salvar(); editandoPlano = false; plano(); };
     const c = $("#cancelar"); if (c) c.onclick = () => { editandoPlano = false; plano(); };
+    contas();
   };
   desenhar();
 }
