@@ -122,6 +122,15 @@ const TODOS = {
     teste: "Hallo! Ich heiße Raquel. Ich liebe die deutsche Sprache.",
     niveis: ["Anfänger", "Grundstufe", "Mittelstufe", "Obere Mittelstufe", "Fortgeschritten", "Meisterschaft"],
     ranks: ["Anfänger", "Bronze", "Silber", "Gold", "Diamant", "Meister"],
+    // trilha extra de preparação para o Goethe-Zertifikat, o TestDaF, o telc e o ÖSD (lições 121 em diante), liberada depois do B1
+    extras: [{ cod: "EX", cor: "#14C3B8", nome: "Goethe · TestDaF · telc · ÖSD", rotulo: "Goethe · TestDaF · telc · ÖSD", de: 121, ate: 140, libera: "B1" }],
+    extraTextos: {
+      pt: { sub: "Curso completo de alemão, do A1 ao C2 — 120 lições com áudio, mais a preparação para o Goethe-Zertifikat, o TestDaF, o telc e o ÖSD.", nivel_EX: "Preparação para o Goethe-Zertifikat, o TestDaF, o telc e o ÖSD — formato, estratégias e prática", parabensEX: "🎯 Você concluiu a trilha Goethe · TestDaF · telc · ÖSD! Agora é escolher a prova e marcar a data. Viel Erfolg!" },
+      es: { sub: "Curso completo de alemán, del A1 al C2 — 120 lecciones con audio, más la preparación para el Goethe-Zertifikat, el TestDaF, el telc y el ÖSD.", nivel_EX: "Preparación para el Goethe-Zertifikat, el TestDaF, el telc y el ÖSD — formato, estrategias y práctica", parabensEX: "🎯 ¡Has terminado la ruta Goethe · TestDaF · telc · ÖSD! Ahora elige el examen y reserva la fecha. Viel Erfolg!" },
+      en: { sub: "A complete German course, from A1 to C2 — 120 lessons with audio, plus preparation for the Goethe-Zertifikat, TestDaF, telc and ÖSD.", nivel_EX: "Preparing for the Goethe-Zertifikat, TestDaF, telc and ÖSD — format, strategies and practice", parabensEX: "🎯 You've finished the Goethe · TestDaF · telc · ÖSD track! Now choose your exam and book a date. Viel Erfolg!" },
+      fr: { sub: "Cours complet d'allemand, du A1 au C2 — 120 leçons avec audio, plus la préparation au Goethe-Zertifikat, au TestDaF, au telc et à l'ÖSD.", nivel_EX: "Préparation au Goethe-Zertifikat, au TestDaF, au telc et à l'ÖSD — format, stratégies et entraînement", parabensEX: "🎯 Vous avez terminé le parcours Goethe · TestDaF · telc · ÖSD ! Il ne reste plus qu'à choisir l'examen et à vous inscrire. Viel Erfolg!" },
+      de: { sub: "Kompletter Deutschkurs von A1 bis C2 — 120 Lektionen mit Audio, dazu die Vorbereitung auf Goethe-Zertifikat, TestDaF, telc und ÖSD.", nivel_EX: "Vorbereitung auf Goethe-Zertifikat, TestDaF, telc und ÖSD — Format, Strategien und Übung", parabensEX: "🎯 Du hast den Kurs Goethe · TestDaF · telc · ÖSD abgeschlossen! Jetzt nur noch die Prüfung wählen und anmelden. Viel Erfolg!" }
+    },
     textos: {
       pt: {
         ola: "Hallo!", sub: "Curso completo de alemão, do A1 ao C2 — 120 lições com áudio.",
@@ -153,6 +162,15 @@ const TODOS = {
     teste: "Oi! Eu me chamo Raquel. Eu adoro a língua portuguesa.",
     niveis: ["Iniciante", "Básico", "Intermediário", "Intermediário superior", "Avançado", "Avançado superior"],
     ranks: ["Iniciante", "Bronze", "Prata", "Ouro", "Diamante", "Mestre"],
+    // trilha extra de preparação para o Celpe-Bras (lições 121 em diante), liberada depois do B1
+    extras: [{ cod: "EX", cor: "#14C3B8", nome: "Celpe-Bras", rotulo: "Celpe-Bras", de: 121, ate: 140, libera: "B1" }],
+    extraTextos: {
+      es: { sub: "Curso completo de portugués de Brasil, del A1 al C2 — 120 lecciones con audio, más la preparación para el Celpe-Bras.", nivel_EX: "Preparación para el Celpe-Bras — formato, estrategias y práctica", parabensEX: "🎯 ¡Has terminado la ruta Celpe-Bras! Ahora inscríbete en la próxima edición. Boa prova!" },
+      pt: { sub: "Curso completo de português do Brasil, do A1 ao C2 — 120 lições com áudio, mais a preparação para o Celpe-Bras.", nivel_EX: "Preparação para o Celpe-Bras — formato, estratégias e prática", parabensEX: "🎯 Você concluiu a trilha Celpe-Bras! Agora é se inscrever na próxima edição. Boa prova!" },
+      en: { sub: "A complete Brazilian Portuguese course, from A1 to C2 — 120 lessons with audio, plus preparation for the Celpe-Bras.", nivel_EX: "Preparing for the Celpe-Bras — format, strategies and practice", parabensEX: "🎯 You've finished the Celpe-Bras track! Now register for the next edition. Boa prova!" },
+      fr: { sub: "Cours complet de portugais du Brésil, du A1 au C2 — 120 leçons avec audio, plus la préparation au Celpe-Bras.", nivel_EX: "Préparation au Celpe-Bras — format, stratégies et entraînement", parabensEX: "🎯 Vous avez terminé le parcours Celpe-Bras ! Il ne reste plus qu'à vous inscrire à la prochaine session. Boa prova!" },
+      de: { sub: "Kompletter Kurs für brasilianisches Portugiesisch von A1 bis C2 — 120 Lektionen mit Audio, dazu die Vorbereitung auf das Celpe-Bras.", nivel_EX: "Vorbereitung auf das Celpe-Bras — Format, Strategien und Übung", parabensEX: "🎯 Du hast den Kurs Celpe-Bras abgeschlossen! Jetzt nur noch für den nächsten Termin anmelden. Boa prova!" }
+    },
     textos: {
       es: {
         ola: "Oi!", sub: "Curso completo de portugués de Brasil, del A1 al C2 — 120 lecciones con audio.",
