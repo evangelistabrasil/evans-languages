@@ -35,7 +35,7 @@ const PRODUTOS = {
 };
 
 const db = () => getFirestore();
-const { agora, iso, valido, limparEmail, emailOk, umAno, melhor, resumoAluno, listaEmails, LIGAS, diaDe, semanaDe, zonas, ordenar, resultado } = require("./logica");
+const { agora, iso, valido, limparEmail, emailOk, umAno, melhor, resumoAluno, listaEmails, LIGAS, diaDe, semanaDe, zonas, ordenar, resultado, conquistas } = require("./logica");
 function exigirConta(req) {
   if (!req.auth) throw new HttpsError("unauthenticated", "Entre na sua conta primeiro.");
   const email = limparEmail(req.auth.token.email);
@@ -88,6 +88,8 @@ async function recalcular(uid, email, verificado) {
   let compra = fontes.play || null;
   if (!fSnap.exists && antigo.tipo && !antigo.origem) compra = { tipo: antigo.tipo, ate: antigo.ate || null };
   if (valido(compra)) opcoes.push({ tipo: compra.tipo, ate: compra.ate || null, origem: "play" });
+  // prêmio das ligas (1º lugar da semana)
+  if (valido(fontes.premio)) opcoes.push({ tipo: "anual", ate: fontes.premio.ate, origem: "premio" });
 
   // só com e-mail confirmado: família e instituição são ligadas pelo e-mail
   if (verificado && email) {
@@ -249,6 +251,12 @@ exports.usarConvenio = onCall(REGIAO, async req => {
 const MAX_GRUPO = 30;
 const LIMITE_DIA = 2000;                   // mais do que isso num dia não conta (protege contra trapaça)
 const AVATARES = 16;
+// prêmio para o 1º lugar da semana: dias de Premium grátis conforme a liga em que ganhou
+const PREMIO_DIAS = [7, 7, 15, 15, 30];        // Bronze, Prata, Ouro, Rubi, Diamante
+const PREMIO_MIN_PTS = 300;                     // pontos mínimos na semana para ganhar
+const PREMIO_MIN_ATIVOS = 5;                    // o grupo precisa ter pelo menos 5 alunos que estudaram na semana
+const REACOES = ["👏", "🔥", "💪", "🎉"];
+const DENUNCIAS_TROCAM = 3;                    // com 3 denúncias de pessoas diferentes, o apelido é trocado na hora
 const PROIBIDOS = ["porra", "caralho", "merda", "puta", "puto", "buceta", "foda", "fdp", "viado", "bosta", "piroca", "cacete", "arrombad", "vagabund", "corno",
   "cono", "mierda", "joder", "gilipollas", "pendejo", "verga", "cabron", "fuck", "shit", "bitch", "cunt", "dick", "nigg", "nazi", "hitler", "porn", "sexo",
   "hure", "scheisse", "fotze", "merde", "salope", "connard", "admin", "moderador", "evans", "suporte", "oficial"];
@@ -264,22 +272,32 @@ const refPerfil = uid => db().doc(`ligaPerfis/${uid}`);
 const refGrupo = id => db().doc(`ligaGrupos/${id}`);
 
 // coloca o aluno no grupo desta semana (fechando a semana anterior: sobe, desce ou fica)
-async function garantirGrupo(uid) {
+async function garantirGrupo(uid, conta) {
   const base = db(), sem = semanaDe();
   const ps = await refPerfil(uid).get();
   if (!ps.exists) return null;
   const perfil = ps.data();
   if (perfil.semana === sem.chave && perfil.grupo) return perfil;
-  let liga = perfil.liga || 0, res = perfil.resultado || null;
+  let liga = perfil.liga || 0, res = perfil.resultado || null, premioDias = 0;
+  const stats = {};
   if (perfil.grupo) {
     const g = await refGrupo(perfil.grupo).get();
-    const r = resultado(g.exists ? g.data().membros : {}, liga, uid);
-    res = { semana: perfil.semana, posicao: r.posicao, de: r.de || 0, pontos: r.pontos || 0, ligaAntes: liga, liga: r.liga, mudou: r.mudou };
+    const membrosAntes = g.exists ? g.data().membros : {};
+    const r = resultado(membrosAntes, liga, uid);
+    const ativos = Object.values(membrosAntes || {}).filter(m => (m.p || 0) > 0).length;
+    if (r.posicao === 1 && (r.pontos || 0) >= PREMIO_MIN_PTS && ativos >= PREMIO_MIN_ATIVOS) premioDias = PREMIO_DIAS[liga] || 7;
+    res = { semana: perfil.semana, posicao: r.posicao, de: r.de || 0, pontos: r.pontos || 0, ligaAntes: liga, liga: r.liga, mudou: r.mudou, premioDias };
+    if (r.pontos > 0 && r.posicao === 1) stats.vitorias = (perfil.vitorias || 0) + 1;
+    if (r.pontos > 0 && r.posicao && r.posicao <= 3) stats.podios = (perfil.podios || 0) + 1;
+    if (premioDias) stats.premios = (perfil.premios || 0) + 1;
+    stats.recordeSemana = Math.max(perfil.recordeSemana || 0, r.pontos || 0);
     liga = r.liga;
   }
+  stats.maiorLiga = Math.max(perfil.maiorLiga || 0, liga);
+  const refFontes = base.doc(`fontes/${uid}`);
   const refVaga = base.doc(`ligaVagas/${sem.chave}_${liga}`);
   return base.runTransaction(async tx => {
-    const [vaga, p2] = await Promise.all([tx.get(refVaga), tx.get(refPerfil(uid))]);
+    const [vaga, p2, fontes] = await Promise.all([tx.get(refVaga), tx.get(refPerfil(uid)), tx.get(refFontes)]);
     const atual = p2.exists ? p2.data() : null;
     if (!atual) return null;
     if (atual.semana === sem.chave && atual.grupo) return atual;           // outra chamada já fez
@@ -287,15 +305,31 @@ async function garantirGrupo(uid) {
     let membros = {};
     if (grupoId) { const g = await tx.get(refGrupo(grupoId)); membros = g.exists ? g.data().membros || {} : {}; }
     else grupoId = `${sem.chave}_${liga}_${crypto.randomBytes(5).toString("hex")}`;
-    membros[uid] = { a: atual.apelido, v: atual.avatar || 0, p: 0, t: iso(agora()) };
+    const pid = atual.pid || novoPid();
+    membros[uid] = { a: atual.apelido, v: atual.avatar || 0, p: 0, t: iso(agora()), i: pid };
     const grupos = [...(atual.grupos || []).filter(x => x !== grupoId), grupoId].slice(-60);   // para apagar o apelido de todos ao sair
-    const novo = Object.assign({}, atual, { liga, semana: sem.chave, grupo: grupoId, grupos, resultado: res, ptsSemana: 0, atualizado: iso(agora()) });
+    const novo = Object.assign({}, atual, stats, { pid, liga, semana: sem.chave, grupo: grupoId, grupos, resultado: res, ptsSemana: 0, atualizado: iso(agora()) });
+    if (premioDias) {   // soma os dias ao prêmio que ainda estiver valendo
+      const ant = fontes.exists && fontes.data().premio && new Date(fontes.data().premio.ate) > agora() ? new Date(fontes.data().premio.ate) : agora();
+      tx.set(refFontes, { premio: { tipo: "anual", ate: iso(ant.getTime() + premioDias * 864e5), dias: premioDias, semana: res.semana }, atualizado: iso(agora()) }, { merge: true });
+    }
     tx.set(refGrupo(grupoId), { semana: sem.chave, liga, membros, atualizado: iso(agora()) });
     tx.set(refVaga, { grupo: grupoId, n: Object.keys(membros).length });
     tx.set(refPerfil(uid), novo);
     return novo;
+  }).then(async novo => {
+    if (premioDias && novo && conta) await recalcular(uid, conta.email, conta.verificado);
+    return novo;
   });
 }
+const novoPid = () => crypto.randomBytes(6).toString("hex");
+async function uidDoPid(pid) {
+  if (typeof pid !== "string" || !/^[0-9a-f]{12}$/.test(pid)) throw new HttpsError("invalid-argument", "Aluno inválido.");
+  const q = await db().collection("ligaPerfis").where("pid", "==", pid).get();
+  if (!q.docs.length) throw new HttpsError("not-found", "Aluno não encontrado.");
+  return q.docs[0].id;
+}
+const bloqueou = (perfil, pid) => (perfil.bloqueados || []).includes(pid);
 async function visaoLiga(uid, perfil) {
   if (!perfil) return { participa: false };
   const g = await refGrupo(perfil.grupo).get();
@@ -305,8 +339,33 @@ async function visaoLiga(uid, perfil) {
     participa: true, apelido: perfil.apelido, avatar: perfil.avatar || 0,
     liga: perfil.liga || 0, ligas: LIGAS, semana: perfil.semana, fim: semanaDe().fim, sobem, descem,
     resultado: perfil.resultado || null, limiteDia: LIMITE_DIA,
-    membros: lista.map((m, i) => ({ pos: i + 1, a: m.a, v: m.v || 0, p: m.p || 0, eu: m.uid === uid }))
+    conquistas: conquistas(perfil),
+    // quem eu bloqueei continua contando no ranking, mas sem apelido nem avatar
+    membros: lista.map((m, i) => bloqueou(perfil, m.i) ? { pos: i + 1, a: "", v: -1, p: m.p || 0, id: m.i, oculto: true }
+      : { pos: i + 1, a: m.a, v: m.v || 0, p: m.p || 0, eu: m.uid === uid, id: m.uid === uid ? undefined : m.i })
   };
+}
+
+async function sairLigas(uid) {
+  const ps = await refPerfil(uid).get();
+  const grupos = ps.exists ? Array.from(new Set([...(ps.data().grupos || []), ps.data().grupo].filter(Boolean))) : [];
+  for (const id of grupos) {
+    await db().runTransaction(async tx => {
+      const g = await tx.get(refGrupo(id));
+      if (!g.exists) return;
+      const gd = g.data(), membros = Object.assign({}, gd.membros); delete membros[uid];
+      tx.set(refGrupo(id), Object.assign({}, gd, { membros }));
+    });
+  }
+  if (ps.exists) {
+    const pd = ps.data();
+    for (const a of pd.amigos || []) {
+      const r = refPerfil(a), s2 = await r.get();
+      if (s2.exists) await r.set({ amigos: (s2.data().amigos || []).filter(x => x !== uid) }, { merge: true });
+    }
+    if (pd.codigo) await db().doc(`ligaCodigos/${pd.codigo}`).delete();
+  }
+  await refPerfil(uid).delete();
 }
 
 exports.ligas = onCall(REGIAO, async req => {
@@ -320,30 +379,9 @@ exports.ligas = onCall(REGIAO, async req => {
     if (!ps.exists) await refPerfil(uid).set({ apelido, avatar, liga: 0, totais: {}, dia: diaDe(), ptsDia: 0, criado: iso(agora()), atualizado: iso(agora()) });
     else await refPerfil(uid).set({ apelido, avatar, atualizado: iso(agora()) }, { merge: true });
   }
-  if (d.acao === "sair") {
-    const ps = await refPerfil(uid).get();
-    const grupos = ps.exists ? Array.from(new Set([...(ps.data().grupos || []), ps.data().grupo].filter(Boolean))) : [];
-    for (const id of grupos) {
-      await db().runTransaction(async tx => {
-        const g = await tx.get(refGrupo(id));
-        if (!g.exists) return;
-        const gd = g.data(), membros = Object.assign({}, gd.membros); delete membros[uid];
-        tx.set(refGrupo(id), Object.assign({}, gd, { membros }));
-      });
-    }
-    if (ps.exists) {
-      const pd = ps.data();
-      for (const a of pd.amigos || []) {
-        const r = refPerfil(a), s2 = await r.get();
-        if (s2.exists) await r.set({ amigos: (s2.data().amigos || []).filter(x => x !== uid) }, { merge: true });
-      }
-      if (pd.codigo) await db().doc(`ligaCodigos/${pd.codigo}`).delete();
-    }
-    await refPerfil(uid).delete();
-    return { participa: false };
-  }
+  if (d.acao === "sair") { await sairLigas(uid); return { participa: false }; }
 
-  let perfil = await garantirGrupo(uid);
+  let perfil = await garantirGrupo(uid, c);
   if (!perfil) {
     if (d.acao === "ver" || d.acao === "pontuar") return { participa: false };
     if (d.acao === "verCodigo") {          // convite aberto por quem ainda não está nas ligas: mostra só quem convidou
@@ -353,6 +391,7 @@ exports.ligas = onCall(REGIAO, async req => {
     }
     throw new HttpsError("failed-precondition", "Entre nas ligas primeiro.");
   }
+  if (!perfil.pid) perfil = await garantirPid(uid, perfil);
 
   if (d.acao === "entrar" || d.acao === "perfil") {
     // muda apelido/avatar também no grupo desta semana
@@ -363,7 +402,7 @@ exports.ligas = onCall(REGIAO, async req => {
       const gd = g.data(), membros = Object.assign({}, gd.membros);
       membros[uid] = Object.assign({}, membros[uid], { a: apelido, v: avatar });
       tx.set(refGrupo(perfil.grupo), Object.assign({}, gd, { membros }));
-      const novo = Object.assign({}, p.data(), { apelido, avatar, atualizado: iso(agora()) });
+      const novo = Object.assign({}, p.data(), { apelido, avatar, apelidoTrocado: d.acao === "perfil" ? false : !!p.data().apelidoTrocado, atualizado: iso(agora()) });
       tx.set(refPerfil(uid), novo);
       return novo;
     });
@@ -384,7 +423,7 @@ exports.ligas = onCall(REGIAO, async req => {
       totais[curso] = Math.round(total);
       ptsDia += ganho;
       const seq = Math.max(0, Math.min(3650, parseInt(d.seq, 10) || 0));       // dias seguidos (só para mostrar aos amigos)
-      const novo = Object.assign({}, pf, { totais, dia: hoje, ptsDia, ptsSemana: (pf.ptsSemana || 0) + ganho, seq, atualizado: iso(agora()) });
+      const novo = Object.assign({}, pf, { totais, dia: hoje, ptsDia, ptsSemana: (pf.ptsSemana || 0) + ganho, seq, maxSeq: Math.max(pf.maxSeq || 0, seq), atualizado: iso(agora()) });
       tx.set(refPerfil(uid), novo);
       if (ganho > 0) {
         const membros = Object.assign({}, gd.membros);
@@ -394,9 +433,99 @@ exports.ligas = onCall(REGIAO, async req => {
       return novo;
     });
   }
-  if (["amigos", "verCodigo", "adicionarAmigo", "removerAmigo"].includes(d.acao)) return amigos(uid, perfil, d);
-  return visaoLiga(uid, perfil);
+  if (["cutucar", "reagir", "denunciar", "bloquear", "desbloquear", "verPerfil"].includes(d.acao)) return interagir(uid, perfil, d);
+  if (["amigos", "verCodigo", "adicionarAmigo", "removerAmigo"].includes(d.acao)) return entregarRecados(uid, await amigos(uid, perfil, d));
+  return entregarRecados(uid, await visaoLiga(uid, perfil));
 });
+
+async function garantirPid(uid, perfil) {
+  const pid = novoPid();
+  await db().runTransaction(async tx => {
+    const g = perfil.grupo ? await tx.get(refGrupo(perfil.grupo)) : null;
+    if (g && g.exists && g.data().membros[uid]) {
+      const gd = g.data(), membros = Object.assign({}, gd.membros);
+      membros[uid] = Object.assign({}, membros[uid], { i: pid });
+      tx.set(refGrupo(perfil.grupo), Object.assign({}, gd, { membros }));
+    }
+    tx.set(refPerfil(uid), { pid }, { merge: true });
+  });
+  return Object.assign({}, perfil, { pid });
+}
+// recados (cutucadas e reações) chegam uma vez e são apagados
+async function entregarRecados(uid, resposta) {
+  const p = await refPerfil(uid).get();
+  const recados = p.exists ? p.data().recados || [] : [];
+  if (recados.length) { resposta.recados = recados; await refPerfil(uid).set({ recados: [] }, { merge: true }); }
+  return resposta;
+}
+// troca o apelido por "Aluno XXXX" (denúncias ou administrador)
+async function trocarApelido(alvo) {
+  await db().runTransaction(async tx => {
+    const p = await tx.get(refPerfil(alvo));
+    if (!p.exists) return;
+    const pd = p.data(), novo = "Aluno " + String(pd.pid || "").slice(0, 4).toUpperCase();
+    const g = pd.grupo ? await tx.get(refGrupo(pd.grupo)) : null;
+    if (g && g.exists && g.data().membros[alvo]) {
+      const gd = g.data(), membros = Object.assign({}, gd.membros);
+      membros[alvo] = Object.assign({}, membros[alvo], { a: novo });
+      tx.set(refGrupo(pd.grupo), Object.assign({}, gd, { membros }));
+    }
+    tx.set(refPerfil(alvo), Object.assign({}, pd, { apelido: novo, apelidoTrocado: true, atualizado: iso(agora()) }));
+  });
+}
+async function interagir(uid, perfil, d) {
+  const alvo = await uidDoPid(d.id);
+  if (alvo === uid) throw new HttpsError("invalid-argument", "Esse é você.");
+  const ap = await refPerfil(alvo).get();
+  if (!ap.exists) throw new HttpsError("not-found", "Aluno não encontrado.");
+  const a = ap.data(), hoje = diaDe();
+  const amigo = (perfil.amigos || []).includes(alvo);
+  const mesmoGrupo = await (async () => { const g = await refGrupo(perfil.grupo).get(); return g.exists && !!g.data().membros[alvo]; })();
+  if (!amigo && !mesmoGrupo) throw new HttpsError("permission-denied", "Você só pode ver amigos e alunos do seu grupo da semana.");
+
+  if (d.acao === "verPerfil") {
+    return { id: d.id, a: bloqueou(perfil, d.id) ? "" : a.apelido, v: bloqueou(perfil, d.id) ? -1 : a.avatar || 0, liga: a.liga || 0,
+      p: a.semana === semanaDe().chave ? a.ptsSemana || 0 : 0, seq: a.seq || 0, conquistas: conquistas(a),
+      amigo, bloqueado: bloqueou(perfil, d.id), estudouHoje: a.dia === hoje && (a.ptsDia || 0) > 0,
+      cutucouHoje: (perfil.enviados || {})["c" + d.id] === hoje, reagiuHoje: (perfil.enviados || {})["r" + d.id] === hoje };
+  }
+  if (d.acao === "bloquear" || d.acao === "desbloquear") {
+    const lista = (perfil.bloqueados || []).filter(x => x !== d.id);
+    if (d.acao === "bloquear") lista.push(d.id);
+    await refPerfil(uid).set({ bloqueados: lista.slice(-300), amigos: (perfil.amigos || []).filter(x => d.acao === "desbloquear" || x !== alvo) }, { merge: true });
+    if (d.acao === "bloquear" && amigo) await refPerfil(alvo).set({ amigos: (a.amigos || []).filter(x => x !== uid) }, { merge: true });
+    return { ok: true, bloqueado: d.acao === "bloquear" };
+  }
+  if (d.acao === "denunciar") {
+    const motivo = ["apelido", "outro"].includes(d.motivo) ? d.motivo : "apelido";
+    await db().doc(`ligaDenuncias/${d.id}_${uid}`).set({ alvoUid: alvo, alvoPid: d.id, alvoApelido: a.apelido, porUid: uid, porApelido: perfil.apelido,
+      motivo, em: iso(agora()), aberta: true });
+    // quem denuncia também deixa de ver o apelido
+    await refPerfil(uid).set({ bloqueados: [...(perfil.bloqueados || []).filter(x => x !== d.id), d.id].slice(-300) }, { merge: true });
+    const abertas = await db().collection("ligaDenuncias").where("alvoPid", "==", d.id).where("aberta", "==", true).get();
+    if (abertas.docs.length >= DENUNCIAS_TROCAM && !a.apelidoTrocado) await trocarApelido(alvo);
+    return { ok: true };
+  }
+  // cutucar (lembrar de estudar) e reagir: uma vez por dia para cada pessoa
+  if (d.acao === "reagir" && !REACOES.includes(d.emoji)) throw new HttpsError("invalid-argument", "Reação inválida.");
+  const chave = (d.acao === "cutucar" ? "c" : "r") + d.id;
+  if ((perfil.enviados || {})[chave] === hoje) throw new HttpsError("resource-exhausted", d.acao === "cutucar" ? "Você já lembrou essa pessoa hoje." : "Você já reagiu hoje.");
+  let recado;
+  if (d.acao === "cutucar") {
+    if (!amigo) throw new HttpsError("permission-denied", "Só dá para lembrar amigos.");
+    if (a.dia === hoje && (a.ptsDia || 0) > 0) throw new HttpsError("failed-precondition", "Essa pessoa já estudou hoje!");
+    recado = { t: "cutucar", a: perfil.apelido, v: perfil.avatar || 0, em: iso(agora()) };
+  } else {
+    if (!REACOES.includes(d.emoji)) throw new HttpsError("invalid-argument", "Reação inválida.");
+    recado = { t: "reacao", e: d.emoji, a: perfil.apelido, v: perfil.avatar || 0, em: iso(agora()) };
+  }
+  // limpa as marcas de dias anteriores para o perfil não crescer
+  const enviados = Object.fromEntries(Object.entries(perfil.enviados || {}).filter(([, dia]) => dia === hoje));
+  enviados[chave] = hoje;
+  await refPerfil(uid).set({ enviados }, { merge: true });
+  if (!bloqueou(a, perfil.pid)) await refPerfil(alvo).set({ recados: [...(a.recados || []), recado].slice(-20) }, { merge: true });
+  return { ok: true };
+}
 
 // ---------------------------------------------------------------- amigos (ranking só entre quem se adicionou)
 // Cada aluno das ligas tem um código (ex.: K7P2QXAB); quem digita o código ou abre o link vira amigo dos dois lados.
@@ -425,7 +554,7 @@ async function uidDoCodigo(v) {
   return s.data().uid;
 }
 const semanaAtual = p => p && p.semana === semanaDe().chave;
-const cartaoAmigo = (p, eu) => ({ codigo: p.codigo || "", a: p.apelido, v: p.avatar || 0, liga: p.liga || 0, p: semanaAtual(p) ? p.ptsSemana || 0 : 0, seq: p.seq || 0, eu: !!eu });
+const cartaoAmigo = (p, eu) => ({ codigo: p.codigo || "", id: eu ? undefined : p.pid, a: p.apelido, v: p.avatar || 0, liga: p.liga || 0, p: semanaAtual(p) ? p.ptsSemana || 0 : 0, seq: p.seq || 0, eu: !!eu });
 async function amigos(uid, perfil, d) {
   perfil = await garantirCodigo(uid, perfil);
   if (d.acao === "verCodigo") {
@@ -437,6 +566,8 @@ async function amigos(uid, perfil, d) {
   if (d.acao === "adicionarAmigo") {
     const outro = await uidDoCodigo(d.codigo);
     if (outro === uid) throw new HttpsError("invalid-argument", "Esse é o seu próprio código.");
+    const ob = await refPerfil(outro).get();
+    if (ob.exists && (bloqueou(ob.data(), perfil.pid) || bloqueou(perfil, ob.data().pid))) throw new HttpsError("not-found", "Não encontramos ninguém com esse código.");
     await db().runTransaction(async tx => {
       const [a, b] = await Promise.all([tx.get(refPerfil(uid)), tx.get(refPerfil(outro))]);
       if (!b.exists) throw new HttpsError("not-found", "Não encontramos ninguém com esse código.");
@@ -449,7 +580,7 @@ async function amigos(uid, perfil, d) {
     });
   }
   if (d.acao === "removerAmigo") {
-    const outro = await uidDoCodigo(d.codigo);
+    const outro = d.id ? await uidDoPid(d.id) : await uidDoCodigo(d.codigo);
     for (const [x, y] of [[uid, outro], [outro, uid]]) {
       const s = await refPerfil(x).get();
       if (s.exists) await refPerfil(x).set({ amigos: (s.data().amigos || []).filter(z => z !== y) }, { merge: true });
@@ -460,7 +591,7 @@ async function amigos(uid, perfil, d) {
   const lista = [cartaoAmigo(eu, true), ...snaps.filter(s => s.exists).map(s => cartaoAmigo(s.data()))]
     .sort((a, b) => b.p - a.p || (a.eu ? -1 : b.eu ? 1 : 0) || a.a.localeCompare(b.a))
     .map((m, i) => Object.assign(m, { pos: i + 1 }));
-  return { codigo: eu.codigo, amigos: lista, max: MAX_AMIGOS, fim: semanaDe().fim };
+  return { codigo: eu.codigo, amigos: lista, max: MAX_AMIGOS, fim: semanaDe().fim, conquistas: conquistas(eu) };
 }
 
 // ---------------------------------------------------------------- painel das instituições (professores) e do administrador
@@ -561,6 +692,32 @@ exports.painel = onCall(Object.assign({}, REGIAO, { timeoutSeconds: 120 }), asyn
       await ref.set({ ativo: false, cancelado: iso(agora()), atualizado: iso(agora()) }, { merge: true });
       await recalcularPorEmail(email);
       return { email };
+    }
+
+    // denúncias de apelidos das ligas
+    case "listarDenuncias": {
+      if (!ehAdmin(c)) throw new HttpsError("permission-denied", "Só o administrador.");
+      const q = await base.collection("ligaDenuncias").where("aberta", "==", true).get();
+      const por = {};
+      q.docs.forEach(x => { const v = x.data(); const k = v.alvoPid; por[k] = por[k] || { alvoPid: k, apelido: v.alvoApelido, total: 0, motivos: [], ultima: "" };
+        por[k].total++; if (!por[k].motivos.includes(v.motivo)) por[k].motivos.push(v.motivo); if (v.em > por[k].ultima) por[k].ultima = v.em; });
+      for (const k of Object.keys(por)) {   // apelido atual (pode já ter sido trocado)
+        const pq = await base.collection("ligaPerfis").where("pid", "==", k).get();
+        por[k].apelidoAtual = pq.docs.length ? pq.docs[0].data().apelido : null;
+      }
+      return Object.values(por).sort((a, b) => b.total - a.total || b.ultima.localeCompare(a.ultima));
+    }
+    case "resolverDenuncia": {
+      if (!ehAdmin(c)) throw new HttpsError("permission-denied", "Só o administrador.");
+      const pid = String(d.alvoPid || "");
+      if (!["renomear", "remover", "ignorar"].includes(d.resolucao)) throw new HttpsError("invalid-argument", "Escolha o que fazer.");
+      const pq = await base.collection("ligaPerfis").where("pid", "==", pid).get();
+      const alvo = pq.docs.length ? pq.docs[0].id : null;
+      if (alvo && d.resolucao === "renomear") await trocarApelido(alvo);
+      if (alvo && d.resolucao === "remover") await sairLigas(alvo);
+      const q = await base.collection("ligaDenuncias").where("alvoPid", "==", pid).where("aberta", "==", true).get();
+      for (const x of q.docs) await x.ref.set({ aberta: false, resolucao: d.resolucao, resolvida: iso(agora()), por: c.email }, { merge: true });
+      return { ok: true };
     }
 
     // ---------- professor (ou administrador) ----------

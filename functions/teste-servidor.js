@@ -234,6 +234,69 @@ const daqui = dias => new Date(Date.now() + dias * 864e5).toISOString();
   await chama("ligas", ana, { acao: "sair" });
   am = await chama("ligas", beto, { acao: "amigos" });
   ok(am.amigos.length === 1 && !store.get("ligaCodigos/" + codAna), "amigos: quem sai das ligas some da lista e o código é apagado");
+  // 13. denunciar, bloquear, cutucar, reagir, perfil, conquistas
+  const d1 = conta("u30", "d1@x.com"), d2 = conta("u31", "d2@x.com"), d3 = conta("u32", "d3@x.com"), d4 = conta("u33", "d4@x.com");
+  for (const [cc, nome] of [[d1, "Dora"], [d2, "Davi"], [d3, "Dani"], [d4, "Malcriado"]]) await chama("ligas", cc, { acao: "entrar", apelido: nome });
+  let vg = await chama("ligas", d1, { acao: "ver" });
+  const idMal = vg.membros.find(m => m.a === "Malcriado").id;
+  ok(/^[0-9a-f]{12}$/.test(idMal) && !vg.membros.find(m => m.eu).id, "ranking: cada aluno tem um id opaco (o meu não aparece)");
+  let pf = await chama("ligas", d1, { acao: "verPerfil", id: idMal });
+  ok(pf.a === "Malcriado" && !pf.amigo && Array.isArray(pf.conquistas), "perfil de aluno do mesmo grupo");
+  await erro(chama("ligas", d1, { acao: "verPerfil", id: "000000000000" }), "not-found", "perfil: id que não existe");
+  const idBeto = store.get("ligaPerfis/u21").pid;
+  { const gg = store.get("ligaGrupos/" + store.get("ligaPerfis/u30").grupo); delete gg.membros.u21; store.set("ligaGrupos/" + store.get("ligaPerfis/u30").grupo, gg); }
+  await erro(chama("ligas", d1, { acao: "verPerfil", id: idBeto }), "permission-denied", "perfil: não vê quem não é amigo nem do grupo");
+  await chama("ligas", d1, { acao: "reagir", id: idMal, emoji: "👏" });
+  await erro(chama("ligas", d1, { acao: "reagir", id: idMal, emoji: "👏" }), "resource-exhausted", "reação: uma por dia");
+  await erro(chama("ligas", d1, { acao: "reagir", id: idMal, emoji: "💩" }), "invalid-argument", "reação: só as prontas");
+  await erro(chama("ligas", d1, { acao: "cutucar", id: idMal }), "permission-denied", "cutucar: só amigos");
+  let vm = await chama("ligas", d4, { acao: "ver" });
+  ok(vm.recados && vm.recados[0].e === "👏" && vm.recados[0].a === "Dora", "reação chega para quem recebeu");
+  vm = await chama("ligas", d4, { acao: "ver" });
+  ok(!vm.recados, "reação chega só uma vez");
+  // amizade d1-d2 e cutucada
+  const cd2 = (await chama("ligas", d2, { acao: "amigos" })).codigo;
+  await chama("ligas", d1, { acao: "adicionarAmigo", codigo: cd2 });
+  const idDavi = vg.membros.find(m => m.a === "Davi").id;
+  await chama("ligas", d1, { acao: "cutucar", id: idDavi });
+  vm = await chama("ligas", d2, { acao: "amigos" });
+  ok(vm.recados && vm.recados[0].t === "cutucar" && vm.recados[0].a === "Dora", "cutucada chega para o amigo");
+  ok(vm.conquistas.includes("amigos1"), "conquista: primeiro amigo");
+  await chama("ligas", d2, { acao: "pontuar", curso: "es", total: 0, seq: 8 });
+  await chama("ligas", d2, { acao: "pontuar", curso: "es", total: 100, seq: 8 });
+  pf = await chama("ligas", d1, { acao: "verPerfil", id: idDavi });
+  ok(pf.amigo && pf.estudouHoje && pf.seq === 8 && pf.conquistas.includes("seq7") && pf.cutucouHoje, "perfil do amigo: estudou hoje, sequência e conquista");
+  { const e = store.get("ligaPerfis/u30"); e.enviados = {}; store.set("ligaPerfis/u30", e); }
+  await erro(chama("ligas", d1, { acao: "cutucar", id: idDavi }), "failed-precondition", "cutucar: não lembra quem já estudou hoje");
+  // denúncias: 3 pessoas trocam o apelido
+  await chama("ligas", d1, { acao: "denunciar", id: idMal, motivo: "apelido" });
+  vg = await chama("ligas", d1, { acao: "ver" });
+  ok(vg.membros.find(m => m.id === idMal).oculto, "quem denuncia deixa de ver o apelido");
+  await chama("ligas", d2, { acao: "denunciar", id: idMal });
+  ok(store.get("ligaPerfis/u33").apelido === "Malcriado", "2 denúncias ainda não trocam");
+  await chama("ligas", d3, { acao: "denunciar", id: idMal });
+  vg = await chama("ligas", d3, { acao: "ver" });
+  ok(/^Aluno [0-9A-F]{4}$/.test(store.get("ligaPerfis/u33").apelido), "3 denúncias trocam o apelido na hora");
+  let den = await chama("painel", admin, { acao: "listarDenuncias" });
+  ok(den.length === 1 && den[0].total === 3 && den[0].apelido === "Malcriado" && /^Aluno/.test(den[0].apelidoAtual), "painel: lista de denúncias");
+  await erro(chama("painel", prof, { acao: "listarDenuncias" }), "permission-denied", "painel: professor não vê denúncias");
+  await chama("painel", admin, { acao: "resolverDenuncia", alvoPid: idMal, resolucao: "remover" });
+  ok(!store.get("ligaPerfis/u33") && (await chama("painel", admin, { acao: "listarDenuncias" })).length === 0, "painel: tirar das ligas resolve a denúncia");
+  // bloquear desfaz a amizade e impede adicionar de novo
+  await chama("ligas", d2, { acao: "bloquear", id: vg.membros.find(m => m.a === "Dora").id });
+  ok(!(store.get("ligaPerfis/u30").amigos || []).includes("u31") && !(store.get("ligaPerfis/u31").amigos || []).includes("u30"), "bloquear desfaz a amizade");
+  await erro(chama("ligas", d1, { acao: "adicionarAmigo", codigo: cd2 }), "not-found", "bloqueado não consegue adicionar de novo");
+  // prêmio: 1º lugar com grupo de 5 ativos e 300+ pontos
+  const gid = store.get("ligaPerfis/u30").grupo, g = store.get("ligaGrupos/" + gid);
+  const extra = ["x1", "x2", "x3"]; extra.forEach((u, k) => { g.membros[u] = { a: "Extra" + k, v: 0, p: 50 + k, t: new Date().toISOString(), i: "abcdef00000" + k }; });
+  g.membros.u30.p = 900; g.membros.u31.p = 400; g.membros.u32.p = 100; store.set("ligaGrupos/" + gid, g);
+  for (const u of ["u30", "u31"]) { const p = store.get("ligaPerfis/" + u); p.semana = "2000-01-03"; store.set("ligaPerfis/" + u, p); }
+  vg = await chama("ligas", d1, { acao: "ver" });
+  ok(vg.resultado.posicao === 1 && vg.resultado.premioDias === 7 && vg.conquistas.includes("vitoria") && vg.conquistas.includes("premio"), "prêmio: 1º lugar ganha 7 dias de Premium");
+  r = await chama("meuAcesso", d1, {});
+  ok(r.tipo === "anual" && r.origem === "premio" && Math.round((new Date(r.ate) - Date.now()) / 864e5) === 7, "prêmio: Premium liberado por 7 dias");
+  vg = await chama("ligas", d2, { acao: "ver" });
+  ok(!vg.resultado.premioDias && store.get("ligaPerfis/u31").podios === 1, "prêmio: 2º lugar não ganha (mas conta pódio)");
   console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo.");
   process.exit(falhas ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

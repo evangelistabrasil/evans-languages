@@ -83,4 +83,14 @@ function resultado(membros, liga, uid) {
   return { posicao: i + 1, de: n, pontos: p, liga: nova, mudou: nova - liga };
 }
 
-module.exports = { agora, iso, valido, limparEmail, emailOk, umAno, melhor, CURSOS, resumoAluno, listaEmails, LIGAS, diaDe, semanaDe, zonas, ordenar, resultado, PTS_SUBIR };
+// conquistas (medalhas) a partir das estatísticas do perfil das ligas
+const CONQUISTAS = [
+  ["seq7", p => (p.maxSeq || 0) >= 7], ["seq30", p => (p.maxSeq || 0) >= 30], ["seq100", p => (p.maxSeq || 0) >= 100],
+  ["liga1", p => (p.maiorLiga || 0) >= 1], ["liga2", p => (p.maiorLiga || 0) >= 2], ["liga3", p => (p.maiorLiga || 0) >= 3], ["liga4", p => (p.maiorLiga || 0) >= 4],
+  ["podio", p => (p.podios || 0) >= 1], ["vitoria", p => (p.vitorias || 0) >= 1], ["vitoria5", p => (p.vitorias || 0) >= 5],
+  ["semana1000", p => (p.recordeSemana || 0) >= 1000], ["semana5000", p => (p.recordeSemana || 0) >= 5000],
+  ["amigos1", p => (p.amigos || []).length >= 1], ["amigos5", p => (p.amigos || []).length >= 5], ["premio", p => (p.premios || 0) >= 1]
+];
+const conquistas = p => CONQUISTAS.filter(([, f]) => f(p || {})).map(([id]) => id);
+
+module.exports = { agora, iso, valido, limparEmail, emailOk, umAno, melhor, CURSOS, resumoAluno, listaEmails, LIGAS, diaDe, semanaDe, zonas, ordenar, resultado, PTS_SUBIR, conquistas };

@@ -5,6 +5,10 @@
 (function () {
   const AVATARES = ["🦊", "🐼", "🐯", "🦁", "🐸", "🐵", "🐧", "🦉", "🐢", "🐬", "🦄", "🐝", "🐙", "🦋", "🐨", "🐺"];
   const CORES = ["#CD7F32", "#B8C4D6", "#FFC23D", "#FF5A8C", "#7FE3FF"];
+  const PREMIO_DIAS = [7, 7, 15, 15, 30];
+  const REACOES = ["👏", "🔥", "💪", "🎉"];
+  const ICONES_CQ = { seq7: "🔥", seq30: "☄️", seq100: "🌋", liga1: "🥈", liga2: "🥇", liga3: "🔴", liga4: "💎", podio: "🏅", vitoria: "🏆", vitoria5: "👑",
+    semana1000: "⚡", semana5000: "🚀", amigos1: "🤝", amigos5: "👥", premio: "🎁" };
   const TX = {
     pt: {
       tit: "Ligas semanais", desc: "Dispute com até 30 alunos do mundo inteiro. Quem faz mais pontos na semana sobe de liga!",
@@ -28,6 +32,17 @@
       addPerg: "Adicionar {nome} como amigo?", addOk: "{nome} agora é seu amigo!", jaAmigo: "{nome} já é seu amigo.", proprio: "Esse é o seu próprio código.",
       remover: "Remover", removerOk: "Toque de novo para remover", semAmigos: "Você ainda não tem amigos aqui. Mande o seu código ou o link do convite!",
       seqDias: "{n} dias seguidos", conviteEntrar: "{nome} convidou você para estudar juntos! Entre nas ligas para virar amigo.", cancelar: "Agora não",
+      bloqueado: "Aluno bloqueado", medalhas: "Minhas medalhas", semMedalhas: "Estude, suba de liga e faça amigos para ganhar medalhas!", novaMedalha: "🏅 Nova medalha: {nome}!",
+      reagir: "Reagir", lembrar: "👋 Lembrar de estudar", lembrou: "Lembrete enviado!", jaEstudou: "Já estudou hoje ✔", reagiu: "Reação enviada!",
+      bloquear: "🚫 Bloquear", desbloquear: "Desbloquear", bloqueouOk: "Pronto: você não vai mais ver esse apelido.", denunciar: "⚠️ Denunciar apelido",
+      denunciarOk: "Toque de novo para denunciar este apelido", denunciou: "Denúncia enviada. Obrigado por ajudar a manter as ligas seguras!", fechar: "Fechar",
+      recCutucar: "👋 {nome} lembrou você de estudar hoje!", recReacao: "{e} {nome} reagiu ao seu progresso!",
+      premio: "🎁 E ganhou {d} dias de Premium grátis! Todo o curso liberado.", premioInfo: "🎁 1º lugar ganha {d} dias de Premium grátis",
+      regraPremio: "\n• O 1º lugar da semana (com pelo menos 300 pontos, num grupo com 5 ou mais alunos estudando) ganha Premium grátis: 7 dias nas ligas Bronze e Prata, 15 dias no Ouro e no Rubi, 30 dias no Diamante.",
+      ligaN: "Liga", semanaPts: "pontos na semana", seqN: "dias seguidos", apelidoTrocado: "O seu apelido foi trocado porque recebeu denúncias. Escolha um novo em \"Mudar apelido ou avatar\".",
+      cq: { seq7: "7 dias seguidos", seq30: "30 dias seguidos", seq100: "100 dias seguidos", liga1: "Chegou à Prata", liga2: "Chegou ao Ouro", liga3: "Chegou ao Rubi", liga4: "Chegou ao Diamante",
+        podio: "Pódio da liga", vitoria: "1º lugar da liga", vitoria5: "5 vezes campeão", semana1000: "1.000 pontos numa semana", semana5000: "5.000 pontos numa semana",
+        amigos1: "Primeiro amigo", amigos5: "5 amigos", premio: "Ganhou Premium" },
       nomes: ["Bronze", "Prata", "Ouro", "Rubi", "Diamante"]
     },
     es: {
@@ -52,6 +67,17 @@
       addPerg: "¿Agregar a {nome} como amigo?", addOk: "¡{nome} ahora es tu amigo!", jaAmigo: "{nome} ya es tu amigo.", proprio: "Ese es tu propio código.",
       remover: "Quitar", removerOk: "Toca de nuevo para quitar", semAmigos: "Aún no tienes amigos aquí. ¡Envía tu código o el enlace de invitación!",
       seqDias: "{n} días seguidos", conviteEntrar: "¡{nome} te invitó a estudiar juntos! Entra en las ligas para ser su amigo.", cancelar: "Ahora no",
+      bloqueado: "Alumno bloqueado", medalhas: "Mis medallas", semMedalhas: "¡Estudia, sube de liga y haz amigos para ganar medallas!", novaMedalha: "🏅 Nueva medalla: {nome}!",
+      reagir: "Reaccionar", lembrar: "👋 Recordarle estudiar", lembrou: "¡Recordatorio enviado!", jaEstudou: "Ya estudió hoy ✔", reagiu: "¡Reacción enviada!",
+      bloquear: "🚫 Bloquear", desbloquear: "Desbloquear", bloqueouOk: "Listo: ya no verás este apodo.", denunciar: "⚠️ Denunciar apodo",
+      denunciarOk: "Toca de nuevo para denunciar este apodo", denunciou: "Denuncia enviada. ¡Gracias por ayudar a mantener las ligas seguras!", fechar: "Cerrar",
+      recCutucar: "👋 ¡{nome} te recordó estudiar hoy!", recReacao: "{e} ¡{nome} reaccionó a tu progreso!",
+      premio: "🎁 ¡Y ganaste {d} días de Premium gratis! Todo el curso desbloqueado.", premioInfo: "🎁 El 1.º puesto gana {d} días de Premium gratis",
+      regraPremio: "\n• El 1.º de la semana (con al menos 300 puntos, en un grupo con 5 o más alumnos estudiando) gana Premium gratis: 7 días en Bronce y Plata, 15 días en Oro y Rubí, 30 días en Diamante.",
+      ligaN: "Liga", semanaPts: "puntos en la semana", seqN: "días seguidos", apelidoTrocado: "Tu apodo fue cambiado porque recibió denuncias. Elige uno nuevo en \"Cambiar apodo o avatar\".",
+      cq: { seq7: "7 días seguidos", seq30: "30 días seguidos", seq100: "100 días seguidos", liga1: "Llegó a Plata", liga2: "Llegó a Oro", liga3: "Llegó a Rubí", liga4: "Llegó a Diamante",
+        podio: "Podio de la liga", vitoria: "1.º de la liga", vitoria5: "5 veces campeón", semana1000: "1.000 puntos en una semana", semana5000: "5.000 puntos en una semana",
+        amigos1: "Primer amigo", amigos5: "5 amigos", premio: "Ganó Premium" },
       nomes: ["Bronce", "Plata", "Oro", "Rubí", "Diamante"]
     },
     en: {
@@ -76,6 +102,17 @@
       addPerg: "Add {nome} as a friend?", addOk: "{nome} is now your friend!", jaAmigo: "{nome} is already your friend.", proprio: "That's your own code.",
       remover: "Remove", removerOk: "Tap again to remove", semAmigos: "You don't have friends here yet. Send your code or the invite link!",
       seqDias: "{n}-day streak", conviteEntrar: "{nome} invited you to study together! Join the leagues to become friends.", cancelar: "Not now",
+      bloqueado: "Blocked learner", medalhas: "My medals", semMedalhas: "Study, move up leagues and make friends to earn medals!", novaMedalha: "🏅 New medal: {nome}!",
+      reagir: "React", lembrar: "👋 Remind to study", lembrou: "Reminder sent!", jaEstudou: "Studied today ✔", reagiu: "Reaction sent!",
+      bloquear: "🚫 Block", desbloquear: "Unblock", bloqueouOk: "Done: you won't see this nickname anymore.", denunciar: "⚠️ Report nickname",
+      denunciarOk: "Tap again to report this nickname", denunciou: "Report sent. Thanks for helping keep the leagues safe!", fechar: "Close",
+      recCutucar: "👋 {nome} reminded you to study today!", recReacao: "{e} {nome} reacted to your progress!",
+      premio: "🎁 And you won {d} days of free Premium! The whole course is unlocked.", premioInfo: "🎁 #1 wins {d} days of free Premium",
+      regraPremio: "\n• The #1 of the week (with at least 300 points, in a group with 5 or more learners studying) wins free Premium: 7 days in Bronze and Silver, 15 days in Gold and Ruby, 30 days in Diamond.",
+      ligaN: "League", semanaPts: "points this week", seqN: "day streak", apelidoTrocado: "Your nickname was changed because it was reported. Choose a new one in \"Change nickname or avatar\".",
+      cq: { seq7: "7-day streak", seq30: "30-day streak", seq100: "100-day streak", liga1: "Reached Silver", liga2: "Reached Gold", liga3: "Reached Ruby", liga4: "Reached Diamond",
+        podio: "League podium", vitoria: "League #1", vitoria5: "5-time champion", semana1000: "1,000 points in a week", semana5000: "5,000 points in a week",
+        amigos1: "First friend", amigos5: "5 friends", premio: "Won Premium" },
       nomes: ["Bronze", "Silver", "Gold", "Ruby", "Diamond"]
     },
     fr: {
@@ -100,6 +137,17 @@
       addPerg: "Ajouter {nome} en ami ?", addOk: "{nome} est maintenant votre ami !", jaAmigo: "{nome} est déjà votre ami.", proprio: "C'est votre propre code.",
       remover: "Retirer", removerOk: "Touchez encore pour retirer", semAmigos: "Vous n'avez pas encore d'amis ici. Envoyez votre code ou le lien d'invitation !",
       seqDias: "{n} jours d'affilée", conviteEntrar: "{nome} vous invite à étudier ensemble ! Rejoignez les ligues pour devenir amis.", cancelar: "Pas maintenant",
+      bloqueado: "Élève bloqué", medalhas: "Mes médailles", semMedalhas: "Étudiez, montez de ligue et faites-vous des amis pour gagner des médailles !", novaMedalha: "🏅 Nouvelle médaille : {nome} !",
+      reagir: "Réagir", lembrar: "👋 Rappeler d'étudier", lembrou: "Rappel envoyé !", jaEstudou: "A étudié aujourd'hui ✔", reagiu: "Réaction envoyée !",
+      bloquear: "🚫 Bloquer", desbloquear: "Débloquer", bloqueouOk: "C'est fait : vous ne verrez plus ce pseudo.", denunciar: "⚠️ Signaler le pseudo",
+      denunciarOk: "Touchez encore pour signaler ce pseudo", denunciou: "Signalement envoyé. Merci d'aider à garder les ligues sûres !", fechar: "Fermer",
+      recCutucar: "👋 {nome} vous rappelle d'étudier aujourd'hui !", recReacao: "{e} {nome} a réagi à vos progrès !",
+      premio: "🎁 Et vous gagnez {d} jours de Premium gratuit ! Tout le cours est débloqué.", premioInfo: "🎁 La 1re place gagne {d} jours de Premium gratuit",
+      regraPremio: "\n• Le 1er de la semaine (avec au moins 300 points, dans un groupe d'au moins 5 élèves actifs) gagne du Premium gratuit : 7 jours en Bronze et Argent, 15 jours en Or et Rubis, 30 jours en Diamant.",
+      ligaN: "Ligue", semanaPts: "points cette semaine", seqN: "jours d'affilée", apelidoTrocado: "Votre pseudo a été changé suite à des signalements. Choisissez-en un nouveau dans « Changer de pseudo ou d'avatar ».",
+      cq: { seq7: "7 jours d'affilée", seq30: "30 jours d'affilée", seq100: "100 jours d'affilée", liga1: "Arrivé en Argent", liga2: "Arrivé en Or", liga3: "Arrivé en Rubis", liga4: "Arrivé en Diamant",
+        podio: "Podium de la ligue", vitoria: "1er de la ligue", vitoria5: "5 fois champion", semana1000: "1 000 points en une semaine", semana5000: "5 000 points en une semaine",
+        amigos1: "Premier ami", amigos5: "5 amis", premio: "A gagné du Premium" },
       nomes: ["Bronze", "Argent", "Or", "Rubis", "Diamant"]
     },
     de: {
@@ -124,10 +172,21 @@
       addPerg: "{nome} als Freund hinzufügen?", addOk: "{nome} ist jetzt dein Freund!", jaAmigo: "{nome} ist schon dein Freund.", proprio: "Das ist dein eigener Code.",
       remover: "Entfernen", removerOk: "Zum Entfernen noch einmal tippen", semAmigos: "Du hast hier noch keine Freunde. Schick deinen Code oder den Einladungslink!",
       seqDias: "{n} Tage in Folge", conviteEntrar: "{nome} hat dich zum gemeinsamen Lernen eingeladen! Tritt den Ligen bei, um Freunde zu werden.", cancelar: "Jetzt nicht",
+      bloqueado: "Blockierte Person", medalhas: "Meine Medaillen", semMedalhas: "Lerne, steig auf und finde Freunde, um Medaillen zu sammeln!", novaMedalha: "🏅 Neue Medaille: {nome}!",
+      reagir: "Reagieren", lembrar: "👋 Ans Lernen erinnern", lembrou: "Erinnerung gesendet!", jaEstudou: "Hat heute gelernt ✔", reagiu: "Reaktion gesendet!",
+      bloquear: "🚫 Blockieren", desbloquear: "Entsperren", bloqueouOk: "Erledigt: Du siehst diesen Spitznamen nicht mehr.", denunciar: "⚠️ Spitznamen melden",
+      denunciarOk: "Zum Melden noch einmal tippen", denunciou: "Meldung gesendet. Danke, dass du die Ligen sicher hältst!", fechar: "Schließen",
+      recCutucar: "👋 {nome} erinnert dich ans Lernen!", recReacao: "{e} {nome} hat auf deinen Fortschritt reagiert!",
+      premio: "🎁 Und du hast {d} Tage Premium gratis gewonnen! Der ganze Kurs ist freigeschaltet.", premioInfo: "🎁 Platz 1 gewinnt {d} Tage Premium gratis",
+      regraPremio: "\n• Platz 1 der Woche (mit mindestens 300 Punkten, in einer Gruppe mit 5 oder mehr aktiven Lernenden) gewinnt Premium gratis: 7 Tage in Bronze und Silber, 15 Tage in Gold und Rubin, 30 Tage in Diamant.",
+      ligaN: "Liga", semanaPts: "Punkte diese Woche", seqN: "Tage in Folge", apelidoTrocado: "Dein Spitzname wurde nach Meldungen geändert. Wähle unter „Spitzname oder Avatar ändern“ einen neuen.",
+      cq: { seq7: "7 Tage in Folge", seq30: "30 Tage in Folge", seq100: "100 Tage in Folge", liga1: "Silber erreicht", liga2: "Gold erreicht", liga3: "Rubin erreicht", liga4: "Diamant erreicht",
+        podio: "Liga-Podium", vitoria: "Platz 1 der Liga", vitoria5: "5-facher Champion", semana1000: "1.000 Punkte in einer Woche", semana5000: "5.000 Punkte in einer Woche",
+        amigos1: "Erster Freund", amigos5: "5 Freunde", premio: "Premium gewonnen" },
       nomes: ["Bronze", "Silber", "Gold", "Rubin", "Diamant"]
     }
   };
-  const LCACHE = "evans-ligas", LVISTO = "evans-ligas-resultado-visto";
+  const LCACHE = "evans-ligas", LVISTO = "evans-ligas-resultado-visto", LCQ = "evans-ligas-medalhas";
   let c = null, timer = null, ocupado = false;
   const x = k => { const l = c.lang(); return (TX[l] || TX.en)[k] !== undefined ? (TX[l] || TX.en)[k] : TX.pt[k]; };
   const troca = (s, o) => Object.entries(o).reduce((r, [k, v]) => r.split("{" + k + "}").join(v), s);
@@ -142,8 +201,20 @@
   async function chamar(acao, dados) {
     const v = await c.Conta.funcao("ligas", Object.assign({ acao }, dados || {}));
     avisarMudancas(ler(), v);
+    novidades(v);
     gravar(v);
     return v;
+  }
+  // recados (cutucadas, reações) e medalhas novas
+  function novidades(v) {
+    if (!v) return;
+    const msgs = (v.recados || []).map(r => r.t === "cutucar" ? troca(x("recCutucar"), { nome: r.a }) : troca(x("recReacao"), { nome: r.a, e: r.e }));
+    if (v.conquistas) {
+      let antes = null; try { antes = JSON.parse(localStorage.getItem(LCQ) || "null"); } catch (e) {}
+      if (antes) v.conquistas.filter(k => !antes.includes(k)).forEach(k => msgs.push(troca(x("novaMedalha"), { nome: (x("cq") || {})[k] || k })));
+      try { localStorage.setItem(LCQ, JSON.stringify(v.conquistas)); } catch (e) {}
+    }
+    if (msgs.length) c.avisar(msgs.slice(0, 3).join("  ·  "));
   }
   // "fulano passou você" / "você passou fulano", comparando com a última vez
   function avisarMudancas(antes, depois) {
@@ -221,7 +292,7 @@
     const res = v.resultado;
     if (res && res.posicao && localStorage.getItem(LVISTO) !== res.semana) {
       const k = res.mudou > 0 ? "subiu" : res.mudou < 0 ? "desceu" : "ficou";
-      banner = `<div class="cartao liga-banner ${k}">${esc(troca(x(k), { nome: nomeLiga(res.liga), n: res.posicao, p: fmt(res.pontos) }))}</div>`;
+      banner = `<div class="cartao liga-banner ${k}">${esc(troca(x(k), { nome: nomeLiga(res.liga), n: res.posicao, p: fmt(res.pontos) }))}${res.premioDias ? `<div class="liga-premio">${esc(troca(x("premio"), { d: res.premioDias }))}</div>` : ""}</div>`;
       try { localStorage.setItem(LVISTO, res.semana); } catch (e) {}
     }
     const n = v.membros.length;
@@ -229,26 +300,73 @@
       const zona = i < v.sobem ? "sobe" : v.descem && i >= n - v.descem ? "desce" : "";
       const corte = v.sobem && i === v.sobem && i < n ? `<li class="liga-corte sobe">⬆ ${x("sobe")}</li>` : "";
       const corte2 = v.descem && i === n - v.descem && i > 0 ? `<li class="liga-corte desce">⬇ ${x("desce")}</li>` : "";
-      return `${corte}${corte2}<li class="${zona} ${o.eu ? "eu" : ""}"><span class="liga-pos">${o.pos}</span><span class="liga-av">${AVATARES[o.v] || "🙂"}</span>
-        <span class="liga-nome">${esc(o.a)}${o.eu ? ` <small>(${x("voce")})</small>` : ""}</span><b>${fmt(o.p)}</b></li>`;
+      return `${corte}${corte2}<li class="${zona} ${o.eu ? "eu" : ""} ${o.id ? "clica" : ""}" ${o.id ? `data-perfil="${esc(o.id)}" tabindex="0" role="button"` : ""}><span class="liga-pos">${o.pos}</span><span class="liga-av">${o.oculto ? "🚫" : AVATARES[o.v] || "🙂"}</span>
+        <span class="liga-nome">${o.oculto ? `<i>${x("bloqueado")}</i>` : esc(o.a)}${o.eu ? ` <small>(${x("voce")})</small>` : ""}</span><b>${fmt(o.p)}</b></li>`;
     }).join("");
     el.innerHTML = `${abas("liga")}${banner}<div class="cartao liga-topo" style="--lc:${CORES[v.liga]}"><span class="liga-escudo xl">🛡️</span>
         <div><b class="liga-tit">${esc(troca(x("liga"), { nome: nomeLiga(v.liga) }))}</b><div class="tr">${esc(tempoRestante(v.fim))}</div>
-        <div class="tr"><b>${esc(troca(x("lugar"), { n: m.pos }))}</b> · ${fmt(m.p)} ${x("pts")}</div></div></div>
+        <div class="tr"><b>${esc(troca(x("lugar"), { n: m.pos }))}</b> · ${fmt(m.p)} ${x("pts")}</div><div class="tr liga-premio-info">${esc(troca(x("premioInfo"), { d: PREMIO_DIAS[v.liga] || 7 }))}</div></div></div>
+      ${/^Aluno [0-9A-F]{4}$/.test(v.apelido || "") ? `<div class="cartao liga-banner desceu">${esc(x("apelidoTrocado"))}</div>` : ""}
       <ol class="liga-lista">${linhas}</ol>
       ${n === 1 ? `<p class="dica" style="text-align:center">${esc(x("sozinho"))}</p>` : ""}
       <div class="botoes"><button class="bt sec" id="ligaAtu" type="button">${x("atualizar")}</button></div>
       ${regras(v.limiteDia)}
+      ${medalhas(v.conquistas)}
       <details class="cartao"><summary>${x("mudar")}</summary>${formulario(v)}</details>
       <div class="botoes"><button class="bt nao" id="ligaSair" type="button">${x("sair")}</button></div>`;
     el.querySelector("#ligaAtu").onclick = async e => { e.target.disabled = true; try { await pontuarAgora(); desenhar(el, await chamar("ver")); } catch (er) { c.avisar(x("erro")); e.target.disabled = false; } };
     ligarFormulario(el, v, r => desenhar(el, r));
+    ligarPerfis(el, () => tela(el));
     el.querySelector("#ligaSair").onclick = async e => {
       if (e.target.dataset.ok !== "1") { e.target.dataset.ok = "1"; e.target.textContent = x("sairOk"); return; }
       try { await chamar("sair"); try { localStorage.removeItem(LAMIGOS); } catch (e2) {} desenhar(el, null); } catch (er) { c.avisar(x("erro")); }
     };
   }
-  const regras = lim => `<details class="cartao"><summary>${x("como")}</summary><p class="dica" style="white-space:pre-line">${esc(troca(x("regras"), { lim: fmt(lim || 2000) }))}</p></details>`;
+  const regras = lim => `<details class="cartao"><summary>${x("como")}</summary><p class="dica" style="white-space:pre-line">${esc(troca(x("regras"), { lim: fmt(lim || 2000) }) + x("regraPremio"))}</p></details>`;
+  const listaMedalhas = l => `<div class="liga-medalhas">${l.map(k => `<span class="liga-medalha"><b>${ICONES_CQ[k] || "🏅"}</b>${esc((x("cq") || {})[k] || k)}</span>`).join("")}</div>`;
+  const medalhas = l => `<div class="cartao"><h3>🏅 ${x("medalhas")}</h3>${l && l.length ? listaMedalhas(l) : `<p class="dica">${esc(x("semMedalhas"))}</p>`}</div>`;
+
+  // ---------- perfil de um aluno (do grupo ou amigo): medalhas, reações, lembrar, bloquear, denunciar ----------
+  function ligarPerfis(el, depois) {
+    el.querySelectorAll("[data-perfil]").forEach(li => {
+      const abrir = () => abrirPerfil(li.dataset.perfil, depois);
+      li.onclick = e => { if (e.target.closest("button")) return; abrir(); };
+      li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } };
+    });
+  }
+  async function abrirPerfil(id, depois) {
+    const m = document.createElement("div"); m.className = "liga-modal"; m.setAttribute("role", "dialog");
+    m.innerHTML = `<div class="cartao liga-modal-caixa"><p class="dica">${esc(x("carregando"))}</p></div>`;
+    document.body.appendChild(m);
+    const fechar = () => { m.remove(); document.removeEventListener("keydown", esc1); };
+    const esc1 = e => { if (e.key === "Escape") fechar(); };
+    document.addEventListener("keydown", esc1);
+    m.onclick = e => { if (e.target === m) fechar(); };
+    let p;
+    try { p = await c.Conta.funcao("ligas", { acao: "verPerfil", id }); }
+    catch (er) { m.querySelector(".liga-modal-caixa").innerHTML = `<p class="erro">${esc((er && er.message) || x("erro"))}</p><div class="botoes"><button class="bt sec" type="button" id="pmF">${x("fechar")}</button></div>`; m.querySelector("#pmF").onclick = fechar; return; }
+    const cx = m.querySelector(".liga-modal-caixa");
+    cx.style.setProperty("--lc", CORES[p.liga]);
+    cx.innerHTML = `<div class="liga-pm-topo"><span class="liga-pm-av">${p.bloqueado ? "🚫" : AVATARES[p.v] || "🙂"}</span>
+        <div><b class="liga-tit">${p.bloqueado ? x("bloqueado") : esc(p.a)}</b><div class="tr">${esc(troca(x("liga"), { nome: nomeLiga(p.liga) }))}</div></div></div>
+      <div class="liga-pm-num"><span><b>${fmt(p.p)}</b>${x("semanaPts")}</span><span><b>🔥 ${p.seq}</b>${x("seqN")}</span></div>
+      ${p.conquistas.length ? listaMedalhas(p.conquistas) : ""}
+      ${p.bloqueado ? "" : `<div class="liga-reacoes">${REACOES.map(e => `<button type="button" class="liga-reacao" data-e="${e}" ${p.reagiuHoje ? "disabled" : ""} aria-label="${x("reagir")} ${e}">${e}</button>`).join("")}</div>
+      ${p.amigo ? (p.estudouHoje ? `<p class="dica" style="text-align:center">${x("jaEstudou")}</p>` : `<div class="botoes" style="justify-content:center"><button class="bt" type="button" id="pmLembrar" ${p.cutucouHoje ? "disabled" : ""}>${p.cutucouHoje ? x("lembrou") : x("lembrar")}</button></div>`) : ""}`}
+      <p class="liga-pm-msg dica" style="text-align:center"></p>
+      <div class="botoes liga-pm-acoes"><button class="bt sec" type="button" id="pmBloq">${p.bloqueado ? x("desbloquear") : x("bloquear")}</button>
+        ${p.bloqueado ? "" : `<button class="bt nao" type="button" id="pmDen">${x("denunciar")}</button>`}<button class="bt sec" type="button" id="pmF">${x("fechar")}</button></div>`;
+    const msg = t => { cx.querySelector(".liga-pm-msg").textContent = t; };
+    const acao = async (dados, ok) => { try { await c.Conta.funcao("ligas", Object.assign({ id }, dados)); msg(ok); return true; } catch (er) { msg((er && er.message) || x("erro")); return false; } };
+    cx.querySelector("#pmF").onclick = fechar;
+    cx.querySelectorAll(".liga-reacao").forEach(b => b.onclick = async () => { cx.querySelectorAll(".liga-reacao").forEach(z => z.disabled = true); if (!await acao({ acao: "reagir", emoji: b.dataset.e }, x("reagiu"))) cx.querySelectorAll(".liga-reacao").forEach(z => z.disabled = false); });
+    const lb = cx.querySelector("#pmLembrar"); if (lb) lb.onclick = async () => { lb.disabled = true; if (await acao({ acao: "cutucar" }, x("lembrou"))) lb.textContent = x("lembrou"); else lb.disabled = false; };
+    cx.querySelector("#pmBloq").onclick = async () => { if (await acao({ acao: p.bloqueado ? "desbloquear" : "bloquear" }, p.bloqueado ? "" : x("bloqueouOk"))) { setTimeout(() => { fechar(); depois(); }, p.bloqueado ? 0 : 1400); } };
+    const dn = cx.querySelector("#pmDen"); if (dn) dn.onclick = async () => {
+      if (dn.dataset.ok !== "1") { dn.dataset.ok = "1"; dn.textContent = x("denunciarOk"); return; }
+      dn.disabled = true; if (await acao({ acao: "denunciar", motivo: "apelido" }, x("denunciou"))) setTimeout(() => { fechar(); depois(); }, 1800);
+    };
+  }
 
   // ---------- amigos ----------
   const LAMIGOS = "evans-ligas-amigos";
@@ -257,13 +375,13 @@
   async function telaAmigos(el) {
     let a = null; try { a = JSON.parse(localStorage.getItem(LAMIGOS) || "null"); } catch (e) {}
     if (a) desenharAmigos(el, a); else el.innerHTML = `${abas("amigos")}<div class="cartao"><p class="dica">${esc(x("carregando"))}</p></div>`;
-    try { a = await c.Conta.funcao("ligas", { acao: "amigos" }); salvarAmigos(a); if (location.hash.slice(1) === "ligas/amigos") desenharAmigos(el, a); }
+    try { a = await c.Conta.funcao("ligas", { acao: "amigos" }); novidades(a); salvarAmigos(a); if (location.hash.slice(1) === "ligas/amigos") desenharAmigos(el, a); }
     catch (e) { if (!a) el.innerHTML = `${abas("amigos")}<div class="cartao"><p>${esc(x("erro"))}</p></div>`; }
   }
   const salvarAmigos = a => { try { localStorage.setItem(LAMIGOS, JSON.stringify(a)); } catch (e) {} };
   function desenharAmigos(el, a) {
     const ligaTag = i => `<span class="liga-tag" style="--lc:${CORES[i]}">${esc(nomeLiga(i))}</span>`;
-    const linhas = a.amigos.map(o => `<li class="${o.eu ? "eu" : ""}"><span class="liga-pos">${o.pos}</span><span class="liga-av">${AVATARES[o.v] || "🙂"}</span>
+    const linhas = a.amigos.map(o => `<li class="${o.eu ? "eu" : ""} ${o.id ? "clica" : ""}" ${o.id ? `data-perfil="${esc(o.id)}" tabindex="0" role="button"` : ""}><span class="liga-pos">${o.pos}</span><span class="liga-av">${AVATARES[o.v] || "🙂"}</span>
       <span class="liga-nome">${esc(o.a)}${o.eu ? ` <small>(${x("voce")})</small>` : ""}<small class="liga-sub">${ligaTag(o.liga)}${o.seq ? ` · 🔥 ${esc(troca(x("seqDias"), { n: o.seq }))}` : ""}</small></span>
       <b>${fmt(o.p)}</b>${o.eu ? "" : `<button class="liga-x" type="button" data-rem="${esc(o.codigo)}" aria-label="${esc(x("remover"))}">✕</button>`}</li>`).join("");
     el.innerHTML = `${abas("amigos")}
@@ -282,6 +400,7 @@
     };
     el.querySelector("#amCopiar").onclick = () => copiar(fmtCodigo(a.codigo));
     el.querySelector(".liga-add").onsubmit = async e => { e.preventDefault(); await procurar(el.querySelector("#amAchado"), e.target.codigo.value, () => telaAmigos(el)); };
+    ligarPerfis(el, () => telaAmigos(el));
     el.querySelectorAll("[data-rem]").forEach(b => b.onclick = async () => {
       if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = x("removerOk"); b.classList.add("confirma"); return; }
       try { const r = await c.Conta.funcao("ligas", { acao: "removerAmigo", codigo: b.dataset.rem }); salvarAmigos(r); desenharAmigos(el, r); } catch (er) { c.avisar((er && er.message) || x("erro")); }

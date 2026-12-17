@@ -1479,3 +1479,26 @@ details.unidade .lista{padding:0 6px 8px}
 .liga-add input{flex:1;min-width:0;padding:12px 14px;border-radius:var(--r-s);border:1px solid var(--trilho);background:var(--quai);color:var(--craie);font:inherit;text-transform:uppercase;letter-spacing:.08em}
 .liga-achado{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
 .liga-achado .liga-av{font-size:2rem}
+.liga-lista li.clica{cursor:pointer}
+.liga-lista li.clica:hover{background:color-mix(in srgb,var(--craie) 6%,transparent)}
+.liga-lista li.eu.clica:hover{background:color-mix(in srgb,var(--B2) 28%,transparent)}
+.liga-premio{margin-top:8px;color:var(--A1)}
+.liga-premio-info{color:var(--A1)!important;font-size:.82rem!important}
+.liga-medalhas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.liga-medalha{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--quai);border:1px solid var(--trilho);font-size:.85rem}
+.liga-medalha b{font-size:1.1rem}
+.liga-modal{position:fixed;inset:0;z-index:20;background:rgba(5,10,30,.72);display:grid;place-items:center;padding:16px;animation:ligaFade .15s ease-out}
+@keyframes ligaFade{from{opacity:0}to{opacity:1}}
+.liga-modal-caixa{width:100%;max-width:440px;max-height:90vh;overflow:auto;margin:0;border-color:var(--lc,var(--trilho))}
+.liga-pm-topo{display:flex;align-items:center;gap:14px}
+.liga-pm-topo .tr{color:var(--brume);font-size:.9rem}
+.liga-pm-av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:2.2rem;background:color-mix(in srgb,var(--lc) 25%,transparent);border:2px solid var(--lc);flex:none}
+.liga-pm-num{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.liga-pm-num span{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:var(--r-s);background:var(--quai);font-size:.8rem;color:var(--brume)}
+.liga-pm-num b{font-size:1.3rem;color:var(--craie)}
+.liga-reacoes{display:flex;justify-content:center;gap:10px;margin:16px 0 6px}
+.liga-reacao{width:52px;height:52px;border-radius:50%;border:1px solid var(--trilho);background:var(--quai);font-size:1.5rem;cursor:pointer;transition:transform .15s}
+.liga-reacao:hover:not(:disabled){transform:scale(1.12)}
+.liga-reacao:disabled{opacity:.4;cursor:default}
+.liga-pm-acoes{justify-content:center;flex-wrap:wrap;margin-top:6px}
+.liga-pm-acoes .bt{padding:10px 16px;font-size:.9rem}

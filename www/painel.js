@@ -58,7 +58,7 @@ async function iniciarPainel(u) {
   $("status").textContent = eu.admin ? "Você é o administrador: cadastre instituições, professores e convênios, e dê o curso de presente." : "Escolha a instituição para ver as turmas.";
   mostrar("vEntrar", false); mostrar("vPainel", true); mostrar("vAdmin", eu.admin);
   desenharInstituicoes();
-  if (eu.admin) { carregarConvenios(); carregarPresentes(); }
+  if (eu.admin) { carregarConvenios(); carregarPresentes(); carregarDenuncias(); }
   if (eu.instituicoes.length === 1) abrirInstituicao(eu.instituicoes[0].id);
 }
 
@@ -149,6 +149,20 @@ $("presLista").onclick = async e => {
   const email = e.target.dataset && e.target.dataset.cancelar;
   if (!email || !confirm(`Cancelar o presente de ${email}? A pessoa perde o Premium na hora.`)) return;
   if (await tentar(() => painel("cancelarPresente", { email }))) carregarPresentes();
+};
+
+// ---------- denúncias das ligas ----------
+async function carregarDenuncias() {
+  const lista = await tentar(() => painel("listarDenuncias")) || [];
+  $("denLista").innerHTML = lista.map(d => `<tr><td><b>${esc(d.apelido)}</b></td><td>${d.apelidoAtual ? esc(d.apelidoAtual) : '<span class="nota">saiu das ligas</span>'}</td><td>${d.total}</td><td>${data(d.ultima)}</td>
+    <td class="linha"><button class="bt sec" data-den="${esc(d.alvoPid)}" data-r="renomear">Trocar apelido</button><button class="bt nao" data-den="${esc(d.alvoPid)}" data-r="remover">Tirar das ligas</button><button class="bt sec" data-den="${esc(d.alvoPid)}" data-r="ignorar">Ignorar</button></td></tr>`).join("")
+    || `<tr><td colspan="5" class="nota">Nenhuma denúncia aberta.</td></tr>`;
+}
+$("denLista").onclick = async e => {
+  const b = e.target.closest("[data-den]"); if (!b) return;
+  const txt = { renomear: "Trocar o apelido por \"Aluno XXXX\"?", remover: "Tirar este aluno das ligas? O apelido some de todos os rankings.", ignorar: "Ignorar as denúncias deste apelido?" }[b.dataset.r];
+  if (!confirm(txt)) return;
+  if (await tentar(() => painel("resolverDenuncia", { alvoPid: b.dataset.den, resolucao: b.dataset.r }))) carregarDenuncias();
 };
 
 // ---------- turmas ----------

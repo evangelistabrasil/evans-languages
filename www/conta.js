@@ -738,6 +738,7 @@ window.criarConta = function (ctx) {
     // origem que vale mais: compra própria no aparelho, senão a que o servidor escolheu
     const proprio = noApp() && premiumAtivo() && !(direitoValido(d) && d.tipo === "vitalicio" && S().premiumTipo !== "vitalicio");
     if (!proprio && d && d.origem === "familia") return "★ " + trocar(x("pelaFamilia"), { nome: ctx.esc(d.familiaDe || "") });
+    if (!proprio && d && d.origem === "premio") return "★ " + trocar(x("premioAte"), { data: dataInst(d.ate) });
     if (!proprio && d && d.origem === "presente") return "★ " + (d.tipo === "anual" && d.ate ? trocar(x("presenteAte"), { data: dataInst(d.ate) }) : x("presenteVital"));
     if (!proprio && d && d.origem === "instituicao") return "★ " + trocar(x("pelaInst"), { nome: ctx.esc(d.instituicao || ""), data: dataInst(d.ate) });
     const tipoP = proprio ? S().premiumTipo : d && d.tipo, ateP = proprio ? S().premiumAte : d && d.ate;
