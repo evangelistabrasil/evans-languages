@@ -345,7 +345,7 @@ L.append(dict(
  falar=[
   ["My paragraph is just a list of percentages.", "O meu parágrafo é só uma lista de porcentagens.", "Mi párrafo es solo una lista de porcentajes."],
   ["Translate the numbers into words.", "Transforme os números em palavras.", "Convierte los números en palabras."],
-  ["A large majority of respondents (78%) visit the library every week.", "Uma grande maioria dos entrevistados (78%) visita a biblioteca toda semana.", "Una amplia mayoría de los encuestados (78 %) visita la biblioteca cada semana."],
+  ["A large majority of respondents visit the library every week.", "Uma grande maioria dos entrevistados visita a biblioteca toda semana.", "Una amplia mayoría de los encuestados visita la biblioteca cada semana."],
   ["Thirty-five per cent is \"just over a third\".", "Trinta e cinco por cento é \"pouco mais de um terço\".", "El treinta y cinco por ciento es \"algo más de un tercio\"."],
   ["Forty-eight per cent is \"nearly half\", and twenty per cent is \"one in five\".", "Quarenta e oito por cento é \"quase metade\", e vinte por cento é \"um em cada cinco\".", "El cuarenta y ocho por ciento es \"casi la mitad\", y el veinte por ciento es \"uno de cada cinco\"."],
   ["Hardly any respondents were between eighteen and thirty.", "Quase nenhum entrevistado tinha entre dezoito e trinta anos.", "Casi ningún encuestado tenía entre dieciocho y treinta años."],

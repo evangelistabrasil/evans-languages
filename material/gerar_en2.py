@@ -374,7 +374,8 @@ def caderno2(curso, nivel, lang, vol, div=None):
     for k in range(0, len(gab), por):
         topo = h2(B, t["gabarito"]) if k == 0 else ""
         B.add(f'{topo}<div class="gab">{"".join(gab[k:k + por])}</div>', t["gabarito"], "gab")
-    for j, fat in enumerate(dividir(B.L, 2)):
+    # a partir do C1 (lição 1201) os títulos são longos: a tabela de progresso vai em três páginas
+    for j, fat in enumerate(dividir(B.L, 3 if B.L[0]["id"] > 1200 else 2)):
         linhas_p = "".join(f'<tr><td><b>{l["id"]}</b> · {e(l["tit"])}</td><td></td><td></td><td></td><td></td></tr>' for l in fat)
         B.add(f"""{h2(B, t['progresso'])}{f'<p class="det2">{e(t["progresso_det"])}</p>' if j == 0 else ''}
           <table class="prog"><tr><th style="text-align:left">{e(t['licao'])}</th><th>{e(t['col_livro'])}</th><th>{e(t['col_caderno'])}</th><th>{e(t['col_app'])}</th><th>{e(t['col_data'])}</th></tr>{linhas_p}</table>""", t["progresso"], "prog")
