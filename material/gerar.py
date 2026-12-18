@@ -16,7 +16,9 @@ import extras as X
 AQUI = pathlib.Path(__file__).resolve().parent
 WWW = AQUI.parent / "www"
 ARTE = json.loads((AQUI / "arte" / "arte.json").read_text())
-SETAS = (AQUI / "arte" / "setas.svg").read_text()
+# logo nova (designer, 18/12/2026): setas + nome EVANS LANGUAGES em imagem
+SETAS = f'<img class="setas" src="{(AQUI / "arte" / "setas-nova.png").as_uri()}" alt="">'
+NOME_LOGO = f'<img class="nome" src="{(AQUI / "arte" / "nome-nova.png").as_uri()}" alt="EVANS Languages">'
 
 CURSOS = {  # arquivos de dados e campos de cada curso
     "en": {"nome": "English", "var": "LICOES_EN", "arqs": [f"en{i:02d}.js" for i in range(1, 15)], "tit": "en",
@@ -213,7 +215,7 @@ class Livro:
 
     def cab(self, rot):
         t = self.t
-        return f"""<header class="cab"><div class="logo-v">{SETAS}<div><b>EVANS</b><small>{e(t['slogan'])}</small></div></div>
+        return f"""<header class="cab"><div class="logo-v">{SETAS}<div>{NOME_LOGO}<small>{e(t['slogan'])}</small></div></div>
           <span><b>{self.c['nome']} {e(nome_nivel(self.nivel))}</b> · {e(t[self.tipo])}{(' · ' + rot) if rot else ''}</span></header>"""
 
     def render(self):
@@ -254,7 +256,7 @@ body{{font:400 10.5pt/1.45 Lexend,sans-serif;color:#1B2A4A}}
 .f-leito{{position:absolute;left:0;right:0;bottom:0;height:30mm}}.f-leito svg{{height:30mm;width:100%}}
 .cab{{position:absolute;left:0;right:0;top:0;height:19mm;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 14mm;
   background:linear-gradient(180deg,#0F4C86,#0A2452);color:#fff;font-size:8.5pt}}
-.logo-v{{display:flex;align-items:center;gap:2mm}}.logo-v svg{{height:9mm;width:9.2mm}}.logo-v b{{display:block;font:800 15pt/1 Bricolage;letter-spacing:.14em;color:#fff}}.logo-v small{{display:block;font:700 5.2pt/1.2 Bricolage;letter-spacing:.11em;text-transform:uppercase;color:#FFB3A6;margin-top:.6mm}}.cab span{{opacity:.92}}
+.logo-v{{display:flex;align-items:center;gap:2mm}}.logo-v img.setas{{height:9.5mm;width:auto;display:block}}.logo-v img.nome{{height:6.4mm;width:auto;display:block}}.logo-v small{{display:block;font:700 5.2pt/1.2 Bricolage;letter-spacing:.11em;text-transform:uppercase;color:#FFB3A6;margin-top:.6mm}}.cab span{{opacity:.92}}
 .rod{{position:absolute;left:14mm;right:14mm;bottom:7mm;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:7.5pt;color:#55698F}}
 .rod b{{display:grid;place-items:center;width:9mm;height:9mm;border-radius:50%;background:#0C3468;color:#fff;font:700 8.5pt Lexend}}
 .inner{{position:absolute;z-index:1;top:26mm;left:16mm;right:16mm;bottom:22mm;overflow:hidden}}
@@ -323,7 +325,7 @@ h3.sub{{font-size:11.5pt;margin:5mm 0 2mm}}
 .c-bolhas{{inset:0}}.c-bolhas b{{position:absolute;border-radius:50%;border:.3mm solid rgba(190,230,255,.5);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),transparent 60%)}}
 .c-leito{{left:0;right:0;bottom:0;height:55mm}}.c-leito svg{{width:100%;height:55mm}}
 .c-caranguejo{{left:150mm;bottom:8mm;width:20mm}}
-.c-logo{{left:50%;transform:translateX(-50%);top:22mm;width:120mm}}
+.c-logo{{left:50%;transform:translateX(-50%);top:15mm;width:105mm}}
 .c-tit{{left:0;right:0;top:66mm;text-align:center}}
 .c-curso{{font:800 50pt/1 Bricolage;letter-spacing:.02em;text-shadow:0 2mm 4mm rgba(0,20,60,.45)}}
 .c-nivel{{display:inline-block;margin:4mm 0 5mm;padding:1.5mm 9mm;border-radius:12mm;color:#0A2452;font:800 26pt/1.1 Bricolage;box-shadow:0 1.5mm 0 rgba(0,0,0,.25)}}
@@ -332,7 +334,7 @@ h3.sub{{font-size:11.5pt;margin:5mm 0 2mm}}
 .c-masc{{left:50%;transform:translateX(-50%);top:150mm;width:62mm}}
 .c-made{{left:0;right:0;bottom:6mm;text-align:center;font-size:8pt;opacity:.85;z-index:3}}
 .verso-box{{left:30mm;right:30mm;top:60mm;text-align:center;font-size:12pt}}
-.verso-box .c-logo{{position:static;transform:none;width:110mm;margin-bottom:8mm}}
+.verso-box .c-logo{{position:static;transform:none;width:105mm;margin-bottom:8mm}}
 .verso-box .c-qr{{width:38mm;border-radius:3mm;margin:6mm 0}}.verso-box .c-made{{position:static;margin-top:10mm}}
 </style></head><body>{''.join(paginas)}</body></html>"""
 

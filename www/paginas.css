@@ -12,7 +12,7 @@ h1{font-size:clamp(1.9rem,5vw,2.8rem)}
 h2{font-size:1.5rem;margin-bottom:10px}
 h3{font-size:1.15rem}
 .topo{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--trilho);position:sticky;top:0;background:color-mix(in srgb,var(--nuit) 94%,transparent);backdrop-filter:blur(6px);z-index:5}
-.topo img{height:34px}
+.topo img{height:42px}
 .topo nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
 .topo nav a{color:var(--craie);text-decoration:none;opacity:.85}
 .topo nav a[aria-current]{opacity:1;font-weight:700;border-bottom:2px solid var(--ouro)}
@@ -53,4 +53,4 @@ form.grade{align-items:end}
 footer{border-top:1px solid var(--trilho);padding:24px 20px;text-align:center;color:var(--brume);font-size:.85rem}
 .oculto{display:none!important}
 .diag-ruim{color:var(--erro);font-weight:600}.diag-bom{color:var(--ok);font-weight:600}.diag-alerta{color:#FFC23D;font-weight:600}
-@media (max-width:600px){.topo nav{gap:10px;font-size:.8rem}.topo img{height:28px}}
+@media (max-width:600px){.topo nav{gap:10px;font-size:.8rem}.topo img{height:34px}}

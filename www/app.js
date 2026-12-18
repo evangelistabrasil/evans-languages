@@ -384,10 +384,10 @@ document.addEventListener("mouseover", e => {
 });
 document.addEventListener("click", e => { const m = e.target.closest && e.target.closest(".marca"); if (m) girarLogo(m); });
 const MARCA = () => {
-  // logo: as duas setas (em 3D: camadas empilhadas em profundidade, girando) + o nome EVANS LANGUAGES + a frase, em texto, traduzida
+  // logo (nova, do designer — 18/12/2026): as duas setas (em 3D: camadas empilhadas em profundidade, girando) + o nome EVANS LANGUAGES + a frase, em texto, traduzida
   const sub = t("slogan");
   const camadas = Array.from({ length: 7 }, (_, z) => `<img src="logo-setas.png" alt="" style="--z:${6 - z}"${z < 6 ? ' class="tras"' : ""}>`).join("");
-  return `<span class="marca marca-img" aria-label="EVANS Languages — ${esc(sub)}"><span class="setas3d" aria-hidden="true"><span class="giro3d"><span class="pilha3d">${camadas}</span></span></span><span class="nome-col"><img class="logo-nome" src="logo-nome.png" alt="EVANS Languages" width="599" height="109"><span class="logo-frase${sub.length > 26 ? " longa" : ""}">${esc(sub)}</span></span></span>`;
+  return `<span class="marca marca-img" aria-label="EVANS Languages — ${esc(sub)}"><span class="setas3d" aria-hidden="true"><span class="giro3d"><span class="pilha3d">${camadas}</span></span></span><span class="nome-col"><img class="logo-nome" src="logo-nome.png" alt="EVANS Languages" width="501" height="180"><span class="logo-frase${sub.length > 26 ? " longa" : ""}">${esc(sub)}</span></span></span>`;
 };
 function moverIndicador() {
   const nav = $("#abas"), a = nav && nav.querySelector("button.ativa"), ind = $("#indicador");
