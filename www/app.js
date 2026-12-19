@@ -309,16 +309,41 @@ async function falar(txt, papel) {
   }
   const texto = limparFala(txt), id = ++falando;
   const p = capTTS();
-  if (p) return p.speak({ text: texto, lang: IDI.voz, rate: S.rate, pitch: 1, volume: 1, category: "playback" }).catch(() => {});
-  if (!("speechSynthesis" in window)) { avisar(t("semVoz")); return Promise.resolve(); }
+  if (p) {   // Android: o limite do aparelho é ~4000 caracteres por vez
+    for (const pd of pedacosFala(texto, 3000)) { if (id !== falando) break; await p.speak({ text: pd, lang: IDI.voz, rate: S.rate, pitch: 1, volume: 1, category: "playback" }).catch(() => {}); }
+    return id;
+  }
+  if (!("speechSynthesis" in window)) { avisar(t("semVoz")); return id; }
   speechSynthesis.cancel();
-  return new Promise(res => {
-    const u = new SpeechSynthesisUtterance(texto);
-    u.lang = IDI.voz; u.rate = S.rate; if (vozFr) u.voice = vozFr;
-    u.onend = u.onerror = () => res(id);
-    speechSynthesis.speak(u);
-    setTimeout(res, 15000);
-  });
+  // navegador: frases longas (C2) são lidas em pedaços — o Chrome para a voz sozinho depois de ~15 s,
+  // e cada pedaço tem um tempo de espera do tamanho dele (antes era 15 s fixos e a fala seguinte cortava a anterior)
+  for (const pd of pedacosFala(texto, 160)) {
+    if (id !== falando) break;
+    await new Promise(res => {
+      let tm = null, feito = false;
+      const fim = () => { if (feito) return; feito = true; clearTimeout(tm); res(); };
+      const u = new SpeechSynthesisUtterance(pd);
+      u.lang = IDI.voz; u.rate = S.rate; if (vozFr) u.voice = vozFr;
+      u.onend = u.onerror = fim;
+      speechSynthesis.speak(u);
+      tm = setTimeout(fim, 6000 + pd.length * 110 / Math.max(.5, S.rate || 1));
+    });
+  }
+  return id;
+}
+// divide um texto longo em pedaços de até "max" letras, cortando no fim de frase (ou numa vírgula, ou num espaço)
+function pedacosFala(s, max) {
+  const out = []; let resto = String(s).trim();
+  while (resto.length > max) {
+    const cab = resto.slice(0, max + 1);
+    let k = Math.max(cab.lastIndexOf(". "), cab.lastIndexOf("? "), cab.lastIndexOf("! "), cab.lastIndexOf("; "), cab.lastIndexOf(": "), cab.lastIndexOf("… "));
+    if (k < max * .4) k = Math.max(cab.lastIndexOf(", "), cab.lastIndexOf(" — "));
+    if (k < max * .4) k = cab.lastIndexOf(" ");
+    if (k <= 0) k = max - 1;
+    out.push(resto.slice(0, k + 1).trim()); resto = resto.slice(k + 1).trim();
+  }
+  if (resto) out.push(resto);
+  return out;
 }
 function pararVoz() { falando++; if (window.EvansVozes) window.EvansVozes.parar(); const p = capTTS(); if (p) p.stop().catch(() => {}); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 function avisar(m) { const d = document.createElement("div"); d.className = "cartao"; d.style.cssText = "position:fixed;left:16px;right:16px;bottom:90px;z-index:9;max-width:728px;margin:auto"; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 6000); }
