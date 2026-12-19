@@ -820,7 +820,7 @@ const Peixe = (() => {
   };
   // de lado enquanto nada; de frente, com a cara certa, quando reage
   const vista = (frente, exp) => { const e = n(); if (!e) return; const d = e.querySelector(".duas"), p = e.querySelector(".plouf"); if (d) d.classList.toggle("lado", !frente); if (p) p.dataset.exp = exp; };
-  const ir = (nx, ny, seg) => { const e = n(); e.style.transition = `transform ${seg}s cubic-bezier(.45,.05,.55,.95)`; e.style.transform = `translate(${nx}px,${ny}px)`; x = nx; y = ny; };
+  const ir = (nx, ny, seg, curva = "cubic-bezier(.45,.05,.55,.95)") => { const e = n(); e.style.transition = `transform ${seg}s ${curva}`; e.style.transform = `translate(${nx}px,${ny}px)`; x = nx; y = ny; };
   const nadar = () => {
     clearTimeout(timer); timer = null;
     if (parado || !n() || !document.body.classList.contains("com-peixe") || !document.body.classList.contains("em-quiz")) return;
@@ -835,7 +835,7 @@ const Peixe = (() => {
   // ---------- companheiro: nas abas da lição (fora das perguntas) o Plouf acompanha o aluno ----------
   // de lado olhando para a lição enquanto o aluno estuda; de frente quando ele para; dorme se parar muito
   const ESPERA = 6000, SONO = 25000;
-  let ultima = Date.now(), alvo = null, tique = null, expAtual = "", dormia = false;
+  let ultima = Date.now(), alvo = null, tique = null, expAtual = "", dormia = false, ladoCanto = 1, trocaEm = Date.now() + 12000, festa = null;
   const ativo = () => document.body.classList.contains("com-peixe") && !document.body.classList.contains("em-quiz");
   const mexeu = ev => {
     ultima = Date.now();
@@ -886,7 +886,11 @@ const Peixe = (() => {
         nx = Math.min(innerWidth - s - 10, r.right + 18);
         ny = visivel ? tr.top + tr.height / 2 - s / 2 : H * .32;
         olhaX = visivel ? tr.left + tr.width / 2 : r.left + r.width / 2;
-      } else { nx = innerWidth - s - 8; ny = baixo - s; olhaX = innerWidth / 2; }
+      } else {
+        // celular: fica num canto e, de vez em quando, passa por trás da lição para o outro lado (sempre olhando para ela)
+        if (Date.now() > trocaEm && Date.now() - ultima < ESPERA && !toca) { ladoCanto = -ladoCanto; trocaEm = Date.now() + 10000 + Math.random() * 6000; atras(1700); }
+        nx = ladoCanto > 0 ? innerWidth - s - 8 : 8; ny = baixo - s; olhaX = innerWidth / 2;
+      }
     }
     ny = Math.max(70, Math.min(baixo - s * .92, ny));
     if (Math.abs(e.offsetWidth - s) > 1) { e.style.width = s + "px"; e.style.height = Math.round(s * .92) + "px"; }
@@ -897,6 +901,54 @@ const Peixe = (() => {
     const d = Math.hypot(nx - x, ny - y);
     if (d > 3) ir(nx, ny, reduzMov ? 0 : rapido ? .18 : Math.min(1.2, .4 + d / 700));
   };
+  // passa por trás da lição (fica menor e mais escuro) e volta para a frente
+  let atrasT = null;
+  const atras = ms => { document.body.classList.add("peixe-atras"); clearTimeout(atrasT); atrasT = setTimeout(() => document.body.classList.remove("peixe-atras"), ms); };
+  // ---------- comemoração do fim da lição: voltas em volta da lição, por trás e pela frente ----------
+  const pousar = () => {   // vai para o lugar do Plouf do resultado e fica comemorando de frente para o aluno
+    const e = n(), alvoP = document.querySelector(".quiz.fim .r-topo .plouf");
+    if (!e || !alvoP) return;
+    const r = alvoP.getBoundingClientRect();
+    e.style.width = r.width + "px"; e.style.height = r.height + "px";
+    ir(r.left, r.top, .6);
+  };
+  const comemorar = () => {
+    const e = n(), card = document.querySelector(".quiz.fim");
+    if (!e || !card) return;
+    clearTimeout(timer); timer = null; parado = true; festa = {};
+    document.body.classList.remove("peixe-frente");
+    document.body.classList.add("peixe-volta");
+    e.className = "nadador";
+    vista(false, "comemorando");
+    if (reduzMov) { vista(true, "comemorando"); pousar(); return; }
+    const s = e.offsetWidth || 96, W = innerWidth, H = innerHeight, r = card.getBoundingClientRect();
+    const vis = Math.min(r.height, H - 160);
+    const cx = W / 2 - s / 2, cy = Math.max(90, Math.min(H - 160, r.top + vis / 2)) - s / 2;
+    const rx = Math.min(W / 2 - s / 2 - 4, r.width / 2 + s * .35);
+    const ry = Math.max(60, Math.min(cy - 64, H - 96 - s - cy, vis / 2 + s * .2));   // não sai da tela nem cobre as abas
+    // volta e meia: por cima passa por trás da lição, por baixo pela frente, por cima por trás de novo; aí vira para o aluno
+    const PASSOS = 44, total = Math.round(PASSOS * 1.5), dt = 3400 / PASSOS;
+    let k = 0, px = cx - rx;
+    const passo = () => {
+      if (!festa) return;
+      if (k > total) { document.body.classList.remove("peixe-atras", "peixe-diante"); vista(true, "comemorando"); pousar(); return; }
+      const a = Math.PI + (k / PASSOS) * Math.PI * 2;
+      const nx = cx + Math.cos(a) * rx, ny = cy + Math.sin(a) * ry, fundo = Math.sin(a) < 0;
+      document.body.classList.toggle("peixe-atras", fundo);
+      document.body.classList.toggle("peixe-diante", !fundo);
+      e.style.setProperty("--dir", nx >= px ? 1 : -1);
+      ir(nx, ny, dt / 1000, "linear"); px = nx; k++;
+      festa.t = setTimeout(passo, dt);
+    };
+    ir(px, cy, .5); festa.t = setTimeout(passo, 500);
+  };
+  const fimFesta = () => {
+    if (!festa) return; clearTimeout(festa.t); festa = null;
+    document.body.classList.remove("peixe-volta", "peixe-atras", "peixe-diante");
+    const e = n(); if (e) e.style.width = e.style.height = "";
+  };
+  addEventListener("scroll", () => { if (festa && document.querySelector(".nadador .duas:not(.lado)")) pousar(); }, { passive: true });
+  addEventListener("resize", () => { if (festa) pousar(); });
   let rolando = 0;
   addEventListener("scroll", () => { if (!ativo() || parado || rolando) return; rolando = requestAnimationFrame(() => { rolando = 0; acompanhar(true); }); }, { passive: true });
   const rodar = () => {
@@ -909,10 +961,11 @@ const Peixe = (() => {
     }
   };
   return {
+    comemorar,
     ligar() { montar(); document.body.classList.add("com-peixe"); ultima = Date.now(); if (!tique) tique = setInterval(rodar, 450); rodar(); },
-    desligar() { document.body.classList.remove("com-peixe", "peixe-frente", "peixe-acomp", "peixe-canto", "peixe-trilho", "peixe-vao"); if (n()) n().style.width = n().style.height = ""; clearTimeout(timer); timer = null; clearInterval(tique); tique = null; parado = false; expAtual = ""; alvo = null; if (n()) n().className = "nadador"; vista(false, "normal"); },
+    desligar() { fimFesta(); document.body.classList.remove("com-peixe", "peixe-frente", "peixe-acomp", "peixe-canto", "peixe-trilho", "peixe-vao"); if (n()) n().style.width = n().style.height = ""; clearTimeout(timer); timer = null; clearInterval(tique); tique = null; parado = false; expAtual = ""; alvo = null; if (n()) n().className = "nadador"; vista(false, "normal"); },
     reagir(ok) {
-      montar(); parado = true; clearTimeout(timer); timer = null;
+      fimFesta(); montar(); parado = true; clearTimeout(timer); timer = null;
       const e = n(), s = e.offsetWidth || 90, pe = document.getElementById("qPe");
       const topo = innerHeight - (pe ? pe.offsetHeight : 150) - s - 6;
       const nx = Math.min(innerWidth - s * 1.2 - 14, (innerWidth + 820) / 2 - s * 1.2);
@@ -921,7 +974,7 @@ const Peixe = (() => {
       document.body.classList.add("peixe-frente");
       ir(nx, Math.max(60, topo), reduzMov ? 0 : .55);
     },
-    retomar() { parado = false; document.body.classList.remove("peixe-frente"); if (n()) n().className = "nadador"; expAtual = ""; vista(false, "normal"); if (!ativo()) nadar(); }
+    retomar() { fimFesta(); parado = false; document.body.classList.remove("peixe-frente"); if (n()) n().className = "nadador"; expAtual = ""; vista(false, "normal"); if (!ativo()) nadar(); }
   };
 })();
 
@@ -1244,7 +1297,7 @@ function exercicios(l, c, modo) {
       c.innerHTML = `<div class="quiz fim passou"><div class="r-topo">${MASCOTE("feliz pula")}<h2 class="r-tit">${esc(t("praticaOk"))}</h2><div class="estrelas grandes">${estrelas(nota)}</div></div>
         <div class="r-cards"><div class="r-card pr"><span>${t("precisao")}</span><b>${ico("ok")}<em>${nota}%</em></b></div></div>
         <div class="r-acoes"><button class="bt3d" id="rCont">${esc(t(l.leitura ? "leitura" : "exercicios"))}${ico("seta", "dir")}</button><button class="bt3d sec" id="rRef">${ico("refazer")}${t("refazer")}</button></div></div>`;
-      setTimeout(() => { confete($("#conteudo")); Plouf.festaDoMar(30); }, 250);
+      setTimeout(() => { confete($("#conteudo")); Plouf.festaDoMar(30); Peixe.comemorar(); }, 250);
       $("#rRef").onclick = () => exercicios(l, c, modo);
       $("#rCont").onclick = () => location.replace("#licao/" + l.id + "/" + (l.leitura ? "leitura" : "exercicios"));
       return;
@@ -1273,7 +1326,7 @@ function exercicios(l, c, modo) {
       <div class="r-acoes"><button class="bt3d" id="rCont">${prox && passou ? t("proximaLicao") : t("voltarMapa")}</button>
         <button class="bt3d sec" id="rRef">${ico("refazer")}${t("refazer")}</button></div></div>`;
     contar($("#rXp"), Math.max(0, ganho));
-    if (passou) setTimeout(() => { confete($("#conteudo")); Plouf.festaDoMar(34); }, 250);
+    if (passou) setTimeout(() => { confete($("#conteudo")); Plouf.festaDoMar(34); Peixe.comemorar(); }, 250);
     $("#rRef").onclick = () => exercicios(l, c);
     $("#rCont").onclick = () => { location.hash = prox && passou ? "licao/" + prox.id + "/dialogo" : "inicio"; };
   };

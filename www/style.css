@@ -1559,3 +1559,12 @@ body.peixe-trilho #aquario{z-index:45}
 .nadador .plouf .duas{--esp:1}
 body.peixe-vao #aquario{z-index:45}
 body.peixe-acomp .nadador{transition-property:transform,width,height}
+/* o Plouf dando a volta na lição: por trás fica menor e mais escuro; pela frente, maior */
+.nadador .duas{transition:transform .45s ease,filter .45s ease}
+body.peixe-atras #aquario{z-index:0 !important}
+body.peixe-atras .nadador .duas{transform:scale(.8);filter:brightness(.72) saturate(.85)}
+body.peixe-diante #aquario{z-index:60 !important}
+body.peixe-diante .nadador .duas{transform:scale(1.12)}
+body.peixe-volta #aquario{z-index:60}
+body.peixe-volta .quiz.fim .r-topo .plouf{visibility:hidden}
+body.peixe-volta .nadador .bolhas{display:none}
