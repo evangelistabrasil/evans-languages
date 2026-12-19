@@ -4,7 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 REPO="evangelistabrasil/evans-languages"
-CHAVES="$HOME/.evangelista-francais"
+CHAVES="$HOME/.evans-languages"
+# (a pasta antiga ~/.evangelista-francais continua valendo, se ainda existir)
+[ -d "$CHAVES" ] || [ ! -d "$HOME/.evangelista-francais" ] || CHAVES="$HOME/.evangelista-francais"
 
 command -v gh >/dev/null || { echo "Instale o GitHub CLI: sudo apt install gh  e depois: gh auth login"; exit 1; }
 command -v keytool >/dev/null || { echo "Instale o Java: sudo apt install openjdk-21-jdk-headless"; exit 1; }

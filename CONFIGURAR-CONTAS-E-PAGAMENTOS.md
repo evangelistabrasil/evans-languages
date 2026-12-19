@@ -87,7 +87,7 @@ Isso volta a exigir que o aluno conclua cada nível antes do próximo e tira os 
 ## 5. Atualizar e testar no seu computador
 
 ```bash
-cd ~/Projetos/evangelista-francais
+cd ~/Projetos/evans-languages
 source ~/.nvm/nvm.sh && nvm use 24
 npm install
 npx cap sync android
@@ -173,7 +173,7 @@ O que já está no código:
 ### 7.2 Publicar o servidor e as regras
 
 ```bash
-cd ~/Projetos/evangelista-francais
+cd ~/Projetos/evans-languages
 npm --prefix functions ci
 firebase deploy --only functions,firestore:rules
 ```
