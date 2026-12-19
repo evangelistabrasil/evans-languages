@@ -329,6 +329,7 @@ for i in ids:
     assert len(l['ex']) >= 12, i
     for e in l['ex']: assert '___' in e[0] and e[1] in e[2] and len(set(e[2])) == len(e[2]), (i, e)
     for q in l['leitura']['perguntas']: assert q[1] in q[2], (i, q)
+    if i >= 2401: assert len(l['leitura'].get('glossario', [])) >= 5 and all(len(g) == 4 for g in l['leitura']['glossario']), (i, 'glossario')
     for k in ('pt', 'es', 'en'):
         g = l['gram'][k]
         for t in ('b', 'i'): assert g.count('<%s>' % t) == g.count('</%s>' % t), (i, k, t)

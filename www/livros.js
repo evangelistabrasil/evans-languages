@@ -2,7 +2,7 @@
 // CATÁLOGO: curso → nível → línguas do aluno com PDF pronto. O gerador (material/gerar.py) lê esta lista.
 // Made by Evangelista PS
 window.EVANS_LIVROS = /*CATALOGO*/{
-  "en": { "A1": ["pt", "es"], "A2": ["pt", "es"], "B1": ["pt", "es"], "B2": ["pt", "es"], "C1": ["pt", "es"], "C2": ["pt", "es"], "EX": ["pt"] }
+  "en": { "A1": ["pt", "es"], "A2": ["pt", "es"], "B1": ["pt", "es"], "B2": ["pt", "es"], "C1": ["pt", "es"], "C2": ["pt", "es"], "EX": ["pt", "es"] }
 }/*FIM*/;
 // Níveis em volumes (o inglês novo): curso → nível → [primeira lição, última] de cada volume.
 window.EVANS_LIVROS_VOL = /*VOLUMES*/{
@@ -10,7 +10,8 @@ window.EVANS_LIVROS_VOL = /*VOLUMES*/{
          "B1": [[401, 450], [451, 500], [501, 550], [551, 600], [601, 650], [651, 700], [701, 750], [751, 800]],
          "B2": [[801, 850], [851, 900], [901, 950], [951, 1000], [1001, 1050], [1051, 1100], [1101, 1150], [1151, 1200]],
          "C1": [[1201, 1250], [1251, 1300], [1301, 1350], [1351, 1400], [1401, 1450], [1451, 1500], [1501, 1550], [1551, 1600]],
-         "C2": [[1601, 1650], [1651, 1700], [1701, 1750], [1751, 1800], [1801, 1850], [1851, 1900], [1901, 1950], [1951, 2000], [2001, 2050], [2051, 2100], [2101, 2150], [2151, 2200], [2201, 2250], [2251, 2300], [2301, 2350], [2351, 2400]] }
+         "C2": [[1601, 1650], [1651, 1700], [1701, 1750], [1751, 1800], [1801, 1850], [1851, 1900], [1901, 1950], [1951, 2000], [2001, 2050], [2051, 2100], [2101, 2150], [2151, 2200], [2201, 2250], [2251, 2300], [2301, 2350], [2351, 2400]],
+         "EX": [[2401, 2450], [2451, 2500]] }
 }/*FIMVOL*/;
 
 (function () {
@@ -60,7 +61,7 @@ window.EVANS_LIVROS_VOL = /*VOLUMES*/{
     const desenhar = () => {
       const T = tx(lang);
       d.innerHTML = `<div class="livros-caixa" style="--cor:${cor || "#FFC23D"}" role="dialog" aria-modal="true">
-        <h3>${T.tit.replace("{n}", nivel)}</h3>
+        <h3>${T.tit.replace("{n}", nivel === "EX" ? "TOEFL & IELTS" : nivel)}</h3>
         ${lgs.length > 1 ? `<div>${T.lingua}</div><div class="lgs">${lgs.map(x => `<button data-l="${x}" class="${x === lg ? "ativa" : ""}">${NOMES[x] || x}</button>`).join("")}</div>` : ""}
         ${(vs => vs ? vs.map(([a, b], k) => `<div class="vol">${T.vol} ${k + 1} · ${T.licoes} ${a}–${b}</div>
           <a class="baixar" href="${url(curso, nivel, "livro", lg, k + 1)}" target="_blank" rel="noopener" download>${ICO} ${T.livro}<span>PDF</span></a>
