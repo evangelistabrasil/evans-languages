@@ -1557,3 +1557,5 @@ body.peixe-trilho #conteudo{margin-right:150px}
 body.peixe-trilho #aquario{z-index:45}
 /* o desenho de lado olha para a direita; --dir 1 = direita, -1 = esquerda */
 .nadador .plouf .duas{--esp:1}
+body.peixe-vao #aquario{z-index:45}
+body.peixe-acomp .nadador{transition-property:transform,width,height}

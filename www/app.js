@@ -596,7 +596,12 @@ function dialogo(l, c) {
       <div class="txt"><div>${esc(d[1])}</div><div class="trad" ${mostrarTrad ? "" : "hidden"}>${esc(dlgTr(l, i))}</div></div>
       <button class="som" data-i="${i}" aria-label="ouvir">${ico("som")}</button></div>`).join("")}</div>`;
   const sons = [...c.querySelectorAll(".som")];
-  const marcar = i => sons.forEach((s, j) => s.classList.toggle("tocando", j === i));
+  const marcar = i => {
+    sons.forEach((s, j) => s.classList.toggle("tocando", j === i));
+    // o áudio desce pela conversa: a fala que toca fica sempre à vista (e o Plouf vai junto)
+    const f = sons[i] && sons[i].closest(".fala");
+    if (f) { const r = f.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 120) f.scrollIntoView({ behavior: reduzMov ? "auto" : "smooth", block: "center" }); }
+  };
   sons.forEach(b => b.onclick = async () => { pararVoz(); marcar(+b.dataset.i); await falar(l.dlg[b.dataset.i][1], l.dlg[b.dataset.i][0]); marcar(-1); });
   let tocando = false;
   $("#tudo").onclick = async () => {
@@ -841,52 +846,71 @@ const Peixe = (() => {
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, mexeu, { passive: true, capture: true }));
   addEventListener("scroll", () => { ultima = Date.now(); }, { passive: true });
   const cara = (frente, exp) => { if (expAtual === (frente ? "f" : "l") + exp) return; expAtual = (frente ? "f" : "l") + exp; vista(frente, exp); };
-  const acompanhar = () => {
+  // espaço sem letra na mesma linha da fala (ao lado do balão): o Plouf cabe ali?
+  const vao = row => {
+    // a fala ocupa só parte da largura: o vazio vai da ponta do balão até a borda da lição/tela
+    const rr = row.getBoundingClientRect(), tela = document.getElementById("tela"), rt = tela ? tela.getBoundingClientRect() : { left: 0 };
+    let l = Infinity, r = -Infinity;
+    for (const k of row.children) { const q = k.getBoundingClientRect(); if (!q.width || !q.height) continue; l = Math.min(l, q.left); r = Math.max(r, q.right); }
+    if (!isFinite(l)) return null;
+    const L = Math.max(0, rt.left) + 4, R = innerWidth - 4;
+    const esq = l - L, dir = R - r, cy = rr.top + rr.height / 2, meio = (l + r) / 2;
+    return esq >= dir ? { x0: L, x1: l - 4, cy, meio } : { x0: r + 4, x1: R, cy, meio };
+  };
+  const acompanhar = (rapido = false) => {
     const e = n(); if (!e || parado) return;
-    const pc = innerWidth >= 1100;
+    const pc = innerWidth >= 1100, H = innerHeight;
     document.body.classList.add("peixe-acomp");
     document.body.classList.toggle("peixe-trilho", pc);   // computador: trilho à direita da lição
     document.body.classList.toggle("peixe-canto", !pc);   // celular: canto da tela, acima das abas
-    const s = e.offsetWidth || 90, H = innerHeight;
     const toca = document.querySelector("#tela .som.tocando, #tela .tocando");
-    const t = toca ? (toca.closest(".fala, .item") || toca) : (alvo && alvo.isConnected ? alvo : null);
+    const t = toca ? (toca.closest(".fala, .item") || toca) : (alvo && alvo.isConnected ? alvo.closest(".fala, .item") || alvo : null);
     if (toca) ultima = Date.now();
-    let nx, ny;
-    if (pc) {
-      const c = document.getElementById("conteudo") || document.getElementById("tela"), r = c.getBoundingClientRect();
-      nx = Math.min(innerWidth - s - 10, r.right + 18);
-      const tr = t ? t.getBoundingClientRect() : null;
-      ny = tr && tr.bottom > 60 && tr.top < H - 40 ? tr.top + tr.height / 2 - s / 2 : H * .32;
+    const abas = document.getElementById("abas"), ra = !pc && abas && abas.getClientRects().length ? abas.getBoundingClientRect() : null;
+    const baixo = (ra && ra.top > H / 2 ? ra.top : H) - 6;
+    // 1º: no espaço vazio ao lado da fala que toca (ou que o aluno tocou)
+    let nx, ny, s, olhaX = null;
+    const tr = t ? t.getBoundingClientRect() : null;
+    const visivel = tr && tr.bottom > 70 && tr.top < baixo - 20;
+    const v = visivel && t.matches(".fala, .item") ? vao(t) : null;
+    const larg = v ? v.x1 - v.x0 : 0;
+    if (v && larg >= (pc ? 80 : 52)) {
+      s = Math.min(pc ? 120 : 80, larg - 4);
+      nx = v.x0 + (larg - s) / 2; ny = v.cy - s * .46; olhaX = v.meio;
+      document.body.classList.add("peixe-vao");
     } else {
-      const abas = document.getElementById("abas"), ra = abas && abas.getClientRects().length ? abas.getBoundingClientRect() : null;
-      nx = innerWidth - s - 8;
-      ny = (ra && ra.top > H / 2 ? ra.top : H) - s - 6;
+      document.body.classList.remove("peixe-vao");
+      s = pc ? 120 : 78;
+      if (pc) {
+        const c = document.getElementById("conteudo") || document.getElementById("tela"), r = c.getBoundingClientRect();
+        nx = Math.min(innerWidth - s - 10, r.right + 18);
+        ny = visivel ? tr.top + tr.height / 2 - s / 2 : H * .32;
+        olhaX = visivel ? tr.left + tr.width / 2 : r.left + r.width / 2;
+      } else { nx = innerWidth - s - 8; ny = baixo - s; olhaX = innerWidth / 2; }
     }
-    ny = Math.max(70, Math.min(H - s - 12, ny));
+    ny = Math.max(70, Math.min(baixo - s * .92, ny));
+    if (Math.abs(e.offsetWidth - s) > 1) { e.style.width = s + "px"; e.style.height = Math.round(s * .92) + "px"; }
     const parada = Date.now() - ultima;
     if (parada > SONO) { dormia = true; cara(true, "sono"); }
     else if (parada > ESPERA) cara(true, "normal");
-    else {
-      // olha para onde está a lição: para a fala que toca/que o aluno tocou, ou para o centro do conteúdo
-      const ref = t || document.getElementById("conteudo") || document.getElementById("tela");
-      const rr = ref ? ref.getBoundingClientRect() : null;
-      const cx = rr ? rr.left + rr.width / 2 : innerWidth / 2;
-      cara(false, toca ? "contente" : "normal"); e.style.setProperty("--dir", cx >= nx + s / 2 ? 1 : -1);
-    }
-    if (Math.hypot(nx - x, ny - y) > 3) ir(nx, ny, reduzMov ? 0 : Math.min(1.4, .45 + Math.hypot(nx - x, ny - y) / 600));
+    else { cara(false, toca ? "contente" : "normal"); e.style.setProperty("--dir", olhaX >= nx + s / 2 ? 1 : -1); }   // sempre de cara para a lição
+    const d = Math.hypot(nx - x, ny - y);
+    if (d > 3) ir(nx, ny, reduzMov ? 0 : rapido ? .18 : Math.min(1.2, .4 + d / 700));
   };
+  let rolando = 0;
+  addEventListener("scroll", () => { if (!ativo() || parado || rolando) return; rolando = requestAnimationFrame(() => { rolando = 0; acompanhar(true); }); }, { passive: true });
   const rodar = () => {
     if (!document.body.classList.contains("com-peixe")) { clearInterval(tique); tique = null; return; }
     if (parado) return;
     if (ativo()) { clearTimeout(timer); timer = null; acompanhar(); }
     else {   // nas perguntas: volta a nadar livre pela tela
-      if (document.body.classList.contains("peixe-acomp")) { document.body.classList.remove("peixe-acomp", "peixe-canto", "peixe-trilho"); expAtual = ""; vista(false, "normal"); }
+      if (document.body.classList.contains("peixe-acomp")) { document.body.classList.remove("peixe-acomp", "peixe-canto", "peixe-trilho", "peixe-vao"); if (n()) n().style.width = n().style.height = ""; expAtual = ""; vista(false, "normal"); }
       if (!timer) nadar();
     }
   };
   return {
     ligar() { montar(); document.body.classList.add("com-peixe"); ultima = Date.now(); if (!tique) tique = setInterval(rodar, 450); rodar(); },
-    desligar() { document.body.classList.remove("com-peixe", "peixe-frente", "peixe-acomp", "peixe-canto", "peixe-trilho"); clearTimeout(timer); timer = null; clearInterval(tique); tique = null; parado = false; expAtual = ""; alvo = null; if (n()) n().className = "nadador"; vista(false, "normal"); },
+    desligar() { document.body.classList.remove("com-peixe", "peixe-frente", "peixe-acomp", "peixe-canto", "peixe-trilho", "peixe-vao"); if (n()) n().style.width = n().style.height = ""; clearTimeout(timer); timer = null; clearInterval(tique); tique = null; parado = false; expAtual = ""; alvo = null; if (n()) n().className = "nadador"; vista(false, "normal"); },
     reagir(ok) {
       montar(); parado = true; clearTimeout(timer); timer = null;
       const e = n(), s = e.offsetWidth || 90, pe = document.getElementById("qPe");
