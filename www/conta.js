@@ -155,6 +155,8 @@ window.criarConta = function (ctx) {
     r.leit = Object.assign({}, b.leit || {});
     Object.entries(a.leit || {}).forEach(([k, n]) => { r.leit[k] = Math.max(n || 1, r.leit[k] || 1); });
     r.visto = Object.assign({}, b.visto || {}, a.visto || {});
+    r.etapas = Object.assign({}, b.etapas || {});
+    Object.entries(a.etapas || {}).forEach(([k, v]) => { r.etapas[k] = Array.from(new Set([...(r.etapas[k] || []), ...(v || [])])); });
     r.dias = Array.from(new Set([...(b.dias || []), ...(a.dias || [])])).sort().slice(-400);
     r.anuncio = Array.from(new Set([...(b.anuncio || []), ...(a.anuncio || [])]));
     r.liberados = Array.from(new Set([...(b.liberados || []), ...(a.liberados || [])]));

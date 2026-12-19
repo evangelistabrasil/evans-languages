@@ -1568,3 +1568,14 @@ body.peixe-diante .nadador .duas{transform:scale(1.12)}
 body.peixe-volta #aquario{z-index:60}
 body.peixe-volta .quiz.fim .r-topo .plouf{visibility:hidden}
 body.peixe-volta .nadador .bolhas{display:none}
+
+/* ---------- etapas da lição: já feitas ficam azul-claro; botão para a etapa seguinte ---------- */
+.sub button.feita:not(.ativa){background:color-mix(in srgb,#3FC6F0 24%,var(--tunnel));border-color:#7FDBFF;color:#E3F7FF}
+.sub button.feita:not(.ativa) .ic{color:#7FDBFF}
+.sub button.feita::after{content:"✓";margin-left:2px;font-weight:800;font-size:.8em;color:#7FDBFF}
+.sub button.feita.ativa::after{color:#0B1530}
+.prox-etapa{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 28px}
+.prox-etapa:empty{display:none}
+.prox-etapa .bt3d{display:inline-flex;align-items:center;gap:8px}
+.prox-etapa .bt3d .ic{width:1.2em;height:1.2em}
+body.em-quiz .prox-etapa{display:none}

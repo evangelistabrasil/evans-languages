@@ -280,6 +280,23 @@ Object.keys(LGS.LINGUAS).forEach(lg => {
   if (IDI.extraTextos && IDI.extraTextos[lg]) Object.assign(T[lg], IDI.extraTextos[lg]);   // textos dos níveis extras
 });
 const t = k => (T[S.lang] && T[S.lang][k]) || T.en[k] || T.pt[k] || k;
+// etapas da lição: o que o aluno já fez fica marcado e há sempre um botão para a etapa seguinte
+const T_ETAPA = {
+  pt: { prox: "Próximo", terminar: "Terminar a lição", conversar: "Conversar com a RAQUEL", feita: "feita" },
+  es: { prox: "Siguiente", terminar: "Terminar la lección", conversar: "Hablar con RAQUEL", feita: "hecha" },
+  en: { prox: "Next", terminar: "Finish the lesson", conversar: "Talk to RAQUEL", feita: "done" },
+  fr: { prox: "Suivant", terminar: "Terminer la leçon", conversar: "Parler avec RAQUEL", feita: "faite" },
+  de: { prox: "Weiter", terminar: "Lektion beenden", conversar: "Mit RAQUEL sprechen", feita: "erledigt" }
+};
+const te = k => (T_ETAPA[S.lang] || T_ETAPA.en)[k];
+const nomeAba = a => a === "raquel" ? "RAQUEL" : a === "fala" && window.EvansFala ? window.EvansFala.aba(S.lang) : t(a);
+const etapasFeitas = l => { const f = new Set((S.etapas && S.etapas[l.id]) || []); if ((S.prog[l.id] || {}).feita) ["dialogo", "vocab", "gramatica", "pratica", "leitura", "escrita", "exercicios", "fala"].forEach(a => f.add(a)); return f; };
+const marcarEtapa = (l, a) => {
+  if (a === "raquel") return;
+  S.etapas = S.etapas || {}; const lista = S.etapas[l.id] || [];
+  if (!lista.includes(a)) { S.etapas[l.id] = [...lista, a]; salvar(); }
+  const b = document.querySelector(`.sub button[data-a="${a}"]`); if (b) b.classList.add("feita");
+};
 const LOCALE = () => LGS.LOCALE[S.lang] || "pt-BR";
 // explicações da lição na língua do aluno (ou na de reserva, enquanto a tradução não chega)
 const tema = l => IDI.tema(l, S.lang);
@@ -550,7 +567,13 @@ function licao(id, aba) {
   cabecalho(`<small class="selo-mini">${nivelDe(l).cod}</small> ${l.id}. ${esc(l.fr)}`, true);
   const abas = ["dialogo", "vocab", "gramatica", ...(l.trans && l.trans.length ? ["pratica"] : []), ...(l.leitura ? ["leitura"] : []), ...(l.escrita ? ["escrita"] : []), "exercicios", ...(window.EvansFala && window.EvansFala.suportado() ? ["fala"] : []), ...(RQ_OK() && window.Raquel.serve(l) ? ["raquel"] : [])];
   if (soQR) abas.splice(0, abas.length, ...abas.filter(a => QR_ABAS.includes(a)));
-  tela.innerHTML = `<div class="sub">${abas.map(a => `<button data-a="${a}" class="${a === aba ? "ativa" : ""}">${ico(a)}${a === "raquel" ? "RAQUEL" : a === "fala" ? esc(window.EvansFala.aba(S.lang)) : t(a)}</button>`).join("")}</div>${IDI.linguaDe(l, S.lang) !== S.lang && aba !== "raquel" ? `<p class="dica aviso-lingua" style="margin:0 0 10px">${esc(t("expOutra").replace("{lingua}", LGS.NOMES[S.lang][IDI.linguaDe(l, S.lang)]))}</p>` : ""}<div id="conteudo"></div>`;
+  // ao abrir uma etapa ela fica marcada como feita (exercícios e prática: só quando terminados)
+  if (!["exercicios", "pratica", "raquel"].includes(aba)) { S.etapas = S.etapas || {}; const lista = S.etapas[l.id] || []; if (!lista.includes(aba)) { S.etapas[l.id] = [...lista, aba]; salvar(); } }
+  const feitas = etapasFeitas(l);
+  tela.innerHTML = `<div class="sub">${abas.map(a => `<button data-a="${a}" class="${a === aba ? "ativa" : ""}${a !== "raquel" && feitas.has(a) ? " feita" : ""}">${ico(a)}${esc(nomeAba(a))}</button>`).join("")}</div>${IDI.linguaDe(l, S.lang) !== S.lang && aba !== "raquel" ? `<p class="dica aviso-lingua" style="margin:0 0 10px">${esc(t("expOutra").replace("{lingua}", LGS.NOMES[S.lang][IDI.linguaDe(l, S.lang)]))}</p>` : ""}<div id="conteudo"></div><div class="prox-etapa" id="proxEtapa"></div>`;
+  barraEtapa(l, abas, aba);
+  // a aba atual fica à vista na barra de cima (no celular ela rola de lado)
+  { const at = tela.querySelector(".sub button.ativa"); if (at) at.scrollIntoView({ block: "nearest", inline: "center" }); }
   tela.querySelectorAll(".sub button").forEach(b => b.onclick = () => { pararVoz(); if (window.EvansFala) window.EvansFala.parar(); location.replace("#licao/" + l.id + "/" + b.dataset.a); });
   const c = $("#conteudo");
   if (aba === "vocab") return vocab(l, c);
@@ -558,8 +581,7 @@ function licao(id, aba) {
     // explicação narrada (vozes gravadas em português e espanhol)
     const lgE = IDI.linguaDe(l, S.lang), htmE = l.gram && l.gram[lgE];
     const narrada = window.EvansVozes && window.EvansVozes.ativo() && (lgE === "pt" || lgE === "es") && htmE;
-    c.innerHTML = `${narrada ? `<div class="botoes"><button class="bt sec" id="ouvirExpl">${ico("play")}${t("ouvirExpl")}</button></div>` : ""}<div class="cartao gram">${gramDe(l)}</div>
-      <div class="botoes"><button class="bt" onclick="location.replace('#licao/${l.id}/${l.trans && l.trans.length ? "pratica" : "exercicios"}')">${t(l.trans && l.trans.length ? "pratica" : "comecar")}</button></div>`;
+    c.innerHTML = `${narrada ? `<div class="botoes"><button class="bt sec" id="ouvirExpl">${ico("play")}${t("ouvirExpl")}</button></div>` : ""}<div class="cartao gram">${gramDe(l)}</div>`;
     if (narrada) {
       let lendo = false;
       const bt = $("#ouvirExpl"), rot = on => bt.innerHTML = on ? `${ico("parar")}${t("parar")}` : `${ico("play")}${t("ouvirExpl")}`;
@@ -585,6 +607,36 @@ function licao(id, aba) {
     voltar: x => location.replace("#licao/" + x.id + "/dialogo"), irExercicios: x => location.replace("#licao/" + x.id + "/exercicios")
   });
   dialogo(l, c);
+}
+
+// botão de baixo: vai para a etapa seguinte; na última, terminar a lição (ou conversar com a RAQUEL)
+function barraEtapa(l, abas, aba) {
+  const bx = $("#proxEtapa"); if (!bx) return;
+  const seq = abas.filter(a => a !== "raquel"), i = seq.indexOf(aba);
+  if (aba === "exercicios" || aba === "pratica") { bx.innerHTML = ""; return; }   // essas têm os próprios botões no fim
+  const ir = a => { pararVoz(); if (window.EvansFala) window.EvansFala.parar(); location.replace("#licao/" + l.id + "/" + a); scrollTo(0, 0); };
+  if (i >= 0 && i < seq.length - 1) {
+    const a = seq[i + 1];
+    bx.innerHTML = `<button class="bt3d" id="btProx">${esc(te("prox"))}: ${ico(a)}${esc(nomeAba(a))}${ico("seta", "dir")}</button>`;
+    $("#btProx").onclick = () => ir(a);
+  } else {
+    const rq = abas.includes("raquel") && aba !== "raquel";
+    bx.innerHTML = `${rq ? `<button class="bt3d sec" id="btRaquel">${ico("raquel")}${esc(te("conversar"))}</button>` : ""}<button class="bt3d" id="btFim">${ico("ok")}${esc(te("terminar"))}</button>`;
+    if (rq) $("#btRaquel").onclick = () => ir("raquel");
+    $("#btFim").onclick = () => terminarLicao(l, abas);
+  }
+}
+function terminarLicao(l, abas) {
+  pararVoz(); if (window.EvansFala) window.EvansFala.parar();
+  abas.filter(a => a !== "raquel").forEach(a => marcarEtapa(l, a));
+  let prox = L.find(x => x.id === l.id + 1); if (prox && !liberada(prox)) prox = null;
+  const c = $("#conteudo"), bx = $("#proxEtapa"); if (bx) bx.innerHTML = "";
+  c.innerHTML = `<div class="quiz fim passou"><div class="r-topo">${MASCOTE("feliz pula")}<h2 class="r-tit">${esc(t("licaoOk"))}</h2></div>
+    <div class="r-acoes"><button class="bt3d" id="rCont">${prox ? esc(t("proximaLicao")) + ico("seta", "dir") : esc(t("voltarMapa"))}</button></div></div>`;
+  scrollTo({ top: 0, behavior: reduzMov ? "auto" : "smooth" });
+  som("fim");
+  setTimeout(() => { confete(c); Plouf.festaDoMar(34); Peixe.comemorar(); }, 250);
+  $("#rCont").onclick = () => { location.hash = prox ? "licao/" + prox.id + "/dialogo" : "inicio"; };
 }
 
 function dialogo(l, c) {
@@ -1294,6 +1346,7 @@ function exercicios(l, c, modo) {
     Peixe.retomar();
     if (modo === "pratica") {   // a prática de gramática não conclui a lição: volta para ela
       const nota = Math.round(acertos / total * 100); som("fim");
+      marcarEtapa(l, "pratica");
       c.innerHTML = `<div class="quiz fim passou"><div class="r-topo">${MASCOTE("feliz pula")}<h2 class="r-tit">${esc(t("praticaOk"))}</h2><div class="estrelas grandes">${estrelas(nota)}</div></div>
         <div class="r-cards"><div class="r-card pr"><span>${t("precisao")}</span><b>${ico("ok")}<em>${nota}%</em></b></div></div>
         <div class="r-acoes"><button class="bt3d" id="rCont">${esc(t(l.leitura ? "leitura" : "exercicios"))}${ico("seta", "dir")}</button><button class="bt3d sec" id="rRef">${ico("refazer")}${t("refazer")}</button></div></div>`;
@@ -1309,8 +1362,9 @@ function exercicios(l, c, modo) {
     p.melhor = Math.max(p.melhor, nota); p.ultima = nota;
     // só se chega aqui depois de acertar todas as questões (as erradas voltam até o aluno acertar): a lição está concluída
     if (!p.feita) { p.feita = true; p.data = hoje; const dp = dataPlanejada(l.id); if (dp && hoje <= dp) p.noPrazo = true; }
-    S.prog[l.id] = p; salvar();
+    S.prog[l.id] = p; salvar(); marcarEtapa(l, "exercicios");
     const ganho = pontos() - antes, passou = true;
+    const temFala = !!(window.EvansFala && window.EvansFala.suportado());
     const desbloq = NIVEIS.find((n, i) => !estavaLib[i] && nivelLiberado(n));
     let prox = L.find(x => x.id === l.id + 1); if (prox && !liberada(prox)) prox = null;
     som(passou ? "fim" : "errado");
@@ -1323,12 +1377,13 @@ function exercicios(l, c, modo) {
         <div class="r-card xp"><span>XP</span><b>${ico("estrela", "on")}<em id="rXp">0</em></b></div>
         <div class="r-card pr"><span>${t("precisao")}</span><b>${ico("ok")}<em>${nota}%</em></b></div>
         <div class="r-card tp"><span>${t("tempo")}</span><b>${ico("calendario")}<em>${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, "0")}</em></b></div></div>
-      <div class="r-acoes"><button class="bt3d" id="rCont">${prox && passou ? t("proximaLicao") : t("voltarMapa")}</button>
+      <div class="r-acoes">${temFala ? `<button class="bt3d" id="rFala">${esc(te("prox"))}: ${ico("fala")}${esc(nomeAba("fala"))}${ico("seta", "dir")}</button>` : ""}<button class="bt3d${temFala ? " sec" : ""}" id="rCont">${prox && passou ? t("proximaLicao") : t("voltarMapa")}</button>
         <button class="bt3d sec" id="rRef">${ico("refazer")}${t("refazer")}</button></div></div>`;
     contar($("#rXp"), Math.max(0, ganho));
     if (passou) setTimeout(() => { confete($("#conteudo")); Plouf.festaDoMar(34); Peixe.comemorar(); }, 250);
     $("#rRef").onclick = () => exercicios(l, c);
     $("#rCont").onclick = () => { location.hash = prox && passou ? "licao/" + prox.id + "/dialogo" : "inicio"; };
+    if (temFala) $("#rFala").onclick = () => location.replace("#licao/" + l.id + "/fala");
   };
   proxima();
 }
