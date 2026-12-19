@@ -345,7 +345,7 @@ indice = dict(
   extras=EXTRAS,
   unidades=[dict(u=u, n=u, tit=t) for u, t in sorted(UNIDADES.items()) if any(lic[i]['u'] == u for i in ids)],
   primeiraPaga=401,
-  sub=dict(pt="Curso novo de inglês, do A1 ao C2: 2.400 lições, todos os níveis completos.", es="Nuevo curso de inglés, del A1 al C2: 2.400 lecciones, todos los niveles completos.", fr="Nouveau cours d'anglais, du A1 au C2 : 2 400 leçons, tous les niveaux complets.", de="Neuer Englischkurs von A1 bis C2: 2.400 Lektionen, alle Niveaus vollständig."),
+  sub=dict(pt="Curso novo de inglês, do A1 ao C2: 2.400 lições, mais 100 lições de preparação para o TOEFL e o IELTS.", es="Nuevo curso de inglés, del A1 al C2: 2.400 lecciones, más 100 lecciones de preparación para el TOEFL y el IELTS.", fr="Nouveau cours d'anglais, du A1 au C2 : 2 400 leçons, plus 100 leçons de préparation au TOEFL et à l'IELTS.", de="Neuer Englischkurs von A1 bis C2: 2.400 Lektionen, dazu 100 Lektionen Vorbereitung auf TOEFL und IELTS."),
   licoes=[dict(id=i, u=lic[i]['u'], tit=lic[i]['tit'], pt=lic[i]['pt'], es=lic[i]['es'], en=lic[i]['en'], voc=lic[i]['voc']) for i in ids])
 open(W + 'indice.js', 'w').write("// Evans Languages — inglês v2: índice (títulos e vocabulário). Gerado por build.py · Made by Evangelista PS\nwindow.EN2_INDICE = " + j(indice) + ";\n")
 for u in sorted(set(lic[i]['u'] for i in ids)):

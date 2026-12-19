@@ -1051,7 +1051,8 @@
   "origem": "pela fala (ex.: \"obrigado\")",
   "falas": 22,
   "licoes": {
-   "92": "F"
+   "92": "F",
+   "2413": "F"
   }
  },
  {
@@ -1843,6 +1844,13 @@
  },
  {
   "curso": "en",
+  "personagem": "Invigilator",
+  "genero": "M",
+  "origem": "profissão/nome",
+  "falas": 2
+ },
+ {
+  "curso": "en",
   "personagem": "Inés",
   "genero": "F",
   "origem": "nome",
@@ -2342,7 +2350,10 @@
   "personagem": "Lecturer",
   "genero": "M",
   "origem": "NEUTRO: escolhido por sorteio, revisar",
-  "falas": 13
+  "falas": 13,
+  "licoes": {
+   "2417": "F"
+  }
  },
  {
   "curso": "en",
