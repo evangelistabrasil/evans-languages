@@ -290,6 +290,9 @@ const T_ETAPA = {
   de: { prox: "Weiter", terminar: "Lektion beenden", conversar: "Mit RAQUEL sprechen", feita: "erledigt", abre: "Im Spanischen beginnt eine Frage mit ¿ und ein Ausruf mit ¡ (¿Cómo estás? ¡Hola!)." }
 };
 const te = k => (T_ETAPA[S.lang] || T_ETAPA.en)[k];
+// "Ouvir a explicação" nas línguas que ainda não tinham o texto
+Object.entries({ es: "Escuchar la explicación", en: "Listen to the explanation", fr: "Écouter l'explication", de: "Erklärung anhören" })
+  .forEach(([lg, v]) => { if (T[lg] && !T[lg].ouvirExpl) T[lg].ouvirExpl = v; });
 const nomeAba = a => a === "raquel" ? "RAQUEL" : a === "fala" && window.EvansFala ? window.EvansFala.aba(S.lang) : t(a);
 const etapasFeitas = l => { const f = new Set((S.etapas && S.etapas[l.id]) || []); if ((S.prog[l.id] || {}).feita) ["dialogo", "vocab", "gramatica", "pratica", "leitura", "escrita", "exercicios", "fala"].forEach(a => f.add(a)); return f; };
 const marcarEtapa = (l, a) => {
@@ -319,8 +322,10 @@ if ("speechSynthesis" in window) { carregarVozes(); speechSynthesis.onvoiceschan
 const limparFala = s => s.replace(/\([^)]*\)/g, "").replace(/\s*\/\s*/g, ", ").replace(/___/g, "…").trim();
 // papel: nome do personagem (diálogo), "voc" (vocabulário)... Com papel, tenta primeiro a voz gravada (vozes.js);
 // sem gravação ou sem internet, usa a voz do aparelho.
-async function falar(txt, papel) {
-  if (papel && window.EvansVozes && window.EvansVozes.ativo()) {
+// vozLang (opcional): ler em outra língua com a voz do aparelho (ex.: a explicação em francês ou alemão)
+const VOZ_LG = { pt: "pt-BR", es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE" };
+async function falar(txt, papel, vozLang) {
+  if (papel && !vozLang && window.EvansVozes && window.EvansVozes.ativo()) {
     const id0 = ++falando;
     const tocou = await window.EvansVozes.tocar(IDI.cod, papel, txt, S.rate / 0.9);
     if (tocou || id0 !== falando) return id0;
@@ -328,7 +333,7 @@ async function falar(txt, papel) {
   const texto = limparFala(txt), id = ++falando;
   const p = capTTS();
   if (p) {   // Android: o limite do aparelho é ~4000 caracteres por vez
-    for (const pd of pedacosFala(texto, 3000)) { if (id !== falando) break; await p.speak({ text: pd, lang: IDI.voz, rate: S.rate, pitch: 1, volume: 1, category: "playback" }).catch(() => {}); }
+    for (const pd of pedacosFala(texto, 3000)) { if (id !== falando) break; await p.speak({ text: pd, lang: vozLang || IDI.voz, rate: S.rate, pitch: 1, volume: 1, category: "playback" }).catch(() => {}); }
     return id;
   }
   if (!("speechSynthesis" in window)) { avisar(t("semVoz")); return id; }
@@ -341,7 +346,9 @@ async function falar(txt, papel) {
       let tm = null, feito = false;
       const fim = () => { if (feito) return; feito = true; clearTimeout(tm); res(); };
       const u = new SpeechSynthesisUtterance(pd);
-      u.lang = IDI.voz; u.rate = S.rate; if (vozFr) u.voice = vozFr;
+      u.lang = vozLang || IDI.voz; u.rate = S.rate;
+      if (vozLang) { const vz = speechSynthesis.getVoices().find(v => v.lang.replace("_", "-").toLowerCase().startsWith(vozLang.slice(0, 2))); if (vz) u.voice = vz; }
+      else if (vozFr) u.voice = vozFr;
       u.onend = u.onerror = fim;
       speechSynthesis.speak(u);
       tm = setTimeout(fim, 6000 + pd.length * 110 / Math.max(.5, S.rate || 1));
@@ -582,7 +589,20 @@ function licao(id, aba) {
     // explicação narrada (vozes gravadas em português e espanhol)
     const lgE = IDI.linguaDe(l, S.lang), htmE = l.gram && l.gram[lgE];
     const narrada = window.EvansVozes && window.EvansVozes.ativo() && (lgE === "pt" || lgE === "es") && htmE;
-    c.innerHTML = `${narrada ? `<div class="botoes"><button class="bt sec" id="ouvirExpl">${ico("play")}${t("ouvirExpl")}</button></div>` : ""}<div class="cartao gram">${gramDe(l)}</div>`;
+    // francês, alemão (e outras sem áudio gravado ainda): a explicação é lida pela voz do aparelho, na língua do aluno
+    const pelaVoz = !narrada && htmE && VOZ_LG[lgE] && lgE !== IDI.cod;
+    c.innerHTML = `${narrada || pelaVoz ? `<div class="botoes"><button class="bt sec" id="ouvirExpl">${ico("play")}${t("ouvirExpl")}</button></div>` : ""}<div class="cartao gram">${gramDe(l)}</div>`;
+    if (pelaVoz) {
+      let lendo = false;
+      const bt = $("#ouvirExpl"), rot = on => bt.innerHTML = on ? `${ico("parar")}${t("parar")}` : `${ico("play")}${t("ouvirExpl")}`;
+      bt.onclick = async () => {
+        if (lendo) { lendo = false; pararVoz(); rot(false); return; }
+        pararVoz(); lendo = true; rot(true);
+        const tmp = document.createElement("div"); tmp.innerHTML = htmE.replace(/<br\s*\/?>|<hr[^>]*>/g, ". ");
+        await falar(tmp.textContent.replace(/[•·]/g, ",").replace(/\s+/g, " "), null, VOZ_LG[lgE]);
+        lendo = false; if (bt.isConnected) rot(false);
+      };
+    }
     if (narrada) {
       let lendo = false;
       const bt = $("#ouvirExpl"), rot = on => bt.innerHTML = on ? `${ico("parar")}${t("parar")}` : `${ico("play")}${t("ouvirExpl")}`;
