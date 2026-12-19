@@ -217,18 +217,32 @@ const C = CURSOS[cod];
 // curso novo de inglês (v2): é o curso padrão de inglês. ?en2=0 volta ao curso antigo (e ?en2=1 volta ao novo).
 // O progresso fica separado (evans-en2-v1); na primeira vez, o app traz o que vale do curso antigo (app.js).
 // As lições vêm por unidade (en2/u001.js…), baixadas só quando o aluno abre a lição; o índice (en2/indice.js) tem títulos e vocabulário.
+// O espanhol novo (es2) segue o mesmo modelo: es2/indice.js + es2/u001.js…, progresso em evans-es2-v1 (?es2=0 volta ao antigo).
+// Colunas: inglês v2 → diálogo [pessoa, inglês, pt, es], vocabulário [inglês, pt, es, definição], frases [inglês, pt, es];
+//          espanhol v2 → diálogo [pessoa, espanhol, pt, en, fr, de], vocabulário [espanhol, pt, en, fr, de, definição], frases [espanhol, pt, en, fr, de].
+const V2CFG = {
+  en: { pasta: "en2", ind: "EN2_INDICE", lic: "EN2_LICOES", antigas: "LICOES_EN", chave: "evans-en2-v1", tema: l => l.tit,
+        LG: [["pt", "pt", 2, 1], ["es", "es", 3, 2], ["en", "en", 9, 3]], ixFrase: { pt: 1, es: 2 }, ixCampo: { pt: 1, es: 2, en: 3 } },
+  es: { pasta: "es2", ind: "ES2_INDICE", lic: "ES2_LICOES", antigas: "LICOES_ES", chave: "evans-es2-v1", tema: l => l.tit,
+        LG: [["pt", "pt", 2, 1], ["en", "en", 3, 2], ["fr", "tfr", 4, 3], ["de", "de", 5, 4]], ixFrase: { pt: 1, en: 2, fr: 3, de: 4 }, ixCampo: { pt: 1, en: 2, fr: 3, de: 4 } }
+};
+const CF2 = V2CFG[cod] || null;
 let EN2 = false;
-try {
-  const q2 = new URLSearchParams(location.search).get("en2");
-  if (q2 === "1") localStorage.removeItem("evans-en2");
-  if (q2 === "0") localStorage.setItem("evans-en2", "0");
-} catch (e) {}
-try { EN2 = cod === "en" && localStorage.getItem("evans-en2") !== "0"; } catch (e) { EN2 = cod === "en"; }
-EN2 = EN2 && !!(window.EN2_INDICE && window.EN2_INDICE.licoes.length);
+if (CF2) {
+  const q = "evans-" + CF2.pasta;
+  try {
+    const q2 = new URLSearchParams(location.search).get(CF2.pasta);
+    if (q2 === "1") localStorage.removeItem(q);
+    if (q2 === "0") localStorage.setItem(q, "0");
+  } catch (e) {}
+  try { EN2 = localStorage.getItem(q) !== "0"; } catch (e) { EN2 = true; }
+  EN2 = EN2 && !!(window[CF2.ind] && window[CF2.ind].licoes.length);
+}
 if (EN2) {
-  const I = window.EN2_INDICE;
+  const I = window[CF2.ind];
   C.extrasAntigos = C.extras;
-  Object.assign(C, { versao: 2, chave: "evans-en2-v1", faixas: I.niveis, unidades: I.unidades, primeiraPaga: I.primeiraPaga, qtdLacunas: 12, extras: [] });
+  C.chaveAntiga = C.chave;
+  Object.assign(C, { versao: 2, pasta: CF2.pasta, chave: CF2.chave, faixas: I.niveis, unidades: I.unidades, primeiraPaga: I.primeiraPaga, qtdLacunas: 12, extras: [], ixFrase: CF2.ixFrase, ixCampo: CF2.ixCampo });
   C.textos = JSON.parse(JSON.stringify(C.textos || {}));
   Object.entries(I.sub || {}).forEach(([lg, v]) => { C.textos[lg] = Object.assign(C.textos[lg] || {}, { sub: v }); });
 }
@@ -258,21 +272,22 @@ let lista;
 if (cod === "fr") lista = montar((window.LICOES || []).slice(), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]);
 if (cod === "en" && !EN2) { lista = montar((window.LICOES_EN || []).slice(), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]); lista.forEach(l => { l.fr = l.en; }); }
 // v2: cada lição traz [inglês, pt, es, definição em inglês] no vocabulário e [pessoa, inglês, pt, es] no diálogo; "en" = explicações em inglês
-const LG2 = [["pt", "pt", 2, 1], ["es", "es", 3, 2], ["en", "en", 9, 3]];
-if (EN2) { lista = montar(window.EN2_INDICE.licoes.map(x => Object.assign({ dlg: [], gram: {}, ex: [], parcial: true }, x)), LG2); lista.forEach(l => { l.fr = l.tit; }); }
+const LG2 = CF2 ? CF2.LG : [];
+const LG_ANTIGO = cod === "en" ? [["pt", "pt", 2, 1], ["es", "es", 3, 2]] : [["pt", "pt", 2, 1]];
+if (EN2) { lista = montar(window[CF2.ind].licoes.map(x => Object.assign({ dlg: [], gram: {}, ex: [], parcial: true }, x)), LG2); lista.forEach(l => { l.fr = l.tit; }); }
 // v2 em construção: os níveis que ainda não têm lições novas usam as lições do curso atual (mesma tela dos outros cursos).
 // A2 antigo (21–40) → 201…, B1 (41–60) → 401…, B2 → 801…, C1 → 1201…, C2 → 1601…, TOEFL & IELTS (121–130) → 2401…
 if (EN2) {
-  const antigas = window.LICOES_EN || [], faixas = window.EN2_INDICE.niveis || [];
+  const antigas = window[CF2.antigas] || [], faixas = window[CF2.ind].niveis || [];
   const copia = (l, id) => Object.assign({}, l, { id, antiga: l.id });
   // um nível novo só aparece quando está completo (ex.: o A2 com as 200 lições); até lá, ficam as lições antigas.
   // Para testar um nível novo ainda incompleto: ?en2teste=1 (e ?en2teste=0 para voltar).
   let teste = false;
   try {
-    const qt = new URLSearchParams(location.search).get("en2teste");
-    if (qt === "1") localStorage.setItem("evans-en2-teste", "1");
-    if (qt === "0") localStorage.removeItem("evans-en2-teste");
-    teste = localStorage.getItem("evans-en2-teste") === "1";
+    const qt = new URLSearchParams(location.search).get(CF2.pasta + "teste");   // ?en2teste=1 · ?es2teste=1
+    if (qt === "1") localStorage.setItem("evans-" + CF2.pasta + "-teste", "1");
+    if (qt === "0") localStorage.removeItem("evans-" + CF2.pasta + "-teste");
+    teste = localStorage.getItem("evans-" + CF2.pasta + "-teste") === "1";
   } catch (e) {}
   faixas.forEach((f, i) => {
     const dentro = l => l.id >= f.de && l.id <= f.ate;
@@ -281,16 +296,16 @@ if (EN2) {
   });
   // trilha TOEFL & IELTS: a nova (lições 2401–2500, no formato do curso novo) entra quando estiver completa (ou no modo teste);
   // até lá, ficam as 10 lições antigas (121–130) nos números 2401…
-  const exN = (window.EN2_INDICE.extras || [])[0], dentroEx = l => l.id >= 2401 && l.id <= 2500;
+  const exN = (window[CF2.ind].extras || [])[0], dentroEx = l => l.id >= 2401 && l.id <= 2500;
   const exNova = !!exN && lista.some(l => !l.antiga && dentroEx(l)) && (exN.completo || teste);
   if (!exNova) lista = lista.filter(l => l.antiga || !dentroEx(l));
   const ex = exNova ? [] : antigas.filter(l => l.id >= 121);
   ex.forEach(l => lista.push(copia(l, 2401 + (l.id - 121))));
   if (exNova || ex.length) C.extras = [Object.assign({}, (C.extrasAntigos || [])[0] || {}, { de: 2401, ate: 2500 })];
-  montar(lista.filter(l => l.antiga), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]).forEach(l => { l.fr = l.en; });
+  montar(lista.filter(l => l.antiga), LG_ANTIGO).forEach(l => { l.fr = cod === "en" ? l.en : l.tit; });
   C.unidades = (C.unidades || []).filter(u => lista.some(l => l.u === u.u));   // só as unidades que aparecem
 }
-if (cod === "es") { lista = montar((window.LICOES_ES || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
+if (cod === "es" && !EN2) { lista = montar((window.LICOES_ES || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
 if (cod === "de") { lista = montar((window.LICOES_DE || []).slice(), [["pt", "pt", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
 if (cod === "pt") { lista = montar((window.LICOES_PT || []).slice(), [["es", "es", 2, 1]]); lista.forEach(l => { l.fr = l.tit; }); }
 lista.sort((x, y) => x.id - y.id);
@@ -305,11 +320,11 @@ window.LICOES = lista;
 const pendentes = {};
 C.carregar = l => {
   if (!l || !l.parcial) return Promise.resolve();
-  const u = l.u, arq = "en2/u" + String(u).padStart(3, "0") + ".js";
+  const u = l.u, arq = C.pasta + "/u" + String(u).padStart(3, "0") + ".js";
   if (!pendentes[u]) pendentes[u] = new Promise((ok, falha) => {
     const sc = document.createElement("script"); sc.src = arq; sc.async = true;
     sc.onload = () => {
-      const novas = (window.EN2_LICOES || {})[u] || [];
+      const novas = (window[CF2.lic] || {})[u] || [];
       novas.forEach(n => { const x = lista.find(y => y.id === n.id); if (x) { Object.assign(x, n, { parcial: false }); x.fr = x.tit; montar([x], LG2); } });
       lista.filter(x => x.u === u && x.parcial).forEach(x => { x.parcial = false; });
       ok();

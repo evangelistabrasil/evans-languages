@@ -135,12 +135,13 @@ const migrarAntigo = o => {
   Object.keys(prog).forEach(id => { const nv = f.find(x => id >= x.de && id <= x.ate); if (nv && nv.cod !== "A1" && !liberados.includes(nv.cod)) liberados.push(nv.cod); });
   if (Object.keys(prog).some(id => +id >= 2401) && !liberados.includes("B1")) liberados.push("B1");
   return Object.assign(n, { prog, visto, liberados, leit: o.leit || {}, dias: o.dias || [], pts: o.pts || padrao.pts,
-    anuncio: (o.anuncio || []).map(novoId).filter(Boolean), migradoDe: "evans-en-v1" });
+    anuncio: (o.anuncio || []).map(novoId).filter(Boolean), migradoDe: IDI.chaveAntiga || "evans-en-v1" });
 };
 if (IDI.versao === 2) IDI.migrarAntigo = migrarAntigo;
 try {
-  if (IDI.versao === 2 && !localStorage.getItem(CHAVE) && localStorage.getItem("evans-en-v1")) {
-    const o = JSON.parse(localStorage.getItem("evans-en-v1") || "{}");
+  const CH_ANT = IDI.chaveAntiga || "evans-en-v1";
+  if (IDI.versao === 2 && !localStorage.getItem(CHAVE) && localStorage.getItem(CH_ANT)) {
+    const o = JSON.parse(localStorage.getItem(CH_ANT) || "{}");
     if (o && o.prog && Object.keys(o.prog).length) { Object.assign(S, migrarAntigo(o)); localStorage.setItem(CHAVE, JSON.stringify(S)); }
   }
 } catch (e) {}
@@ -282,11 +283,11 @@ Object.keys(LGS.LINGUAS).forEach(lg => {
 const t = k => (T[S.lang] && T[S.lang][k]) || T.en[k] || T.pt[k] || k;
 // etapas da lição: o que o aluno já fez fica marcado e há sempre um botão para a etapa seguinte
 const T_ETAPA = {
-  pt: { prox: "Próximo", terminar: "Terminar a lição", conversar: "Conversar com a RAQUEL", feita: "feita" },
-  es: { prox: "Siguiente", terminar: "Terminar la lección", conversar: "Hablar con RAQUEL", feita: "hecha" },
-  en: { prox: "Next", terminar: "Finish the lesson", conversar: "Talk to RAQUEL", feita: "done" },
-  fr: { prox: "Suivant", terminar: "Terminer la leçon", conversar: "Parler avec RAQUEL", feita: "faite" },
-  de: { prox: "Weiter", terminar: "Lektion beenden", conversar: "Mit RAQUEL sprechen", feita: "erledigt" }
+  pt: { prox: "Próximo", terminar: "Terminar a lição", conversar: "Conversar com a RAQUEL", feita: "feita", abre: "Em espanhol, a pergunta abre com ¿ e a exclamação com ¡ (¿Cómo estás? ¡Hola!)." },
+  es: { prox: "Siguiente", terminar: "Terminar la lección", conversar: "Hablar con RAQUEL", feita: "hecha", abre: "Las preguntas abren con ¿ y las exclamaciones con ¡ (¿Cómo estás? ¡Hola!)." },
+  en: { prox: "Next", terminar: "Finish the lesson", conversar: "Talk to RAQUEL", feita: "done", abre: "In Spanish, questions open with ¿ and exclamations with ¡ (¿Cómo estás? ¡Hola!)." },
+  fr: { prox: "Suivant", terminar: "Terminer la leçon", conversar: "Parler avec RAQUEL", feita: "faite", abre: "En espagnol, la question s'ouvre avec ¿ et l'exclamation avec ¡ (¿Cómo estás? ¡Hola!)." },
+  de: { prox: "Weiter", terminar: "Lektion beenden", conversar: "Mit RAQUEL sprechen", feita: "erledigt", abre: "Im Spanischen beginnt eine Frage mit ¿ und ein Ausruf mit ¡ (¿Cómo estás? ¡Hola!)." }
 };
 const te = k => (T_ETAPA[S.lang] || T_ETAPA.en)[k];
 const nomeAba = a => a === "raquel" ? "RAQUEL" : a === "fala" && window.EvansFala ? window.EvansFala.aba(S.lang) : t(a);
@@ -669,9 +670,11 @@ function dialogo(l, c) {
 // ---------- leitura (curso v2) ----------
 // l.leitura = { tit, texto: "parágrafos separados por \n", perguntas: [[pergunta, certa, [opções]]], glossario: [[inglês, pt, es, en]] }
 // frase extra [inglês, pt, es]: tradução na língua do aluno (ou a mais próxima)
-const trLinha = f => S.lang === "es" ? (f[2] || f[1]) : S.lang === "pt" ? (f[1] || f[2]) : (f[2] || f[1] || "");
-const trCampo = (arr, lg) => { const ix = { pt: 1, es: 2, en: 3 }; for (const g of [lg, "en", "es", "pt"]) if (ix[g] && arr[ix[g]]) return arr[ix[g]]; return ""; };
-const txtLingua = o => typeof o === "string" ? o : (o && [S.lang, "en", "es", "pt"].map(g => o[g]).find(Boolean)) || "";
+// as colunas de cada língua dependem do curso (IDI.ixFrase / IDI.ixCampo): inglês v2 [inglês, pt, es(, en)] · espanhol v2 [espanhol, pt, en, fr, de]
+const trPor = (arr, ix, lg) => { for (const g of [lg, "en", "es", "pt", "fr", "de"]) if (ix[g] && arr[ix[g]]) return arr[ix[g]]; return ""; };
+const trLinha = f => trPor(f, IDI.ixFrase || { pt: 1, es: 2 }, S.lang);
+const trCampo = (arr, lg) => trPor(arr, IDI.ixCampo || { pt: 1, es: 2, en: 3 }, lg);
+const txtLingua = o => typeof o === "string" ? o : (o && [S.lang, "en", "es", "pt", "fr", "de"].map(g => o[g]).find(Boolean)) || "";
 function leitura(l, c) {
   const R = l.leitura, feitasR = new Set();
   c.innerHTML = `<div class="cartao leitura-txt"><div class="botoes" style="margin-top:0"><button class="bt sec" id="lerTudo">${ico("som")}${esc(t("lerOuvir"))}</button></div>
@@ -741,11 +744,13 @@ function escrita(l, c) {
   const conferir = txt => {
     const n = contarPal(txt), min = E.min || 0, falta = (E.usar || []).filter(w => !tem(txt, w));
     const frases = txt.trim().split(/[.!?…]+["”)]*\s+/).filter(Boolean);
-    const ingles = IDI.cod === "en";
+    const ingles = IDI.cod === "en", espanhol = IDI.cod === "es";
     return [
       { ok: n >= min, msg: n >= min ? t("eOkPal").replace("{n}", n) : t("eFaltaPal").replace("{min}", min).replace("{n}", min - n) },
       ...(E.usar && E.usar.length ? [{ ok: !falta.length, msg: !falta.length ? t("eOkUsar") : t("eFaltaUsar") + " " + falta.join(", ") }] : []),
       ...(ingles ? [{ ok: !/(^|[^A-Za-zÀ-ÿ'’])i(['’](m|ve|ll|d))?(?![A-Za-zÀ-ÿ])/.test(txt), msg: t("eEu") }] : []),
+      // espanhol: pergunta abre com ¿ e exclamação com ¡
+      ...(espanhol && /[?!]/.test(txt) ? [{ ok: (txt.match(/\?/g) || []).length <= (txt.match(/¿/g) || []).length && (txt.match(/!/g) || []).length <= (txt.match(/¡/g) || []).length, msg: te("abre") }] : []),
       { ok: frases.every(f => !/^[\s"“'(¿¡-]*[a-zà-ÿ]/.test(f)), msg: t("eMaiuscula") },
       { ok: /[.!?…"”)]\s*$/.test(txt.trim()), msg: t("ePonto") }
     ];

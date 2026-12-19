@@ -140,7 +140,7 @@ window.criarConta = function (ctx) {
       const d = snap.exists() ? snap.data() : null;
       if (d && d[CAMPO()]) ctx.setS(mesclar(S(), JSON.parse(d[CAMPO()])));
       // primeira vez no inglês v2 com uma conta que já tinha progresso no curso antigo: traz o que continua valendo
-      else if (d && V2() && d.estado_en && window.EVANS.migrarAntigo) { try { ctx.setS(mesclar(S(), window.EVANS.migrarAntigo(JSON.parse(d.estado_en)))); } catch (e) {} }
+      else if (d && V2() && d["estado_" + window.EVANS_CURSO] && window.EVANS.migrarAntigo) { try { ctx.setS(mesclar(S(), window.EVANS.migrarAntigo(JSON.parse(d["estado_" + window.EVANS_CURSO])))); } catch (e) {} }
       enviarNuvem();
     } catch (e) { console.warn("nuvem", e); }
   }
