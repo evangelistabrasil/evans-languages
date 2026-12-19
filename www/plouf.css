@@ -1,0 +1,112 @@
+/* Plouf, mascote do Evans Languages. Desenho refinado por Evangelista PS. Made by Evangelista PS */
+/* cores do peixe (mudam com a expressão) */
+.plouf{--p1:#ffb48c;--p2:#ff6b4a;--p3:#cf3a22;--ls:.12;--li:0;--lsD:var(--ls);--liD:var(--li);--by:0px;--br:0deg;--byD:var(--by);--brD:var(--br);--c1:#1f4fb8;--c2:#ffffff;--c3:#e63946}
+/* ---------- o Plouf ---------- */
+.s1{stop-color:var(--p1)}.s2{stop-color:var(--p2)}.s3{stop-color:var(--p3)}
+.k1{stop-color:var(--c1)}.k2{stop-color:var(--c2)}.k3{stop-color:var(--c3)}
+.pl *{transition:opacity .25s,fill .5s}
+.pl .nado{transform-box:view-box;animation:pf-nado 3.2s ease-in-out infinite}
+@keyframes pf-nado{50%{transform:translateY(-7px)}}
+.pl .tronco{transform-box:view-box;transform-origin:120px 200px;animation:pf-respira 2.6s ease-in-out infinite}
+@keyframes pf-respira{50%{transform:scale(1.02,.985)}}
+.pl .pe1{transform-box:view-box;transform-origin:66px 142px;animation:pf-barbE 1.3s ease-in-out infinite alternate}
+.pl .pe2{transform-box:view-box;transform-origin:174px 142px;animation:pf-barbD 1.3s ease-in-out infinite alternate}
+@keyframes pf-barbE{to{transform:rotate(-16deg)}}@keyframes pf-barbD{to{transform:rotate(16deg)}}
+.pl .dorsal{transform-box:view-box;transform-origin:122px 64px;animation:pf-dorsal 2.2s ease-in-out infinite alternate}
+@keyframes pf-dorsal{to{transform:skewX(-6deg)}}
+.pl .escamas{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:1.6;stroke-linecap:round}
+.pl .olho{fill:url(#gOlho);stroke:#0b1e52;stroke-opacity:.18;stroke-width:1.2}
+.pl .iris{transform:translate(var(--ix,0px),var(--iy,0px));transition:transform .18s ease-out}
+.pl .tampa{fill:var(--p2);stroke:#0b1e52;stroke-opacity:.45;stroke-width:2.2;transition:transform .14s ease-in-out}
+.pl .tampa.sup{transform:translateY(calc(var(--ls) * 46px))}
+.pl .tampa.inf{transform:translateY(calc(var(--li) * -46px))}
+.pl .tampa.sup.d{transform:translateY(calc(var(--lsD) * 46px))}.pl .tampa.inf.d{transform:translateY(calc(var(--liD) * -46px))}
+.pl .lado .tampa.sup{transform:translateY(calc(var(--ls) * 38px))}.pl .lado .tampa.inf{transform:translateY(calc(var(--li) * -38px))}
+body.pisca .pl .tampa.sup{transform:translateY(46px)}body.pisca .pl .lado .tampa.sup{transform:translateY(38px)}
+.pl .sobr{fill:none;stroke:#0e1d4a;stroke-width:5.5;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.pl .sobr.e{transform:translateY(var(--by)) rotate(var(--br))}
+.pl .sobr.d{transform:translateY(var(--byD)) rotate(calc(var(--brD) * -1))}
+.pl .bochecha{fill:#ff4f7a;opacity:.35;filter:url(#fSuave)}
+.pl .boca{fill:none;stroke:#0e1d4a;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.pl .boca.cheia{fill:#0e1d4a}
+.pl .lingua{fill:#ff6f8e;stroke:none}
+.pl .extra{opacity:0}
+.pl .acc{display:none}
+/* acessórios */
+[data-acc=boina] .pl .a-boina,[data-acc=boina] .pl .a-lenco-vermelho,
+[data-acc=lenco] .pl .a-lenco-evans,[data-acc=fone] .pl .a-fone,
+[data-acc=capelo] .pl .a-capelo,[data-acc=curso] .pl .a-lenco-curso{display:inline}
+[data-curso=fr]{--c1:#1f4fb8;--c2:#ffffff;--c3:#e63946}
+[data-curso=en]{--c1:#14286e;--c2:#ffffff;--c3:#c8102e}
+[data-curso=es]{--c1:#c60b1e;--c2:#ffc400;--c3:#c60b1e}
+[data-curso=de]{--c1:#1a1a1a;--c2:#dd0000;--c3:#ffce00}
+[data-curso=pt]{--c1:#009c3b;--c2:#ffdf00;--c3:#002776}
+
+/* ---------- expressões ---------- */
+[data-exp=normal] .pl .m-sorriso{opacity:1}
+[data-exp=contente]{--ls:.08;--li:.24;--by:-3px;--br:-3deg}
+[data-exp=contente] .pl .m-sorriso{opacity:1}
+[data-exp=feliz]{--p1:#ffe27a;--p2:#ffb000;--p3:#e07800;--ls:.08;--li:.38;--by:-4px;--br:-4deg}
+[data-exp=feliz] .pl .m-aberta,[data-exp=feliz] .pl .x-brilho{opacity:1}
+[data-exp=comemorando]{--p1:#ffe27a;--p2:#ffb000;--p3:#e07800;--ls:0;--li:.5;--by:-8px;--br:-8deg}
+[data-exp=comemorando] .pl .m-grande,[data-exp=comemorando] .pl .x-confete,[data-exp=comemorando] .pl .x-brilho{opacity:1}
+[data-exp=comemorando] .pl .nado{animation:pf-pulo .9s cubic-bezier(.3,1.6,.5,1) infinite}
+[data-exp=comemorando] .pl .pe1,[data-exp=comemorando] .pl .pe2{animation-duration:.35s}
+@keyframes pf-pulo{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(4px) scale(1.06,.94)}50%{transform:translateY(-26px) scale(.97,1.03)}}
+[data-exp=triste]{--p1:#a9c6ff;--p2:#4a74dc;--p3:#2a47a8;--ls:.38;--li:0;--by:2px;--br:-16deg}
+[data-exp=triste] .pl .m-triste,[data-exp=triste] .pl .x-lagrima,[data-exp=triste] .pl .x-nuvem{opacity:1}
+[data-exp=triste] .pl .nado{animation-duration:5s}
+[data-exp=triste] .pl .x-lagrima{animation:pf-lagrima 2.4s ease-in infinite}
+@keyframes pf-lagrima{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+[data-exp=surpreso]{--ls:0;--li:0;--by:-11px;--br:0deg}
+[data-exp=surpreso] .pl .m-o,[data-exp=surpreso] .pl .x-exclama{opacity:1}
+[data-exp=surpreso] .pl .olho{transform:scale(1.06);transform-box:fill-box;transform-origin:center}
+[data-exp=pensando]{--ls:.28;--li:0;--by:-9px;--br:-6deg;--byD:0px;--brD:4deg}
+[data-exp=pensando] .pl .m-pensa,[data-exp=pensando] .pl .x-pensa{opacity:1}
+[data-exp=confuso]{--ls:.2;--by:-8px;--br:-10deg;--byD:3px;--brD:-10deg}
+[data-exp=confuso] .pl .m-torta,[data-exp=confuso] .pl .x-interroga{opacity:1}
+[data-exp=confuso] .pl .tronco{animation:pf-inclina 2.4s ease-in-out infinite}
+@keyframes pf-inclina{50%{transform:rotate(-5deg)}}
+[data-exp=orgulhoso]{--p1:#ffd39a;--p2:#ff8a3d;--p3:#d6531f;--ls:.42;--li:.22;--by:-2px;--br:6deg}
+[data-exp=orgulhoso] .pl .m-orgulho,[data-exp=orgulhoso] .pl .x-estrelas{opacity:1}
+[data-exp=orgulhoso] .pl .x-estrelas{animation:pf-gira 6s linear infinite;transform-box:view-box;transform-origin:120px 70px}
+@keyframes pf-gira{to{transform:rotate(360deg)}}
+[data-exp=sono]{--p1:#ffc7aa;--p2:#f07a5c;--p3:#c24a33;--ls:.72;--li:.12;--by:3px;--br:4deg}
+[data-exp=sono] .pl .m-sono,[data-exp=sono] .pl .x-zzz{opacity:1}
+[data-exp=sono] .pl .tronco{animation-duration:4.5s}
+[data-exp=sono] .pl .x-zzz text{animation:pf-zzz 3s ease-in-out infinite}
+[data-exp=sono] .pl .x-zzz text:nth-child(2){animation-delay:1s}[data-exp=sono] .pl .x-zzz text:nth-child(3){animation-delay:2s}
+@keyframes pf-zzz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-24px)}}
+[data-exp=encorajando]{--ls:.08;--li:.3;--lsD:.92;--liD:.4;--by:-5px;--br:-4deg;--byD:2px;--brD:6deg}
+[data-exp=encorajando] .pl .m-aberta,[data-exp=encorajando] .pl .x-brilho{opacity:1}
+[data-exp=encorajando] .pl .pe2{animation:pf-joia 1.6s ease-in-out infinite}
+@keyframes pf-joia{0%,100%{transform:rotate(-55deg)}50%{transform:rotate(-40deg)}}
+.plouf.parado .pl *{animation-play-state:paused!important}
+
+/* borla do capelo balançando */
+.pl .borla{transform-box:view-box;transform-origin:120px 56px;animation:pf-borla 1.8s ease-in-out infinite alternate}
+.pl .borla.l{transform-origin:172px 37px}
+@keyframes pf-borla{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+/* duas vistas empilhadas: a virada é em 3D (perspectiva), o corpo nunca some */
+.duas{display:grid;perspective:900px;transform-style:preserve-3d}
+.duas>.v{grid-area:1/1;align-self:center;transition:opacity .14s ease,transform .55s cubic-bezier(.25,1.15,.35,1);transform-style:preserve-3d;backface-visibility:hidden}
+.duas>.vl,.duas.lado>.vf{transition:opacity .3s ease .14s,transform .55s cubic-bezier(.25,1.15,.35,1)}
+.duas>.vl{opacity:0;transform:scaleX(var(--esp,-1)) rotateY(-78deg) scale(.9);pointer-events:none}
+.duas.lado>.vf{opacity:0;transform:rotateY(78deg) scale(.9);pointer-events:none}
+.duas.lado>.vl{opacity:1;transform:scaleX(var(--esp,-1)) rotateY(0) scale(1);pointer-events:auto}
+.duas>.vf{opacity:1;transform:rotateY(0) scale(1)}
+
+/* vista de lado (cauda e barbatana) */
+.pl .cauda{transform-box:view-box;transform-origin:72px 100px;animation:pf-cauda .7s ease-in-out infinite alternate}@keyframes pf-cauda{from{transform:rotate(-12deg) scaleX(.92)}to{transform:rotate(12deg) scaleX(1)}}
+ .pl .peitL{transform-box:view-box;transform-origin:150px 118px;animation:pf-barbE 1s ease-in-out infinite alternate}
+/* bichinhos do mar caindo */
+.mar{position:fixed;top:-60px;z-index:200;pointer-events:none;animation:pf-cai linear forwards}
+.mar span{display:block;animation:pf-balanca 1.4s ease-in-out infinite}
+.mar svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 4px #0006)}
+@keyframes pf-cai{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@keyframes pf-balanca{0%{transform:translate(-16px,0) rotate(-12deg)}25%{transform:translate(0,-12px) scale(1.12,.9)}50%{transform:translate(16px,0) rotate(12deg)}75%{transform:translate(0,-12px) scale(1.12,.9)}100%{transform:translate(-16px,0) rotate(-12deg)}}
+/* o Plouf no app */
+.plouf{display:inline-block;flex:none}
+.plouf .pl{width:100%;height:100%;display:block;overflow:visible}
+.plouf .duas{width:100%;height:100%}
+.plouf .duas .v{display:block}

@@ -1535,3 +1535,15 @@ details.unidade .lista{padding:0 6px 8px}
   body[data-tela=licao] #tela{max-width:1200px}
   .voc{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ---------- Plouf novo (desenho em plouf.css) ---------- */
+.q-balao .plouf{width:92px;height:92px}
+.q-feed .plouf{width:64px;height:64px}
+.r-topo .plouf{width:150px;height:150px}
+.carregando .plouf{width:120px;height:120px}
+.entrar-topo .plouf{width:116px;height:116px}
+.paywall-topo .plouf{width:80px;height:80px}
+.anuncio-arte .plouf{width:120px;height:120px}
+.nadador .plouf{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.nadador:not(.parado) .plouf{opacity:.94}
+@media (prefers-reduced-motion:no-preference){ .nadador:not(.parado) .vira .plouf{animation:ondula 1.1s ease-in-out infinite alternate} }

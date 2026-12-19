@@ -794,54 +794,11 @@ function som(tipo) {
 }
 const vibrar = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
 
-// ---------- mascote: Plouf, o peixinho do curso (personagem original) ----------
-let MASC_N = 0;
-const MASCOTE = (estado = "") => { const u = "pf" + (++MASC_N); return `<svg class="mascote ${estado}" viewBox="0 0 120 110" aria-hidden="true">
- <defs>
-  <linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient>
-  <linearGradient id="${u}n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s2"/><stop offset="1" class="s3"/></linearGradient>
-  <radialGradient id="${u}o" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3B5AA8"/><stop offset="1" stop-color="#0E173A"/></radialGradient>
- </defs>
- <g class="perfil">
-  <g class="fita"><path class="lenco" d="M70 76 C60 84 50 86 40 96 L50 98 C58 90 66 86 76 80 Z"/></g>
-  <g class="cauda"><path fill="url(#${u}n)" d="M34 54 C22 38 12 30 4 30 C11 44 11 64 4 78 C12 78 22 70 34 54 Z"/>
-   <path class="risco" d="M28 54 L10 40 M28 54 L8 54 M28 54 L10 68"/></g>
-  <g class="dorsal"><path fill="url(#${u}n)" d="M46 34 C52 14 72 12 84 30 Z"/><path class="risco" d="M56 30 L58 20 M66 30 L68 18 M76 30 L76 22"/></g>
-  <ellipse class="pe pe1" cx="60" cy="88" rx="7" ry="4"/><ellipse class="pe pe2" cx="78" cy="88" rx="7" ry="4"/>
-  <path fill="url(#${u}c)" d="M32 55 C32 32 54 26 74 27 C98 28 112 42 112 56 C112 73 95 85 72 85 C49 85 32 75 32 55 Z"/>
-  <path class="barriga" d="M46 66 C58 84 94 84 108 62 C96 76 62 78 46 66 Z"/>
-  <path class="escama" d="M48 46 q5 -6 10 0 M58 40 q5 -6 10 0 M54 54 q5 -6 10 0 M64 48 q5 -6 10 0 M44 58 q5 -6 10 0"/>
-  <ellipse class="luz" cx="70" cy="35" rx="13" ry="4" transform="rotate(-10 70 35)"/>
-  <path class="lenco" d="M76 30 C83 48 83 66 76 82 L85 82 C92 66 92 48 85 30 Z"/><circle class="bolinha" cx="80" cy="44" r="1.6"/><circle class="bolinha" cx="82" cy="58" r="1.6"/><circle class="bolinha" cx="80" cy="72" r="1.6"/>
-  <g class="peitoral"><path fill="url(#${u}n)" d="M64 58 C54 63 53 75 62 76 C70 72 72 64 64 58 Z"/></g>
-  <g class="olhos"><circle class="olho" cx="96" cy="47" r="10"/><circle fill="url(#${u}o)" cx="98.5" cy="48" r="6.3"/><circle class="brilho" cx="100.5" cy="45.5" r="2.2"/><circle class="brilho" cx="96.5" cy="51" r="1"/></g>
-  <ellipse class="bochecha" cx="101" cy="63" rx="4" ry="2.6"/>
-  <path class="boca" d="M104 67 q4 3 7 -2"/>
-  <g transform="rotate(14 82 25)"><ellipse class="boina" cx="82" cy="25" rx="19" ry="6.5"/><ellipse class="boina-luz" cx="77" cy="22.5" rx="8" ry="1.6"/><rect class="boina" x="80.5" y="15" width="3" height="6" rx="1.5"/></g>
- </g>
- <g class="frente"><g class="corpo">
-  <g class="nuvem"><path d="M38 14 a8 8 0 0 1 14 -6 a10 10 0 0 1 18 2 a7 7 0 0 1 4 13 h-34 a7 7 0 0 1 -2 -9 z"/><path class="chuva" d="M44 26 l-2 6 M56 26 l-2 6 M68 26 l-2 6"/></g>
-  <g class="brilhos"><path d="M14 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M104 22 l1.6 4.8 4.8 1.6 -4.8 1.6 -1.6 4.8 -1.6 -4.8 -4.8 -1.6 4.8 -1.6z"/><path d="M108 70 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4z"/></g>
-  <g class="peitoral esq"><path fill="url(#${u}n)" d="M28 58 C12 50 4 58 6 70 C16 74 24 70 30 64 Z"/></g>
-  <g class="peitoral dir"><path fill="url(#${u}n)" d="M92 58 C108 50 116 58 114 70 C104 74 96 70 90 64 Z"/></g>
-  <path fill="url(#${u}n)" class="dorsal-f" d="M50 28 C56 10 68 10 72 26 Z"/>
-  <ellipse class="pe" cx="49" cy="94" rx="8" ry="4.2"/><ellipse class="pe" cx="71" cy="94" rx="8" ry="4.2"/>
-  <ellipse fill="url(#${u}c)" cx="60" cy="58" rx="35" ry="33"/>
-  <ellipse class="barriga" cx="60" cy="73" rx="21" ry="14"/>
-  <path class="escama" d="M34 46 q4 -5 8 0 M78 46 q4 -5 8 0 M38 56 q4 -5 8 0 M74 56 q4 -5 8 0"/>
-  <ellipse class="luz" cx="46" cy="34" rx="10" ry="4" transform="rotate(-25 46 34)"/>
-  <g class="olhos"><circle class="olho" cx="47" cy="52" r="11.5"/><circle class="olho" cx="73" cy="52" r="11.5"/>
-   <circle class="iris" fill="url(#${u}o)" cx="48.5" cy="53.5" r="7"/><circle class="iris" fill="url(#${u}o)" cx="71.5" cy="53.5" r="7"/>
-   <circle class="brilho" cx="51" cy="50.5" r="2.6"/><circle class="brilho" cx="74" cy="50.5" r="2.6"/><circle class="brilho" cx="46.5" cy="57" r="1.1"/><circle class="brilho" cx="69.5" cy="57" r="1.1"/></g>
-  <path class="sobr" d="M36 40 Q42 37 51 32"/><path class="sobr" d="M84 40 Q78 37 69 32"/>
-  <g class="boca-feliz"><path class="boca-cheia" d="M49 68 Q60 82 71 68 Z"/><path class="lingua" d="M54 74 Q60 79 66 74 Q60 71 54 74 Z"/></g>
-  <path class="boca boca-triste" d="M50 76 Q60 67 70 76"/>
-  <path class="lagrima" d="M37 64 Q32 71 37 75 Q42 71 37 64 Z"/>
-  <ellipse class="bochecha" cx="35" cy="67" rx="5" ry="3"/><ellipse class="bochecha" cx="85" cy="67" rx="5" ry="3"/>
-  <path class="lenco" d="M28 80 Q60 96 92 80 L90 88 Q60 104 30 88 Z"/><circle class="bolinha" cx="44" cy="90" r="1.6"/><circle class="bolinha" cx="60" cy="93" r="1.6"/><circle class="bolinha" cx="76" cy="90" r="1.6"/>
-  <g class="fita"><path class="lenco" d="M70 89 L80 104 L68 101 Z"/></g>
-  <g transform="rotate(-8 60 27)"><ellipse class="boina" cx="60" cy="27" rx="26" ry="8"/><ellipse class="boina-luz" cx="52" cy="24" rx="11" ry="2"/><rect class="boina" x="58.5" y="15" width="3" height="7" rx="1.5"/></g>
- </g></g></svg>`; };
+// ---------- mascote: Plouf, o peixinho do curso (desenho em plouf.js) ----------
+const EXP_PLOUF = { "": "normal", "feliz": "feliz", "feliz pula": "comemorando", "pula": "comemorando", "triste": "triste" };
+const MASCOTE = (estado = "") => estado === "nada"
+  ? Plouf.html({ vista: "duas", cls: "nadando" })
+  : Plouf.html({ exp: EXP_PLOUF[estado.trim()] || "normal" });
 
 // Plouf nadando pela tela, por trás das lições
 const reduzMov = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -853,8 +810,11 @@ const Peixe = (() => {
     const aq = document.createElement("div"); aq.id = "aquario"; aq.setAttribute("aria-hidden", "true");
     aq.innerHTML = `<div class="nadador" id="nadador"><div class="vira">${MASCOTE("nada")}</div><span class="bolhas"><i></i><i></i><i></i><i></i></span></div>`;
     document.body.appendChild(aq);
+    vista(false, "normal");
     n().style.transform = `translate(${x}px,${y}px)`;
   };
+  // de lado enquanto nada; de frente, com a cara certa, quando reage
+  const vista = (frente, exp) => { const e = n(); if (!e) return; const d = e.querySelector(".duas"), p = e.querySelector(".plouf"); if (d) d.classList.toggle("lado", !frente); if (p) p.dataset.exp = exp; };
   const ir = (nx, ny, seg) => { const e = n(); e.style.transition = `transform ${seg}s cubic-bezier(.45,.05,.55,.95)`; e.style.transform = `translate(${nx}px,${ny}px)`; x = nx; y = ny; };
   const nadar = () => {
     clearTimeout(timer); timer = null;
@@ -869,17 +829,18 @@ const Peixe = (() => {
   };
   return {
     ligar() { montar(); document.body.classList.add("com-peixe"); if (!timer && !parado) nadar(); },
-    desligar() { document.body.classList.remove("com-peixe", "peixe-frente"); clearTimeout(timer); timer = null; parado = false; if (n()) n().className = "nadador"; },
+    desligar() { document.body.classList.remove("com-peixe", "peixe-frente"); clearTimeout(timer); timer = null; parado = false; if (n()) n().className = "nadador"; vista(false, "normal"); },
     reagir(ok) {
       montar(); parado = true; clearTimeout(timer); timer = null;
       const e = n(), s = e.offsetWidth || 90, pe = document.getElementById("qPe");
       const topo = innerHeight - (pe ? pe.offsetHeight : 150) - s - 6;
       const nx = Math.min(innerWidth - s * 1.2 - 14, (innerWidth + 820) / 2 - s * 1.2);
       e.className = "nadador parado " + (ok ? "feliz" : "triste");
+      vista(true, ok ? "comemorando" : "triste");
       document.body.classList.add("peixe-frente");
       ir(nx, Math.max(60, topo), reduzMov ? 0 : .55);
     },
-    retomar() { parado = false; document.body.classList.remove("peixe-frente"); if (n()) n().className = "nadador"; nadar(); }
+    retomar() { parado = false; document.body.classList.remove("peixe-frente"); if (n()) n().className = "nadador"; vista(false, "normal"); nadar(); }
   };
 })();
 
@@ -1186,6 +1147,7 @@ function exercicios(l, c, modo) {
       <button class="bt3d" id="qCont">${t("continuar")}</button>`;
     feitas = Math.min(feitas, total); atualizarBarra();
     Peixe.reagir(ok);
+    if (ok) Plouf.festaDoMar(marco ? 22 : 9, innerWidth > 1000 ? $(".quiz") : null);
     const cont = $("#qCont"); cont.focus(); cont.onclick = () => { pararVoz(); proxima(); };
   };
   document.onkeydown = e => {
@@ -1201,7 +1163,7 @@ function exercicios(l, c, modo) {
       c.innerHTML = `<div class="quiz fim passou"><div class="r-topo">${MASCOTE("feliz pula")}<h2 class="r-tit">${esc(t("praticaOk"))}</h2><div class="estrelas grandes">${estrelas(nota)}</div></div>
         <div class="r-cards"><div class="r-card pr"><span>${t("precisao")}</span><b>${ico("ok")}<em>${nota}%</em></b></div></div>
         <div class="r-acoes"><button class="bt3d" id="rCont">${esc(t(l.leitura ? "leitura" : "exercicios"))}${ico("seta", "dir")}</button><button class="bt3d sec" id="rRef">${ico("refazer")}${t("refazer")}</button></div></div>`;
-      setTimeout(() => confete($("#conteudo")), 250);
+      setTimeout(() => { confete($("#conteudo")); Plouf.festaDoMar(30); }, 250);
       $("#rRef").onclick = () => exercicios(l, c, modo);
       $("#rCont").onclick = () => location.replace("#licao/" + l.id + "/" + (l.leitura ? "leitura" : "exercicios"));
       return;
@@ -1230,7 +1192,7 @@ function exercicios(l, c, modo) {
       <div class="r-acoes"><button class="bt3d" id="rCont">${prox && passou ? t("proximaLicao") : t("voltarMapa")}</button>
         <button class="bt3d sec" id="rRef">${ico("refazer")}${t("refazer")}</button></div></div>`;
     contar($("#rXp"), Math.max(0, ganho));
-    if (passou) setTimeout(() => confete($("#conteudo")), 250);
+    if (passou) setTimeout(() => { confete($("#conteudo")); Plouf.festaDoMar(34); }, 250);
     $("#rRef").onclick = () => exercicios(l, c);
     $("#rCont").onclick = () => { location.hash = prox && passou ? "licao/" + prox.id + "/dialogo" : "inicio"; };
   };
