@@ -818,7 +818,7 @@ const Peixe = (() => {
   const ir = (nx, ny, seg) => { const e = n(); e.style.transition = `transform ${seg}s cubic-bezier(.45,.05,.55,.95)`; e.style.transform = `translate(${nx}px,${ny}px)`; x = nx; y = ny; };
   const nadar = () => {
     clearTimeout(timer); timer = null;
-    if (parado || !n() || !document.body.classList.contains("com-peixe")) return;
+    if (parado || !n() || !document.body.classList.contains("com-peixe") || !document.body.classList.contains("em-quiz")) return;
     const e = n(), s = e.offsetWidth || 90, W = innerWidth, H = innerHeight;
     const nx = 10 + Math.random() * Math.max(10, W - s - 20), ny = 70 + Math.random() * Math.max(10, H - s - 170);
     const seg = Math.max(2.6, Math.hypot(nx - x, ny - y) / 85);
@@ -827,9 +827,60 @@ const Peixe = (() => {
     ir(nx, ny, seg);
     timer = setTimeout(nadar, seg * 1000 + 400 + Math.random() * 1600);
   };
+  // ---------- companheiro: nas abas da lição (fora das perguntas) o Plouf acompanha o aluno ----------
+  // de lado olhando para a lição enquanto o aluno estuda; de frente quando ele para; dorme se parar muito
+  const ESPERA = 6000, SONO = 25000;
+  let ultima = Date.now(), alvo = null, tique = null, expAtual = "", dormia = false;
+  const ativo = () => document.body.classList.contains("com-peixe") && !document.body.classList.contains("em-quiz");
+  const mexeu = ev => {
+    ultima = Date.now();
+    const t = ev && ev.target && ev.target.closest ? ev.target.closest("#tela .fala, #tela .item, #tela .cartao, #tela button, #tela p, #tela h3, #tela li") : null;
+    if (t) alvo = t;
+    if (dormia && ativo()) { dormia = false; cara(true, "surpreso"); setTimeout(() => { if (ativo()) cara(false, "normal"); }, 900); }
+  };
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, mexeu, { passive: true, capture: true }));
+  addEventListener("scroll", () => { ultima = Date.now(); }, { passive: true });
+  const cara = (frente, exp) => { if (expAtual === (frente ? "f" : "l") + exp) return; expAtual = (frente ? "f" : "l") + exp; vista(frente, exp); };
+  const acompanhar = () => {
+    const e = n(); if (!e || parado) return;
+    const pc = innerWidth >= 1100;
+    document.body.classList.add("peixe-acomp");
+    document.body.classList.toggle("peixe-trilho", pc);   // computador: trilho à direita da lição
+    document.body.classList.toggle("peixe-canto", !pc);   // celular: canto da tela, acima das abas
+    const s = e.offsetWidth || 90, H = innerHeight;
+    const toca = document.querySelector("#tela .som.tocando, #tela .tocando");
+    const t = toca ? (toca.closest(".fala, .item") || toca) : (alvo && alvo.isConnected ? alvo : null);
+    if (toca) ultima = Date.now();
+    let nx, ny, dir = -1;
+    if (pc) {
+      const c = document.getElementById("conteudo") || document.getElementById("tela"), r = c.getBoundingClientRect();
+      nx = Math.min(innerWidth - s - 10, r.right + 18);
+      const tr = t ? t.getBoundingClientRect() : null;
+      ny = tr && tr.bottom > 60 && tr.top < H - 40 ? tr.top + tr.height / 2 - s / 2 : H * .32;
+    } else {
+      const abas = document.getElementById("abas"), ra = abas && abas.getClientRects().length ? abas.getBoundingClientRect() : null;
+      nx = innerWidth - s - 8;
+      ny = (ra && ra.top > H / 2 ? ra.top : H) - s - 6;
+    }
+    ny = Math.max(70, Math.min(H - s - 12, ny));
+    const parada = Date.now() - ultima;
+    if (parada > SONO) { dormia = true; cara(true, "sono"); }
+    else if (parada > ESPERA) cara(true, "normal");
+    else { cara(false, toca ? "contente" : "normal"); e.style.setProperty("--dir", dir); }
+    if (Math.hypot(nx - x, ny - y) > 3) ir(nx, ny, reduzMov ? 0 : Math.min(1.4, .45 + Math.hypot(nx - x, ny - y) / 600));
+  };
+  const rodar = () => {
+    if (!document.body.classList.contains("com-peixe")) { clearInterval(tique); tique = null; return; }
+    if (parado) return;
+    if (ativo()) { clearTimeout(timer); timer = null; acompanhar(); }
+    else {   // nas perguntas: volta a nadar livre pela tela
+      if (document.body.classList.contains("peixe-acomp")) { document.body.classList.remove("peixe-acomp", "peixe-canto", "peixe-trilho"); expAtual = ""; vista(false, "normal"); }
+      if (!timer) nadar();
+    }
+  };
   return {
-    ligar() { montar(); document.body.classList.add("com-peixe"); if (!timer && !parado) nadar(); },
-    desligar() { document.body.classList.remove("com-peixe", "peixe-frente"); clearTimeout(timer); timer = null; parado = false; if (n()) n().className = "nadador"; vista(false, "normal"); },
+    ligar() { montar(); document.body.classList.add("com-peixe"); ultima = Date.now(); if (!tique) tique = setInterval(rodar, 450); rodar(); },
+    desligar() { document.body.classList.remove("com-peixe", "peixe-frente", "peixe-acomp", "peixe-canto", "peixe-trilho"); clearTimeout(timer); timer = null; clearInterval(tique); tique = null; parado = false; expAtual = ""; alvo = null; if (n()) n().className = "nadador"; vista(false, "normal"); },
     reagir(ok) {
       montar(); parado = true; clearTimeout(timer); timer = null;
       const e = n(), s = e.offsetWidth || 90, pe = document.getElementById("qPe");
@@ -840,7 +891,7 @@ const Peixe = (() => {
       document.body.classList.add("peixe-frente");
       ir(nx, Math.max(60, topo), reduzMov ? 0 : .55);
     },
-    retomar() { parado = false; document.body.classList.remove("peixe-frente"); if (n()) n().className = "nadador"; vista(false, "normal"); nadar(); }
+    retomar() { parado = false; document.body.classList.remove("peixe-frente"); if (n()) n().className = "nadador"; expAtual = ""; vista(false, "normal"); if (!ativo()) nadar(); }
   };
 })();
 
