@@ -584,7 +584,7 @@ async def estouros(pg, html_arq):
 
 
 async def construir(pedidos):
-    """Monta cada livro; se uma página não couber, divide essa parte e monta de novo (até 4 vezes)."""
+    """Monta cada livro; se uma página não couber, divide essa parte e monta de novo (até 5 vezes)."""
     from playwright.async_api import async_playwright
     tmp = AQUI / "tmp"; tmp.mkdir(exist_ok=True)
     async with async_playwright() as p:
@@ -600,7 +600,7 @@ async def construir(pedidos):
                 f = livro if tipo == "livro" else caderno
             if pular(saida, curso, nivel, lang, tipo, vol): print(f"  = {saida.name} (sem mudanças)"); continue
             div = {}
-            for volta in range(5):
+            for volta in range(6):
                 B = f(curso, nivel, lang, div)
                 h = tmp / f"{curso}-{nivel}-{tipo}-{lang}{'-v' + str(vol) if vol else ''}.html"
                 html_ = doc(B.render(), f"Evans {B.c['nome']} {nome_nivel(nivel)}{' · Vol. ' + str(vol) if vol else ''} — {T[lang][tipo]}")

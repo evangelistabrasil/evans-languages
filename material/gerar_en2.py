@@ -246,7 +246,7 @@ def livro2(curso, nivel, lang, vol, div=None):
             B.add(f"""{h2(B, t['verbos_t'], cont if j else '')}{f'<p class="det2">{e(t["verbos_det"])}</p>' if j == 0 else ''}<div class="caixa"><table class="verbos">
               <tr><th>{e(t['col_base'])}</th><th>{e(t['col_passado'])}</th><th>{e(t['col_part'])}</th><th>{e(t['col_trad'])}</th></tr>{vb}</table></div>""", t["verbos_t"], "verbos")
     # respostas (leitura + modelos de escrita)
-    por = {1: 8, 2: 6, 3: 5}.get(B.partes("resp"), 4)
+    por = {1: 8, 2: 6, 3: 5, 4: 4, 5: 3}.get(B.partes("resp"), 2)   # C2: modelos de 280+ palavras podem pedir 3 ou 2 por página
     for k in range(0, len(resp), por):
         topo = f'{h2(B, t2["respostas"])}<p class="det2">{e(t2["respostas_det"])}</p>' if k == 0 else ""
         B.add(f'{topo}<div class="resp">{"".join(resp[k:k + por])}</div>', t2["respostas"], "resp")
