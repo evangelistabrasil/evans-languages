@@ -851,7 +851,7 @@ const Peixe = (() => {
     const toca = document.querySelector("#tela .som.tocando, #tela .tocando");
     const t = toca ? (toca.closest(".fala, .item") || toca) : (alvo && alvo.isConnected ? alvo : null);
     if (toca) ultima = Date.now();
-    let nx, ny, dir = -1;
+    let nx, ny;
     if (pc) {
       const c = document.getElementById("conteudo") || document.getElementById("tela"), r = c.getBoundingClientRect();
       nx = Math.min(innerWidth - s - 10, r.right + 18);
@@ -866,7 +866,13 @@ const Peixe = (() => {
     const parada = Date.now() - ultima;
     if (parada > SONO) { dormia = true; cara(true, "sono"); }
     else if (parada > ESPERA) cara(true, "normal");
-    else { cara(false, toca ? "contente" : "normal"); e.style.setProperty("--dir", dir); }
+    else {
+      // olha para onde está a lição: para a fala que toca/que o aluno tocou, ou para o centro do conteúdo
+      const ref = t || document.getElementById("conteudo") || document.getElementById("tela");
+      const rr = ref ? ref.getBoundingClientRect() : null;
+      const cx = rr ? rr.left + rr.width / 2 : innerWidth / 2;
+      cara(false, toca ? "contente" : "normal"); e.style.setProperty("--dir", cx >= nx + s / 2 ? 1 : -1);
+    }
     if (Math.hypot(nx - x, ny - y) > 3) ir(nx, ny, reduzMov ? 0 : Math.min(1.4, .45 + Math.hypot(nx - x, ny - y) / 600));
   };
   const rodar = () => {
