@@ -1613,6 +1613,7 @@ function rotear(animar = true) {
   document.body.classList.remove("em-quiz"); document.onkeydown = null;
   if (animar) { tela.classList.remove("entra"); void tela.offsetWidth; tela.classList.add("entra"); }
   const [r, a, b] = (location.hash.slice(1) || "inicio").split("/");
+  document.body.dataset.tela = r; // o CSS do computador usa isto para arrumar cada tela
   const pw = document.querySelector(".paywall"); if (pw && r === "licao") pw.remove();
   if (!iniciado) {   // conta ainda carregando: só o peixinho, sem mexer no menu lateral
     Peixe.desligar(); cabecalho();

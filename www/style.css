@@ -1503,3 +1503,35 @@ details.unidade .lista{padding:0 6px 8px}
 .liga-pm-acoes{justify-content:center;flex-wrap:wrap;margin-top:6px}
 .liga-pm-acoes .bt{padding:10px 16px;font-size:.9rem}
 .linha-push{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+
+/* =====================================================================
+   COMPUTADOR (tela larga + mouse): usa a tela inteira.
+   Celular e tablet não mudam. Made by Evangelista PS
+   ===================================================================== */
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){
+  main,main:has(.casa){max-width:1440px;padding:32px 40px}
+  .topo{padding-left:40px;padding-right:40px}
+  /* Lições: painel do aluno à esquerda, níveis à direita */
+  .casa{grid-template-columns:420px minmax(0,1fr);gap:48px}
+  /* Plano: números em cima, semanas em 3 colunas */
+  body[data-tela=plano] .stats{grid-template-columns:repeat(4,1fr)}
+  .semanas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+  /* Progresso: conta, liga e nível à esquerda; números à direita */
+  body[data-tela=progresso] #tela{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  body[data-tela=progresso] #tela>*{grid-column:1}
+  body[data-tela=progresso] #tela>.stats{grid-column:2;grid-row:1/span 6;grid-template-columns:repeat(3,1fr);margin:0}
+  body[data-tela=progresso] #tela>.rodape{grid-column:1/-1}
+  /* Cartões: cartão grande */
+  body[data-tela=cartoes] #tela{max-width:1000px}
+  .flash{height:360px}
+  .flash .face{font-size:2.6rem}
+  .flash .verso{font-size:1.9rem}
+  /* Tutora: conversa larga e alta */
+  body[data-tela=tutora] #tela{max-width:1100px}
+  .chat{min-height:48vh}
+  .msg{max-width:72%}
+  /* Lição: mais largura e vocabulário em 3 colunas */
+  body[data-tela=licao] #tela{max-width:1200px}
+  .voc{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
