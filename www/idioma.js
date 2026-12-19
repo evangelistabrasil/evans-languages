@@ -279,11 +279,14 @@ if (EN2) {
     if (lista.some(dentro)) { if (f.completo || teste) return; lista = lista.filter(l => !dentro(l)); }   // nível novo pronto (ou modo teste)
     antigas.filter(l => l.id >= 1 + 20 * i && l.id <= 20 + 20 * i).forEach(l => lista.push(copia(l, f.de + (l.id - (1 + 20 * i)))));
   });
-  const ex = antigas.filter(l => l.id >= 121);
-  if (ex.length) {
-    ex.forEach(l => lista.push(copia(l, 2401 + (l.id - 121))));
-    C.extras = [Object.assign({}, (C.extrasAntigos || [])[0] || {}, { de: 2401, ate: 2500 })];
-  }
+  // trilha TOEFL & IELTS: a nova (lições 2401–2500, no formato do curso novo) entra quando estiver completa (ou no modo teste);
+  // até lá, ficam as 10 lições antigas (121–130) nos números 2401…
+  const exN = (window.EN2_INDICE.extras || [])[0], dentroEx = l => l.id >= 2401 && l.id <= 2500;
+  const exNova = !!exN && lista.some(l => !l.antiga && dentroEx(l)) && (exN.completo || teste);
+  if (!exNova) lista = lista.filter(l => l.antiga || !dentroEx(l));
+  const ex = exNova ? [] : antigas.filter(l => l.id >= 121);
+  ex.forEach(l => lista.push(copia(l, 2401 + (l.id - 121))));
+  if (exNova || ex.length) C.extras = [Object.assign({}, (C.extrasAntigos || [])[0] || {}, { de: 2401, ate: 2500 })];
   montar(lista.filter(l => l.antiga), [["pt", "pt", 2, 1], ["es", "es", 3, 2]]).forEach(l => { l.fr = l.en; });
   C.unidades = (C.unidades || []).filter(u => lista.some(l => l.u === u.u));   // só as unidades que aparecem
 }

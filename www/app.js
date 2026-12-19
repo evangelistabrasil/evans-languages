@@ -467,7 +467,7 @@ function inicio() {
     const aviso = !nivelLiberado(n) ? `<div class="aviso">${esc(txtNivel("avisoNivel", n))} (${t("faltam")} ${doNivel(anterior).filter(l => !feita(l)).length})</div>` : "";
     const fim = completo ? `<div class="aviso ok">${esc(t("parabens" + n.cod))}</div>` : "";
     // os níveis ficam fechados: um toque no título abre e outro fecha (só a preparação para exames fica sempre aberta)
-    const fixo = n.cod === "EX", aberto = fixo || abertos.has(n.cod);
+    const fixo = n.cod === "EX" && ls.length <= 20, aberto = fixo || abertos.has(n.cod);
     return `<section class="nivel ${nivelLiberado(n) ? "" : "trancado"} ${fixo ? "" : "dobra"} ${aberto ? "aberto" : ""}" id="nivel-${n.cod}" data-cod="${n.cod}" style="--cor:${n.cor}"><div class="nivel-topo" ${fixo ? "" : `role="button" tabindex="0" aria-expanded="${aberto}"`}><span class="selo">${nivelLiberado(n) ? n.cod : ico("cadeado")}</span>
         <div><h3>${n.nome}${Conta && doNivel(n)[0] && Conta.paga(doNivel(n)[0]) && !Conta.premium() ? ` <span class="tag-premium">${Conta.tag()}</span>` : ""}</h3><p>${esc(t("nivel_" + n.cod))}</p></div><b>${f}/${ls.length}</b>${fixo ? "" : `<span class="dobra-seta" aria-hidden="true"></span>`}</div>
         <div class="barra fina"><i style="width:${ls.length ? f / ls.length * 100 : 0}%"></i></div>

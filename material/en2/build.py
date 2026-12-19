@@ -246,6 +246,17 @@ UNIDADES = {
  238: dict(pt="Escrita C2: tarefa 2", es="Escritura C2: tarea 2", en="C2 writing: part 2"),
  239: dict(pt="Simulado completo", es="Simulacro completo", en="Full mock exam"),
  240: dict(pt="Revisão e prova do C2", es="Repaso y examen del C2", en="Review and C2 test"),
+ # trilha TOEFL & IELTS (lições 2401–2500, liberada depois do B1)
+ 241: dict(pt="TOEFL ou IELTS? Formatos, notas e plano", es="¿TOEFL o IELTS? Formatos, notas y plan", en="TOEFL or IELTS? Formats, scores and a plan"),
+ 242: dict(pt="IELTS Listening", es="IELTS Listening", en="IELTS Listening"),
+ 243: dict(pt="IELTS Reading", es="IELTS Reading", en="IELTS Reading"),
+ 244: dict(pt="IELTS Writing: tarefa 1", es="IELTS Writing: tarea 1", en="IELTS Writing Task 1"),
+ 245: dict(pt="IELTS Writing: tarefa 2", es="IELTS Writing: tarea 2", en="IELTS Writing Task 2"),
+ 246: dict(pt="IELTS Speaking", es="IELTS Speaking", en="IELTS Speaking"),
+ 247: dict(pt="TOEFL Reading e Listening", es="TOEFL Reading y Listening", en="TOEFL Reading and Listening"),
+ 248: dict(pt="TOEFL Writing", es="TOEFL Writing", en="TOEFL Writing"),
+ 249: dict(pt="TOEFL Speaking", es="TOEFL Speaking", en="TOEFL Speaking"),
+ 250: dict(pt="Simulados e o dia da prova", es="Simulacros y el día del examen", en="Mock tests and test day"),
 }
 lic = {}
 ES_UNID = {}
@@ -326,8 +337,12 @@ j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 NIVEIS = [dict(cod="A1", de=1, ate=200), dict(cod="A2", de=201, ate=400), dict(cod="B1", de=401, ate=800), dict(cod="B2", de=801, ate=1200), dict(cod="C1", de=1201, ate=1600), dict(cod="C2", de=1601, ate=2400)]
 # completo = todas as lições do nível prontas; só então o app troca as lições antigas desse nível pelas novas
 for n in NIVEIS: n['completo'] = all(i in lic for i in range(n['de'], n['ate'] + 1))
+# trilha extra TOEFL & IELTS: o app só troca as 10 lições antigas pelas novas quando as 100 estiverem prontas
+EXTRAS = [dict(cod="EX", de=2401, ate=2500)]
+for n in EXTRAS: n['completo'] = all(i in lic for i in range(n['de'], n['ate'] + 1))
 indice = dict(
   niveis=NIVEIS,
+  extras=EXTRAS,
   unidades=[dict(u=u, n=u, tit=t) for u, t in sorted(UNIDADES.items()) if any(lic[i]['u'] == u for i in ids)],
   primeiraPaga=401,
   sub=dict(pt="Curso novo de inglês, do A1 ao C2: 2.400 lições, todos os níveis completos.", es="Nuevo curso de inglés, del A1 al C2: 2.400 lecciones, todos los niveles completos.", fr="Nouveau cours d'anglais, du A1 au C2 : 2 400 leçons, tous les niveaux complets.", de="Neuer Englischkurs von A1 bis C2: 2.400 Lektionen, alle Niveaus vollständig."),
