@@ -340,7 +340,7 @@ L.append(dict(
   ["Taking everything ___ account, it's the best option.", "into", ["into", "in", "on"]],
   ["Time ___, we'll visit the cheese farm in Roncal too.", "permitting", ["permitting", "permits", "permitted"]],
   ["___ speaking, the Spanish eat dinner later than the British.", "Broadly", ["Broadly", "Broad", "Brightly"]],
-  ["Maite prefers ___ vegetables grown without chemicals.", "organic", ["organic", "organised", "orgasmic"]],
+  ["Maite prefers ___ vegetables grown without chemicals.", "organic", ["organic", "organised", "organically"]],
  ],
  falar=[
   ["Think of the food miles!", "Pense nas milhas alimentares!", "¡Piensa en los kilómetros que recorre la comida!"],

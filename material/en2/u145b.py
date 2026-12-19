@@ -197,7 +197,7 @@ L.append(dict(
   dicas=dict(pt="On the face of it, choosing between… seems easy: … · However, the situation is more complicated. … are local produce… but… … on the other hand, can be organic and fair trade… supply chain · There is clearly a trade-off between… and… …never seasonal… · It's debatable whether… Personally, I…", es="On the face of it, choosing between… seems easy: … · However, the situation is more complicated. … are local produce… but… … on the other hand, can be organic and fair trade… supply chain · There is clearly a trade-off between… and… …never seasonal… · It's debatable whether… Personally, I…", en="On the face of it, choosing between… seems easy: … · However, the situation is more complicated. … are local produce… but… … on the other hand, can be organic and fair trade… supply chain · There is clearly a trade-off between… and… …never seasonal… · It's debatable whether… Personally, I…"),
  ),
  ex=[
-  ["These tomatoes are lovely. Are they ___?", "organic", ["organic", "organised", "orgasmic"]],
+  ["These tomatoes are lovely. Are they ___?", "organic", ["organic", "organised", "organically"]],
   ["Not ___ — the paperwork is too expensive.", "certified", ["certified", "certain", "certifying"]],
   ["The ___ is too expensive for a small farm.", "paperwork", ["paperwork", "homework", "network"]],
   ["The eggs are ___-range.", "free", ["free", "fry", "three"]],

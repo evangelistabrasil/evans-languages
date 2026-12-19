@@ -328,7 +328,7 @@ L.append(dict(
   ["In Europe, ___ waste more than shops.", "households", ["households", "housewives", "housing"]],
   ["Let's cut ___ on processed food.", "down", ["down", "off", "out"]],
   ["…seasonal, locally ___ vegetables.", "sourced", ["sourced", "sauced", "sorted"]],
-  ["Are they ___?", "organic", ["organic", "orgasmic of", "organised"]],
+  ["Are they ___?", "organic", ["organic", "organism of", "organised"]],
   ["My sister has gone ___.", "vegan", ["vegan", "vegetable", "vegetal"]],
   ["She says it reduces her carbon ___.", "footprint", ["footprint", "footstep", "fingerprint"]],
  ],
