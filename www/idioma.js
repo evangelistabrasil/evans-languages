@@ -222,7 +222,8 @@ const C = CURSOS[cod];
 //          espanhol v2 → diálogo [pessoa, espanhol, pt, en, fr, de], vocabulário [espanhol, pt, en, fr, de, definição], frases [espanhol, pt, en, fr, de].
 const V2CFG = {
   en: { pasta: "en2", ind: "EN2_INDICE", lic: "EN2_LICOES", antigas: "LICOES_EN", chave: "evans-en2-v1", tema: l => l.tit,
-        LG: [["pt", "pt", 2, 1], ["es", "es", 3, 2], ["en", "en", 9, 3]], ixFrase: { pt: 1, es: 2 }, ixCampo: { pt: 1, es: 2, en: 3 } },
+        // francês e alemão (A1 em diante, quando existirem): diálogo [.., fr, de] nas colunas 4 e 5, vocabulário e glossário 4 e 5, frases 3 e 4
+        LG: [["pt", "pt", 2, 1], ["es", "es", 3, 2], ["en", "en", 9, 3], ["fr", "tfr", 4, 4], ["de", "tde", 5, 5]], ixFrase: { pt: 1, es: 2, fr: 3, de: 4 }, ixCampo: { pt: 1, es: 2, en: 3, fr: 4, de: 5 } },
   es: { pasta: "es2", ind: "ES2_INDICE", lic: "ES2_LICOES", antigas: "LICOES_ES", chave: "evans-es2-v1", tema: l => l.tit,
         LG: [["pt", "pt", 2, 1], ["en", "en", 3, 2], ["fr", "tfr", 4, 3], ["de", "de", 5, 4]], ixFrase: { pt: 1, en: 2, fr: 3, de: 4 }, ixCampo: { pt: 1, en: 2, fr: 3, de: 4 } }
 };
@@ -337,8 +338,10 @@ C.carregar = l => {
 
 // ordem de línguas para as explicações: a do aluno primeiro, depois as de reserva
 const ordem = lang => [lang, ...RESERVA.filter(x => x !== lang)];
-const pega = (l, lang, f) => { for (const g of ordem(lang)) { const x = l && l.X && l.X[g]; const r = x && f(x); if (r) return r; } return ""; };
-C.linguaDe = (l, lang) => ordem(lang).find(g => l && l.X && l.X[g] && l.X[g].g) || lang;   // língua das explicações desta lição
+// no inglês, para quem usa o app em francês ou alemão, a reserva é o inglês (nunca o espanhol ou o português)
+const ordemDe = lang => cod === "en" && (lang === "fr" || lang === "de") ? [lang, "en"] : ordem(lang);
+const pega = (l, lang, f) => { for (const g of ordemDe(lang)) { const x = l && l.X && l.X[g]; const r = x && f(x); if (r) return r; } return ""; };
+C.linguaDe = (l, lang) => ordemDe(lang).find(g => l && l.X && l.X[g] && l.X[g].g) || lang;   // língua das explicações desta lição
 C.tema = (l, lang) => pega(l, lang, x => x.t);
 C.dlgTr = (l, i, lang) => pega(l, lang, x => x.d && x.d[i]);
 C.vocTr = (l, i, lang) => pega(l, lang, x => x.v && x.v[i]);

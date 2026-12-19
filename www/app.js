@@ -671,7 +671,8 @@ function dialogo(l, c) {
 // l.leitura = { tit, texto: "parágrafos separados por \n", perguntas: [[pergunta, certa, [opções]]], glossario: [[inglês, pt, es, en]] }
 // frase extra [inglês, pt, es]: tradução na língua do aluno (ou a mais próxima)
 // as colunas de cada língua dependem do curso (IDI.ixFrase / IDI.ixCampo): inglês v2 [inglês, pt, es(, en)] · espanhol v2 [espanhol, pt, en, fr, de]
-const trPor = (arr, ix, lg) => { for (const g of [lg, "en", "es", "pt", "fr", "de"]) if (ix[g] && arr[ix[g]]) return arr[ix[g]]; return ""; };
+// no inglês, quem usa o app em francês ou alemão não recebe tradução em espanhol/português: sem a sua língua, fica o inglês (ou nada)
+const trPor = (arr, ix, lg) => { for (const g of (IDI.cod === "en" && (lg === "fr" || lg === "de") ? [lg, "en"] : [lg, "en", "es", "pt", "fr", "de"])) if (ix[g] && arr[ix[g]]) return arr[ix[g]]; return ""; };
 const trLinha = f => trPor(f, IDI.ixFrase || { pt: 1, es: 2 }, S.lang);
 const trCampo = (arr, lg) => trPor(arr, IDI.ixCampo || { pt: 1, es: 2, en: 3 }, lg);
 const txtLingua = o => typeof o === "string" ? o : (o && [S.lang, "en", "es", "pt", "fr", "de"].map(g => o[g]).find(Boolean)) || "";
@@ -1163,12 +1164,14 @@ const unicos = a => [...new Set(a)];
 
 function montarQuiz(l, modo) {
   // app em espanhol: as dicas e frases que estão em português têm versão em espanhol (exEs / trEs, geradas pelo build.py)
-  const emEs = S.lang === "es";
-  const exPares = x => (x.ex || []).map((e, k) => [(emEs && x.exEs && x.exEs[k]) || e, e]);
+  // (e em francês e alemão: exFr / trFr, exDe / trDe)
+  const sufL = { es: "Es", fr: "Fr", de: "De" }[S.lang] || "";
+  const emEs = !!sufL;
+  const exPares = x => (x.ex || []).map((e, k) => [(sufL && x["ex" + sufL] && x["ex" + sufL][k]) || e, e]);
   // curso v2, aba Praticar: reescrever frases (gramática) + as lacunas que sobraram dos exercícios
   if (modo === "pratica") {
     const qp = (l.trans || []).map((tr, k) => {
-      const es = emEs && l.trEs && l.trEs[k];
+      const es = sufL && l["tr" + sufL] && l["tr" + sufL][k];
       const [cod, base0, aceitas0, extra0, outras] = tr, base = es ? es[0] : base0, extra = es && es[1] ? es[1] : extra0, ti = t("ti") || {}, aceitas = aceitas0.concat(outras || []);
       // "sutil": a mudança pedida é só contração, maiúscula ou vírgula → a conferência fica exata (senão a frase original já valeria)
       const sutil = aceitas.some(c => mesmaFrase(base, c));

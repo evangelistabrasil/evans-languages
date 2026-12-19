@@ -278,6 +278,31 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)
         if x.get('cena2'): l['cena2'] = len(l['dlg']); l['dlg'] = l['dlg'] + x['cena2']; l['cenas'] = x.get('cenas')
         l['ex'] = l['ex'] + x.get('ex2', []); l['falar'] = x.get('falar', []); l['trans'] = x.get('trans', [])
 ids = sorted(lic)
+# francês e alemão (pasta fd/): fd/uNNN.py traz T = {id: dict(tit=(fr, de), cenas=[(fr, de), (fr, de)], d=[(fr, de) por fala, na ordem do diálogo todo],
+#   v=[(fr, de) por palavra], g=dict(fr=…, de=…), tarefa=(fr, de), dicas=(fr, de), falar=[(fr, de)], glos=[(fr, de)])}
+# Vira colunas novas: diálogo [pessoa, inglês, pt, es, fr, de] · vocabulário e glossário [inglês, pt, es, definição, fr, de] · frases [inglês, pt, es, fr, de]
+FD = {}
+for f in sorted(glob.glob(os.path.join(AQUI, 'fd', 'u[0-9][0-9][0-9].py'))):
+    sp = importlib.util.spec_from_file_location('fd_' + os.path.basename(f)[:-3], f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    FD.update(m.T)
+for i, t in FD.items():
+    l = lic[i]
+    assert len(t['d']) == len(l['dlg']), (i, 'fd dlg', len(t['d']), len(l['dlg']))
+    assert len(t['v']) == len(l['voc']), (i, 'fd voc', len(t['v']), len(l['voc']))
+    assert len(t['falar']) == len(l.get('falar', [])), (i, 'fd falar')
+    G = l['leitura'].get('glossario', []); assert len(t.get('glos', [])) == len(G), (i, 'fd glos')
+    for row, (fr, de) in zip(l['dlg'], t['d']): assert fr and de, (i, 'fd d vazio'); row[4:] = [fr, de]
+    for row, (fr, de) in zip(l['voc'], t['v']): assert fr and de, (i, 'fd v vazio'); row[4:] = [fr, de]
+    for row, (fr, de) in zip(l.get('falar', []), t['falar']): row[3:] = [fr, de]
+    for row, (fr, de) in zip(G, t.get('glos', [])): row[4:] = [fr, de]
+    l['tfr'], l['tde'] = t['tit']
+    for k, txt in (('fr', t['g']['fr']), ('de', t['g']['de'])):
+        for tg in ('b', 'i'): assert txt.count('<%s>' % tg) == txt.count('</%s>' % tg), (i, k, tg)
+        l['gram'][k] = txt
+    E = l['escrita']; E['tarefa']['fr'], E['tarefa']['de'] = t['tarefa']; E.setdefault('dicas', {}); E['dicas']['fr'], E['dicas']['de'] = t['dicas']
+    if l.get('cenas'):
+        assert len(t['cenas']) == 2, (i, 'fd cenas')
+        for c, (fr, de) in zip(l['cenas'], t['cenas']): c['fr'], c['de'] = fr, de
 # reescritas: também valem o inglês americano e "have" no lugar de "have got" (5º campo; o app mostra a forma do curso como "também")
 import re
 US = [(r"\bcolour", "color"), (r"\bfavourite", "favorite"), (r"\bcentre\b", "center"), (r"\bgrey\b", "gray"), (r"\btheatre\b", "theater"),
@@ -317,19 +342,28 @@ for i in ids:
     for e in exEs.values(): assert e[1] in e[2] and len(set(e[2])) == len(e[2]), (i, e)
     if exEs: lic[i]['exEs'] = exEs
     if trEs: lic[i]['trEs'] = trEs
+# app em francês e alemão: as mesmas dicas em português, traduzidas (trad_fr.py / trad_de.py) → exFr / trFr, exDe / trDe
+import trad_fr, trad_de
+for i in ids:
+    for suf, T_ in (('Fr', trad_fr), ('De', trad_de)):
+        if i not in FD: continue
+        exL, trL = trad_es.lesson_es(lic[i], T_.D, {})
+        for e in exL.values(): assert e[1] in e[2] and len(set(e[2])) == len(e[2]), (i, suf, e)
+        if exL: lic[i]['ex' + suf] = exL
+        if trL: lic[i]['tr' + suf] = trL
 
 CODS = {'neg', 'perg', 'curta', 'completa', 'sim', 'nao', 'sujeito', 'corrigir', 'plural', 'completar'}
 for i in ids:
     for t in lic[i].get('trans', []): assert t[0] in CODS and isinstance(t[2], list) and t[2], (i, t)
-    for f in lic[i].get('falar', []): assert len(f) == 3, (i, f)
+    for f in lic[i].get('falar', []): assert len(f) in (3, 5), (i, f)
 for i in ids:
     l = lic[i]
-    assert all(len(d) == 4 for d in l['dlg']) and len(l['dlg']) >= 8, i
-    assert all(len(v) == 4 for v in l['voc']) and len(l['voc']) >= 15, i
+    assert all(len(d) in (4, 6) for d in l['dlg']) and len(l['dlg']) >= 8, i
+    assert all(len(v) in (4, 6) for v in l['voc']) and len(l['voc']) >= 15, i
     assert len(l['ex']) >= 12, i
     for e in l['ex']: assert '___' in e[0] and e[1] in e[2] and len(set(e[2])) == len(e[2]), (i, e)
     for q in l['leitura']['perguntas']: assert q[1] in q[2], (i, q)
-    if i >= 2401: assert len(l['leitura'].get('glossario', [])) >= 5 and all(len(g) == 4 for g in l['leitura']['glossario']), (i, 'glossario')
+    if i >= 2401: assert len(l['leitura'].get('glossario', [])) >= 5 and all(len(g) in (4, 6) for g in l['leitura']['glossario']), (i, 'glossario')
     for k in ('pt', 'es', 'en'):
         g = l['gram'][k]
         for t in ('b', 'i'): assert g.count('<%s>' % t) == g.count('</%s>' % t), (i, k, t)
@@ -347,9 +381,9 @@ indice = dict(
   unidades=[dict(u=u, n=u, tit=t) for u, t in sorted(UNIDADES.items()) if any(lic[i]['u'] == u for i in ids)],
   primeiraPaga=401,
   sub=dict(pt="Curso novo de inglês, do A1 ao C2: 2.400 lições, mais 100 lições de preparação para o TOEFL e o IELTS.", es="Nuevo curso de inglés, del A1 al C2: 2.400 lecciones, más 100 lecciones de preparación para el TOEFL y el IELTS.", fr="Nouveau cours d'anglais, du A1 au C2 : 2 400 leçons, plus 100 leçons de préparation au TOEFL et à l'IELTS.", de="Neuer Englischkurs von A1 bis C2: 2.400 Lektionen, dazu 100 Lektionen Vorbereitung auf TOEFL und IELTS."),
-  licoes=[dict(id=i, u=lic[i]['u'], tit=lic[i]['tit'], pt=lic[i]['pt'], es=lic[i]['es'], en=lic[i]['en'], voc=lic[i]['voc']) for i in ids])
+  licoes=[dict(id=i, u=lic[i]['u'], tit=lic[i]['tit'], pt=lic[i]['pt'], es=lic[i]['es'], en=lic[i]['en'], **({'tfr': lic[i]['tfr'], 'tde': lic[i]['tde']} if 'tfr' in lic[i] else {}), voc=lic[i]['voc']) for i in ids])
 open(W + 'indice.js', 'w').write("// Evans Languages — inglês v2: índice (títulos e vocabulário). Gerado por build.py · Made by Evangelista PS\nwindow.EN2_INDICE = " + j(indice) + ";\n")
 for u in sorted(set(lic[i]['u'] for i in ids)):
-    full = [{k: lic[i][k] for k in ('id', 'dlg', 'gram', 'leitura', 'escrita', 'ex', 'cena2', 'cenas', 'falar', 'trans', 'exEs', 'trEs') if k in lic[i]} for i in ids if lic[i]['u'] == u]
+    full = [{k: lic[i][k] for k in ('id', 'dlg', 'gram', 'leitura', 'escrita', 'ex', 'cena2', 'cenas', 'falar', 'trans', 'exEs', 'trEs', 'exFr', 'trFr', 'exDe', 'trDe') if k in lic[i]} for i in ids if lic[i]['u'] == u]
     open(W + 'u%03d.js' % u, 'w').write("// Evans Languages — inglês v2: unidade %d. Gerado por build.py · Made by Evangelista PS\n(window.EN2_LICOES = window.EN2_LICOES || {})[%d] = %s;\n" % (u, u, j(full)))
 print('ok', len(ids), 'lições;', sum(len(lic[i]['dlg']) for i in ids), 'falas;', sum(len(lic[i].get('falar', [])) for i in ids), 'frases de fala;', sum(len(lic[i].get('trans', [])) for i in ids), 'reescritas;', sum(len(lic[i]['voc']) for i in ids), 'palavras;', sum(len(lic[i]['ex']) for i in ids), 'exercícios;', sum(len(lic[i]['leitura']['texto'].split()) for i in ids), 'palavras de leitura')
