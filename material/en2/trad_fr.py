@@ -7,4 +7,6 @@ D = {
 "fechar": "fermer", "formal, homem": "formel, homme", "mais tarde": "plus tard", "mas": "mais", "noite, ao sair do trabalho": "le soir, en quittant le travail",
 "o idioma do Japão": "la langue du Japon", "o país": "le pays", "o sobrenome dele é Smith": "son nom de famille est Smith", "ouvir": "entendre", "pais": "parents",
 "também": "aussi", "um pouco": "un peu",
+# Unidade 2
+"a minha": "la mienne", "bagunça": "bazar", "cacheado": "bouclé", "cadela": "chienne", "chega": "arrive", "coitado": "le pauvre", "crianças, informal": "enfants, familier", "da Emma": "d'Emma", "da minha amiga": "de mon amie", "deles": "à eux", "do Rafael": "de Rafael", "do Tom": "de Tom", "do seu pai": "de ton père", "em todo lugar": "partout", "grupos de frases": "groupes de phrases", "início do e-mail": "début de l'e-mail", "magra": "mince", "muito": "très", "muito, negativo": "très, négatif", "mês que vem": "le mois prochain", "nossa": "notre", "nosso": "notre", "nossos": "nos", "não acredito": "pas possible", "o seu": "le tien", "os dois pais": "les deux parents", "os seus": "les tiens", "revisar": "relire", "simpático = amigável": "sympathique = aimable", "talvez": "peut-être", 
 }
