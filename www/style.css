@@ -1579,3 +1579,7 @@ body.peixe-volta .nadador .bolhas{display:none}
 .prox-etapa .bt3d{display:inline-flex;align-items:center;gap:8px}
 .prox-etapa .bt3d .ic{width:1.2em;height:1.2em}
 body.em-quiz .prox-etapa{display:none}
+/* só o Plouf novo: quando nada "de lado", é o desenho de frente virado 3/4 para onde vai, olhando para lá */
+#nadador .duas>.vl{display:none}
+#nadador .duas.lado>.vf{opacity:1;transform:rotateY(34deg) rotateZ(-5deg) scale(.97);pointer-events:none}
+#nadador .duas.lado{--ix:5px;--iy:1px}
